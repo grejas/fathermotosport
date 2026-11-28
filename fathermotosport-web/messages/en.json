@@ -791,7 +791,9 @@
     "pp_how": "Tap the button or send the exact amount from PayPal to the email above. Write your order number in the payment note.",
     "pp_note": "Send exactly the amount shown and keep a screenshot of the payment.",
     "pp_step_1": "Send {amount} via PayPal to the account above.",
-    "qr_pp": "Scan with your phone's camera"
+    "qr_pp": "Scan with your phone's camera",
+    "pp_how_email": "Send the exact amount from your PayPal to the email above and write your order number in the payment note.",
+    "step_2_receipt": "Send us a screenshot of the receipt on WhatsApp."
   },
   "stock_alert": {
     "title": "Notify me when available",

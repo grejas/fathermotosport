@@ -27,6 +27,8 @@ export function ManualPaymentInstructions({ order, pago }: { order: Order; pago:
   const esBinance = pago.method === "binance_pay";
   const esMp = pago.method === "mercadopago_mx";
   const esPp = pago.method === "paypal_manual";
+  // Cripto y Binance Pay: el cliente puede mandar el hash; el resto, la captura del comprobante.
+  const esCripto = !esBanco && !esMp && !esPp;
   const restante = useTiempoRestante(pago.expires_at);
 
   const qr = useMemo(() => contenidoQr(pago), [pago]);
@@ -206,7 +208,7 @@ export function ManualPaymentInstructions({ order, pago }: { order: Order; pago:
                     <ExternalLink size={15} />
                   </a>
                 )}
-                <p className="text-xs leading-relaxed text-brand-muted">{t("pp_how")}</p>
+                <p className="text-xs leading-relaxed text-brand-muted">{t(pago.pay_url ? "pp_how" : "pp_how_email")}</p>
               </>
             ) : (
               <>
@@ -269,7 +271,8 @@ export function ManualPaymentInstructions({ order, pago }: { order: Order; pago:
       <ol className="space-y-3 rounded-2xl border border-white/10 bg-brand-card p-5">
         {[
           t(esBinance ? "binance_step_1" : esMp ? "mp_step_1" : esPp ? "pp_step_1" : "step_1", { amount: `${pago.amount} ${pago.currency}` }),
-          t("step_2"),
+          // Cripto pide el hash; los pagos con comprobante (PayPal, Mercado Pago, banco), la captura.
+          t(esCripto ? "step_2" : "step_2_receipt"),
           t("step_3"),
         ].map((paso, i) => (
           <li key={i} className="flex gap-3 text-sm text-brand-white/85">

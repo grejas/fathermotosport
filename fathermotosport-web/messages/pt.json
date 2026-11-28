@@ -791,7 +791,9 @@
     "pp_how": "Toque no botão ou envie o valor exato pelo PayPal para o e-mail acima. Escreva o número do pedido na nota do pagamento.",
     "pp_note": "Envie exatamente o valor indicado e guarde o comprovante.",
     "pp_step_1": "Envie {amount} pelo PayPal para a conta acima.",
-    "qr_pp": "Escaneie com a câmera do celular"
+    "qr_pp": "Escaneie com a câmera do celular",
+    "pp_how_email": "Envie o valor exato do seu PayPal para o e-mail acima e escreva o número do pedido na nota do pagamento.",
+    "step_2_receipt": "Envie a captura do comprovante pelo WhatsApp."
   },
   "stock_alert": {
     "title": "Avise-me quando estiver disponível",
