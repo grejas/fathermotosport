@@ -162,6 +162,7 @@
     "shipping_free": "$0 · Free",
     "total": "Total",
     "coupon_applied": "Coupon applied: −${amount}",
+    "coupon_error": "We couldn't check the coupon. Try again.",
     "my_cart": "My cart",
     "no_photo": "No photo",
     "decrease": "Decrease",

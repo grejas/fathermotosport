@@ -282,7 +282,7 @@ export function CheckoutForm() {
       toast.success(tCart("coupon_applied", { amount: res.discount }));
     } else {
       setDiscount(0);
-      toast.error(res.message);
+      toast.error(res.message || tCart("coupon_error"));
     }
   };
 

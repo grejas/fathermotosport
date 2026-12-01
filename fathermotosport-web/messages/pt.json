@@ -162,6 +162,7 @@
     "shipping_free": "$0 · Grátis",
     "total": "Total",
     "coupon_applied": "Cupom aplicado: −${amount}",
+    "coupon_error": "Não foi possível validar o cupom. Tente de novo.",
     "my_cart": "Meu carrinho",
     "no_photo": "Sem foto",
     "decrease": "Diminuir",

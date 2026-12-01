@@ -15,6 +15,6 @@ export async function validateCoupon(code: string, amount: number): Promise<Coup
     // El backend devuelve 422 con el mismo formato cuando no es válido.
     const resp = (error as { response?: { data?: CouponValidation } }).response?.data;
     if (resp) return resp;
-    return { valid: false, message: "No se pudo validar el cupón.", discount: 0, coupon: null };
+    return { valid: false, message: "", discount: 0, coupon: null };
   }
 }
