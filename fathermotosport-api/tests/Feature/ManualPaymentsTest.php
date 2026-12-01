@@ -65,7 +65,7 @@ class ManualPaymentsTest extends TestCase
         return ProductVariant::factory()->for($product)->create(['size' => 'M', 'stock' => $stock]);
     }
 
-    private function pedir(string $metodo, ?ProductVariant $variant = null)
+    private function pedir(string $metodo, ?ProductVariant $variant = null, string $pais = 'España')
     {
         $variant ??= $this->variante();
 
@@ -73,7 +73,7 @@ class ManualPaymentsTest extends TestCase
             'guest_email' => 'cliente@example.com',
             'items' => [['variant_id' => $variant->id, 'quantity' => 2]],
             'address' => [
-                'full_name' => 'Cliente Prueba', 'phone' => '612345678', 'country' => 'España',
+                'full_name' => 'Cliente Prueba', 'phone' => '612345678', 'country' => $pais,
                 'city' => 'Madrid', 'address_line' => 'Calle Prueba 1',
             ],
             'payment_method' => $metodo,
@@ -130,7 +130,7 @@ class ManualPaymentsTest extends TestCase
     {
         $this->configurar();
         $this->getJson('/api/v1/store/settings')->assertJsonPath('data.payment_methods.us_bank', false);
-        $this->pedir('us_bank')->assertStatus(422)->assertJsonValidationErrors('payment_method');
+        $this->pedir('us_bank', pais: 'Estados Unidos')->assertStatus(422)->assertJsonValidationErrors('payment_method');
 
         // Datos de prueba (routing público de ejemplo), no los de la cuenta real.
         StoreConfig::current()->update([
@@ -145,7 +145,7 @@ class ManualPaymentsTest extends TestCase
 
         $this->getJson('/api/v1/store/settings')->assertJsonPath('data.payment_methods.us_bank', true);
 
-        $res = $this->pedir('us_bank')->assertCreated();
+        $res = $this->pedir('us_bank', pais: 'Estados Unidos')->assertCreated();
         $res->assertJsonPath('order.manual_payment.currency', 'USD')
             ->assertJsonPath('order.manual_payment.amount', '430.00')
             ->assertJsonPath('order.manual_payment.routing_number', '021000021')
@@ -284,7 +284,7 @@ class ManualPaymentsTest extends TestCase
     public function test_mercadopago_link_charges_mxn_at_todays_rate(): void
     {
         $this->getJson('/api/v1/store/settings')->assertJsonPath('data.payment_methods.mercadopago_mx', false);
-        $this->pedir('mercadopago_mx')->assertStatus(422)->assertJsonValidationErrors('payment_method');
+        $this->pedir('mercadopago_mx', pais: 'México')->assertStatus(422)->assertJsonValidationErrors('payment_method');
 
         StoreConfig::current()->update([
             'mp_link_url' => 'https://link.mercadopago.com.mx/bolimex',
@@ -295,7 +295,7 @@ class ManualPaymentsTest extends TestCase
         $this->getJson('/api/v1/store/settings')->assertJsonPath('data.payment_methods.mercadopago_mx', true);
 
         // 430 USD × 19,5 MXN/USD = 8.385,00 MXN + 7 % del cambista = 8.971,95 MXN.
-        $res = $this->pedir('mercadopago_mx')->assertCreated()
+        $res = $this->pedir('mercadopago_mx', pais: 'México')->assertCreated()
             ->assertJsonPath('order.manual_payment.method', 'mercadopago_mx')
             ->assertJsonPath('order.manual_payment.currency', 'MXN')
             ->assertJsonPath('order.manual_payment.amount', '8971.95')
@@ -347,6 +347,62 @@ class ManualPaymentsTest extends TestCase
         $this->assertTrue(ManualPaymentService::direccionValida('mercadopago_mx', 'https://mpago.la/2AbCdE'));
         $this->assertFalse(ManualPaymentService::direccionValida('mercadopago_mx', 'https://link.mercadopago.com.mx.evil.io/x'));
         $this->assertFalse(ManualPaymentService::direccionValida('mercadopago_mx', 'http://link.mercadopago.com.mx/bolimex'));
+    }
+
+    public function test_methods_only_for_buyers_in_their_countries(): void
+    {
+        StoreConfig::current()->update([
+            'mp_link_url' => 'https://link.mercadopago.com.mx/bolimex',
+            'usbank_beneficiary' => 'FATHERSON IMP LLC',
+            'usbank_bank_name' => 'Banco de prueba',
+            'usbank_account_number' => '1234567890',
+            'usbank_routing_number' => '021000021',
+            'pp_manual_email' => 'pagos@example.com',
+        ]);
+        $this->configurar();
+        Cache::flush();
+        Http::fake(['api.frankfurter.app/*' => Http::response(['rates' => ['MXN' => 19.5]])]);
+
+        // Mercado Pago MXN: solo México (por nombre o por código del envío).
+        $this->pedir('mercadopago_mx', pais: 'United Kingdom')->assertStatus(422)->assertJsonValidationErrors('payment_method');
+        $this->pedir('mercadopago_mx', pais: 'Estados Unidos')->assertStatus(422)->assertJsonValidationErrors('payment_method');
+        $this->pedir('mercadopago_mx', pais: 'Mexico')->assertCreated();
+
+        // Transferencia de EE. UU.: solo EE. UU.
+        $this->pedir('us_bank', pais: 'Reino Unido')->assertStatus(422)->assertJsonValidationErrors('payment_method');
+        $this->pedir('us_bank', pais: 'México')->assertStatus(422);
+        $this->pedir('us_bank', pais: 'United States')->assertCreated();
+
+        // País que no se reconoce: los métodos con país no se ofrecen.
+        $this->pedir('us_bank', pais: 'Narnia')->assertStatus(422);
+
+        // PayPal manual y cripto: en todos los países.
+        foreach (['Reino Unido', 'México', 'Estados Unidos', 'Bolivia', 'Narnia'] as $pais) {
+            $this->pedir('paypal_manual', pais: $pais)->assertCreated();
+            $this->pedir('usdt_trc20', pais: $pais)->assertCreated();
+        }
+
+        // El mensaje sale en el idioma de la tienda.
+        $this->withHeader('X-Locale', 'en')->pedir('us_bank', pais: 'Reino Unido')
+            ->assertStatus(422)
+            ->assertJsonPath('errors.payment_method.0', __('pagos.no_disponible_en_pais', [], 'en'));
+        $this->assertStringContainsString('available in your country', __('pagos.no_disponible_en_pais', [], 'en'));
+        $this->assertTrue(ManualPaymentService::disponibleEnPais('us_bank', 'us'));
+        $this->assertFalse(ManualPaymentService::disponibleEnPais('us_bank', null));
+        $this->assertTrue(ManualPaymentService::disponibleEnPais('btc', null));
+    }
+
+    public function test_country_rules_match_the_web(): void
+    {
+        // Misma regla que PAYMENT_METHOD_COUNTRIES en fathermotosport-web/lib/data/paymentMethods.ts.
+        $ts = file_get_contents(base_path('../fathermotosport-web/lib/data/paymentMethods.ts'));
+        if ($ts === false) {
+            $this->markTestSkipped('Sin el repo de la web al lado.');
+        }
+        foreach (ManualPaymentService::PAISES as $metodo => $paises) {
+            $lista = implode(', ', array_map(fn ($p) => "\"{$p}\"", $paises));
+            $this->assertStringContainsString("{$metodo}: [{$lista}]", $ts);
+        }
     }
 
     public function test_lists_stay_in_sync(): void
