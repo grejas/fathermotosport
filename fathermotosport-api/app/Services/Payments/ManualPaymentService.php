@@ -55,6 +55,23 @@ class ManualPaymentService
         'paypal_manual' => ['moneda' => 'USD', 'horas' => 48, 'campos' => ['pp_manual_email']],
     ];
 
+    /**
+     * Países (ISO del envío) donde sirve cada método. Los que no están sirven en todos.
+     * Misma regla que PAYMENT_METHOD_COUNTRIES de la web: mantener las dos iguales.
+     */
+    public const PAISES = [
+        'mercadopago_mx' => ['MX'],
+        'us_bank' => ['US'],
+    ];
+
+    /** ¿El método sirve para un comprador que envía a este país (código ISO)? */
+    public static function disponibleEnPais(string $metodo, ?string $iso): bool
+    {
+        $paises = self::PAISES[$metodo] ?? null;
+
+        return $paises === null || ($iso !== null && in_array(strtoupper($iso), $paises, true));
+    }
+
     /** Nombre de cada red tal como lo muestran los exchanges al retirar. */
     public const REDES = [
         'usdt_trc20' => 'TRON (TRC20)',

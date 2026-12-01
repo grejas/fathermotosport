@@ -34,6 +34,18 @@ class OrderService
         // Transferencia / cripto: la cotización se pide antes de abrir la transacción
         // (es una llamada HTTP, no debe tener filas bloqueadas). Si no hay cotización,
         // el pedido no se crea.
+        // Cada método solo en los países donde sirve (ej. Mercado Pago MXN solo a México):
+        // la web ya los oculta, esto evita que un pedido armado a mano se lo salte.
+        if (ManualPaymentService::esManual($data['payment_method'] ?? null)) {
+            $iso = Paises::iso($data['shipping_country_code'] ?? null)
+                ?? Paises::iso($data['address']['country'] ?? null);
+            if (! ManualPaymentService::disponibleEnPais($data['payment_method'], $iso)) {
+                throw ValidationException::withMessages([
+                    'payment_method' => [__('pagos.no_disponible_en_pais')],
+                ]);
+            }
+        }
+
         $cotizacion = ManualPaymentService::esManual($data['payment_method'] ?? null)
             ? $this->manualPayments->cotizar($data['payment_method'])
             : null;

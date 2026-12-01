@@ -22,7 +22,7 @@ import {
   countryFlag,
   shippingCountryName,
 } from "@/lib/data/shippingCountries";
-import { ENABLED_PAYMENT_METHODS, isManualPaymentMethod } from "@/lib/data/paymentMethods";
+import { ENABLED_PAYMENT_METHODS, isManualPaymentMethod, manualMethodsForCountry } from "@/lib/data/paymentMethods";
 import { whatsappUrl } from "@/lib/api/storeSettings";
 import { useStoreSettings } from "@/components/layout/StoreSettingsProvider";
 import { validateCheckout, hasErrors, isEmail, codigoPostalObligatorio, type FieldErrors } from "@/lib/validators";
@@ -54,8 +54,9 @@ export function CheckoutForm() {
   const t = useTranslations("checkout");
   const storeSettings = useStoreSettings();
   const whatsappHref = whatsappUrl(storeSettings.whatsappDigits);
-  // Transferencia SEPA / cripto: solo los que el panel tiene configurados.
-  const manualDisponibles = storeSettings.manualPaymentMethods;
+  // Transferencia / cripto / PayPal manual: solo los que el panel tiene configurados
+  // (y, más abajo, solo los que sirven en el país de envío elegido).
+  const manualConfigurados = storeSettings.manualPaymentMethods;
   // Mercado Pago aparece aparte, para todos los países, solo si la API tiene sus credenciales.
   const pasarelas = useMemo<readonly PaymentMethod[]>(
     () => (storeSettings.mercadopago ? [...ENABLED_PAYMENT_METHODS, "mercadopago"] : ENABLED_PAYMENT_METHODS),
@@ -160,6 +161,19 @@ export function CheckoutForm() {
 
   const nombreMetodo = (nombre: string) =>
     METODOS_TRADUCIBLES[nombre] ? t(METODOS_TRADUCIBLES[nombre]) : nombre;
+
+  // Cada comprador ve solo los pagos que le sirven en su país (ej. Mercado Pago MXN solo
+  // en México, transferencia de EE. UU. solo en EE. UU.). La API valida lo mismo.
+  const manualDisponibles = useMemo(
+    () => manualMethodsForCountry(manualConfigurados, form.country),
+    [manualConfigurados, form.country]
+  );
+  // Si cambia de país y el método elegido ya no sirve ahí, vuelve a tarjeta.
+  useEffect(() => {
+    if (isManualPaymentMethod(method) && !manualDisponibles.includes(method)) {
+      setMethod(ENABLED_PAYMENT_METHODS.includes("stripe") ? "stripe" : ENABLED_PAYMENT_METHODS[0] ?? "paypal");
+    }
+  }, [method, manualDisponibles]);
 
   const isManual = isManualPaymentMethod(method);
   const methodEnabled = pasarelas.includes(method) || (isManual && manualDisponibles.includes(method));

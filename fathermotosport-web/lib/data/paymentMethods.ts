@@ -25,6 +25,34 @@ export const MANUAL_PAYMENT_METHODS: readonly ManualPaymentMethod[] = ["paypal_m
 
 export const CRYPTO_PAYMENT_METHODS: readonly ManualPaymentMethod[] = ["binance_pay", "usdt_trc20", "usdt_bep20", "btc", "btc_bep20"];
 
+/**
+ * Países donde sirve cada método manual (código ISO del país de envío). Los que no estén
+ * acá sirven en todos los países (PayPal manual, cripto). Tarjeta y billeteras van por
+ * Stripe y sirven en todos. La API aplica la misma regla
+ * (ManualPaymentService::PAISES): mantener las dos listas iguales.
+ */
+export const PAYMENT_METHOD_COUNTRIES: Partial<Record<ManualPaymentMethod, readonly string[]>> = {
+  // Link de Mercado Pago México: cobra en MXN, solo le sirve a quien tiene cuenta o tarjeta en México.
+  mercadopago_mx: ["MX"],
+  // Transferencia ACH / wire a la cuenta Mercury: solo desde un banco de EE. UU.
+  us_bank: ["US"],
+};
+
+/** ¿Este método manual sirve para un comprador que envía a este país? */
+export function isManualMethodAvailableIn(method: ManualPaymentMethod, country: string | null | undefined): boolean {
+  const paises = PAYMENT_METHOD_COUNTRIES[method];
+  if (!paises) return true;
+  return !!country && paises.includes(country.toUpperCase());
+}
+
+/** Métodos manuales configurados que sirven en el país de envío elegido. */
+export function manualMethodsForCountry(
+  manual: readonly ManualPaymentMethod[],
+  country: string | null | undefined
+): ManualPaymentMethod[] {
+  return manual.filter((m) => isManualMethodAvailableIn(m, country));
+}
+
 export function isManualPaymentMethod(method: string | null | undefined): method is ManualPaymentMethod {
   return MANUAL_PAYMENT_METHODS.includes(method as ManualPaymentMethod);
 }
