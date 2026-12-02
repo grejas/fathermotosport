@@ -257,7 +257,7 @@
     "pm_mercadopago": "Mercado Pago",
     "pm_mercadopago_desc": "Tarjetas, OXXO y saldo Mercado Pago · se cobra en pesos mexicanos (MXN) al tipo de cambio del día",
     "pm_sepa": "Transferencia bancaria (Europa)",
-    "pm_sepa_desc": "SEPA en euros, desde cualquier banco de la zona euro",
+    "pm_sepa_desc": "SEPA en euros, desde cualquier banco de Europa",
     "pm_crypto": "Criptomonedas",
     "pm_crypto_desc": "Binance Pay, USDT o Bitcoin desde tu billetera o exchange",
     "pm_network": "Elige la red",
