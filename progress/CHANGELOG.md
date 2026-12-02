@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-02
+- Hero: video de camaleón y cascos (sin sonido, bucle) en lugar del de Black Friday. Dos cortes: escritorio/tablet 16:9 y móvil 18:25; recursos en `fathermotosport-api/database/seed-assets/banners/`. El botón del hero va a `/catalog` (UTM `camaleon_cascos`). La migración 100001 tocó por error el banner inactivo id 5; la 100002 aplicó el cambio al activo (id 6). (PR #85, #87)
 - Popup de bienvenida con ruleta: 5 % (95 % de probabilidad) y 10 % (5 %); el premio lo decide el servidor (`/popup/spin`) y para canjear son obligatorios correo y WhatsApp. (PR #82)
 - Productos: campo `released_at` y orden "newest" por fecha de lanzamiento. (PR #82)
-- Vercel bloqueó la cuenta Hobby por tope de 1M CDN requests; se usó el período de gracia único de 30 días (límites x3, vence ~2026-01-01). Pasar a Pro antes de esa fecha.
+- Vercel bloqueó la cuenta Hobby por tope de 1M CDN requests; se usó el período de gracia único de 30 días (límites x3, vence ~2027-01-01). Pasar a Pro antes de esa fecha.
