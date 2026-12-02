@@ -405,7 +405,7 @@ class PaymentRecoveryTest extends TestCase
 
     // ───────── El correo ─────────
 
-    public function test_the_mail_offers_paypal_and_card_in_the_three_languages(): void
+    public function test_the_mail_offers_card_and_replies_to_sales_in_the_three_languages(): void
     {
         $esperado = [
             'es' => ['No pudimos recibir tu pago en FatherMotoSport', 'tarjeta de crédito o débito', 'Completar mi pago', 'Este es un único aviso sobre este pedido.', ''],
@@ -419,7 +419,9 @@ class PaymentRecoveryTest extends TestCase
             $html = html_entity_decode($mail->render(), ENT_QUOTES);
 
             $mail->assertHasSubject($asunto);
-            $this->assertStringContainsString('PayPal', $html);
+            // PayPal ya no está en la web (2-dic-2026): el correo no lo ofrece.
+            $this->assertStringNotContainsString('PayPal', $html);
+            $mail->assertHasReplyTo(config('mail.ventas.address'));
             $this->assertStringContainsString($tarjeta, $html);
             $this->assertStringContainsString($boton, $html);
             $this->assertStringContainsString($unico, $html);

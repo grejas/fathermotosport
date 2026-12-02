@@ -7,6 +7,7 @@ use App\Support\ImagenDeCorreo;
 use App\Support\PieDeCorreo;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
@@ -33,7 +34,10 @@ class PaymentRecoveryMail extends Mailable
 
     public function envelope(): Envelope
     {
+        // Sale de noreply (automático), pero la respuesta llega a ventas@: el correo
+        // invita a responder si hubo un problema con el pago.
         return new Envelope(
+            replyTo: [new Address(config('mail.ventas.address'), config('mail.ventas.name'))],
             subject: __('payment_recovery.subject', [], $this->order->idioma()),
         );
     }

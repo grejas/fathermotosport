@@ -54,7 +54,10 @@ export function MedioPrincipal({
     return (
       <BannerVideo
         videoUrl={getImageUrl(medio.url)}
-        posterUrl={medio.poster_url ? getImageUrl(medio.poster_url) : null}
+        // Sin poster propio, la primera foto del producto: se pinta al instante (es el
+        // LCP de la ficha en celular) y el video arranca encima al entrar en pantalla.
+        // Antes el LCP era el video sin poster: 7,3 s en Lighthouse móvil (2-dic-2026).
+        posterUrl={medio.poster_url ? getImageUrl(medio.poster_url) : respaldoUrl ?? null}
         conSonido={Boolean(medio.with_sound)}
         etiqueta={nombre}
         modo="seccion"
