@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-02 — Nuevo producto: Visera para Casco AGV K1, K3 y K5
+- Categoría Repuestos, marca AGV, USD 49,99. 15 colores como opciones (20 uds c/u = 300). Galería: portada + 15 fotos en fondo blanco 1000x1000; el selector de color cambia la foto.
+- Etiqueta "Color" (en vez de "Diseño") en productos cuyo nombre contiene visera/visor.
+- Pendiente confirmar con el proveedor: material (policarbonato) y filtro UV.
+
 ## 2026-12-02
 - Hero: video de camaleón y cascos (sin sonido, bucle) en lugar del de Black Friday. Dos cortes: escritorio/tablet 16:9 y móvil 18:25; recursos en `fathermotosport-api/database/seed-assets/banners/`. El botón del hero va a `/catalog` (UTM `camaleon_cascos`). La migración 100001 tocó por error el banner inactivo id 5; la 100002 aplicó el cambio al activo (id 6). (PR #85, #87)
 - Popup de bienvenida con ruleta: 5 % (95 % de probabilidad) y 10 % (5 %); el premio lo decide el servidor (`/popup/spin`) y para canjear son obligatorios correo y WhatsApp. (PR #82)
