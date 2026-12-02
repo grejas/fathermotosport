@@ -110,8 +110,8 @@ export function HeroSection({ banner }: { banner: Banner | null }) {
           {video && (
             // En celulares y tablets, entre la descripción y los botones: va en ese lugar
             // del DOM (no con CSS order), así el orden de lectura y de tabulación es el
-            // visual. 4:3 en celular y 25:16 en tablet (la columna mide 672px: 430px de
-            // alto), nunca más del 42% del alto de la pantalla. La proporción la reserva el CSS: no hay salto de layout.
+            // visual. 18:25 (vertical) en celular, nunca más del 58% del alto de la pantalla, y
+            // 25:16 en tablet (la columna mide 672px: 430px de alto). La proporción la reserva el CSS: no hay salto de layout.
             // En escritorio, el lugar de la imagen: a la derecha del texto (que se
             // angosta para no taparlo), centrado en alto.
             <div className="relative mt-8 lg:absolute lg:right-6 lg:top-1/2 lg:mt-0 lg:w-[52%] lg:-translate-y-1/2">
@@ -124,7 +124,7 @@ export function HeroSection({ banner }: { banner: Banner | null }) {
                 modo="hero"
                 prioridad
                 sizes="(min-width: 1024px) 52vw, 100vw"
-                proporcion="aspect-[4/3] max-h-[42svh] md:aspect-[25/16] lg:aspect-video lg:max-h-none"
+                proporcion="aspect-[18/25] max-h-[58svh] md:aspect-[25/16] md:max-h-none lg:aspect-video"
                 className="shadow-[0_24px_64px_rgba(0,0,0,0.5)]"
                 // Video con sonido = VSL: adelanto en silencio, botón "con sonido" y, al
                 // final, el botón del banner (texto y link del admin) debajo del video.
