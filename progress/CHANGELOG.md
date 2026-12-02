@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-02 — Recuperación de carritos y pedido de reseña (PR #101, #102)
+- `carritos:recuperar` (cada 15 min): 3 correos desde ventas@ a 1 h, 24 h y 72 h del pedido no pagado (ventana de 24 h por paso, nunca atrasados). Paso 2 responde envío/aduana/talla/pagos/desistimiento; paso 3 trae la promo de 2 cascos si está activa. «Obtenlo antes de Navidad» con la misma regla de la web. Nunca a quien compró después, a abandonos viejos del mismo correo, bajas, correos @fathermotosport.com, venta cruzada ni pagos manuales.
+- Botón «Retomar mi compra» → `/cart?recuperar=ID&t=TOKEN`: la web vuelve a cargar productos, talla y visor (`GET /cart/restore/{order}`). Probado en producción con FMS-0106 (pedido de prueba a ventas@, se cancela solo).
+- `resenas:pedir` (diario 11:00 La Paz): 3 días después de `delivered_at` (o 20 de `shipped_at` si no se marcó la entrega). Estrellas en el correo → `/review/{id}?t=` con la puntuación elegida; reseña sin cuenta (reviews.user_id opcional + order_id/author_name/author_country), queda pendiente de aprobación. Sin etiqueta pública de «compra verificada» (decisión previa).
+- Baja de un clic firmada (`ventas.unsubscribe`), guarda en mail_unsubscribes.
+- Correo de pago pendiente: sin PayPal, responde a ventas@, ya no dice «único aviso».
+- Ficha: los videos sin poster usan la primera foto (LCP móvil 7,3 s → 6,3 s; nota 56 → 64).
+
 ## 2026-12-02 — Romper objeciones antes del pago (PR #99)
 - Ficha: fecha estimada de llegada por país (selector; país = elegido / IP vía cookie `fms_geo` / navegador) y «Obtenlo antes de Navidad» solo si el plazo MÁXIMO llega al 24-dic (hoy: EE. UU., México, España, UE y Reino Unido hasta el 13-dic; no para Latam de 22–49 días).
 - Ficha: preguntas rápidas (entrega, aduana, pagos, talla, desistimiento, confianza) con WhatsApp en aduana, talla y confianza; «¿Dudas de talla?» junto a la guía.
