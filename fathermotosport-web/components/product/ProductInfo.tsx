@@ -70,6 +70,8 @@ export function ProductInfo({
     () => sizes.some((s) => /^(\d*X{0,3}[SML]|\d{1,3}([.,]\d)?|[UÚ](NICA)?|ONE SIZE)$/i.test(s.trim())),
     [sizes]
   );
+  // Las viseras se eligen por color, no por "diseño".
+  const optionLabel = optionsAreSizes ? t("size") : /visera|visor/i.test(product.name) ? t("color") : t("design");
   // Selección inicial: la primera talla (en orden) que tenga stock.
   const [size, setSize] = useState<string | null>(
     () => sizes.find((s) => variants.some((v) => v.size === s && v.stock > 0)) ?? sizes[0] ?? null
@@ -227,7 +229,7 @@ export function ProductInfo({
 
       {sizes.length > 0 && (
         <div ref={sizesRef} className="scroll-mt-24">
-          <p className="mb-2 text-sm font-semibold text-brand-white">{optionsAreSizes ? t("size") : t("design")}</p>
+          <p className="mb-2 text-sm font-semibold text-brand-white">{optionLabel}</p>
           <div className="flex flex-wrap gap-2">
             {sizes.map((s) => {
               const disabled = !variants.some((x) => x.size === s && x.stock > 0);
@@ -314,7 +316,7 @@ export function ProductInfo({
       )}
 
       {soldOut && (
-        <StockAlertForm slug={product.slug} sizes={sizes} sizeLabel={optionsAreSizes ? t("size") : t("design")} />
+        <StockAlertForm slug={product.slug} sizes={sizes} sizeLabel={optionLabel} />
       )}
 
       {!soldOut && (
