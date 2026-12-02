@@ -373,6 +373,14 @@ class ManualPaymentsTest extends TestCase
         $this->pedir('us_bank', pais: 'México')->assertStatus(422);
         $this->pedir('us_bank', pais: 'United States')->assertCreated();
 
+        // Transferencia SEPA: solo los países de Europa a los que enviamos.
+        $this->pedir('sepa', pais: 'Alemania')->assertCreated();
+        $this->pedir('sepa', pais: 'United Kingdom')->assertCreated();
+        $this->pedir('sepa', pais: 'Estados Unidos')->assertStatus(422)->assertJsonValidationErrors('payment_method');
+        $this->pedir('sepa', pais: 'Bolivia')->assertStatus(422);
+        $this->assertTrue(ManualPaymentService::disponibleEnPais('sepa', 'es'));
+        $this->assertFalse(ManualPaymentService::disponibleEnPais('sepa', 'MX'));
+
         // País que no se reconoce: los métodos con país no se ofrecen.
         $this->pedir('us_bank', pais: 'Narnia')->assertStatus(422);
 
@@ -403,6 +411,8 @@ class ManualPaymentsTest extends TestCase
             $lista = implode(', ', array_map(fn ($p) => "\"{$p}\"", $paises));
             $this->assertStringContainsString("{$metodo}: [{$lista}]", $ts);
         }
+        // SEPA se arma en las dos con la lista de países de Europa a los que se envía.
+        $this->assertStringContainsString('sepa: EUROPE_COUNTRIES.map', $ts);
     }
 
     public function test_lists_stay_in_sync(): void

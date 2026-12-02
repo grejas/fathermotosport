@@ -4,6 +4,7 @@ namespace App\Services\Payments;
 
 use App\Models\Order;
 use App\Models\StoreConfig;
+use App\Support\ShippingCountries;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -64,10 +65,20 @@ class ManualPaymentService
         'us_bank' => ['US'],
     ];
 
+    /** Países de cada método que se arman de otra lista (SEPA: los de Europa a los que enviamos). */
+    private static function paisesDe(string $metodo): ?array
+    {
+        if ($metodo === 'sepa') {
+            return array_keys(ShippingCountries::EUROPE);
+        }
+
+        return self::PAISES[$metodo] ?? null;
+    }
+
     /** ¿El método sirve para un comprador que envía a este país (código ISO)? */
     public static function disponibleEnPais(string $metodo, ?string $iso): bool
     {
-        $paises = self::PAISES[$metodo] ?? null;
+        $paises = self::paisesDe($metodo);
 
         return $paises === null || ($iso !== null && in_array(strtoupper($iso), $paises, true));
     }

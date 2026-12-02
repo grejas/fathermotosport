@@ -257,7 +257,7 @@
     "pm_mercadopago": "Mercado Pago",
     "pm_mercadopago_desc": "Cards, OXXO and Mercado Pago balance · charged in Mexican pesos (MXN) at today's exchange rate",
     "pm_sepa": "Bank transfer (Europe)",
-    "pm_sepa_desc": "SEPA in euros, from any eurozone bank",
+    "pm_sepa_desc": "SEPA in euros, from any bank in Europe",
     "pm_crypto": "Crypto",
     "pm_crypto_desc": "Binance Pay, USDT or Bitcoin from your wallet or exchange",
     "pm_network": "Choose the network",

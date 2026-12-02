@@ -1,4 +1,5 @@
 import type { ManualPaymentMethod, PaymentMethod } from "@/lib/types";
+import { EUROPE_COUNTRIES } from "./shippingCountries";
 
 /**
  * Métodos de pago habilitados. Los que no estén acá se muestran en gris
@@ -30,9 +31,8 @@ export function isAfterpayAvailable(country: string | null | undefined, totalUsd
  * Transferencia SEPA, transferencia en EE.UU. (ACH / wire, cuenta Mercury) y cripto. Se ofrecen solo si el panel tiene sus datos completos
  * (StoreSettings.manualPaymentMethods); el pago lo confirma una persona.
  */
-// SEPA retirado del checkout (26-nov-2026, pedido de Gerson). El tipo "sepa" se mantiene para
-// que los pedidos antiguos sigan mostrando sus instrucciones.
-export const MANUAL_PAYMENT_METHODS: readonly ManualPaymentMethod[] = ["paypal_manual", "mercadopago_mx", "us_bank", "binance_pay", "usdt_trc20", "usdt_bep20", "btc", "btc_bep20"];
+// SEPA: de vuelta en el checkout (2-dic-2026), solo para envíos a países de Europa.
+export const MANUAL_PAYMENT_METHODS: readonly ManualPaymentMethod[] = ["sepa", "paypal_manual", "mercadopago_mx", "us_bank", "binance_pay", "usdt_trc20", "usdt_bep20", "btc", "btc_bep20"];
 
 export const CRYPTO_PAYMENT_METHODS: readonly ManualPaymentMethod[] = ["binance_pay", "usdt_trc20", "usdt_bep20", "btc", "btc_bep20"];
 
@@ -47,6 +47,8 @@ export const PAYMENT_METHOD_COUNTRIES: Partial<Record<ManualPaymentMethod, reado
   mercadopago_mx: ["MX"],
   // Transferencia ACH / wire a la cuenta Mercury: solo desde un banco de EE. UU.
   us_bank: ["US"],
+  // Transferencia SEPA en euros: los 20 países de Europa a los que enviamos (todos en SEPA).
+  sepa: EUROPE_COUNTRIES.map((c) => c.code),
 };
 
 /** ¿Este método manual sirve para un comprador que envía a este país? */
