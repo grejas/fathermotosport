@@ -1,0 +1,28 @@
+[
+ {
+  "id": "8c916626-db3c-42bb-93a0-c7d0b3093b81",
+  "name": "Casco Alpinestars Supertech R10 Negro Rojo",
+  "solo_specs": true,
+  "specs": {
+   "Calota:": "Compuesto multicapa: carbono 3K, carbono unidireccional, aramida y fibra de vidrio",
+   "Estructura:": "EPS multidensidad de 8 piezas · 4 tallas de calota",
+   "Ajuste:": "Sistema A-Head: altura y ángulo del casco regulables",
+   "Ventilación:": "11 tomas integradas con conductos en el EPS",
+   "Pantalla:": "Clase óptica 1, con turbuladores aerodinámicos y cierre rápido sin herramientas",
+   "Aerodinámica:": "Spoiler con sistema de liberación patentado y aletas laterales, desarrollados en túnel de viento"
+  }
+ },
+ {
+  "id": "2e51b0a9-6fd6-46e5-9eff-8a281c95169e",
+  "name": "Casco Alpinestars Supertech R10",
+  "solo_specs": true,
+  "specs": {
+   "Calota:": "Compuesto multicapa: carbono 3K, carbono unidireccional, aramida y fibra de vidrio",
+   "Estructura:": "EPS multidensidad de 8 piezas · 4 tallas de calota",
+   "Ajuste:": "Sistema A-Head: altura y ángulo del casco regulables",
+   "Ventilación:": "11 tomas integradas con conductos en el EPS",
+   "Pantalla:": "Clase óptica 1, con turbuladores aerodinámicos y cierre rápido sin herramientas",
+   "Aerodinámica:": "Spoiler con sistema de liberación patentado y aletas laterales, desarrollados en túnel de viento"
+  }
+ }
+]
