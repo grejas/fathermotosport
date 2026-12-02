@@ -31,7 +31,7 @@ export function CatalogClient() {
   const router = useRouter();
   const params = useSearchParams();
   const [view, setView] = useState<"grid" | "list">("grid");
-  const [sort, setSort] = useState<ProductFilters["sort"]>("newest");
+  const [sort, setSort] = useState<ProductFilters["sort"]>("recommended");
   const [filters, setFilters] = useState<CatalogFilterState>(emptyFilters);
   const [page, setPage] = useState(1);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
@@ -153,6 +153,7 @@ export function CatalogClient() {
               onChange={(e) => setSort(e.target.value as ProductFilters["sort"])}
               className="input-brand w-auto px-3 py-2 text-sm"
             >
+              <option value="recommended">{t("recommended")}</option>
               <option value="newest">{t("newest")}</option>
               <option value="price_asc">{t("price_asc")}</option>
               <option value="price_desc">{t("price_desc")}</option>
