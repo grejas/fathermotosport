@@ -168,6 +168,7 @@ Route::prefix('v1')->group(function () {
     Route::post('/products/{slug}/stock-alert', [StockAlertController::class, 'store'])->middleware('throttle:6,1');
 
     // Popup de la web: email (+ WhatsApp) a cambio de un cupón de 10–25 %.
+    Route::post('/popup/spin', [PopupLeadController::class, 'spin'])->middleware('throttle:20,1');
     Route::post('/popup/lead', [PopupLeadController::class, 'store'])->middleware('throttle:6,1');
     // Baja de los correos del popup (enlace firmado; GET confirma, POST = un clic de Gmail/Yahoo).
     Route::match(['get', 'post'], '/popup/unsubscribe/{lead}', [PopupLeadController::class, 'unsubscribe'])

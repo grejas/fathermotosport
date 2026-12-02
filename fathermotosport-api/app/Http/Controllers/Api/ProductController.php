@@ -99,7 +99,7 @@ class ProductController extends Controller
             'price_asc' => $query->orderBy('price'),
             'price_desc' => $query->orderByDesc('price'),
             'name_asc' => $query->orderBy('name'),
-            'newest' => $query->latest(),
+            'newest' => $query->orderByRaw('released_at IS NULL')->orderByDesc('released_at')->latest(),
             'popular' => $query->orderByDesc('is_popular')->latest(),
             default => $query->orderByDesc('is_featured')->latest(),
         };

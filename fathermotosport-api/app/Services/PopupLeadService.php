@@ -3,6 +3,9 @@
 namespace App\Services;
 
 use App\Models\PopupLead;
+use Illuminate\Contracts\Encryption\DecryptException;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -22,7 +25,7 @@ class PopupLeadService
      * @param  array{email:string, whatsapp?:?string, country?:?string, locale?:?string, source?:?array}  $datos
      * @return array{status:'new'|'existing'|'already_used'|'limited', lead:?PopupLead}
      */
-    public function register(array $datos, ?string $ip): array
+    public function register(array $datos, ?string $ip, ?int $porcentaje = null): array
     {
         $email = mb_strtolower(trim($datos['email']));
         $ipHash = $ip ? hash('sha256', $ip.'|'.config('app.key')) : null;
@@ -45,8 +48,9 @@ class PopupLeadService
             return ['status' => 'limited', 'lead' => null];
         }
 
-        $lead = DB::transaction(function () use ($datos, $email, $ipHash) {
-            $porcentaje = $this->sortearPorcentaje();
+        $lead = DB::transaction(function () use ($datos, $email, $ipHash, $porcentaje) {
+            // El porcentaje viene de la ruleta (token firmado por el servidor); sin ella, se sortea aquí.
+            $porcentaje ??= $this->sortearPorcentaje();
             $cupon = $this->coupons->generatePopupCoupon(
                 $porcentaje,
                 config('popup.valid_days'),
@@ -68,6 +72,43 @@ class PopupLeadService
         });
 
         return ['status' => 'new', 'lead' => $lead];
+    }
+
+    /**
+     * Gira la ruleta: el servidor decide el premio y lo firma en un token que el cliente
+     * devuelve al canjear. Quien gira de nuevo (mismo dispositivo/conexión, 24 h) recibe el
+     * MISMO resultado, así que no se puede "girar hasta sacar 10 %".
+     *
+     * @return array{percent:int, token:string}
+     */
+    public function girarRuleta(string $clave): array
+    {
+        $porcentaje = (int) Cache::remember(
+            'popup:spin:'.hash('sha256', $clave.'|'.config('app.key')),
+            now()->addHours(24),
+            fn () => $this->sortearPorcentaje()
+        );
+
+        return [
+            'percent' => $porcentaje,
+            'token' => Crypt::encryptString(json_encode(['p' => $porcentaje, 'exp' => now()->addHours(24)->timestamp])),
+        ];
+    }
+
+    /** Porcentaje que trae un token de la ruleta, o null si es falso, alterado o venció. */
+    public function porcentajeDelToken(?string $token): ?int
+    {
+        if (! $token) {
+            return null;
+        }
+        try {
+            $d = json_decode(Crypt::decryptString($token), true);
+        } catch (DecryptException) {
+            return null;
+        }
+        $p = (int) ($d['p'] ?? 0);
+
+        return ($d['exp'] ?? 0) >= now()->timestamp && array_key_exists($p, config('popup.weights')) ? $p : null;
     }
 
     /** Porcentaje al azar según los pesos de config/popup.php. */
