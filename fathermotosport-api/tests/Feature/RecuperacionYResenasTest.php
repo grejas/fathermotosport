@@ -331,4 +331,27 @@ class RecuperacionYResenasTest extends TestCase
 
         $this->pedido(regalo: $regalo, estado: 422);
     }
+
+    public function test_free_visor_must_fit_the_helmet_in_the_order(): void
+    {
+        $agv = VisorColor::create(['name' => 'AGV Dark Smoke', 'hex_color' => '#222', 'is_active' => true, 'sort_order' => 1]);
+        $ruroc = VisorColor::create(['name' => 'Ruroc Gold Mirror', 'hex_color' => '#D4AF37', 'is_active' => true, 'sort_order' => 2]);
+        $abandonado = $this->pedido();
+
+        // El casco del pedido nuevo solo admite el visor AGV.
+        $product = Product::factory()->create(['name' => 'Casco AGV', 'price' => 100, 'sale_price' => null, 'weight' => 1,
+            'category_id' => PromoCascos::config()['categoria_id']]);
+        $product->visorColors()->attach($agv->id);
+        $variant = ProductVariant::factory()->for($product)->create(['size' => 'M', 'stock' => 5]);
+        $pedir = fn (string $visorId) => $this->postJson('/api/v1/orders', [
+            'guest_email' => self::EMAIL,
+            'gift_visor' => $this->regaloDe($abandonado, $visorId),
+            'items' => [['variant_id' => $variant->id, 'quantity' => 1]],
+            'address' => ['full_name' => 'Carla Prueba', 'phone' => '76543210', 'country' => 'Bolivia', 'city' => 'Santa Cruz', 'address_line' => 'Av. Prueba 123'],
+            'payment_method' => 'stripe',
+        ]);
+
+        $pedir($ruroc->id)->assertStatus(422);
+        $pedir($agv->id)->assertCreated()->assertJsonPath('order.gift_visor_color', 'AGV Dark Smoke');
+    }
 }

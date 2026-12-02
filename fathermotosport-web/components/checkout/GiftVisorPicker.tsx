@@ -3,7 +3,9 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Gift } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
 import { useVisorColors } from "@/lib/hooks/useVisorColors";
+import { getProductBySlug } from "@/lib/api/products";
 import { cn, getImageUrl } from "@/lib/utils";
 
 /**
@@ -11,16 +13,28 @@ import { cn, getImageUrl } from "@/lib/utils";
  * No cambia el total; el servidor valida el regalo al crear el pedido.
  */
 export function GiftVisorPicker({
+  helmetSlug,
   value,
   onChange,
   error,
 }: {
+  /** Casco del carrito: se ofrecen SUS visores (un visor Ruroc no le sirve a un AGV). */
+  helmetSlug: string | null;
   value: string | null;
   onChange: (id: string) => void;
   error?: boolean;
 }) {
   const t = useTranslations("checkout");
-  const { data: visores } = useVisorColors(true);
+  const { data: casco, isLoading } = useQuery({
+    queryKey: ["gift-visor-helmet", helmetSlug],
+    queryFn: () => getProductBySlug(helmetSlug!),
+    enabled: !!helmetSlug,
+    staleTime: 10 * 60_000,
+  });
+  const propios = casco?.visor_colors ?? [];
+  // Sin visores propios, el catálogo general (igual que la ficha del casco).
+  const { data: generales } = useVisorColors(!isLoading && propios.length === 0);
+  const visores = propios.length > 0 ? propios : generales;
 
   return (
     <section

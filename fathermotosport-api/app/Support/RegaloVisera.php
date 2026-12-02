@@ -61,12 +61,20 @@ final class RegaloVisera
         if ($usado) {
             throw $error(__('regalo_visera.usado'));
         }
-        $conCasco = collect($lineas)->contains(fn ($l) => ($l['visor'] ?? null) !== null
+        $cascos = collect($lineas)->filter(fn ($l) => ($l['visor'] ?? null) !== null
             || self::esCasco($l['variant']->product?->category_id));
-        if (! $conCasco) {
+        if ($cascos->isEmpty()) {
             throw $error(__('regalo_visera.sin_casco'));
         }
-        $visor = VisorColor::active()->whereKey($regalo['visor_color_id'] ?? null)->first();
+        // El visor tiene que servirle a alguno de los cascos del pedido: los propios del
+        // casco o, si no tiene, el catálogo general (como la ficha). Un Ruroc no va en un AGV.
+        $visor = $cascos->map(function ($l) use ($regalo) {
+            $propios = $l['variant']->product->visorColors()->where('visor_colors.is_active', true);
+
+            return (clone $propios)->exists()
+                ? $propios->where('visor_colors.id', $regalo['visor_color_id'] ?? null)->first()
+                : VisorColor::active()->whereKey($regalo['visor_color_id'] ?? null)->first();
+        })->filter()->first();
         if (! $visor) {
             throw $error(__('regalo_visera.sin_color'));
         }
