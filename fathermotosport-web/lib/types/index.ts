@@ -172,6 +172,7 @@ export interface Product {
   total_stock?: number;
   brand?: Pick<Brand, "id" | "name" | "slug" | "logo_url">;
   category?: Pick<Category, "id" | "name" | "slug" | "icon">;
+  category_id?: number | null;
   images?: ProductImage[];
   variants?: ProductVariant[];
   model_3d?: Product3DModel | null;

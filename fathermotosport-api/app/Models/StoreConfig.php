@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Services\FrontendRevalidator;
 use App\Services\Payments\ManualPaymentService;
 use App\Services\Payments\MercadoPagoService;
+use App\Services\PromoCascos;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
@@ -70,10 +71,20 @@ class StoreConfig extends Model
         'usbank_routing_number',
         'usbank_account_type',
         'usbank_swift',
+        'promo_cascos_activa',
+        'promo_cascos_porcentaje',
+        'promo_cascos_minimo',
+        'promo_cascos_categoria_id',
+        'promo_cascos_hasta',
     ];
 
     protected $casts = [
         'maintenance_mode' => 'boolean',
+        'promo_cascos_activa' => 'boolean',
+        'promo_cascos_porcentaje' => 'float',
+        'promo_cascos_minimo' => 'integer',
+        'promo_cascos_categoria_id' => 'integer',
+        'promo_cascos_hasta' => 'date',
         'mp_link_fee_percent' => 'float',
         'pp_manual_fee_percent' => 'float',
     ];
@@ -170,6 +181,18 @@ class StoreConfig extends Model
                 'payment_methods' => app(ManualPaymentService::class)->disponibles($config),
                 // Pasarelas que dependen de credenciales del .env (no del panel).
                 'gateways' => ['mercadopago' => MercadoPagoService::configurado()],
+                // Promo automática "2 o más cascos" (la web la muestra; la API la cobra).
+                'promos' => ['helmet_bundle' => (function () use ($config) {
+                    $p = PromoCascos::config($config);
+
+                    return [
+                        'active' => $p['activa'],
+                        'percent' => $p['porcentaje'],
+                        'min_qty' => $p['minimo'],
+                        'category_id' => $p['categoria_id'],
+                        'until' => $p['hasta'],
+                    ];
+                })()],
             ];
         });
     }

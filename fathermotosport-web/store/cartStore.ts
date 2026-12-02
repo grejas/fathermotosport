@@ -13,6 +13,8 @@ export interface LocalCartItem {
   lineId?: string;
   variantId: string;
   productId: string;
+  /** Categoría del producto (promo "2 o más cascos"). Los carritos viejos la reciben al refrescar precios. */
+  categoryId?: number | null;
   name: string;
   slug: string;
   image: string | null;
@@ -136,6 +138,7 @@ export const useCartStore = create<CartState>()(
                 lineId,
                 variantId,
                 productId: product.id,
+                categoryId: product.category_id ?? (product.category?.id != null ? Number(product.category.id) : null),
                 name: product.name,
                 slug: product.slug,
                 image: image ?? product.primary_image,
@@ -196,6 +199,7 @@ export const useCartStore = create<CartState>()(
             listPrice: hoy.price != null ? parseFloat(hoy.price) : i.listPrice,
             discountPercent: hoy.discount_percent,
             stock: hoy.stock,
+            categoryId: hoy.category_id ?? i.categoryId ?? null,
           };
         });
 

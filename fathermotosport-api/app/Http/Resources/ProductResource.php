@@ -41,6 +41,9 @@ class ProductResource extends JsonResource
             'in_stock' => $this->resolveInStock(),
             'total_stock' => $this->whenLoaded('variants', fn () => (int) $this->variants->where('is_active', true)->sum('stock')),
 
+            // Para la promo "2 o más cascos" del carrito (aunque no venga la categoría).
+            'category_id' => $this->category_id,
+
             // Relaciones anidadas
             'brand' => $this->whenLoaded('brand', fn () => [
                 'id' => $this->brand->id,

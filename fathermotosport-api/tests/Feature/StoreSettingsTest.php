@@ -111,6 +111,9 @@ class StoreSettingsTest extends TestCase
                     'gateways' => [
                         'mercadopago' => false,
                     ],
+                    'promos' => [
+                        'helmet_bundle' => ['active' => false, 'percent' => 15, 'min_qty' => 2, 'category_id' => 1, 'until' => null],
+                    ],
                 ],
             ]);
 

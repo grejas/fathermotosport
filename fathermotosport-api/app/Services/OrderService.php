@@ -135,6 +135,18 @@ class OrderService
                 $validCoupon = $validation['coupon'];
             }
 
+            // 4b. Promo "2 o más cascos" (panel). No se suma al cupón: gana el descuento
+            // mayor. Si gana la promo, el cupón no se consume y el cliente lo conserva.
+            $promoCascos = PromoCascos::descuento(array_map(fn ($l) => [
+                'category_id' => $l['variant']->product->category_id,
+                'quantity' => $l['quantity'],
+                'subtotal' => $l['subtotal'],
+            ], $lines));
+            if ($promoCascos > $discount) {
+                $discount = $promoCascos;
+                $validCoupon = null;
+            }
+
             // 5. Resolver el envío elegido. El precio SIEMPRE sale de la base: nunca se
             // confía en lo que manda el navegador. Sin opción elegida, envío 0 (se coordina aparte).
             $shippingOption = $this->resolveShippingOption($data, $lines);

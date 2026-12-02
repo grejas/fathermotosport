@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { PaymentMethods } from "./PaymentMethods";
 import { quoteSalesTax } from "@/lib/api/tax";
+import { helmetBundleDiscount, helmetsMissing } from "@/lib/promoCascos";
 import { AfterpaySpotlight } from "./AfterpaySpotlight";
 import { PaypalButton } from "./PaypalButton";
 import { StripePaymentModal } from "./StripePaymentModal";
@@ -115,7 +116,12 @@ export function CheckoutForm() {
     }
   }, []);
   const [coupon, setCoupon] = useState("");
-  const [discount, setDiscount] = useState(0);
+  const [couponDiscount, setDiscount] = useState(0);
+  // Promo "2 o más cascos" (panel): no se suma al cupón, gana el descuento mayor (igual que la API).
+  const promoCascos = helmetBundleDiscount(items, storeSettings.helmetBundle);
+  const discount = Math.max(couponDiscount, promoCascos);
+  const descuentoEsPromo = promoCascos > 0 && promoCascos >= couponDiscount;
+  const faltanCascos = helmetsMissing(items, storeSettings.helmetBundle);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [loading, setLoading] = useState(false);
   const [shipping, setShipping] = useState<ShippingQuote | null>(null);
@@ -351,7 +357,7 @@ export function CheckoutForm() {
    */
   const preciosAlDia = async (): Promise<boolean> => {
     if (!(await sincronizarPrecios())) return true;
-    if (discount > 0) await applyCoupon();
+    if (couponDiscount > 0) await applyCoupon();
     toast.error(t("prices_changed"));
     return false;
   };
@@ -368,7 +374,7 @@ export function CheckoutForm() {
     if (!errores?.expected_subtotal) return false;
 
     await sincronizarPrecios();
-    if (discount > 0) await applyCoupon();
+    if (couponDiscount > 0) await applyCoupon();
     toast.error(t("prices_changed"));
     return true;
   };
@@ -995,6 +1001,16 @@ export function CheckoutForm() {
       <div className="lg:sticky lg:top-20 lg:self-start">
         <OrderSummary
           discount={discount}
+          discountLabel={
+            descuentoEsPromo && storeSettings.helmetBundle
+              ? t("helmet_bundle_label", { percent: storeSettings.helmetBundle.percent, n: storeSettings.helmetBundle.minQty })
+              : undefined
+          }
+          promoNote={
+            faltanCascos && faltanCascos > 0 && storeSettings.helmetBundle
+              ? t("helmet_bundle_hint", { missing: faltanCascos, percent: storeSettings.helmetBundle.percent })
+              : undefined
+          }
           shipping={shippingCost}
           tax={salesTax}
           shippingMethod={selectedOption ? nombreMetodo(selectedOption.method_name) : null}

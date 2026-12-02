@@ -321,7 +321,9 @@
     "afterpay_selected": "Afterpay selected",
     "afterpay_continue": "Continue with Afterpay",
     "afterpay_section": "Pay in installments",
-    "payment_method_other": "Other payment methods"
+    "payment_method_other": "Other payment methods",
+    "helmet_bundle_label": "{n}+ helmets deal (−{percent}%)",
+    "helmet_bundle_hint": "Add {missing, plural, one {# more helmet} other {# more helmets}} and get {percent}% OFF all your helmets."
   },
   "pay_pending": {
     "title": "Complete your order payment",

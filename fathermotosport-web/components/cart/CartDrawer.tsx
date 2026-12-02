@@ -10,6 +10,8 @@ import { formatPrice } from "@/lib/utils";
 import { useCartPricesOnShow } from "@/lib/hooks/useCartPrices";
 import { CompleteYourGear } from "./CompleteYourGear";
 import { CartItem } from "./CartItem";
+import { useStoreSettings } from "@/components/layout/StoreSettingsProvider";
+import { helmetBundleDiscount, helmetsMissing } from "@/lib/promoCascos";
 
 export function CartDrawer() {
   const t = useTranslations("cart");
@@ -21,6 +23,10 @@ export function CartDrawer() {
   const subtotal = useCartStore((s) => s.subtotal());
   // Precios de hoy cada vez que se abre (el carrito guarda los de cuando se agregó).
   useCartPricesOnShow(isOpen);
+  const tCheckout = useTranslations("checkout");
+  const { helmetBundle } = useStoreSettings();
+  const promo = helmetBundleDiscount(items, helmetBundle);
+  const faltan = helmetsMissing(items, helmetBundle);
 
   return (
     <Drawer
@@ -34,6 +40,17 @@ export function CartDrawer() {
               <span className="text-brand-muted">{t("subtotal")}</span>
               <span className="font-bold text-brand-white">{formatPrice(subtotal)}</span>
             </div>
+            {helmetBundle && promo > 0 && (
+              <div className="flex items-center justify-between text-sm text-cat-boots">
+                <span>{tCheckout("helmet_bundle_label", { percent: helmetBundle.percent, n: helmetBundle.minQty })}</span>
+                <span className="font-semibold">−{formatPrice(promo)}</span>
+              </div>
+            )}
+            {helmetBundle && faltan != null && faltan > 0 && (
+              <p className="rounded-lg border border-brand-red/30 bg-brand-red/10 px-3 py-2 text-xs font-medium text-brand-white">
+                {tCheckout("helmet_bundle_hint", { missing: faltan, percent: helmetBundle.percent })}
+              </p>
+            )}
             <p className="text-xs text-cat-boots">{tProduct("free_shipping")}</p>
             <Link href="/cart" onClick={closeCart} className="block">
               <Button variant="glass" className="w-full">
