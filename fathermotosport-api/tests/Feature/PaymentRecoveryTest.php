@@ -408,9 +408,9 @@ class PaymentRecoveryTest extends TestCase
     public function test_the_mail_offers_card_and_replies_to_sales_in_the_three_languages(): void
     {
         $esperado = [
-            'es' => ['No pudimos recibir tu pago en FatherMotoSport', 'tarjeta de crédito o débito', 'Completar mi pago', 'Este es un único aviso sobre este pedido.', ''],
-            'pt' => ['Não conseguimos receber seu pagamento na FatherMotoSport', 'cartão de crédito ou débito', 'Concluir meu pagamento', 'Este é um aviso único sobre este pedido.', '/pt'],
-            'en' => ["We couldn't receive your payment at FatherMotoSport", 'credit or debit card', 'Complete my payment', "This is the only notice we'll send about this order.", '/en'],
+            'es' => ['No pudimos recibir tu pago en FatherMotoSport', 'tarjeta de crédito o débito', 'Completar mi pago', 'Si ya pagaste, puedes ignorar este mensaje.', ''],
+            'pt' => ['Não conseguimos receber seu pagamento na FatherMotoSport', 'cartão de crédito ou débito', 'Concluir meu pagamento', 'Se você já pagou, pode ignorar esta mensagem.', '/pt'],
+            'en' => ["We couldn't receive your payment at FatherMotoSport", 'credit or debit card', 'Complete my payment', "If you've already paid, you can ignore this message.", '/en'],
         ];
 
         foreach ($esperado as $locale => [$asunto, $tarjeta, $boton, $unico, $prefijo]) {

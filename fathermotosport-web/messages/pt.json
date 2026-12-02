@@ -180,7 +180,9 @@
     "coupon_login_needed": "Você tem o cupom {code}. Ele é pessoal: entre na sua conta para usá-lo.",
     "coupon_login": "Entrar",
     "visor": "Viseira",
-    "sales_tax": "Imposto (sales tax)"
+    "sales_tax": "Imposto (sales tax)",
+    "restored": "Recuperamos seu carrinho: está do jeito que você deixou.",
+    "restore_error": "Não conseguimos recuperar seu carrinho. Fale conosco e ajudamos."
   },
   "checkout": {
     "shipping_address": "Dados do destinatário",
@@ -928,5 +930,22 @@
     "legal_body": "A FatherMotoSport é operada por uma empresa registrada nos Estados Unidos.",
     "link_returns": "Política de envio e devoluções",
     "link_terms": "Termos e condições"
+  },
+  "order_review": {
+    "meta_title": "Avalie sua compra",
+    "eyebrow": "Sua opinião conta",
+    "title": "O que você achou da sua compra?",
+    "title_name": "{name}, o que você achou da sua compra?",
+    "intro": "Sua avaliação ajuda outros motociclistas a escolher com confiança. Leva um minuto: escolha as estrelas, conte sua experiência e, se puder, adicione uma foto.",
+    "rate_label": "Avaliação",
+    "comment_placeholder": "O que você achou? Qualidade, tamanho, envio… (opcional)",
+    "photo_hint": "📸 Uma foto com o seu capacete é o que mais ajuda outros compradores.",
+    "thanks_product": "Obrigado! Sua avaliação será publicada depois de revisada.",
+    "all_done_title": "Obrigado pela sua avaliação!",
+    "all_done_body": "Vamos publicá-la na loja depois de revisá-la.",
+    "see_catalog": "Ver o catálogo",
+    "invalid_title": "Este link não é válido",
+    "invalid_body": "Pode estar incompleto. Se quiser deixar sua avaliação, responda o e-mail que enviamos e ajudamos.",
+    "back_store": "Voltar à loja"
   }
 }

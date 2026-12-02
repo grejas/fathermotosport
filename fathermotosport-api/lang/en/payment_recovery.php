@@ -19,5 +19,5 @@ return [
     'total' => 'Total',
     'button' => 'Complete my payment',
     'contact' => 'Questions? Write to us at :email.',
-    'single_notice' => "This is the only notice we'll send about this order.",
+    'single_notice' => "If you've already paid, you can ignore this message.",
 ];

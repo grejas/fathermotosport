@@ -103,6 +103,8 @@ class Order extends Model
         'total' => 'decimal:2',
         // Ventana de la venta cruzada. No van en $fillable: solo las escribe UpsellService.
         'upsell_offered_at' => 'datetime',
+        'cart_recovery_sent_at' => 'datetime',
+        'review_requested_at' => 'datetime',
         'upsell_dismissed_at' => 'datetime',
         // Recuperación de pago. Tampoco van en $fillable: las escriben el webhook / la
         // captura (fallo) y el comando payments:recover-pending (aviso enviado).

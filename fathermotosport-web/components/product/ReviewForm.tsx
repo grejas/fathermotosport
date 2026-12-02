@@ -18,7 +18,7 @@ import {
 
 const MAX_FOTOS = 3;
 
-interface FotoElegida {
+export interface FotoElegida {
   id: string;
   file: File;
   preview: string;
@@ -28,7 +28,7 @@ interface FotoElegida {
  * Hasta 3 fotos con vista previa y botón para quitar cada una. Se comprimen al
  * elegirlas (no al enviar), así el envío no espera y los errores salen enseguida.
  */
-function PhotoPicker({
+export function PhotoPicker({
   fotos,
   onChange,
   onError,

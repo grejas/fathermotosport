@@ -17,12 +17,22 @@ class ReviewResource extends JsonResource
             'title' => $this->title,
             'comment' => $this->comment,
             'is_approved' => $this->is_approved,
-            'user' => $this->whenLoaded('user', fn () => [
-                'id' => $this->user->id,
-                'name' => $this->user->full_name,
-                'avatar' => $this->user->avatar,
-                'country' => $this->user->country,
-            ]),
+            // Reseña escrita desde el correo por quien compró sin cuenta: el nombre y el
+            // país que quedaron guardados en la reseña ("Juan P.").
+            'user' => $this->user_id === null
+                ? ($this->author_name ? [
+                    'id' => null,
+                    'name' => $this->author_name,
+                    'avatar' => null,
+                    'country' => $this->author_country,
+                ] : null)
+                : $this->whenLoaded('user', fn () => $this->user ? [
+                    'id' => $this->user->id,
+                    'name' => $this->user->full_name,
+                    'avatar' => $this->user->avatar,
+                    'country' => $this->user->country,
+                ] : null),
+
             'product' => $this->whenLoaded('product', fn () => [
                 'id' => $this->product->id,
                 'name' => $this->product->name,

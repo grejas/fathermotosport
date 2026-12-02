@@ -5,6 +5,14 @@
     'pt' => ['Pronto, você cancelou a inscrição', 'Não enviaremos mais e-mails promocionais do popup. Seu cupom continua válido até o vencimento.', 'Voltar à loja'],
   ][$idioma] ?? null;
   $t ??= ['Listo, te diste de baja', 'Ya no te enviaremos correos de promociones del popup.', 'Volver a la tienda'];
+  // Baja de los correos de ventas@ (recuperación de carrito y pedido de reseña).
+  if (! empty($ventas)) {
+    $t = [
+      'es' => ['Listo, te diste de baja', 'Ya no te enviaremos recordatorios de carrito ni pedidos de reseña. Los avisos de tus pedidos (pago, envío) siguen llegando.', 'Volver a la tienda'],
+      'en' => ['Done, you are unsubscribed', 'We will no longer send you cart reminders or review requests. Notices about your orders (payment, shipping) will still arrive.', 'Back to the store'],
+      'pt' => ['Pronto, você cancelou a inscrição', 'Não enviaremos mais lembretes de carrinho nem pedidos de avaliação. Os avisos dos seus pedidos (pagamento, envio) continuam chegando.', 'Voltar à loja'],
+    ][$idioma] ?? $t;
+  }
 @endphp
 <!DOCTYPE html>
 <html lang="{{ $idioma }}">

@@ -62,3 +62,15 @@ Schedule::command('media:optimizar-videos --limite=3')
     ->hourly()
     ->withoutOverlapping(60)
     ->runInBackground();
+
+// Recuperación de carritos: 3 correos desde ventas@ (1 h, 24 h y 72 h después del
+// pedido no pagado). Cada paso tiene su ventana y no sale dos veces.
+Schedule::command('carritos:recuperar')
+    ->everyFifteenMinutes()
+    ->withoutOverlapping();
+
+// Pedido de reseña 3 días después de la entrega (o 20 del despacho si no se marcó).
+Schedule::command('resenas:pedir')
+    ->dailyAt('11:00')
+    ->timezone(config('marketing.timezone', 'America/La_Paz'))
+    ->withoutOverlapping();
