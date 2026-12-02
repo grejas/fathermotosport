@@ -40,7 +40,10 @@
     "visor_choose": "Elige el color de visor",
     "visor_required": "Elige el color de visor antes de agregar al carrito",
     "visor_choose_on_page": "Elige talla y color de visor del casco",
-    "original_invoice": "Producto original garantizado"
+    "original_invoice": "Producto original garantizado",
+    "back_to_catalog": "Volver al catálogo",
+    "tab_description": "Descripción",
+    "tab_specs": "Especificaciones"
   },
   "catalog": {
     "title": "Catálogo",

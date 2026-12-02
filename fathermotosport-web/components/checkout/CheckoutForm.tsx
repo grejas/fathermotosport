@@ -508,7 +508,7 @@ export function CheckoutForm() {
         if ("total" in pedido && pedido.total) setMontoCobro(parseFloat(String(pedido.total)));
         // El cobro sigue en el modal; el carrito queda intacto hasta confirmarlo.
         // Afterpay no guarda tarjeta (no hay oferta en un toque después).
-        const intent = await createStripeIntent(pedido.id, pedido.access_token ?? undefined, stripeModo !== "afterpay", stripeModo);
+        const intent = await createStripeIntent(pedido.id, pedido.access_token ?? undefined, false, stripeModo);
         setSetupCobro(intent.setup_future_usage ?? null);
         setStripeSecret(intent.client_secret);
 

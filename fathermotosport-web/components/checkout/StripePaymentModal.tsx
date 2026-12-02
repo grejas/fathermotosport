@@ -96,7 +96,9 @@ export function StripePaymentModal({
   returnUrl,
   onClose,
   onPaid,
-  guardaTarjeta = true,
+  // Sin guardar la tarjeta: el aviso de "cobros futuros" que muestra Stripe al guardarla
+  // espantaba a clientes nuevos en el paso de pago (QA 2026-12-02).
+  guardaTarjeta = false,
   modo = "card",
   monto = null,
   setupFutureUsage,
