@@ -26,7 +26,7 @@
     "size_guide": "Ver guía de tallas",
     "view_visors": "Ver visores",
     "free_shipping": "Envío gratis",
-    "warranty": "Garantía",
+    "warranty": "Garantía legal",
     "support": "Soporte",
     "view_product": "Ver producto",
     "new": "Nuevo",
@@ -654,7 +654,9 @@
     "help": "Para iniciar una devolución o consultar por tu pedido, escríbenos por cualquiera de estos canales:",
     "contact_whatsapp": "WhatsApp",
     "copy_email": "Copiar dirección",
-    "copied": "Copiado"
+    "copied": "Copiado",
+    "size_exchange_title": "Cambio de talla",
+    "size_exchange_body": "Si la talla no te queda, te cambiamos el producto por otra talla del mismo modelo. Tú pagas el envío de vuelta y el envío de la nueva talla va gratis. El producto tiene que volver sin uso y en su caja original. Escríbenos antes de enviarlo y te indicamos cómo hacerlo."
   },
   "profile_completion": {
     "title": "Completa tus datos",
@@ -881,7 +883,7 @@
     "q_payment": "¿Cómo puedo pagar?",
     "a_payment": "Con tarjeta de débito o crédito (Visa, Mastercard, American Express), Apple Pay o Google Pay, y con criptomonedas. Según tu país también aparecen Afterpay en 4 cuotas (EE. UU.), transferencia SEPA en euros (Europa) o transferencia en dólares (EE. UU.). En el checkout ves los que tienes disponibles.",
     "q_size": "¿Qué talla elijo?",
-    "a_size": "Mide el contorno de tu cabeza justo por encima de las cejas y compáralo con la guía de tallas. Si quedas entre dos tallas o no estás seguro, escríbenos con tu medida y te ayudamos a elegir.",
+    "a_size": "Mide el contorno de tu cabeza justo por encima de las cejas y compáralo con la guía de tallas. Si quedas entre dos tallas o no estás seguro, escríbenos con tu medida y te ayudamos a elegir. Y si al recibirlo no te queda, te lo cambiamos por otra talla: tú pagas el envío de vuelta y el nuevo envío va gratis.",
     "cta_size": "Ayúdame con la talla",
     "wa_size": "¡Hola! Quiero el *{name}* y tengo dudas con la talla. Mi medida de cabeza es: ___ cm",
     "q_returns": "¿Y si me arrepiento?",

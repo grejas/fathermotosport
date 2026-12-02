@@ -150,6 +150,7 @@ export function productJsonLd(product: Product, locale: string) {
           addressCountry: c.code,
         })),
       },
+      hasMerchantReturnPolicy: politicasDeDevolucion(),
     },
     ...(product.reviews_count && product.reviews_count > 0 && product.rating_avg
       ? {
@@ -161,6 +162,33 @@ export function productJsonLd(product: Product, locale: string) {
         }
       : {}),
   };
+}
+
+/**
+ * Plazo legal de desistimiento por país (días), el mismo de la política de devoluciones.
+ * Solo los países con plazo fijado por ley; para el resto no se declara nada a Google.
+ * Colombia, México, Uruguay y Nicaragua tienen 5 días hábiles: se declaran 5 (lo seguro).
+ */
+const DIAS_DE_DESISTIMIENTO: Record<string, number> = {
+  ...Object.fromEntries(
+    ["ES", "PT", "FR", "IT", "DE", "BE", "NL", "AT", "SE", "DK", "FI", "IE", "PL", "CZ", "HU", "RO", "GR", "NO", "GB"].map((c) => [c, 14])
+  ),
+  AR: 10, CL: 10, CR: 8, SV: 8, PE: 7, CO: 5, MX: 5, UY: 5, NI: 5,
+};
+
+function politicasDeDevolucion() {
+  const vendidos = new Set(WEB_SHIPPING_COUNTRIES.map((c) => c.code));
+  return Object.entries(DIAS_DE_DESISTIMIENTO)
+    .filter(([pais]) => vendidos.has(pais))
+    .map(([pais, dias]) => ({
+      "@type": "MerchantReturnPolicy",
+      applicableCountry: pais,
+      returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+      merchantReturnDays: dias,
+      returnMethod: "https://schema.org/ReturnByMail",
+      // El envío de vuelta lo paga el cliente (política de devoluciones).
+      returnFees: "https://schema.org/ReturnFeesCustomerResponsibility",
+    }));
 }
 
 /** Migas de pan: Inicio › Categoría › Producto. */

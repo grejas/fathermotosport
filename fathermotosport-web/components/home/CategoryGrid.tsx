@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { HardHat, Hand, Footprints, Glasses, Shirt, Wrench, Package, type LucideIcon } from "lucide-react";
 import { stagger, slideUp } from "@/animations/variants";

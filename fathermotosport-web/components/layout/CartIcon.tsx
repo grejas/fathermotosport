@@ -1,7 +1,7 @@
 "use client";
 
 import { ShoppingBag } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import { useCartStore } from "@/store/cartStore";
 import { useMounted } from "@/lib/hooks/useMounted";
 

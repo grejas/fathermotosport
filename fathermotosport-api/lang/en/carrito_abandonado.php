@@ -42,7 +42,7 @@ return [
         'q2' => 'Will I pay customs?',
         'a2' => 'Every order ships as a personal parcel. The price does not include import taxes: if your country\'s customs charges them on delivery, they\'re paid by the recipient. Message us and we\'ll explain how it works in your country.',
         'q3' => 'Which size should I choose?',
-        'a3' => 'Measure around your head just above your eyebrows and compare it with the size guide. If you\'re unsure, send us your measurement and we\'ll help you choose.',
+        'a3' => 'Measure around your head just above your eyebrows and compare it with the size guide. If you\'re unsure, send us your measurement and we\'ll help you choose. And if it doesn\'t fit, we\'ll exchange it for another size: you pay the return shipping and the new shipment is free.',
         'q4' => 'How can I pay?',
         'a4' => 'By debit or credit card, Apple Pay or Google Pay, and depending on your country also by bank transfer or crypto. Card payments are encrypted by Stripe.',
         'q5' => 'What if I change my mind?',

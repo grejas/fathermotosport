@@ -42,7 +42,7 @@ return [
         'q2' => 'Vou pagar alfândega?',
         'a2' => 'Enviamos cada pedido como encomenda pessoal. O preço não inclui impostos de importação: se a alfândega do seu país cobrar na entrega, quem paga é quem recebe. Fale conosco e explicamos como funciona no seu país.',
         'q3' => 'Qual tamanho escolho?',
-        'a3' => 'Meça a circunferência da cabeça logo acima das sobrancelhas e compare com a tabela de tamanhos. Se tiver dúvida, mande sua medida e ajudamos a escolher.',
+        'a3' => 'Meça a circunferência da cabeça logo acima das sobrancelhas e compare com a tabela de tamanhos. Se tiver dúvida, mande sua medida e ajudamos a escolher. E se não servir, trocamos por outro tamanho: você paga o frete de volta e o novo envio é grátis.',
         'q4' => 'Como posso pagar?',
         'a4' => 'Com cartão de débito ou crédito, Apple Pay ou Google Pay e, dependendo do país, também com transferência ou cripto. O pagamento com cartão é criptografado pela Stripe.',
         'q5' => 'E se eu me arrepender?',

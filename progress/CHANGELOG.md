@@ -5,6 +5,9 @@
 - JSON-LD del producto: envío gratis (OfferShippingDetails) a los destinos de la web y BreadcrumbList.
 - Ficha: sin reseñas ya no se muestran 5 estrellas vacías ni «0 reseñas».
 - robots: /review fuera del índice.
+- framer-motion con LazyMotion + domAnimation (m): ~75 KB menos de JS en la ficha.
+- Decisiones de Gerson (2-dic): aduana como está; ícono «Garantía legal»; cambio de talla con envío de vuelta a cargo del cliente y nuevo envío gratis (FAQ, política, correo de recuperación paso 2). JSON-LD con MerchantReturnPolicy por país (plazos legales, envío de vuelta a cargo del cliente).
+- Vercel Hobby: límite diario de despliegues alcanzado el 2-dic (~16:30 La Paz); la web de #104 y de este PR sale cuando se libere.
 
 ## 2026-12-02 — Recuperación de carritos y pedido de reseña (PR #101, #102)
 - `carritos:recuperar` (cada 15 min): 3 correos desde ventas@ a 1 h, 24 h y 72 h del pedido no pagado (ventana de 24 h por paso, nunca atrasados). Paso 2 responde envío/aduana/talla/pagos/desistimiento; paso 3 trae la promo de 2 cascos si está activa. «Obtenlo antes de Navidad» con la misma regla de la web. Nunca a quien compró después, a abandonos viejos del mismo correo, bajas, correos @fathermotosport.com, venta cruzada ni pagos manuales.

@@ -15,7 +15,7 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
-import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m as motion, useIsPresent, useReducedMotion } from "framer-motion";
 import { Check, ChevronLeft, ChevronRight, Truck, X } from "lucide-react";
 import toast from "react-hot-toast";
 import { Button } from "@/components/ui/Button";

@@ -37,6 +37,12 @@ export default async function ReturnsPolicyPage({
         dangerouslySetInnerHTML={{ __html: page.bodyHtml }}
       />
 
+      {/* Cambio de talla (decisión de Gerson, 2-dic-2026): fijo, no depende del panel. */}
+      <section className="mt-8">
+        <h2 className="text-lg font-bold text-brand-white">{t("size_exchange_title")}</h2>
+        <p className="mt-3 text-sm leading-relaxed text-brand-muted">{t("size_exchange_body")}</p>
+      </section>
+
       <div className="mt-8 rounded-2xl border border-white/10 bg-brand-card p-5 text-center sm:p-6">
         <p className="text-sm text-brand-muted">{page.help}</p>
         <div className="mt-4 flex flex-col items-stretch gap-3 sm:flex-row sm:justify-center">
