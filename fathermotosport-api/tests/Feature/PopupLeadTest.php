@@ -107,7 +107,7 @@ class PopupLeadTest extends TestCase
         config(['popup.weights' => [25 => 1]]);
         $this->assertSame(25, app(PopupLeadService::class)->sortearPorcentaje());
 
-        config(['popup.weights' => [5 => 95, 10 => 5]]);
+        config(['popup.weights' => [5 => 90, 10 => 10]]);
         $vistos = [];
         for ($i = 0; $i < 400; $i++) {
             $vistos[app(PopupLeadService::class)->sortearPorcentaje()] = true;
@@ -122,9 +122,9 @@ class PopupLeadTest extends TestCase
         $this->assertEquals(15, $cupon->value);
     }
 
-    public function test_default_odds_are_95_5(): void
+    public function test_default_odds_are_90_10(): void
     {
-        $this->assertSame([5 => 95, 10 => 5], config('popup.weights'));
+        $this->assertSame([5 => 90, 10 => 10], config('popup.weights'));
 
         // 20.000 sorteos: cada premio cae cerca de su probabilidad.
         $conteo = array_fill_keys([5, 10], 0);
@@ -132,8 +132,8 @@ class PopupLeadTest extends TestCase
         for ($i = 0; $i < 20000; $i++) {
             $conteo[$servicio->sortearPorcentaje()]++;
         }
-        $this->assertEqualsWithDelta(0.95, $conteo[5] / 20000, 0.01);
-        $this->assertEqualsWithDelta(0.05, $conteo[10] / 20000, 0.01);
+        $this->assertEqualsWithDelta(0.90, $conteo[5] / 20000, 0.01);
+        $this->assertEqualsWithDelta(0.10, $conteo[10] / 20000, 0.01);
     }
 
     public function test_la_ruleta_repite_el_resultado_y_el_canje_exige_token_y_whatsapp(): void

@@ -5,11 +5,11 @@ import { useId } from "react";
 /**
  * Ruleta del popup. El premio YA lo decidió el servidor; aquí solo se anima.
  *
- * Las porciones son proporcionales a la probabilidad real: el 10 % ocupa el 5 % del círculo
- * (18°) y el 5 % el 95 % restante (repartido en 6 gajos solo por estética). Así la ruleta
+ * Las porciones son proporcionales a la probabilidad real: el 10 % ocupa el 10 % del círculo
+ * (36°) y el 5 % el 90 % restante (repartido en 6 gajos solo por estética). Así la ruleta
  * no promete más de lo que da.
  */
-const PRIZE_HIGH = { percent: 10, from: 0, to: 18 };
+const PRIZE_HIGH = { percent: 10, from: 0, to: 36 };
 const LOW_COUNT = 6;
 const LOW_SIZE = (360 - PRIZE_HIGH.to) / LOW_COUNT;
 
@@ -86,7 +86,7 @@ export function PrizeWheel({ rotation, spinning, label }: { rotation: number; sp
                 textAnchor="middle"
                 dominantBaseline="middle"
                 fontWeight={900}
-                fontSize={alto ? 15 : 26}
+                fontSize={alto ? 18 : 26}
                 fill={alto ? "#0b0b0c" : "#fff"}
               >
                 {s.percent}%
