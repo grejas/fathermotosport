@@ -1,7 +1,7 @@
 #!/bin/bash
 # Corrección: pone el video del camaleón en el banner ACTIVO del hero (la primera migración tocó uno inactivo).
 set -u
-COMMIT="9eeff07a9699e2e3fa41384e1ed05199f1345655"
+COMMIT="38ea6d17a952a7b5b259205356d8a7de64266100"
 RAW="https://raw.githubusercontent.com/grejas/fathermotosport/$COMMIT/fathermotosport-api"
 APP="/home/u206357267/domains/fathermotosport.com/api"
 PHP="/opt/alt/php82/usr/bin/php"
