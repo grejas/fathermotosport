@@ -7,7 +7,7 @@
   $l = $emailLocale;
   $t = fn (string $clave, array $datos = []) => __("carrito_abandonado.{$clave}", $datos, $l);
   $dinero = fn ($valor) => '$'.number_format((float) $valor, 2);
-  $p = "paso{$paso}";
+  $p = $clave;
 @endphp
 <!DOCTYPE html>
 <html lang="{{ $l }}" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
@@ -101,6 +101,21 @@
           </tr>
         @endif
 
+        @if($regaloHasta)
+          <tr>
+            <td class="px" style="padding:20px 32px 0 32px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td bgcolor="#2A1215" style="background:#2A1215; border:2px dashed #E8001D; border-radius:12px; padding:18px 20px;">
+                    <div style="font-size:17px; line-height:24px; font-weight:800; color:#FFFFFF;">{{ $t('paso3_regalo.gift', ['date' => $regaloHasta]) }}</div>
+                    <div style="margin-top:6px; font-size:13px; line-height:19px; color:#FF8A98;">{{ $t('paso3_regalo.gift_note') }}</div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        @endif
+
         @if($paso === 3 && $promo)
           <tr>
             <td class="px" style="padding:20px 32px 0 32px;">
@@ -167,7 +182,7 @@
             <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="{{ $urlRetomar }}"
                          style="height:56px; v-text-anchor:middle; width:536px;" arcsize="18%" stroke="f" fillcolor="#E8001D">
               <w:anchorlock/>
-              <center style="color:#FFFFFF; font-family:Arial,sans-serif; font-size:17px; font-weight:bold;">{{ $t('button') }}</center>
+              <center style="color:#FFFFFF; font-family:Arial,sans-serif; font-size:17px; font-weight:bold;">{{ $regaloHasta ? $t('paso3_regalo.button') : $t('button') }}</center>
             </v:roundrect>
             <![endif]-->
             <!--[if !mso]><!-->
@@ -176,7 +191,7 @@
                 <td align="center" bgcolor="#E8001D" style="background:#E8001D; border-radius:12px;">
                   <a href="{{ $urlRetomar }}" target="_blank"
                      style="display:block; padding:18px 24px; font-size:17px; line-height:22px; font-weight:800; letter-spacing:0.5px; color:#FFFFFF; text-decoration:none; border-radius:12px;">
-                    {{ $t('button') }}
+                    {{ $regaloHasta ? $t('paso3_regalo.button') : $t('button') }}
                   </a>
                 </td>
               </tr>

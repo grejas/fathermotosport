@@ -24,6 +24,16 @@ return [
         'body' => 'No te vamos a escribir más sobre este carrito. Si todavía lo quieres, está a un clic: tus productos, tu talla y tu visor, tal cual los elegiste.',
         'help' => 'Si prefieres hablar con alguien antes de comprar, responde este correo o escríbenos por WhatsApp.',
     ],
+    'paso3_regalo' => [
+        'subject' => '🎁 Te regalamos una visera extra para tu casco',
+        'preheader' => 'Del color que elijas, totalmente gratis con tu compra. Válido 7 días.',
+        'title' => 'Una visera extra, de regalo',
+        'body' => 'No te vamos a escribir más sobre este carrito, así que queremos darte un motivo para terminarlo: si completas tu compra desde este correo, te regalamos una visera extra del color que elijas. Totalmente gratis, va en la misma caja que tu casco.',
+        'help' => 'Si prefieres hablar con alguien antes de comprar, responde este correo o escríbenos por WhatsApp.',
+        'gift' => '🎁 Visera extra GRATIS del color que elijas · válido hasta el :date',
+        'gift_note' => 'La eliges en el checkout. Solo con el botón de este correo.',
+        'button' => 'Elegir mi visera y comprar',
+    ],
     'promo' => 'Y si sumas un casco más, te descontamos :percent% en todos los cascos del pedido (desde :min cascos), aplicado automáticamente en el checkout.',
     'xmas' => '🎄 Pide hasta el :date y te llega antes de Navidad (plazo estimado).',
     'faq' => [

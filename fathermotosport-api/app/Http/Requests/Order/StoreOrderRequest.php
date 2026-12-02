@@ -41,6 +41,11 @@ class StoreOrderRequest extends FormRequest
             'shipping_country_code' => ['required_with:shipping_option_id', 'nullable', 'string', 'size:2'],
             'payment_method' => ['required', 'in:paypal,stripe,mercadopago,sepa,us_bank,usdt_trc20,usdt_bep20,btc,btc_bep20,binance_pay,mercadopago_mx,paypal_manual'],
             'coupon_code' => ['nullable', 'string', 'max:50'],
+            // Visera extra de regalo del 3.er correo de recuperación (RegaloVisera la valida).
+            'gift_visor' => ['nullable', 'array'],
+            'gift_visor.from_order' => ['required_with:gift_visor', 'uuid'],
+            'gift_visor.signature' => ['required_with:gift_visor', 'string', 'max:128'],
+            'gift_visor.visor_color_id' => ['required_with:gift_visor', 'nullable', 'uuid'],
             // Subtotal que vio el cliente (sin envío ni cupón). Si no coincide con el
             // recalculado, OrderService rechaza el pedido para que la web lo refresque.
             'expected_subtotal' => ['nullable', 'numeric', 'min:0'],

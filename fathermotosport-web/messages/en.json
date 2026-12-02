@@ -182,7 +182,9 @@
     "visor": "Visor",
     "sales_tax": "Sales tax",
     "restored": "We restored your cart: it is exactly as you left it.",
-    "restore_error": "We couldn't restore your cart. Message us and we'll help."
+    "restore_error": "We couldn't restore your cart. Message us and we'll help.",
+    "gift_visor_ready": "🎁 Done! Your free extra visor is waiting: choose the color at checkout.",
+    "free_gift": "Free"
   },
   "checkout": {
     "shipping_address": "Recipient details",
@@ -331,7 +333,11 @@
     "helmet_bundle_hint": "Add {missing, plural, one {# more helmet} other {# more helmets}} and get {percent}% OFF all your helmets.",
     "xmas_arrives": "Get it before Christmas if you order today",
     "customs_wa_cta": "Questions about customs in your country? Message us",
-    "customs_wa_message": "Hi! I'd like to order from FatherMotoSport with shipping to {country}. How do customs work?"
+    "customs_wa_message": "Hi! I'd like to order from FatherMotoSport with shipping to {country}. How do customs work?",
+    "gift_visor_title": "Your free extra visor",
+    "gift_visor_desc": "Choose the color: it ships free in the same box as your helmet.",
+    "gift_visor_required": "Choose the color of your free visor.",
+    "gift_visor_line": "Extra visor (gift)"
   },
   "pay_pending": {
     "title": "Complete your order payment",

@@ -85,6 +85,12 @@ interface CartState {
    */
   pendingCoupon: string | null;
   setPendingCoupon: (code: string | null) => void;
+  /**
+   * Visera extra de regalo del 3.er correo de recuperación (?regalo= en el enlace): el
+   * pedido abandonado y su firma. El color se elige en el checkout; el servidor valida.
+   */
+  giftVisor: { orderId: string; signature: string } | null;
+  setGiftVisor: (gift: { orderId: string; signature: string } | null) => void;
 }
 
 /** Genera (o recupera) un session id persistente para el carrito guest. */
@@ -106,6 +112,8 @@ export const useCartStore = create<CartState>()(
       isOpen: false,
       pendingCoupon: null,
       setPendingCoupon: (code) => set({ pendingCoupon: code?.trim().toUpperCase() || null }),
+      giftVisor: null,
+      setGiftVisor: (gift) => set({ giftVisor: gift }),
 
       addItem: (product, variant, quantity = 1, image, visor) => {
         const variantId = variant.id;
@@ -172,7 +180,8 @@ export const useCartStore = create<CartState>()(
           ),
         }),
 
-      clearCart: () => set({ items: [] }),
+      // El regalo viaja con el pedido que se crea: después ya no aplica a otro carrito.
+      clearCart: () => set({ items: [], giftVisor: null }),
       openCart: () => set({ isOpen: true }),
       closeCart: () => set({ isOpen: false }),
       toggleCart: () => set({ isOpen: !get().isOpen }),
@@ -210,7 +219,12 @@ export const useCartStore = create<CartState>()(
     {
       name: "fms-cart",
       storage: createJSONStorage(() => localStorage),
-      partialize: (state) => ({ items: state.items, sessionId: state.sessionId, pendingCoupon: state.pendingCoupon }),
+      partialize: (state) => ({
+        items: state.items,
+        sessionId: state.sessionId,
+        pendingCoupon: state.pendingCoupon,
+        giftVisor: state.giftVisor,
+      }),
       onRehydrateStorage: () => (state) => {
         if (state) state.sessionId = ensureSessionId();
       },

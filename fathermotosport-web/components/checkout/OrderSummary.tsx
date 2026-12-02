@@ -19,6 +19,8 @@ interface OrderSummaryProps {
   discountLabel?: string;
   /** Aviso bajo el total (ej.: "Agrega 1 casco más…"). */
   promoNote?: string;
+  /** Visera extra de regalo: una línea «Gratis» que no suma al total. */
+  giftLine?: string;
   children?: React.ReactNode;
 }
 
@@ -30,6 +32,7 @@ export function OrderSummary({
   tax = 0,
   discountLabel,
   promoNote,
+  giftLine,
   children,
 }: OrderSummaryProps) {
   const t = useTranslations("checkout");
@@ -92,6 +95,12 @@ export function OrderSummary({
           <div className="flex justify-between">
             <span>{tCart("sales_tax")}</span>
             <span className="text-brand-white">{formatPrice(tax)}</span>
+          </div>
+        )}
+        {giftLine && (
+          <div className="flex justify-between text-brand-red">
+            <span>🎁 {giftLine}</span>
+            <span className="font-semibold">{tCart("free_gift")}</span>
           </div>
         )}
         <div className="flex justify-between border-t border-white/10 pt-2 text-base font-bold text-brand-white">

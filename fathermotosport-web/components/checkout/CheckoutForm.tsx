@@ -35,6 +35,7 @@ import { cn, formatPrice } from "@/lib/utils";
 import { christmasDeadline, deliveryRange, formatDeliveryDate } from "@/lib/utils/deliveryDates";
 import { getPreferredShipCountry, setPreferredShipCountry } from "@/lib/utils/shipCountry";
 import { CheckoutTrust } from "@/components/checkout/CheckoutTrust";
+import { GiftVisorPicker } from "@/components/checkout/GiftVisorPicker";
 import type { Order, PaymentMethod, ShippingQuote } from "@/lib/types";
 import toast from "react-hot-toast";
 
@@ -75,6 +76,15 @@ export function CheckoutForm() {
   const router = useRouter();
   const items = useCartStore((s) => s.items);
   const clearCart = useCartStore((s) => s.clearCart);
+  // Visera extra de regalo (3.er correo de recuperación): solo con un casco en el carrito.
+  const giftVisor = useCartStore((s) => s.giftVisor);
+  const setGiftVisor = useCartStore((s) => s.setGiftVisor);
+  const [giftColor, setGiftColor] = useState<string | null>(null);
+  const [giftError, setGiftError] = useState(false);
+  const conCasco = items.some(
+    (i) => !!i.visorColorId || (i.categoryId != null && Number(i.categoryId) === (storeSettings.helmetBundle?.categoryId ?? 1))
+  );
+  const regaloActivo = !!giftVisor && conCasco;
   const pendingCoupon = useCartStore((s) => s.pendingCoupon);
   const setPendingCoupon = useCartStore((s) => s.setPendingCoupon);
   const user = useAuthStore((s) => s.user);
@@ -484,6 +494,12 @@ export function CheckoutForm() {
       toast.error(t("empty_cart_error"));
       return;
     }
+    if (regaloActivo && !giftColor) {
+      setGiftError(true);
+      toast.error(t("gift_visor_required"));
+      document.getElementById("gift-visor")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
 
     setLoading(true);
     if (isStripe) {
@@ -553,6 +569,10 @@ export function CheckoutForm() {
       // Si falló al preparar el cobro, el modal no queda abierto en "Preparando…".
       setStripeAbierto(false);
       if (await preciosCambiaronAlPedir(err)) return;
+      // El regalo ya no vale (vencido, usado o sin casco): se quita y el cliente sigue.
+      if ((err as { response?: { data?: { errors?: Record<string, unknown> } } }).response?.data?.errors?.gift_visor) {
+        setGiftVisor(null);
+      }
       const message =
         (err as { response?: { data?: { message?: string } } }).response?.data?.message ??
         t("order_error");
@@ -629,6 +649,10 @@ export function CheckoutForm() {
       shipping_option_id: selectedOption?.id,
       shipping_country_code: selectedOption ? form.country : undefined,
       coupon_code: coupon.trim() || undefined,
+      gift_visor:
+        regaloActivo && giftVisor && giftColor
+          ? { from_order: giftVisor.orderId, signature: giftVisor.signature, visor_color_id: giftColor }
+          : undefined,
       expected_subtotal: subtotalMostrado(),
       locale,
       terms_accepted: termsAccepted,
@@ -932,6 +956,17 @@ export function CheckoutForm() {
         </section>
 
         {/* El pago va después de los datos y el envío: es el orden que más convierte. */}
+        {regaloActivo && (
+          <GiftVisorPicker
+            value={giftColor}
+            onChange={(id) => {
+              setGiftColor(id);
+              setGiftError(false);
+            }}
+            error={giftError}
+          />
+        )}
+
         {/* Afterpay en su propio apartado (solo envíos a EE. UU.): las 4 cuotas a la vista. */}
         {afterpayOk && (
           <section>
@@ -1035,6 +1070,7 @@ export function CheckoutForm() {
           }
           shipping={shippingCost}
           tax={salesTax}
+          giftLine={regaloActivo ? t("gift_visor_line") : undefined}
           shippingMethod={selectedOption ? nombreMetodo(selectedOption.method_name) : null}
           shippingNote={shippingLoading ? t("shipping_calculating") : t("shipping_to_coordinate")}
         >

@@ -24,11 +24,12 @@ final class CorreosDeVentas
     }
 
     /** Carrito de la web con los productos del pedido (los vuelve a cargar el navegador). */
-    public static function urlRetomar(Order $order, string $campana): string
+    public static function urlRetomar(Order $order, string $campana, array $extra = []): string
     {
         return self::urlWeb($order, '/cart', [
             'recuperar' => $order->id,
             't' => $order->access_token,
+            ...$extra,
             'utm_source' => 'email',
             'utm_medium' => 'recuperacion',
             'utm_campaign' => $campana,
