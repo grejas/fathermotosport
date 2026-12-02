@@ -1058,6 +1058,23 @@ export function CheckoutForm() {
         monto={stripeModo === "card" ? montoCobro : null}
         setupFutureUsage={setupCobro}
         configuracionTarjeta={configTarjeta}
+        facturacion={
+          stripeModo === "afterpay"
+            ? {
+                name: form.first_name.trim(),
+                email: (isAuth ? user?.email : form.email)?.trim() ?? "",
+                phone: form.phone,
+                address: {
+                  line1: form.address_line.trim(),
+                  line2: form.reference.trim(),
+                  city: form.city.trim(),
+                  state: form.state.trim(),
+                  postal_code: form.postal_code.trim(),
+                  country: form.country,
+                },
+              }
+            : null
+        }
         accessToken={pedidoEnCurso?.access_token ?? undefined}
         returnUrl={returnUrlStripe}
         onClose={() => {
