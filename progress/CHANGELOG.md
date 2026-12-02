@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-02 — Vercel en plan Pro
+- Gerson pasó Vercel a Pro (17:15 La Paz); se publica la web pendiente de #104 y #105.
+
 ## 2026-12-02 — Visera de regalo (PR #104) y SEO/confianza
 - Correo de 72 h: visera extra gratis del color elegido si el carrito tenía casco; firma HMAC del pedido abandonado, 7 días, un uso, solo con casco. Checkout con selector de color; queda en el pedido (panel y correos). El build web de #104 lo rechazó Vercel por límite del plan Hobby: se publica con este PR.
 - JSON-LD del producto: envío gratis (OfferShippingDetails) a los destinos de la web y BreadcrumbList.
