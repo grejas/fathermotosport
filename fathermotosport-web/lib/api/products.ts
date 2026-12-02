@@ -25,7 +25,10 @@ export async function searchProducts(query: string): Promise<PaginatedResponse<P
 
 export async function getRelatedProducts(categoryId: number, excludeSlug: string): Promise<Product[]> {
   const { data } = await apiClient.get<PaginatedResponse<Product>>("/products", {
-    params: { category: categoryId, per_page: 4 },
+    params: { category: categoryId, per_page: 12 },
   });
-  return data.data.filter((p) => p.slug !== excludeSlug).slice(0, 4);
+  // Se piden más para que, tras quitar los agotados, sigan quedando 4.
+  return data.data
+    .filter((p) => p.slug !== excludeSlug && p.variants?.some((v) => v.is_active && v.stock > 0))
+    .slice(0, 4);
 }

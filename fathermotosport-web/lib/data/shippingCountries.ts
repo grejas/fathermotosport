@@ -63,6 +63,17 @@ export const SHIPPING_COUNTRIES: readonly ShippingCountry[] = [
   ...EUROPE_COUNTRIES,
 ].sort((a, b) => a.name.localeCompare(b.name, "es"));
 
+/**
+ * Destinos que la web NO vende (decisión de Gerson): Brasil se atiende por Mercado Livre;
+ * Bolivia y Paraguay (27-nov-2026) y Ecuador (2-dic-2026) quedan fuera del checkout.
+ */
+export const WEB_EXCLUDED_COUNTRIES: readonly string[] = ["BR", "BO", "PY", "EC"];
+
+/** Los destinos que sí se venden por la web. */
+export const WEB_SHIPPING_COUNTRIES: readonly ShippingCountry[] = SHIPPING_COUNTRIES.filter(
+  (c) => !WEB_EXCLUDED_COUNTRIES.includes(c.code)
+);
+
 const BY_CODE = new Map(SHIPPING_COUNTRIES.map((c) => [c.code, c]));
 
 export function shipsToCountry(isoCode: string): boolean {

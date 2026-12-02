@@ -43,7 +43,8 @@
     "original_invoice": "Producto original garantizado",
     "back_to_catalog": "Volver al catálogo",
     "tab_description": "Descripción",
-    "tab_specs": "Especificaciones"
+    "tab_specs": "Especificaciones",
+    "size_help": "¿Dudas de talla? Escríbenos"
   },
   "catalog": {
     "title": "Catálogo",
@@ -139,11 +140,13 @@
     "returns_policy": "Política de Envío y Devoluciones",
     "terms": "Términos y Condiciones",
     "privacy": "Política de Privacidad",
-    "operated_by": "FatherMotoSport es operado por FATHERSON IMP LLC · 30 N Gould St Ste R, Sheridan, WY 82801, USA · contacto@fathermotosport.com"
+    "operated_by": "FatherMotoSport es operado por FATHERSON IMP LLC · 30 N Gould St Ste R, Sheridan, WY 82801, USA · contacto@fathermotosport.com",
+    "about": "Quiénes somos"
   },
   "whatsapp": {
     "product_message": "Hola! Estoy interesado en el producto: *{name}*. ¿Podrían darme más información sobre precio, disponibilidad y envío? Gracias!",
-    "general_message": "Hola! Quisiera obtener más información sobre sus productos y servicios. ¿Me pueden ayudar?"
+    "general_message": "Hola! Quisiera obtener más información sobre sus productos y servicios. ¿Me pueden ayudar?",
+    "size_message": "¡Hola! Quiero el *{name}* y tengo dudas con la talla. Mi medida de cabeza es: ___ cm"
   },
   "common": {
     "explore_products": "Explorar productos",
@@ -323,7 +326,10 @@
     "afterpay_section": "Paga en cuotas",
     "payment_method_other": "Otros métodos de pago",
     "helmet_bundle_label": "Promo {n}+ cascos (−{percent}%)",
-    "helmet_bundle_hint": "Agrega {missing, plural, one {# casco más} other {# cascos más}} y llévate {percent}% OFF en todos tus cascos."
+    "helmet_bundle_hint": "Agrega {missing, plural, one {# casco más} other {# cascos más}} y llévate {percent}% OFF en todos tus cascos.",
+    "xmas_arrives": "Obtenlo antes de Navidad si pides hoy",
+    "customs_wa_cta": "¿Dudas con la aduana de tu país? Escríbenos",
+    "customs_wa_message": "¡Hola! Quiero comprar en FatherMotoSport con envío a {country}. ¿Cómo funciona la aduana?"
   },
   "pay_pending": {
     "title": "Completa el pago de tu pedido",
@@ -846,5 +852,81 @@
     "marketing_title": "Marketing",
     "marketing_text": "Píxeles de Meta (Facebook e Instagram) y TikTok: medir anuncios y mostrarte publicidad personalizada. Desactivarlo equivale a pedir que no vendamos ni compartamos tus datos personales. Si tu navegador envía la señal Global Privacy Control, lo respetamos automáticamente.",
     "footer_link": "Cookies y tus opciones de privacidad"
+  },
+  "delivery": {
+    "ship_to": "Envío a",
+    "free": "Envío gratis",
+    "arrives": "Llega entre el {from} y el {to}",
+    "arrives_to": "Llega a {country} entre el {from} y el {to}",
+    "ask_whatsapp": "Consúltanos el plazo por WhatsApp",
+    "xmas_title": "🎄 Obtenlo antes de Navidad.",
+    "xmas_order_by": "Pide hasta el {date} y te llega antes del 24 de diciembre (plazo estimado)."
+  },
+  "quick_faq": {
+    "title": "Preguntas frecuentes",
+    "q_delivery": "¿Cuándo me llega?",
+    "a_delivery": "Arriba ves la fecha estimada para tu país (puedes cambiarlo en el selector). Son días hábiles, contando la preparación y el viaje. Cuando tu pedido sale, te enviamos por correo el número de rastreo.",
+    "q_customs": "¿Voy a pagar aduana?",
+    "a_customs": "Enviamos cada pedido como encomienda personal, con envío gratis a toda América y Europa. El precio no incluye impuestos ni aranceles de importación: si la aduana de tu país los cobra al recibir el paquete, los paga quien lo recibe. Escríbenos y te contamos cómo funciona en tu país antes de comprar.",
+    "cta_customs": "Pregúntanos por tu país",
+    "wa_customs": "¡Hola! Me interesa el *{name}*. ¿Cómo funciona la aduana para enviarlo a mi país?",
+    "q_payment": "¿Cómo puedo pagar?",
+    "a_payment": "Con tarjeta de débito o crédito (Visa, Mastercard, American Express), Apple Pay o Google Pay, y con criptomonedas. Según tu país también aparecen Afterpay en 4 cuotas (EE. UU.), transferencia SEPA en euros (Europa) o transferencia en dólares (EE. UU.). En el checkout ves los que tienes disponibles.",
+    "q_size": "¿Qué talla elijo?",
+    "a_size": "Mide el contorno de tu cabeza justo por encima de las cejas y compáralo con la guía de tallas. Si quedas entre dos tallas o no estás seguro, escríbenos con tu medida y te ayudamos a elegir.",
+    "cta_size": "Ayúdame con la talla",
+    "wa_size": "¡Hola! Quiero el *{name}* y tengo dudas con la talla. Mi medida de cabeza es: ___ cm",
+    "q_returns": "¿Y si me arrepiento?",
+    "a_returns": "Puedes desistir de tu compra sin dar motivo dentro del plazo que fija la ley de tu país, contado desde la entrega, y te devolvemos todo lo pagado, incluido el envío original. Si llega dañado o incorrecto, te enviamos el correcto sin costo o te devolvemos el dinero.",
+    "returns_link": "Ver política de devoluciones",
+    "q_trust": "¿Es una tienda confiable?",
+    "a_trust": "FatherMotoSport es la tienda online de FATHERSON IMP LLC, empresa registrada en Wyoming (EE. UU.), con más de 6 años importando equipamiento para motociclistas y más de 13.000 pedidos entregados. El pago lo procesa Stripe, la misma plataforma que usan Amazon y Shopify, y recibes el rastreo de tu envío por correo. ¿Prefieres hablar con alguien antes de comprar? Escríbenos por WhatsApp.",
+    "cta_trust": "Hablar con una persona",
+    "wa_trust": "¡Hola! Estoy viendo el *{name}* en la web y quiero hacer unas preguntas antes de comprar.",
+    "about_link": "Conoce quiénes somos"
+  },
+  "checkout_trust": {
+    "secure_title": "Pago cifrado con Stripe.",
+    "secure_body": "Tus datos de tarjeta no pasan por nosotros; en tu estado de cuenta verás FATHERMOTOSPORT.",
+    "tracking_title": "Rastreo por correo.",
+    "tracking_body": "Te enviamos el número de seguimiento apenas sale tu pedido.",
+    "returns_title": "Desistimiento por ley.",
+    "returns_body": "Si te arrepientes, te devolvemos todo lo pagado dentro del plazo de tu país.",
+    "returns_link": "Ver política",
+    "wa_cta": "¿Dudas antes de pagar? Habla con una persona",
+    "wa_message": "¡Hola! Estoy en el checkout de FatherMotoSport y tengo una duda antes de pagar.",
+    "about_link": "Conoce quiénes somos →"
+  },
+  "about": {
+    "meta_title": "Quiénes somos",
+    "meta_description": "FatherMotoSport: más de 6 años importando cascos y equipamiento de pista, más de 13.000 pedidos entregados. Operada por FATHERSON IMP LLC (EE. UU.).",
+    "eyebrow": "Quiénes somos",
+    "title": "Motociclistas importando para motociclistas.",
+    "story": "Somos una familia de motociclistas que lleva más de 6 años importando cascos y equipamiento de pista. Empezamos atendiendo pedidos por encargo y hoy suman más de 13.000 pedidos entregados. En 2026 abrimos FatherMotoSport, operada por nuestra empresa en EE. UU. (FATHERSON IMP LLC), para enviar gratis a toda América y Europa. Cada pedido sale con número de rastreo, el pago va cifrado por Stripe y del otro lado del WhatsApp hay una persona, no un bot.",
+    "stat_years_value": "+6",
+    "stat_years_label": "años importando equipamiento",
+    "stat_orders_value": "+13.000",
+    "stat_orders_label": "pedidos entregados",
+    "stat_shipping_value": "Gratis",
+    "stat_shipping_label": "envío a toda América y Europa",
+    "how_title": "Cómo compras con nosotros",
+    "how_intro": "Lo que te garantizamos en cada pedido, desde el pago hasta que lo tienes en tus manos.",
+    "p_secure_title": "Pago cifrado con Stripe",
+    "p_secure_body": "Tus datos de tarjeta no pasan por nosotros. En tu estado de cuenta el cobro aparece como FATHERMOTOSPORT.",
+    "p_tracking_title": "Rastreo de principio a fin",
+    "p_tracking_body": "Apenas sale tu pedido te enviamos por correo el número de seguimiento para que sepas dónde está.",
+    "p_returns_title": "Desistimiento según tu ley",
+    "p_returns_body": "Si te arrepientes dentro del plazo que fija la ley de tu país, te devolvemos todo lo pagado, incluido el envío original.",
+    "p_human_title": "Una persona, no un bot",
+    "p_human_body": "Tallas, envío, aduana o pagos: por WhatsApp te responde alguien del equipo, antes y después de comprar.",
+    "cta_title": "¿Listo para tu próximo casco?",
+    "cta_body": "Mira el catálogo o escríbenos y te ayudamos a elegir modelo y talla.",
+    "cta_catalog": "Ver catálogo",
+    "cta_whatsapp": "Hablar con el equipo",
+    "wa_message": "¡Hola! Vi la página de FatherMotoSport y quiero hacer unas preguntas.",
+    "legal_title": "Empresa responsable",
+    "legal_body": "FatherMotoSport es operada por una empresa registrada en Estados Unidos.",
+    "link_returns": "Política de envío y devoluciones",
+    "link_terms": "Términos y condiciones"
   }
 }

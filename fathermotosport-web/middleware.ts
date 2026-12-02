@@ -37,9 +37,21 @@ export default function middleware(req: NextRequest) {
     url.pathname = `/${loc}${url.pathname === "/" ? "" : url.pathname}`;
     const res = NextResponse.redirect(url, 307);
     res.cookies.set("NEXT_LOCALE", loc, { path: "/", maxAge: 31_536_000, sameSite: "lax" });
-    return res;
+    return conPais(req, res);
   }
-  return intl(req);
+  return conPais(req, intl(req));
+}
+
+/**
+ * Cookie fms_geo con el país de la IP (cabecera de Vercel): la ficha y el checkout la usan
+ * para mostrar la fecha de llegada de ese país. No es dato personal (solo el código ISO).
+ */
+function conPais(req: NextRequest, res: NextResponse): NextResponse {
+  const pais = (req.headers.get("x-vercel-ip-country") ?? "").toUpperCase();
+  if (/^[A-Z]{2}$/.test(pais) && req.cookies.get("fms_geo")?.value !== pais) {
+    res.cookies.set("fms_geo", pais, { path: "/", maxAge: 2_592_000, sameSite: "lax" });
+  }
+  return res;
 }
 
 export const config = {

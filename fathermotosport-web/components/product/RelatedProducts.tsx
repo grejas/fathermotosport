@@ -17,7 +17,10 @@ export function RelatedProducts({ categoryId, currentSlug }: Props) {
     enabled: !!categoryId,
   });
 
-  const products = (data ?? []) as Product[];
+  // Solo con stock: un «AGOTADO» en «También te puede interesar» frena más de lo que vende.
+  const products = ((data ?? []) as Product[]).filter((p) =>
+    p.variants?.some((v) => v.is_active && v.stock > 0)
+  );
   if (!products.length) return null;
 
   return (

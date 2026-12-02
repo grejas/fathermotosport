@@ -37,3 +37,27 @@ export function formatDeliveryDate(date: Date, locale: string): string {
     .format(date)
     .replace(/\.$/, "");
 }
+
+/**
+ * Navidad: ¿el pedido hecho `today` llega a más tardar el 24 de diciembre con el plazo
+ * MÁXIMO (el peor caso)? Y, si llega, hasta qué día se puede pedir para que siga llegando.
+ * Solo se evalúa del 15 de noviembre al 24 de diciembre; fuera de esa ventana, null.
+ * Nunca se promete Navidad con el plazo mínimo.
+ */
+export function christmasDeadline(
+  maxDays: number,
+  today: Date = new Date()
+): { arrives: boolean; orderBy: Date | null } | null {
+  const y = today.getFullYear();
+  const start = new Date(y, 10, 15);
+  const eve = new Date(y, 11, 24);
+  const hoy = new Date(y, today.getMonth(), today.getDate());
+  if (hoy < start || hoy > eve) return null;
+  if (addBusinessDays(hoy, maxDays) > eve) return { arrives: false, orderBy: null };
+  let orderBy = new Date(hoy);
+  for (let d = new Date(hoy); d <= eve; d.setDate(d.getDate() + 1)) {
+    if (addBusinessDays(d, maxDays) <= eve) orderBy = new Date(d);
+    else break;
+  }
+  return { arrives: true, orderBy };
+}

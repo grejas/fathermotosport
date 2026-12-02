@@ -10,6 +10,7 @@ import { formatPrice } from "@/lib/utils";
 import { useCartPricesOnShow } from "@/lib/hooks/useCartPrices";
 import { CompleteYourGear } from "./CompleteYourGear";
 import { CartItem } from "./CartItem";
+import { DeliveryEstimate } from "@/components/product/DeliveryEstimate";
 import { useStoreSettings } from "@/components/layout/StoreSettingsProvider";
 import { helmetBundleDiscount, helmetsMissing } from "@/lib/promoCascos";
 
@@ -52,6 +53,7 @@ export function CartDrawer() {
               </p>
             )}
             <p className="text-xs text-cat-boots">{tProduct("free_shipping")}</p>
+            <DeliveryEstimate compact items={items.map((i) => ({ variantId: i.variantId, quantity: i.quantity }))} />
             <Link href="/cart" onClick={closeCart} className="block">
               <Button variant="glass" className="w-full">
                 {t("view_full_cart")}
