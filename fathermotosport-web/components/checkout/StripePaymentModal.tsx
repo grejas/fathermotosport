@@ -70,6 +70,23 @@ interface Props {
   setupFutureUsage?: "on_session" | "off_session" | null;
   /** Configuración "solo tarjeta" de Stripe: sin ella no se precarga. */
   configuracionTarjeta?: string | null;
+  /**
+   * Datos de facturación ya escritos en el checkout. Con Afterpay se mandan directo a
+   * Stripe y el formulario no vuelve a pedirlos: el cliente solo toca el botón.
+   */
+  facturacion?: Facturacion | null;
+}
+
+export interface Facturacion {
+  name: string;
+  email: string;
+  phone: string;
+  address: { line1: string; line2: string; city: string; state: string; postal_code: string; country: string };
+}
+
+/** Completa: Afterpay exige nombre, email y dirección con código postal. */
+function facturacionCompleta(f?: Facturacion | null): f is Facturacion {
+  return Boolean(f && f.name && f.email && f.address.line1 && f.address.city && f.address.postal_code && f.address.country);
 }
 
 export function StripePaymentModal({
@@ -84,6 +101,7 @@ export function StripePaymentModal({
   monto = null,
   setupFutureUsage,
   configuracionTarjeta = null,
+  facturacion = null,
 }: Props) {
   const t = useTranslations("checkout");
   const precargado = modo === "card" && monto !== null && monto > 0 && Boolean(configuracionTarjeta);
@@ -133,7 +151,14 @@ export function StripePaymentModal({
             <WalletForm accessToken={accessToken} returnUrl={returnUrl} onPaid={onPaid} guardaTarjeta={guardaTarjeta} />
           ) : modo === "afterpay" ? (
             // Afterpay nunca guarda tarjeta: se aprueba en su página y vuelve al return_url.
-            <StripeForm accessToken={accessToken} returnUrl={returnUrl} onPaid={onPaid} guardaTarjeta={false} afterpay />
+            <StripeForm
+              accessToken={accessToken}
+              returnUrl={returnUrl}
+              onPaid={onPaid}
+              guardaTarjeta={false}
+              afterpay
+              facturacion={facturacionCompleta(facturacion) ? facturacion : null}
+            />
           ) : (
             <StripeForm accessToken={accessToken} returnUrl={returnUrl} onPaid={onPaid} guardaTarjeta={guardaTarjeta} />
           )}
@@ -151,7 +176,10 @@ function StripeForm({
   guardaTarjeta,
   clientSecret,
   afterpay = false,
+  facturacion = null,
 }: Pick<Props, "accessToken" | "returnUrl" | "onPaid" | "guardaTarjeta"> & {
+  /** Facturación completa: el formulario no la pide y va en la confirmación. */
+  facturacion?: Facturacion | null;
   /** Solo con el formulario precargado: el cobro, que puede llegar después. */
   clientSecret?: string | null;
   /** Cobro con Afterpay (4 cuotas) en vez de tarjeta. */
@@ -213,7 +241,10 @@ function StripeForm({
     const { error: stripeError, paymentIntent } = await stripe.confirmPayment({
       elements,
       ...(secret ? { clientSecret: secret } : {}),
-      confirmParams: { return_url: returnUrl },
+      confirmParams: {
+        return_url: returnUrl,
+        ...(facturacion ? { payment_method_data: { billing_details: facturacion } } : {}),
+      },
       redirect: "if_required",
     });
 
@@ -260,6 +291,10 @@ function StripeForm({
           layout: { type: "tabs", defaultCollapsed: false },
           paymentMethodOrder: afterpay ? ["afterpay_clearpay"] : ["card"],
           wallets: { applePay: "never", googlePay: "never" },
+          // Los datos ya están en el checkout: no se piden dos veces.
+          ...(facturacion
+            ? { fields: { billingDetails: { name: "never", email: "never", phone: "never", address: "never" } } }
+            : {}),
         }}
       />
 
