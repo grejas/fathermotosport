@@ -69,7 +69,7 @@ export async function getStripeCardConfig(): Promise<string | null> {
 }
 
 /** Cómo se cobra con Stripe: formulario de tarjeta o botones de billetera. */
-export type StripeMode = "card" | "wallet";
+export type StripeMode = "card" | "wallet" | "afterpay";
 
 export interface StripeIntentResponse {
   client_secret: string;

@@ -272,7 +272,11 @@
     "pm_us_bank_note": "Al confirmar verás el monto exacto en USD, el número de cuenta, el routing y la referencia. Tienes 96 horas para transferir; preparamos tu pedido cuando el pago se acredita.",
     "pm_stripe_wallet": "Billetera digital",
     "pm_stripe_wallet_desc": "Apple Pay, Google Pay o Amazon Pay: pagas con un toque",
+    "pm_stripe_afterpay": "Afterpay",
+    "pm_stripe_afterpay_desc": "Paga en 4 cuotas sin intereses, cada 2 semanas. Solo envíos a EE. UU.",
     "wallet_title": "Pagar con billetera digital",
+    "afterpay_title": "Pagar con Afterpay",
+    "afterpay_note": "Te llevaremos a Afterpay para aprobar tus 4 cuotas y volverás aquí al terminar.",
     "wallet_unavailable": "Este dispositivo no tiene Apple Pay, Google Pay ni Amazon Pay listos. Cierra y elige «Tarjeta de débito o crédito».",
     "import_duties": "Envío internacional a {country}: el precio no incluye impuestos ni aranceles de importación. Si la aduana los cobra al recibir el paquete, los paga quien recibe el pedido.",
     "terms_accept": "He leído y acepto los <terms>Términos y Condiciones</terms> y la <privacy>Política de Privacidad</privacy>. Sé que puedo desistir de la compra según la <returns>Política de devoluciones</returns>.",
@@ -301,7 +305,9 @@
     "pm_mercadopago_mx_note": "Al confirmar verás el monto exacto en pesos mexicanos al tipo de cambio de hoy y el botón para pagar en Mercado Pago. Tienes 48 horas; preparamos tu pedido cuando confirmamos el pago.",
     "pm_paypal_manual": "PayPal",
     "pm_paypal_manual_desc": "Paga con tu saldo o tarjeta en PayPal · en dólares (USD)",
-    "pm_paypal_manual_note": "Al confirmar verás el monto exacto en USD y la cuenta de PayPal a la que enviar el pago. Tienes 48 horas; preparamos tu pedido cuando confirmamos el pago."
+    "pm_paypal_manual_note": "Al confirmar verás el monto exacto en USD y la cuenta de PayPal a la que enviar el pago. Tienes 48 horas; preparamos tu pedido cuando confirmamos el pago.",
+    "afterpay_failed": "No se completó el pago con Afterpay. Tu pedido sigue reservado: puedes intentarlo de nuevo o elegir otro método.",
+    "afterpay_other_method": "Elegir otro método de pago"
   },
   "pay_pending": {
     "title": "Completa el pago de tu pedido",

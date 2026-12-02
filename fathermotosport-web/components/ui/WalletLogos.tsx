@@ -2,6 +2,7 @@ import { faAmazonPay, faApplePay, faGooglePay } from "@fortawesome/free-brands-s
 import { ENABLED_PAYMENT_METHODS } from "@/lib/data/paymentMethods";
 import type { IconDefinition } from "@fortawesome/free-brands-svg-icons";
 import {
+  siAfterpay,
   siAmericanexpress,
   siBinance,
   siBitcoin,
@@ -142,6 +143,24 @@ export function MercadoPagoLogo({ className }: { className?: string }) {
       {RESTO.filter((m) => m.id === "mercadopago").map((m) => (
         <Chip key={m.id} marca={m} />
       ))}
+    </ul>
+  );
+}
+
+/** Logo de Afterpay (paga en 4 cuotas), para su opción del checkout en EE. UU. */
+export function AfterpayLogo({ className }: { className?: string }) {
+  // Afterpay usa menta de fondo y el símbolo en negro (su menta sobre blanco no se lee).
+  return (
+    <ul className={cn("flex flex-wrap gap-1.5", className)} translate="no" aria-label="Afterpay">
+      <li
+        title="Afterpay"
+        className="flex h-8 items-center gap-1.5 rounded-md bg-[#B2FCE4] px-2.5 text-black shadow-sm ring-1 ring-black/5"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" className="h-[18px] w-[18px] shrink-0">
+          <path d={siAfterpay.path} />
+        </svg>
+        <span className="whitespace-nowrap text-[11px] font-semibold tracking-tight">Afterpay</span>
+      </li>
     </ul>
   );
 }
