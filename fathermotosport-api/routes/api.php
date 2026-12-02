@@ -26,6 +26,7 @@ use App\Http\Controllers\Api\StoreSettingsController;
 use App\Http\Controllers\Api\TaxController;
 use App\Http\Controllers\Api\UpsellController;
 use App\Http\Controllers\Api\UserController;
+use App\Http\Controllers\Api\VentasController;
 use App\Http\Controllers\Api\VisorColorController;
 use App\Http\Controllers\Api\WithdrawalController;
 use Illuminate\Support\Facades\Route;
@@ -173,6 +174,15 @@ Route::prefix('v1')->group(function () {
     // Popup de la web: email (+ WhatsApp) a cambio de un cupón de 10–25 %.
     Route::post('/popup/spin', [PopupLeadController::class, 'spin'])->middleware('throttle:20,1');
     Route::post('/popup/lead', [PopupLeadController::class, 'store'])->middleware('throttle:6,1');
+    // Correos de ventas@ (recuperación de carrito y pedido de reseña): se abren sin
+    // cuenta, con el token del pedido (?t=). La baja va firmada, como la del popup.
+    Route::get('/cart/restore/{order}', [VentasController::class, 'restaurarCarrito'])->middleware('throttle:30,1');
+    Route::get('/orders/{order}/review-items', [VentasController::class, 'productosParaResenar'])->middleware('throttle:30,1');
+    Route::post('/orders/{order}/reviews', [VentasController::class, 'resenar'])->middleware('throttle:10,1');
+    Route::match(['get', 'post'], '/ventas/unsubscribe/{order}', [VentasController::class, 'baja'])
+        ->middleware(['signed', 'throttle:20,1'])
+        ->name('ventas.unsubscribe');
+
     // Baja de los correos del popup (enlace firmado; GET confirma, POST = un clic de Gmail/Yahoo).
     Route::match(['get', 'post'], '/popup/unsubscribe/{lead}', [PopupLeadController::class, 'unsubscribe'])
         ->middleware(['signed', 'throttle:20,1'])

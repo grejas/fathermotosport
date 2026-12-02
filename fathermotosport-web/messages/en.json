@@ -180,7 +180,9 @@
     "coupon_login_needed": "You have the coupon {code}. It is personal: log in to your account to use it.",
     "coupon_login": "Log in",
     "visor": "Visor",
-    "sales_tax": "Sales tax"
+    "sales_tax": "Sales tax",
+    "restored": "We restored your cart: it is exactly as you left it.",
+    "restore_error": "We couldn't restore your cart. Message us and we'll help."
   },
   "checkout": {
     "shipping_address": "Recipient details",
@@ -928,5 +930,22 @@
     "legal_body": "FatherMotoSport is operated by a company registered in the United States.",
     "link_returns": "Shipping & returns policy",
     "link_terms": "Terms & conditions"
+  },
+  "order_review": {
+    "meta_title": "Rate your purchase",
+    "eyebrow": "Your opinion matters",
+    "title": "What did you think of your purchase?",
+    "title_name": "{name}, what did you think of your purchase?",
+    "intro": "Your review helps other riders choose with confidence. It takes a minute: pick the stars, tell us about your experience and, if you can, add a photo.",
+    "rate_label": "Rating",
+    "comment_placeholder": "What did you think? Quality, fit, shipping… (optional)",
+    "photo_hint": "📸 A photo with your helmet helps other buyers the most.",
+    "thanks_product": "Thank you! Your review will be published after we check it.",
+    "all_done_title": "Thanks for your review!",
+    "all_done_body": "We'll publish it on the store after checking it.",
+    "see_catalog": "Browse the catalog",
+    "invalid_title": "This link is not valid",
+    "invalid_body": "It may be incomplete. If you'd like to leave a review, reply to the email we sent you and we'll help.",
+    "back_store": "Back to the store"
   }
 }

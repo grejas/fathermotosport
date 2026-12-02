@@ -180,7 +180,9 @@
     "coupon_login_needed": "Tienes el cupón {code}. Es personal: inicia sesión con tu cuenta para usarlo.",
     "coupon_login": "Iniciar sesión",
     "visor": "Visor",
-    "sales_tax": "Impuesto (sales tax)"
+    "sales_tax": "Impuesto (sales tax)",
+    "restored": "Recuperamos tu carrito: está tal cual lo dejaste.",
+    "restore_error": "No pudimos recuperar tu carrito. Escríbenos y te ayudamos."
   },
   "checkout": {
     "shipping_address": "Datos del destinatario",
@@ -928,5 +930,22 @@
     "legal_body": "FatherMotoSport es operada por una empresa registrada en Estados Unidos.",
     "link_returns": "Política de envío y devoluciones",
     "link_terms": "Términos y condiciones"
+  },
+  "order_review": {
+    "meta_title": "Califica tu compra",
+    "eyebrow": "Tu opinión cuenta",
+    "title": "¿Qué te pareció tu compra?",
+    "title_name": "{name}, ¿qué te pareció tu compra?",
+    "intro": "Tu reseña ayuda a otros motociclistas a elegir con confianza. Te toma un minuto: elige las estrellas, cuéntanos tu experiencia y, si puedes, súmale una foto.",
+    "rate_label": "Calificación",
+    "comment_placeholder": "¿Qué te pareció? Calidad, talla, envío… (opcional)",
+    "photo_hint": "📸 Una foto con tu casco es lo que más ayuda a otros compradores.",
+    "thanks_product": "¡Gracias! Tu reseña se publicará después de revisarla.",
+    "all_done_title": "¡Gracias por tu reseña!",
+    "all_done_body": "La publicaremos en la tienda después de revisarla.",
+    "see_catalog": "Ver el catálogo",
+    "invalid_title": "Este enlace no es válido",
+    "invalid_body": "Puede que haya vencido o que esté incompleto. Si quieres dejar tu reseña, responde el correo que te enviamos y te ayudamos.",
+    "back_store": "Volver a la tienda"
   }
 }

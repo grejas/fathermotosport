@@ -17,6 +17,9 @@ class Review extends Model
 
     protected $fillable = [
         'user_id',
+        'order_id',
+        'author_name',
+        'author_country',
         'product_id',
         'rating',
         'title',
@@ -41,6 +44,12 @@ class Review extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /** Pedido desde cuyo correo se escribió (compra verificada), si fue así. */
+    public function order(): BelongsTo
+    {
+        return $this->belongsTo(Order::class);
     }
 
     public function product(): BelongsTo

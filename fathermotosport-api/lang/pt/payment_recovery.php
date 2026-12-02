@@ -19,5 +19,5 @@ return [
     'total' => 'Total',
     'button' => 'Concluir meu pagamento',
     'contact' => 'Tem dúvidas? Escreva para :email.',
-    'single_notice' => 'Este é um aviso único sobre este pedido.',
+    'single_notice' => 'Se você já pagou, pode ignorar esta mensagem.',
 ];

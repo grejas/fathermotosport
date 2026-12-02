@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/Input";
 import { Spinner } from "@/components/ui/Spinner";
 import { CartNotice } from "@/components/cart/CartNotice";
 import { CouponFromLink } from "@/components/cart/CouponFromLink";
+import { CartFromLink } from "@/components/cart/CartFromLink";
 import { CompleteYourGear } from "@/components/cart/CompleteYourGear";
 import { DeliveryEstimate } from "@/components/product/DeliveryEstimate";
 import { useAuthStore } from "@/store/authStore";
@@ -81,6 +82,7 @@ export default function CartPage() {
         <Suspense fallback={null}>
           <CartNotice />
           <CouponFromLink />
+          <CartFromLink />
         </Suspense>
         <ShoppingBag size={56} className="text-brand-muted opacity-40" />
         <h1 className="text-2xl font-bold text-brand-white">{t("empty_title")}</h1>
@@ -98,6 +100,7 @@ export default function CartPage() {
       <Suspense fallback={null}>
         <CartNotice />
         <CouponFromLink />
+        <CartFromLink />
       </Suspense>
       <h1 className="mb-8 text-3xl font-extrabold text-brand-white">{t("my_cart")}</h1>
 
