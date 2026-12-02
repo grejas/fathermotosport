@@ -6,6 +6,23 @@ const withNextIntl = createNextIntlPlugin("./i18n.ts");
 const nextConfig = {
   reactStrictMode: true,
   // Black Friday 2026 terminó: los enlaces viejos (anuncios, TikTok, correos) van al catálogo.
+  // Cabeceras de seguridad básicas: nadie puede meter la tienda en un iframe ajeno
+  // (clickjacking del checkout), el navegador no adivina tipos de archivo y la URL
+  // completa no se filtra a otros sitios. No se toca "payment" (Apple/Google Pay).
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [{ source: "/black-friday", destination: "/catalog", permanent: true }];
   },

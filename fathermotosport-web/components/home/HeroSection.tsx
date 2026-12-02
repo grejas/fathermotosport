@@ -33,10 +33,13 @@ export function HeroSection({ banner }: { banner: Banner | null }) {
   // Contenido del admin, cargado en español: se traduce al vuelo en pt/en.
   const botonBanner = useTextoTraducido(banner?.button_text, locale);
 
+  // Solo cifras comprobables (las mismas de «Quiénes somos», confirmadas por Gerson el
+  // 2-dic-2026). Antes decía 200+ productos, 15+ marcas y 5-7 días: ninguna era cierta.
+  const tAbout = useTranslations("about");
   const stats = [
-    { value: "200+", label: t("products") },
-    { value: "15+", label: t("brands") },
-    { value: "5-7", label: t("days") },
+    { value: tAbout("stat_orders_value"), label: tAbout("stat_orders_label") },
+    { value: tAbout("stat_years_value"), label: tAbout("stat_years_label") },
+    { value: tAbout("stat_shipping_value"), label: tAbout("stat_shipping_label") },
   ];
 
   // Animación de entrada del hero (texto + botones + stats).

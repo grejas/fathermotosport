@@ -33,7 +33,6 @@ export default async function HomePage() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(organizationJsonLd())} />
       <Promo1111 />
       <FlashPromoBanner />
       <HeroSection banner={hero[0] ?? null} />
@@ -45,6 +44,9 @@ export default async function HomePage() {
       <ReviewsSection />
       <BlogSection />
       <FooterBanner />
+      {/* Al final: si va primero, el hero deja de ser :first-child y pierde el espacio
+          bajo la barra fija (la etiqueta del hero quedaba tapada por el logo). */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(organizationJsonLd())} />
     </>
   );
 }
