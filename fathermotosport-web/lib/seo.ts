@@ -1,3 +1,4 @@
+import { WEB_SHIPPING_COUNTRIES } from "@/lib/data/shippingCountries";
 import type { Metadata } from "next";
 import type { PaginatedResponse, Post, Product } from "@/lib/types";
 import { finalPrice } from "@/lib/utils";
@@ -139,6 +140,17 @@ export function productJsonLd(product: Product, locale: string) {
       availability: enStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
       itemCondition: "https://schema.org/NewCondition",
       seller: { "@type": "Organization", name: SITE_NAME },
+      // Envío gratis a los destinos que vende la web (Google Shopping / resultados de
+      // producto). Sin plazos: dependen del país y se muestran en la ficha.
+      shippingDetails: {
+        "@type": "OfferShippingDetails",
+        shippingRate: { "@type": "MonetaryAmount", value: "0", currency: "USD" },
+        shippingDestination: WEB_SHIPPING_COUNTRIES.map((c) => ({
+          "@type": "DefinedRegion",
+          addressCountry: c.code,
+        })),
+      },
+      hasMerchantReturnPolicy: politicasDeDevolucion(),
     },
     ...(product.reviews_count && product.reviews_count > 0 && product.rating_avg
       ? {
@@ -149,6 +161,49 @@ export function productJsonLd(product: Product, locale: string) {
           },
         }
       : {}),
+  };
+}
+
+/**
+ * Plazo legal de desistimiento por país (días), el mismo de la política de devoluciones.
+ * Solo los países con plazo fijado por ley; para el resto no se declara nada a Google.
+ * Colombia, México, Uruguay y Nicaragua tienen 5 días hábiles: se declaran 5 (lo seguro).
+ */
+const DIAS_DE_DESISTIMIENTO: Record<string, number> = {
+  ...Object.fromEntries(
+    ["ES", "PT", "FR", "IT", "DE", "BE", "NL", "AT", "SE", "DK", "FI", "IE", "PL", "CZ", "HU", "RO", "GR", "NO", "GB"].map((c) => [c, 14])
+  ),
+  AR: 10, CL: 10, CR: 8, SV: 8, PE: 7, CO: 5, MX: 5, UY: 5, NI: 5,
+};
+
+function politicasDeDevolucion() {
+  const vendidos = new Set(WEB_SHIPPING_COUNTRIES.map((c) => c.code));
+  return Object.entries(DIAS_DE_DESISTIMIENTO)
+    .filter(([pais]) => vendidos.has(pais))
+    .map(([pais, dias]) => ({
+      "@type": "MerchantReturnPolicy",
+      applicableCountry: pais,
+      returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+      merchantReturnDays: dias,
+      returnMethod: "https://schema.org/ReturnByMail",
+      // El envío de vuelta lo paga el cliente (política de devoluciones).
+      returnFees: "https://schema.org/ReturnFeesCustomerResponsibility",
+    }));
+}
+
+/** Migas de pan: Inicio › Categoría › Producto. */
+export function breadcrumbJsonLd(product: Product, locale: string) {
+  const items = [
+    { name: SITE_NAME, url: localeUrl("/", locale) },
+    ...(product.category?.name
+      ? [{ name: product.category.name, url: localeUrl(`/catalog?category=${product.category.id}`, locale) }]
+      : []),
+    { name: product.name, url: localeUrl(`/product/${product.slug}`, locale) },
+  ];
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: it.url })),
   };
 }
 

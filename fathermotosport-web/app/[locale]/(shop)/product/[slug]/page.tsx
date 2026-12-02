@@ -10,6 +10,7 @@ import {
   ogLocale,
   plainText,
   productJsonLd,
+  breadcrumbJsonLd,
   SITE_NAME,
 } from "@/lib/seo";
 
@@ -64,7 +65,10 @@ export default async function ProductPage({ params }: Params) {
   return (
     <>
       {product && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(productJsonLd(product, params.locale))} />
+        <>
+          <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(productJsonLd(product, params.locale))} />
+          <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(breadcrumbJsonLd(product, params.locale))} />
+        </>
       )}
       <ProductClient slug={params.slug} shippingReturns={summary} />
     </>

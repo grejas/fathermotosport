@@ -42,7 +42,7 @@ return [
         'q2' => '¿Voy a pagar aduana?',
         'a2' => 'Enviamos cada pedido como encomienda personal. El precio no incluye impuestos de importación: si la aduana de tu país los cobra al recibirlo, los paga quien lo recibe. Escríbenos y te contamos cómo funciona en tu país.',
         'q3' => '¿Qué talla elijo?',
-        'a3' => 'Mide el contorno de tu cabeza justo por encima de las cejas y compáralo con la guía de tallas. Si dudas, mándanos tu medida y te ayudamos a elegir.',
+        'a3' => 'Mide el contorno de tu cabeza justo por encima de las cejas y compáralo con la guía de tallas. Si dudas, mándanos tu medida y te ayudamos a elegir. Y si no te queda, te lo cambiamos por otra talla: tú pagas el envío de vuelta y el nuevo envío va gratis.',
         'q4' => '¿Cómo puedo pagar?',
         'a4' => 'Con tarjeta de débito o crédito, Apple Pay o Google Pay, y según tu país también con transferencia o cripto. El pago con tarjeta va cifrado por Stripe.',
         'q5' => '¿Y si me arrepiento?',

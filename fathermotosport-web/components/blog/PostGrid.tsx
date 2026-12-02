@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import type { Post } from "@/lib/types";
 import { stagger, slideUp } from "@/animations/variants";
 import { Skeleton } from "@/components/ui/Skeleton";

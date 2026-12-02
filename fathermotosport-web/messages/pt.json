@@ -26,7 +26,7 @@
     "size_guide": "Ver guia de tamanhos",
     "view_visors": "Ver viseiras",
     "free_shipping": "Frete grátis",
-    "warranty": "Garantia",
+    "warranty": "Garantia legal",
     "support": "Suporte",
     "view_product": "Ver produto",
     "new": "Novo",
@@ -654,7 +654,9 @@
     "help": "Para iniciar uma devolução ou consultar sobre o seu pedido, fale conosco por um destes canais:",
     "contact_whatsapp": "WhatsApp",
     "copy_email": "Copiar endereço",
-    "copied": "Copiado"
+    "copied": "Copiado",
+    "size_exchange_title": "Troca de tamanho",
+    "size_exchange_body": "Se o tamanho não servir, trocamos o produto por outro tamanho do mesmo modelo. Você paga o frete de volta e o envio do novo tamanho é grátis. O produto precisa voltar sem uso e na caixa original. Fale conosco antes de enviar e explicamos como fazer."
   },
   "profile_completion": {
     "title": "Complete seus dados",
@@ -881,7 +883,7 @@
     "q_payment": "Como posso pagar?",
     "a_payment": "Com cartão de débito ou crédito (Visa, Mastercard, American Express), Apple Pay ou Google Pay, e com criptomoedas. Dependendo do país também aparecem Afterpay em 4 parcelas (EUA), transferência SEPA em euros (Europa) ou transferência em dólares (EUA). No checkout você vê as opções disponíveis.",
     "q_size": "Qual tamanho escolho?",
-    "a_size": "Meça a circunferência da cabeça logo acima das sobrancelhas e compare com a tabela de tamanhos. Se ficar entre dois tamanhos ou tiver dúvida, mande sua medida e ajudamos a escolher.",
+    "a_size": "Meça a circunferência da cabeça logo acima das sobrancelhas e compare com a tabela de tamanhos. Se ficar entre dois tamanhos ou tiver dúvida, mande sua medida e ajudamos a escolher. E se ao receber não servir, trocamos por outro tamanho: você paga o frete de volta e o novo envio é grátis.",
     "cta_size": "Me ajude com o tamanho",
     "wa_size": "Olá! Quero o *{name}* e tenho dúvidas sobre o tamanho. A medida da minha cabeça é: ___ cm",
     "q_returns": "E se eu me arrepender?",

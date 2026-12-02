@@ -26,7 +26,7 @@
     "size_guide": "View size guide",
     "view_visors": "View visors",
     "free_shipping": "Free shipping",
-    "warranty": "Warranty",
+    "warranty": "Legal warranty",
     "support": "Support",
     "view_product": "View product",
     "new": "New",
@@ -654,7 +654,9 @@
     "help": "To start a return or ask about your order, contact us through either of these channels:",
     "contact_whatsapp": "WhatsApp",
     "copy_email": "Copy address",
-    "copied": "Copied"
+    "copied": "Copied",
+    "size_exchange_title": "Size exchange",
+    "size_exchange_body": "If the size doesn't fit, we'll exchange the product for another size of the same model. You pay the return shipping and shipping the new size is free. The product must come back unused and in its original box. Message us before sending it and we'll tell you how."
   },
   "profile_completion": {
     "title": "Complete your details",
@@ -881,7 +883,7 @@
     "q_payment": "How can I pay?",
     "a_payment": "By debit or credit card (Visa, Mastercard, American Express), Apple Pay or Google Pay, and crypto. Depending on your country you'll also see Afterpay in 4 installments (US), SEPA bank transfer in euros (Europe) or USD bank transfer (US). Checkout shows the options available to you.",
     "q_size": "Which size should I choose?",
-    "a_size": "Measure around your head just above your eyebrows and compare it with the size guide. If you're between two sizes or unsure, message us your measurement and we'll help you choose.",
+    "a_size": "Measure around your head just above your eyebrows and compare it with the size guide. If you're between two sizes or unsure, message us your measurement and we'll help you choose. And if it doesn't fit when it arrives, we'll exchange it for another size: you pay the return shipping and the new shipment is free.",
     "cta_size": "Help me with my size",
     "wa_size": "Hi! I want the *{name}* and I'm not sure about the size. My head measurement is: ___ cm",
     "q_returns": "What if I change my mind?",
