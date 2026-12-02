@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { AlertTriangle, Check } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { Spinner } from "@/components/ui/Spinner";
 import { UpsellOffer } from "@/components/checkout/UpsellOffer";
 import { CreateAccountFromOrder } from "@/components/checkout/CreateAccountFromOrder";
 import { OrderConversionTracker } from "@/components/checkout/OrderConversionTracker";
@@ -32,29 +33,41 @@ export function SuccessClient() {
   const isAuth = useAuthStore((s) => s.isAuth);
   const t = useTranslations("checkout");
 
-  // Vuelta de un pago con redirección (Afterpay): Stripe agrega redirect_status y el id
-  // del cobro. Si se aprobó, se vacía el carrito y se avisa al backend (que relee el cobro
-  // en Stripe; el webhook hace lo mismo). Si falló, el carrito sigue intacto.
+  // Vuelta de un pago con redirección (Afterpay). Stripe agrega el id del cobro, pero no
+  // siempre redirect_status (si el cliente cierra Afterpay vuelve sin él), así que el
+  // resultado se le pregunta al backend, que relee el cobro en Stripe. Solo si quedó
+  // pagado (o procesándose) se vacía el carrito; si no, se ofrece elegir otro método.
   const redirectStatus = params.get("redirect_status");
   const paymentIntentId = params.get("payment_intent");
-  const pagoFallido = redirectStatus === "failed";
   const clearCart = useCartStore((s) => s.clearCart);
-  const confirmado = useRef(false);
+  const [vuelta, setVuelta] = useState<"verificando" | "ok" | "fallo" | null>(
+    paymentIntentId ? "verificando" : null
+  );
+  const consultado = useRef(false);
   useEffect(() => {
-    if (redirectStatus !== "succeeded" || !paymentIntentId || confirmado.current) return;
-    confirmado.current = true;
-    clearCart();
-    confirmStripePayment(paymentIntentId, accessToken).catch(() => {
-      // Sin drama: el webhook de Stripe marca el pedido igual.
-    });
-  }, [redirectStatus, paymentIntentId, accessToken, clearCart]);
+    if (!paymentIntentId || consultado.current) return;
+    consultado.current = true;
+    confirmStripePayment(paymentIntentId, accessToken)
+      .then((r) => {
+        const pagado = r.order?.payment_status === "paid" || r.status === "succeeded" || r.status === "processing";
+        if (pagado) clearCart();
+        setVuelta(pagado ? "ok" : "fallo");
+      })
+      .catch(() => {
+        // Sin respuesta del backend se usa lo que diga Stripe en la URL, y si no dice
+        // nada, no se da el pago por hecho: el carrito queda para reintentar.
+        if (redirectStatus === "succeeded") clearCart();
+        setVuelta(redirectStatus === "succeeded" ? "ok" : "fallo");
+      });
+  }, [paymentIntentId, accessToken, redirectStatus, clearCart]);
+  const pagoFallido = vuelta === "fallo";
 
   // Se lee el pedido para saber si es de invitado, con cualquier método de pago.
   // Solo hace falta para ofrecer la cuenta, así que sin token o con sesión ni se pide.
   const { data: pedido } = useQuery({
     queryKey: ["order", orderId],
     queryFn: () => getOrder(orderId!, accessToken),
-    enabled: Boolean(orderId && accessToken && !isAuth && !pagoFallido),
+    enabled: Boolean(orderId && accessToken && !isAuth && (vuelta === null || vuelta === "ok")),
     retry: false,
     // Si se llegó por la redirección de Stripe (3-D Secure) el pago puede seguir
     // pendiente unos segundos, y el backend solo deja crear la cuenta si está pagado.
@@ -72,6 +85,14 @@ export function SuccessClient() {
 
   const ofrecerCuenta =
     !isAuth && accessToken && pedido?.is_guest && pedido.payment_status === "paid";
+
+  if (vuelta === "verificando") {
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <Spinner size={32} />
+      </div>
+    );
+  }
 
   if (pagoFallido) {
     return (
