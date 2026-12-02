@@ -7,6 +7,7 @@ import { Mail, ShieldCheck, Tag, Truck, Store } from "lucide-react";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { PaymentMethods } from "./PaymentMethods";
+import { AfterpaySpotlight } from "./AfterpaySpotlight";
 import { PaypalButton } from "./PaypalButton";
 import { StripePaymentModal } from "./StripePaymentModal";
 import { OrderSummary } from "./OrderSummary";
@@ -177,7 +178,9 @@ export function CheckoutForm() {
 
   // Afterpay (4 cuotas): solo envíos a EE. UU. y dentro de su límite de monto.
   const subtotalCarrito = useCartStore((s) => s.subtotal());
-  const afterpayOk = isAfterpayAvailable(form.country, Math.max(0, subtotalCarrito - discount));
+  const envioAfterpay = parseFloat(shipping?.options?.find((o) => o.id === optionId)?.price ?? "0") || 0;
+  const totalAfterpay = Math.max(0, subtotalCarrito - discount) + envioAfterpay;
+  const afterpayOk = isAfterpayAvailable(form.country, totalAfterpay);
   const pasarelasPais = useMemo<readonly PaymentMethod[]>(
     () => (afterpayOk ? [...pasarelas, "stripe_afterpay"] : pasarelas),
     [afterpayOk, pasarelas]
@@ -873,6 +876,14 @@ export function CheckoutForm() {
         {/* El pago va después de los datos y el envío: es el orden que más convierte. */}
         <section>
           <h3 className="mb-3 text-lg font-bold text-brand-white">{t("payment_method")}</h3>
+          {/* Afterpay destacado para clientes de EE. UU.: las 4 cuotas a la vista. */}
+          {afterpayOk && (
+            <AfterpaySpotlight
+              total={totalAfterpay}
+              selected={method === "stripe_afterpay"}
+              onSelect={() => setMethod("stripe_afterpay")}
+            />
+          )}
           <PaymentMethods
             value={method}
             onChange={setMethod}
@@ -1009,7 +1020,7 @@ export function CheckoutForm() {
                 </label>
                 <Button type="submit" variant="primary" className="mt-3 w-full" loading={loading}>
                   {/* Con tarjeta el botón lleva al formulario de pago, no cierra la compra. */}
-                  {isStripe ? t("stripe_continue") : isManual ? t("manual_continue") : t("confirm_order")}
+                  {method === "stripe_afterpay" ? t("afterpay_continue") : isStripe ? t("stripe_continue") : isManual ? t("manual_continue") : t("confirm_order")}
                 </Button>
                 </>
               )}
