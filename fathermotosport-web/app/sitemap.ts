@@ -7,7 +7,6 @@ export const revalidate = 3600;
 const ESTATICAS: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
   { path: "/", priority: 1, changeFrequency: "daily" },
   { path: "/catalog", priority: 0.9, changeFrequency: "daily" },
-  { path: "/black-friday", priority: 0.8, changeFrequency: "daily" },
   { path: "/blog", priority: 0.6, changeFrequency: "weekly" },
   { path: "/returns-policy", priority: 0.3, changeFrequency: "yearly" },
   { path: "/terms", priority: 0.2, changeFrequency: "yearly" },

@@ -5,6 +5,10 @@ const withNextIntl = createNextIntlPlugin("./i18n.ts");
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Black Friday 2026 terminó: los enlaces viejos (anuncios, TikTok, correos) van al catálogo.
+  async redirects() {
+    return [{ source: "/black-friday", destination: "/catalog", permanent: true }];
+  },
   images: {
     // El optimizador de Vercel devolvía 402 (OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED)
     // con 208K imágenes sobre una cuota de 100K, y ninguna imagen del sitio cargaba.
