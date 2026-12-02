@@ -40,6 +40,19 @@ class BannerHeroCamaleonTest extends TestCase
         $this->assertSame(1, Banner::where('position', 'hero')->count());
     }
 
+    public function test_la_correccion_apunta_al_banner_activo_y_no_a_uno_inactivo(): void
+    {
+        Storage::fake('public');
+        $inactivo = Banner::create(['title' => 'viejo', 'position' => 'hero', 'media_type' => 'video', 'is_active' => false, 'video_path' => 'banners/videos/viejo.mp4']);
+        $activo = Banner::create(['title' => 'vsl', 'position' => 'hero', 'media_type' => 'video', 'is_active' => true, 'video_path' => 'banners/videos/vsl-bf2-720.mp4', 'video_with_sound' => true]);
+
+        (require database_path('migrations/2026_12_02_100002_banner_hero_video_camaleon_activo.php'))->up();
+
+        $this->assertSame('banners/videos/viejo.mp4', $inactivo->fresh()->video_path);
+        $this->assertSame('banners/videos/camaleon-hero-720.mp4', $activo->fresh()->video_path);
+        $this->assertFalse($activo->fresh()->video_with_sound);
+    }
+
     public function test_sin_banner_de_video_no_hace_nada(): void
     {
         Storage::fake('public');
