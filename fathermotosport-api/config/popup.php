@@ -5,28 +5,30 @@
 | Popup de captación (cupón a cambio del email)
 |--------------------------------------------------------------------------
 |
-| Cada contacto nuevo recibe UN cupón de porcentaje, de un solo uso, sin dueño
-| (sirve también en compras sin cuenta). El porcentaje sale al azar según los pesos:
-| con los valores de abajo, de cada 100 contactos ~95 reciben 5 % y ~5 reciben 10 %
-| (descuento medio ≈ 5,25 %). Cambiar los pesos cambia el
-| costo medio del descuento.
+| La ruleta sortea según los pesos. El porcentaje 0 es "Gracias por participar": no hay
+| cupón ni registro. Con los valores de abajo, de cada 100 giros ~60 no ganan, ~35 ganan
+| 5 % y ~5 ganan 10 %. Quien gana recibe UN cupón de un solo uso, sin dueño (sirve
+| también en compras sin cuenta).
 |
-| POPUP_WEIGHTS="5:95,10:5" en el .env del servidor permite ajustarlo
+| La ruleta de la web dibuja cada gajo del tamaño de su probabilidad real (PrizeWheel.tsx):
+| si cambian los pesos, hay que cambiar también el dibujo y el texto de probabilidades.
+|
+| POPUP_WEIGHTS="0:60,5:35,10:5" en el .env del servidor permite ajustarlo
 | sin tocar código (luego: php artisan config:clear).
 |
 */
 
 $pesos = [];
-foreach (explode(',', (string) env('POPUP_WEIGHTS', '5:95,10:5')) as $par) {
+foreach (explode(',', (string) env('POPUP_WEIGHTS', '0:60,5:35,10:5')) as $par) {
     [$porcentaje, $peso] = array_pad(explode(':', trim($par)), 2, 0);
-    if ((int) $porcentaje > 0 && (int) $peso > 0) {
+    if (is_numeric($porcentaje) && (int) $porcentaje >= 0 && (int) $peso > 0) {
         $pesos[(int) $porcentaje] = (int) $peso;
     }
 }
 
 return [
     // porcentaje => peso relativo
-    'weights' => $pesos ?: [5 => 95, 10 => 5],
+    'weights' => $pesos ?: [0 => 60, 5 => 35, 10 => 5],
 
     // Días de validez del cupón desde que se entrega.
     'valid_days' => (int) env('POPUP_VALID_DAYS', 7),

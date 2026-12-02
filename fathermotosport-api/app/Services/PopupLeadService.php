@@ -49,8 +49,9 @@ class PopupLeadService
         }
 
         $lead = DB::transaction(function () use ($datos, $email, $ipHash, $porcentaje) {
-            // El porcentaje viene de la ruleta (token firmado por el servidor); sin ella, se sortea aquí.
-            $porcentaje ??= $this->sortearPorcentaje();
+            // El porcentaje viene de la ruleta (token firmado por el servidor); sin ella, se sortea
+            // aquí solo entre los premios. "Gracias por participar" (0) nunca llega a registrarse.
+            $porcentaje = $porcentaje ?: $this->sortearPremio();
             $cupon = $this->coupons->generatePopupCoupon(
                 $porcentaje,
                 config('popup.valid_days'),
@@ -111,10 +112,23 @@ class PopupLeadService
         return ($d['exp'] ?? 0) >= now()->timestamp && array_key_exists($p, config('popup.weights')) ? $p : null;
     }
 
-    /** Porcentaje al azar según los pesos de config/popup.php. */
+    /** Porcentaje al azar según los pesos de config/popup.php (0 = sin premio). */
     public function sortearPorcentaje(): int
     {
-        $pesos = config('popup.weights');
+        return $this->sortearEntre(config('popup.weights'));
+    }
+
+    /** Solo entre los premios (sin el 0), para registros que llegan sin ruleta. */
+    public function sortearPremio(): int
+    {
+        $premios = array_filter(config('popup.weights'), fn ($peso, $p) => (int) $p > 0, ARRAY_FILTER_USE_BOTH);
+
+        return $this->sortearEntre($premios ?: [5 => 1]);
+    }
+
+    /** @param  array<int,int>  $pesos */
+    private function sortearEntre(array $pesos): int
+    {
         $total = array_sum($pesos);
         $tiro = random_int(1, $total);
 

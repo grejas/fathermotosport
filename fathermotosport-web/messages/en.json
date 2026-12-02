@@ -689,9 +689,9 @@
   },
   "promo_popup": {
     "badge": "For your first order only",
-    "title_before": "Spin to win your",
-    "title_highlight": "discount",
-    "subtitle": "Spin the wheel and reveal your coupon for your first order. To claim it, leave your email and WhatsApp.",
+    "title_before": "Spin to win up to",
+    "title_highlight": "10% OFF",
+    "subtitle": "Spin the wheel to see if you win a coupon for your first order. If you win, leave your email and WhatsApp to claim it.",
     "email_placeholder": "Your email address",
     "whatsapp_placeholder": "WhatsApp with country code +1 305…",
     "country": "Your country",
@@ -713,13 +713,17 @@
     "error_limited": "Too many attempts from this connection. Try again later.",
     "error_invalid": "Check your details and try again.",
     "error_network": "We couldn't connect. Please try again in a moment.",
-    "wheel_label": "Discount wheel: 5% or 10%",
+    "wheel_label": "Discount wheel: 10%, 5% or thanks for playing",
     "spin": "Spin the wheel!",
     "spinning": "Spinning…",
-    "odds": "Prizes: 5% (95% chance) or 10% (5% chance). One spin per person.",
+    "odds": "Odds: 10% off (5%), 5% off (35%) or thanks for playing (60%). One spin per person.",
     "landed": "You got it!",
     "claim_hint": "Leave your email and WhatsApp to claim it.",
-    "error_spin": "Spin the wheel first."
+    "error_spin": "Spin the wheel first.",
+    "wheel_no_prize": "THANKS",
+    "no_prize_title": "Thanks for playing!",
+    "no_prize_text": "No prize this time. You can still check out our deals in the store.",
+    "no_prize_cta": "Browse the store"
   },
   "manual_payment": {
     "eyebrow": "Last step",

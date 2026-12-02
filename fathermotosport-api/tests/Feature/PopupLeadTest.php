@@ -16,6 +16,13 @@ class PopupLeadTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+        // Los tests de canje necesitan que la ruleta dé premio; el 0 se prueba aparte.
+        config(['popup.weights' => [5 => 95, 10 => 5]]);
+    }
+
     private function tokenRuleta(string $clave = 'test'): string
     {
         return $this->postJson('/api/v1/popup/spin', ['device' => $clave])->assertOk()->json('token');
@@ -122,18 +129,36 @@ class PopupLeadTest extends TestCase
         $this->assertEquals(15, $cupon->value);
     }
 
-    public function test_default_odds_are_95_5(): void
+    public function test_probabilidades_por_defecto_60_35_5(): void
     {
-        $this->assertSame([5 => 95, 10 => 5], config('popup.weights'));
+        $pesos = (require config_path('popup.php'))['weights'];
+        $this->assertSame([0 => 60, 5 => 35, 10 => 5], $pesos);
 
-        // 20.000 sorteos: cada premio cae cerca de su probabilidad.
-        $conteo = array_fill_keys([5, 10], 0);
+        // 20.000 sorteos: cada resultado cae cerca de su probabilidad.
+        config(['popup.weights' => $pesos]);
+        $conteo = array_fill_keys([0, 5, 10], 0);
         $servicio = app(PopupLeadService::class);
         for ($i = 0; $i < 20000; $i++) {
             $conteo[$servicio->sortearPorcentaje()]++;
         }
-        $this->assertEqualsWithDelta(0.95, $conteo[5] / 20000, 0.01);
+        $this->assertEqualsWithDelta(0.60, $conteo[0] / 20000, 0.015);
+        $this->assertEqualsWithDelta(0.35, $conteo[5] / 20000, 0.015);
         $this->assertEqualsWithDelta(0.05, $conteo[10] / 20000, 0.01);
+    }
+
+    public function test_gracias_por_participar_no_entrega_cupon(): void
+    {
+        config(['popup.weights' => [0 => 1]]);
+        $giro = $this->postJson('/api/v1/popup/spin', ['device' => 'sin-premio'])->assertOk()->json();
+        $this->assertSame(0, $giro['percent']);
+
+        $this->enviar(['spin_token' => $giro['token']])->assertStatus(422)->assertJsonPath('status', 'no_prize');
+        $this->assertSame(0, PopupLead::count());
+        $this->assertSame(0, Coupon::count());
+
+        // Un registro sin ruleta nunca sortea el 0.
+        config(['popup.weights' => [0 => 99, 5 => 1]]);
+        $this->assertSame(5, app(PopupLeadService::class)->sortearPremio());
     }
 
     public function test_la_ruleta_repite_el_resultado_y_el_canje_exige_token_y_whatsapp(): void

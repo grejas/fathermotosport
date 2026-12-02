@@ -290,7 +290,7 @@ export function PromoPopup() {
             <p className="mt-2 text-sm text-brand-muted">{t("subtitle")}</p>
           </div>
 
-          <PrizeWheel rotation={rotation} spinning={spinning} label={t("wheel_label")} />
+          <PrizeWheel rotation={rotation} spinning={spinning} label={t("wheel_label")} noPrizeLabel={t("wheel_no_prize")} />
 
           {!landed ? (
             <>
@@ -303,6 +303,17 @@ export function PromoPopup() {
                 <Sparkles size={18} className="mr-2" /> {spinning ? t("spinning") : t("spin")}
               </Button>
               <p className="text-center text-xs text-brand-muted">{t("odds")}</p>
+            </>
+          ) : spin?.percent === 0 ? (
+            // "Gracias por participar": no hay cupón que canjear, así que no se piden datos.
+            <>
+              <div className="rounded-xl border border-white/10 bg-white/5 px-4 py-4 text-center">
+                <p className="text-xl font-black uppercase leading-tight text-brand-white">{t("no_prize_title")}</p>
+                <p className="mt-1.5 text-sm text-brand-muted">{t("no_prize_text")}</p>
+              </div>
+              <Button type="button" className="w-full" size="lg" onClick={cerrar}>
+                {t("no_prize_cta")}
+              </Button>
             </>
           ) : (
             <>

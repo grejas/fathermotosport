@@ -3,25 +3,29 @@
 import { useId } from "react";
 
 /**
- * Ruleta del popup. El premio YA lo decidió el servidor; aquí solo se anima.
+ * Ruleta del popup. El resultado YA lo decidió el servidor; aquí solo se anima.
  *
- * Las porciones son proporcionales a la probabilidad real: el 10 % ocupa el 5 % del círculo
- * (18°) y el 5 % el 95 % restante (repartido en 6 gajos solo por estética). Así la ruleta
- * no promete más de lo que da.
+ * Cada gajo ocupa exactamente su probabilidad real (config/popup.php en la API):
+ * 10 % = 5 % del círculo (18°), 5 % = 35 % (126°) y "Gracias por participar" = 60 % (216°).
+ * El 5 % y el sin premio se reparten en 3 gajos cada uno solo por estética; la suma por
+ * resultado no cambia. Así la ruleta no promete más de lo que da.
  */
-const PRIZE_HIGH = { percent: 10, from: 0, to: 18 };
-const LOW_COUNT = 6;
-const LOW_SIZE = (360 - PRIZE_HIGH.to) / LOW_COUNT;
-
 type Slice = { percent: number; from: number; to: number };
-const SLICES: Slice[] = [
-  PRIZE_HIGH,
-  ...Array.from({ length: LOW_COUNT }, (_, i) => ({
-    percent: 5,
-    from: PRIZE_HIGH.to + i * LOW_SIZE,
-    to: PRIZE_HIGH.to + (i + 1) * LOW_SIZE,
-  })),
-];
+
+const GRADOS: Record<number, number> = { 10: 18, 5: 126, 0: 216 };
+const REPETICIONES = 3;
+
+const SLICES: Slice[] = (() => {
+  const orden: number[] = [10];
+  for (let i = 0; i < REPETICIONES; i++) orden.push(5, 0);
+  let desde = 0;
+  return orden.map((percent) => {
+    const tam = percent === 10 ? GRADOS[10] : GRADOS[percent] / REPETICIONES;
+    const s = { percent, from: desde, to: desde + tam };
+    desde += tam;
+    return s;
+  });
+})();
 
 const C = 150; // centro del SVG (300×300)
 const R = 140;
@@ -40,13 +44,24 @@ function gajo(from: number, to: number): string {
 /** Grados que debe girar la rueda para que el premio quede bajo la flecha (arriba). */
 export function anguloParaPremio(percent: number, vueltas = 6): number {
   const opciones = SLICES.filter((s) => s.percent === percent);
-  const s = opciones[Math.floor(Math.random() * opciones.length)] ?? SLICES[1];
+  const s = opciones[Math.floor(Math.random() * opciones.length)] ?? SLICES[2];
   const margen = (s.to - s.from) * 0.18;
   const dentro = s.from + margen + Math.random() * (s.to - s.from - 2 * margen);
   return vueltas * 360 + (360 - dentro);
 }
 
-export function PrizeWheel({ rotation, spinning, label }: { rotation: number; spinning: boolean; label: string }) {
+export function PrizeWheel({
+  rotation,
+  spinning,
+  label,
+  noPrizeLabel,
+}: {
+  rotation: number;
+  spinning: boolean;
+  label: string;
+  /** Texto corto del gajo sin premio ("GRACIAS"). */
+  noPrizeLabel: string;
+}) {
   const uid = useId();
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[17rem]" role="img" aria-label={label}>
@@ -73,9 +88,10 @@ export function PrizeWheel({ rotation, spinning, label }: { rotation: number; sp
         <circle cx={C} cy={C} r={R + 3} fill="#0b0b0c" />
         {SLICES.map((s, i) => {
           const alto = s.percent === 10;
-          const fill = alto ? "#F5C242" : i % 2 ? "#E8001D" : "#B80017";
+          const nada = s.percent === 0;
+          const fill = alto ? "#F5C242" : nada ? "#26262b" : "#E8001D";
           const mid = (s.from + s.to) / 2;
-          const [tx, ty] = punto(mid, alto ? R - 34 : R * 0.68);
+          const [tx, ty] = punto(mid, alto ? R - 34 : R * 0.66);
           return (
             <g key={i}>
               <path d={gajo(s.from, s.to)} fill={fill} stroke="#0b0b0c" strokeWidth="2" />
@@ -86,10 +102,11 @@ export function PrizeWheel({ rotation, spinning, label }: { rotation: number; sp
                 textAnchor="middle"
                 dominantBaseline="middle"
                 fontWeight={900}
-                fontSize={alto ? 15 : 26}
-                fill={alto ? "#0b0b0c" : "#fff"}
+                fontSize={alto ? 15 : nada ? 14 : 24}
+                letterSpacing={nada ? 1 : 0}
+                fill={alto ? "#0b0b0c" : nada ? "#a1a1aa" : "#fff"}
               >
-                {s.percent}%
+                {nada ? noPrizeLabel : `${s.percent}%`}
               </text>
             </g>
           );
