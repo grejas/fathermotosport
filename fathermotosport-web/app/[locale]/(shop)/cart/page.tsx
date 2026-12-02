@@ -46,7 +46,7 @@ export default function CartPage() {
       toast.success(t("coupon_applied", { amount: res.discount }));
     } else {
       setDiscount(0);
-      toast.error(res.message);
+      toast.error(res.message || t("coupon_error"));
     }
   };
 

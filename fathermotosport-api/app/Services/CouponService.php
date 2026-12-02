@@ -93,7 +93,7 @@ class CouponService
         $coupon = Coupon::where('code', $code)->when($bloquear, fn ($q) => $q->lockForUpdate())->first();
 
         if (! $coupon) {
-            return $this->result(false, 'El cupón no existe.');
+            return $this->result(false, __('cupones.not_found'));
         }
 
         // Cupón personal (bienvenida, cumpleaños): solo su dueño, con sesión iniciada.
@@ -103,22 +103,22 @@ class CouponService
         }
 
         if ($coupon->isExpired()) {
-            return $this->result(false, 'Este cupón ha expirado.', $coupon);
+            return $this->result(false, __('cupones.expired'), $coupon);
         }
 
         if (! $coupon->isValid()) {
-            return $this->result(false, 'El cupón no está vigente o ya alcanzó su límite de usos.', $coupon);
+            return $this->result(false, __('cupones.not_active'), $coupon);
         }
 
         if ($amount < (float) $coupon->minimum_amount) {
             return $this->result(
                 false,
-                "El monto mínimo para este cupón es \${$coupon->minimum_amount}.",
+                __('cupones.minimum', ['amount' => $coupon->minimum_amount]),
                 $coupon
             );
         }
 
-        return $this->result(true, 'Cupón válido.', $coupon, $this->discountFor($coupon, $amount));
+        return $this->result(true, __('cupones.valid'), $coupon, $this->discountFor($coupon, $amount));
     }
 
     /**
