@@ -1,7 +1,6 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { isGatewayAdvertised } from "@/lib/data/paymentMethods";
 import { useStoreSettings } from "@/components/layout/StoreSettingsProvider";
 
 interface MarqueeItem {
@@ -17,13 +16,11 @@ export function MarqueeBar() {
   const t = useTranslations("benefits");
   const ajustes = useStoreSettings();
   const mercadopago = ajustes.mercadopago || ajustes.manualPaymentMethods.includes("mercadopago_mx");
-  const paypal = isGatewayAdvertised("paypal") || ajustes.manualPaymentMethods.includes("paypal_manual");
 
   const items: MarqueeItem[] = [
     { label: t("free_shipping"), pill: true },
     { label: t("international_shipping"), pill: true},
-    // Solo lo que el checkout cobra hoy (PayPal y MercadoPago vuelven solos al reactivarse).
-    ...(paypal ? [{ label: "PayPal", brand: true }] : []),
+    // Solo lo que se anuncia como aceptado. PayPal no se anuncia (se cobra solo como pago manual en el checkout).
     { label: "Apple Pay", brand: true },
     { label: "Google Pay", brand: true },
     { label: "Visa · Mastercard", brand: true },

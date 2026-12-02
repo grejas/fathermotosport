@@ -32,7 +32,7 @@ export function AfterpaySpotlight({ total, selected, onSelect }: Props) {
   return (
     <div
       className={cn(
-        "relative mb-4 overflow-hidden rounded-2xl border p-4 transition sm:p-5",
+        "relative overflow-hidden rounded-2xl border p-4 transition sm:p-5",
         selected
           ? "border-[#B2FCE4] bg-[#B2FCE4]/[0.12] shadow-[0_0_0_1px_#B2FCE4,0_12px_40px_-12px_rgba(178,252,228,0.45)]"
           : "border-[#B2FCE4]/40 bg-gradient-to-br from-[#B2FCE4]/[0.10] via-transparent to-transparent"
