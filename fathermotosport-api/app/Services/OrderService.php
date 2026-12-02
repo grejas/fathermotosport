@@ -12,6 +12,7 @@ use App\Models\VisorColor;
 use App\Services\Payments\ManualPaymentService;
 use App\Services\Payments\StripeTaxService;
 use App\Support\Paises;
+use App\Support\RegaloVisera;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -147,6 +148,11 @@ class OrderService
                 $validCoupon = null;
             }
 
+            // 4c. Visera extra de regalo (3.er correo de recuperación): no cambia precios.
+            [$visorRegalo, $origenRegalo] = ! empty($data['gift_visor'])
+                ? RegaloVisera::validar($data['gift_visor'], $lines)
+                : [null, null];
+
             // 5. Resolver el envío elegido. El precio SIEMPRE sale de la base: nunca se
             // confía en lo que manda el navegador. Sin opción elegida, envío 0 (se coordina aparte).
             $shippingOption = $this->resolveShippingOption($data, $lines);
@@ -197,6 +203,9 @@ class OrderService
                 'terms_accepted_at' => ! empty($data['terms_accepted']) ? now() : null,
                 'terms_version' => ! empty($data['terms_accepted']) ? ($data['terms_version'] ?? null) : null,
                 'notes' => $data['notes'] ?? null,
+                'gift_visor_color_id' => $visorRegalo?->id,
+                'gift_visor_color' => $visorRegalo?->name,
+                'gift_from_order_id' => $origenRegalo?->id,
             ] + ($cotizacion
                 ? ManualPaymentService::camposDelPedido($data['payment_method'], round($total, 2), $cotizacion)
                 : []));

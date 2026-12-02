@@ -182,7 +182,9 @@
     "visor": "Visor",
     "sales_tax": "Impuesto (sales tax)",
     "restored": "Recuperamos tu carrito: está tal cual lo dejaste.",
-    "restore_error": "No pudimos recuperar tu carrito. Escríbenos y te ayudamos."
+    "restore_error": "No pudimos recuperar tu carrito. Escríbenos y te ayudamos.",
+    "gift_visor_ready": "🎁 ¡Listo! Tu visera extra de regalo te espera: elige el color en el checkout.",
+    "free_gift": "Gratis"
   },
   "checkout": {
     "shipping_address": "Datos del destinatario",
@@ -331,7 +333,11 @@
     "helmet_bundle_hint": "Agrega {missing, plural, one {# casco más} other {# cascos más}} y llévate {percent}% OFF en todos tus cascos.",
     "xmas_arrives": "Obtenlo antes de Navidad si pides hoy",
     "customs_wa_cta": "¿Dudas con la aduana de tu país? Escríbenos",
-    "customs_wa_message": "¡Hola! Quiero comprar en FatherMotoSport con envío a {country}. ¿Cómo funciona la aduana?"
+    "customs_wa_message": "¡Hola! Quiero comprar en FatherMotoSport con envío a {country}. ¿Cómo funciona la aduana?",
+    "gift_visor_title": "Tu visera extra de regalo",
+    "gift_visor_desc": "Elige el color: va gratis en la misma caja que tu casco.",
+    "gift_visor_required": "Elige el color de tu visera de regalo.",
+    "gift_visor_line": "Visera extra (regalo)"
   },
   "pay_pending": {
     "title": "Completa el pago de tu pedido",

@@ -22,6 +22,16 @@
         <div class="product-price">${{ number_format($item->subtotal, 2) }}</div>
       </div>
     @endforeach
+    @if($order->gift_visor_color)
+      <div class="product-row">
+        <div class="product-icon">🎁</div>
+        <div>
+          <div class="product-name">{{ __('regalo_visera.linea', [], $order->idioma()) }}</div>
+          <div class="product-meta">Visor: {{ $order->gift_visor_color }} · x1</div>
+        </div>
+        <div class="product-price">{{ __('regalo_visera.gratis', [], $order->idioma()) }}</div>
+      </div>
+    @endif
 
     <div class="divider"></div>
     <div class="row"><span class="row-k">Subtotal</span><span class="row-v">${{ number_format($order->subtotal, 2) }}</span></div>

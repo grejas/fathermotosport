@@ -92,6 +92,10 @@ class Order extends Model
         'payment_amount',
         'payment_rate',
         'payment_expires_at',
+        // Visera extra de regalo del 3.er correo de recuperación (RegaloVisera).
+        'gift_visor_color_id',
+        'gift_visor_color',
+        'gift_from_order_id',
     ];
 
     protected $casts = [

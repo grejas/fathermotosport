@@ -8,6 +8,7 @@ use App\Support\CorreosDeVentas;
 use App\Support\EntregaNavidad;
 use App\Support\ImagenDeCorreo;
 use App\Support\PieDeCorreo;
+use App\Support\RegaloVisera;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Address;
@@ -40,7 +41,7 @@ class CarritoAbandonadoMail extends Mailable
         return new Envelope(
             from: new Address($ventas, 'FatherMotoSport'),
             replyTo: [new Address($ventas, (string) config('mail.ventas.name'))],
-            subject: __("carrito_abandonado.paso{$this->paso}.subject", [], $this->order->idioma()),
+            subject: __("carrito_abandonado.{$this->clave()}.subject", [], $this->order->idioma()),
         );
     }
 
@@ -70,7 +71,14 @@ class CarritoAbandonadoMail extends Mailable
                 'miniaturas' => $order->items->mapWithKeys(fn ($item) => [
                     $item->id => ImagenDeCorreo::url($item->variant?->product?->primary_image, comprobarArchivo: true),
                 ])->all(),
-                'urlRetomar' => CorreosDeVentas::urlRetomar($order, "recuperacion-{$this->paso}"),
+                'urlRetomar' => CorreosDeVentas::urlRetomar($order, "recuperacion-{$this->paso}", $this->conRegalo()
+                    ? ['regalo' => RegaloVisera::firma($order)]
+                    : []),
+                // Paso 3 con casco: visera extra de regalo, 7 días desde este correo.
+                'clave' => $this->clave(),
+                'regaloHasta' => $this->conRegalo()
+                    ? now()->addDays(RegaloVisera::DIAS_DE_VALIDEZ)->locale($idioma)->translatedFormat($idioma === 'en' ? 'F j' : 'j \d\e F')
+                    : null,
                 'urlBaja' => CorreosDeVentas::urlBaja($order),
                 'urlTienda' => CorreosDeVentas::urlWeb($order, ''),
                 'navidad' => $navidad ? $navidad->locale($idioma)->translatedFormat($idioma === 'en' ? 'F j' : 'j \d\e F') : null,
@@ -81,6 +89,18 @@ class CarritoAbandonadoMail extends Mailable
                 'nombreTienda' => PieDeCorreo::TIENDA,
             ],
         );
+    }
+
+    /** El 3.er correo ofrece la visera de regalo si el carrito tenía un casco. */
+    public function conRegalo(): bool
+    {
+        return $this->paso === 3 && RegaloVisera::teniaCasco($this->order);
+    }
+
+    /** Textos del paso: el 3 tiene su versión con regalo. */
+    private function clave(): string
+    {
+        return $this->conRegalo() ? 'paso3_regalo' : "paso{$this->paso}";
     }
 
     /** Promo de 2+ cascos si está activa: el porcentaje y el mínimo, para el texto. */

@@ -23,12 +23,16 @@ export function CartFromLink() {
   const pathname = usePathname();
   const addItem = useCartStore((s) => s.addItem);
   const hasItem = useCartStore((s) => s.hasItem);
+  const setGiftVisor = useCartStore((s) => s.setGiftVisor);
   const orderId = params.get("recuperar");
   const token = params.get("t");
+  const regalo = params.get("regalo");
 
   useEffect(() => {
     if (!orderId || !token || procesados.has(orderId)) return;
     procesados.add(orderId);
+    // 3.er correo: visera extra de regalo (se elige el color en el checkout).
+    if (regalo && /^[a-f0-9]{64}$/i.test(regalo)) setGiftVisor({ orderId, signature: regalo });
 
     restoreCart(orderId, token)
       .then((lineas) => {
@@ -39,7 +43,8 @@ export function CartFromLink() {
           addItem(l.product, variant, Math.min(l.quantity, variant.stock), undefined, l.visor);
           agregadas++;
         }
-        if (agregadas > 0) toast.success(t("restored"));
+        if (regalo) toast.success(t("gift_visor_ready"), { duration: 6000 });
+        else if (agregadas > 0) toast.success(t("restored"));
       })
       .catch(() => toast.error(t("restore_error")))
       .finally(() => {
@@ -47,10 +52,11 @@ export function CartFromLink() {
         const resto = new URLSearchParams(params.toString());
         resto.delete("recuperar");
         resto.delete("t");
+        resto.delete("regalo");
         const qs = resto.toString();
         router.replace(qs ? `${pathname}?${qs}` : pathname);
       });
-  }, [orderId, token, addItem, hasItem, params, pathname, router, t]);
+  }, [orderId, token, regalo, addItem, hasItem, setGiftVisor, params, pathname, router, t]);
 
   return null;
 }

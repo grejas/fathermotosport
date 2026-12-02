@@ -24,6 +24,16 @@ return [
         'body' => 'Não vamos mais escrever sobre este carrinho. Se ainda quiser, está a um clique: seus produtos, seu tamanho e sua viseira, do jeito que você escolheu.',
         'help' => 'Se preferir falar com alguém antes de comprar, responda este e-mail ou fale conosco pelo WhatsApp.',
     ],
+    'paso3_regalo' => [
+        'subject' => '🎁 Uma viseira extra de presente para o seu capacete',
+        'preheader' => 'Na cor que você escolher, totalmente grátis com a sua compra. Válido por 7 dias.',
+        'title' => 'Uma viseira extra, de presente',
+        'body' => 'Não vamos mais escrever sobre este carrinho, então queremos te dar um motivo para finalizar: se concluir a compra por este e-mail, damos de presente uma viseira extra na cor que você escolher. Totalmente grátis, vai na mesma caixa do capacete.',
+        'help' => 'Se preferir falar com alguém antes de comprar, responda este e-mail ou fale conosco pelo WhatsApp.',
+        'gift' => '🎁 Viseira extra GRÁTIS na cor que você escolher · válido até :date',
+        'gift_note' => 'Você escolhe no checkout. Só pelo botão deste e-mail.',
+        'button' => 'Escolher minha viseira e comprar',
+    ],
     'promo' => 'E se você levar mais um capacete, damos :percent% de desconto em todos os capacetes do pedido (a partir de :min capacetes), aplicado automaticamente no checkout.',
     'xmas' => '🎄 Peça até :date e chega antes do Natal (prazo estimado).',
     'faq' => [

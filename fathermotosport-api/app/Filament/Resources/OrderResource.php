@@ -161,6 +161,11 @@ class OrderResource extends Resource
                                     ."x{$item->quantity} — $".number_format($item->subtotal, 2);
                             })->implode("\n");
 
+                            // Visera de regalo del 3.er correo de recuperación: va en la caja.
+                            if ($record->gift_visor_color) {
+                                $lines .= "\n• 🎁 VISERA EXTRA DE REGALO — color: {$record->gift_visor_color} — $0.00";
+                            }
+
                             return $lines ?: 'Sin items';
                         }),
                 ]),

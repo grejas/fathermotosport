@@ -182,7 +182,9 @@
     "visor": "Viseira",
     "sales_tax": "Imposto (sales tax)",
     "restored": "Recuperamos seu carrinho: está do jeito que você deixou.",
-    "restore_error": "Não conseguimos recuperar seu carrinho. Fale conosco e ajudamos."
+    "restore_error": "Não conseguimos recuperar seu carrinho. Fale conosco e ajudamos.",
+    "gift_visor_ready": "🎁 Pronto! Sua viseira extra de brinde está esperando: escolha a cor no checkout.",
+    "free_gift": "Grátis"
   },
   "checkout": {
     "shipping_address": "Dados do destinatário",
@@ -331,7 +333,11 @@
     "helmet_bundle_hint": "Adicione {missing, plural, one {mais # capacete} other {mais # capacetes}} e ganhe {percent}% OFF em todos os seus capacetes.",
     "xmas_arrives": "Receba antes do Natal se pedir hoje",
     "customs_wa_cta": "Dúvidas sobre a alfândega do seu país? Fale conosco",
-    "customs_wa_message": "Olá! Quero comprar na FatherMotoSport com envio para {country}. Como funciona a alfândega?"
+    "customs_wa_message": "Olá! Quero comprar na FatherMotoSport com envio para {country}. Como funciona a alfândega?",
+    "gift_visor_title": "Sua viseira extra de brinde",
+    "gift_visor_desc": "Escolha a cor: vai grátis na mesma caixa do capacete.",
+    "gift_visor_required": "Escolha a cor da sua viseira de brinde.",
+    "gift_visor_line": "Viseira extra (brinde)"
   },
   "pay_pending": {
     "title": "Conclua o pagamento do seu pedido",

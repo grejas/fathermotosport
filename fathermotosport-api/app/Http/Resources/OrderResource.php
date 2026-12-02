@@ -32,6 +32,8 @@ class OrderResource extends JsonResource
             'payment_method' => $this->payment_method,
             'country' => $this->country,
             'notes' => $this->notes,
+            // Visera extra de regalo (3.er correo de recuperación): se despacha con el casco.
+            'gift_visor_color' => $this->gift_visor_color,
             // Transferencia / cripto: monto exacto, referencia y datos para pagar. Este
             // recurso solo llega a quien puede ver el pedido (token o dueño).
             'manual_payment' => app(ManualPaymentService::class)->instrucciones($this->resource),

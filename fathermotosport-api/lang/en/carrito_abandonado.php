@@ -24,6 +24,16 @@ return [
         'body' => 'We won\'t email you about this cart again. If you still want it, it\'s one click away: your products, your size and your visor, exactly as you chose them.',
         'help' => 'If you\'d rather talk to someone before buying, reply to this email or message us on WhatsApp.',
     ],
+    'paso3_regalo' => [
+        'subject' => '🎁 A free extra visor for your helmet',
+        'preheader' => 'In the color you choose, completely free with your purchase. Valid 7 days.',
+        'title' => 'An extra visor, on us',
+        'body' => 'We won\'t email you about this cart again, so we want to give you a reason to finish it: complete your purchase from this email and we\'ll add an extra visor in the color you choose. Completely free, shipped in the same box as your helmet.',
+        'help' => 'If you\'d rather talk to someone before buying, reply to this email or message us on WhatsApp.',
+        'gift' => '🎁 FREE extra visor in the color you choose · valid until :date',
+        'gift_note' => 'You choose it at checkout. Only through the button in this email.',
+        'button' => 'Choose my visor and buy',
+    ],
     'promo' => 'And if you add one more helmet, you get :percent% off every helmet in the order (from :min helmets), applied automatically at checkout.',
     'xmas' => '🎄 Order by :date and it arrives before Christmas (estimated).',
     'faq' => [

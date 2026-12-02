@@ -19,6 +19,8 @@ export interface CreateOrderPayload {
   shipping_option_id?: number;
   shipping_country_code?: string;
   coupon_code?: string;
+  /** Visera extra de regalo del 3.er correo de recuperación. */
+  gift_visor?: { from_order: string; signature: string; visor_color_id: string };
   /**
    * Subtotal que vio el cliente (sin envío ni cupón). Si los precios cambiaron, el
    * backend responde 422 en expected_subtotal y la web refresca antes de cobrar.
