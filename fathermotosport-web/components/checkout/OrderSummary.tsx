@@ -15,6 +15,10 @@ interface OrderSummaryProps {
   shippingMethod?: string | null;
   /** Sales tax de EE. UU. (solo en estados donde la tienda está registrada). */
   tax?: number;
+  /** Texto de la fila de descuento cuando no es un cupón (promo "2 o más cascos"). */
+  discountLabel?: string;
+  /** Aviso bajo el total (ej.: "Agrega 1 casco más…"). */
+  promoNote?: string;
   children?: React.ReactNode;
 }
 
@@ -24,6 +28,8 @@ export function OrderSummary({
   shippingNote,
   shippingMethod,
   tax = 0,
+  discountLabel,
+  promoNote,
   children,
 }: OrderSummaryProps) {
   const t = useTranslations("checkout");
@@ -65,7 +71,7 @@ export function OrderSummary({
         </div>
         {discount > 0 && (
           <div className="flex justify-between text-cat-boots">
-            <span>{tCart("discount")}</span>
+            <span>{discountLabel ?? tCart("discount")}</span>
             <span>−{formatPrice(discount)}</span>
           </div>
         )}
@@ -92,6 +98,11 @@ export function OrderSummary({
           <span>{tCart("total")}</span>
           <span>{formatPrice(total)}</span>
         </div>
+        {promoNote && (
+          <p className="rounded-lg border border-brand-red/30 bg-brand-red/10 px-3 py-2 text-xs font-medium text-brand-white">
+            {promoNote}
+          </p>
+        )}
       </div>
 
       {children}

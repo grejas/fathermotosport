@@ -321,7 +321,9 @@
     "afterpay_selected": "Afterpay seleccionado",
     "afterpay_continue": "Continuar con Afterpay",
     "afterpay_section": "Paga en cuotas",
-    "payment_method_other": "Otros métodos de pago"
+    "payment_method_other": "Otros métodos de pago",
+    "helmet_bundle_label": "Promo {n}+ cascos (−{percent}%)",
+    "helmet_bundle_hint": "Agrega {missing, plural, one {# casco más} other {# cascos más}} y llévate {percent}% OFF en todos tus cascos."
   },
   "pay_pending": {
     "title": "Completa el pago de tu pedido",

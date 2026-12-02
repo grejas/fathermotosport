@@ -49,6 +49,7 @@ class CartController extends Controller
 
             return [
                 'variant_id' => $id,
+                'category_id' => $producto?->category_id,
                 'available' => (bool) $disponible,
                 'stock' => $disponible ? (int) $variante->stock : 0,
                 'price' => $disponible ? $producto->price : null,

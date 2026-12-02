@@ -2,6 +2,7 @@
 
 namespace App\Filament\Pages;
 
+use App\Models\Category;
 use App\Models\StoreConfig;
 use App\Services\Payments\ManualPaymentService;
 use Closure;
@@ -69,6 +70,11 @@ class StoreSettingsPage extends Page implements HasForms
             'pp_manual_link' => $config->pp_manual_link,
             'pp_manual_name' => $config->pp_manual_name,
             'pp_manual_fee_percent' => $config->pp_manual_fee_percent ?? 0,
+            'promo_cascos_activa' => (bool) $config->promo_cascos_activa,
+            'promo_cascos_porcentaje' => $config->promo_cascos_porcentaje ?? 15,
+            'promo_cascos_minimo' => $config->promo_cascos_minimo ?? 2,
+            'promo_cascos_categoria_id' => $config->promo_cascos_categoria_id ?? 1,
+            'promo_cascos_hasta' => $config->promo_cascos_hasta?->toDateString(),
             'usbank_beneficiary' => $config->usbank_beneficiary,
             'usbank_beneficiary_address' => $config->usbank_beneficiary_address,
             'usbank_bank_name' => $config->usbank_bank_name,
@@ -269,6 +275,23 @@ class StoreSettingsPage extends Page implements HasForms
                             ->numeric()->minValue(0)->maxValue(30)->step(0.01)->default(0)->suffix('%')
                             ->helperText('Se suma al total en USD y el cliente lo ve como "FEE transacción". 0 = sin recargo.'),
                     ]),
+                Forms\Components\Section::make('Promo: 2 o más cascos')
+                    ->description('Con la cantidad mínima de cascos en el pedido, todos los cascos llevan este descuento. No se suma a un cupón: se aplica el descuento mayor.')
+                    ->columns(2)
+                    ->schema([
+                        Forms\Components\Toggle::make('promo_cascos_activa')->label('Promo activa')->columnSpanFull(),
+                        Forms\Components\TextInput::make('promo_cascos_porcentaje')
+                            ->label('Descuento (%)')->numeric()->minValue(1)->maxValue(90)->step(0.5)->suffix('%')->required(),
+                        Forms\Components\TextInput::make('promo_cascos_minimo')
+                            ->label('Cascos mínimos')->numeric()->integer()->minValue(2)->maxValue(10)->required(),
+                        Forms\Components\Select::make('promo_cascos_categoria_id')
+                            ->label('Categoría de cascos')
+                            ->options(fn () => Category::query()->orderBy('name')->pluck('name', 'id'))
+                            ->required(),
+                        Forms\Components\DatePicker::make('promo_cascos_hasta')
+                            ->label('Vigente hasta (incluido)')
+                            ->helperText('Vacío: sin fecha de fin.'),
+                    ]),
             ])
             ->statePath('data');
     }
@@ -326,6 +349,11 @@ class StoreSettingsPage extends Page implements HasForms
             'usbank_routing_number' => filled($data['usbank_routing_number'] ?? null) ? preg_replace('/\s+/', '', $data['usbank_routing_number']) : null,
             'usbank_account_type' => $data['usbank_account_type'] ?? 'Checking',
             'usbank_swift' => filled($data['usbank_swift'] ?? null) ? strtoupper(trim($data['usbank_swift'])) : null,
+            'promo_cascos_activa' => (bool) ($data['promo_cascos_activa'] ?? false),
+            'promo_cascos_porcentaje' => is_numeric($data['promo_cascos_porcentaje'] ?? null) ? (float) $data['promo_cascos_porcentaje'] : 15,
+            'promo_cascos_minimo' => max(2, (int) ($data['promo_cascos_minimo'] ?? 2)),
+            'promo_cascos_categoria_id' => (int) ($data['promo_cascos_categoria_id'] ?? 1),
+            'promo_cascos_hasta' => filled($data['promo_cascos_hasta'] ?? null) ? $data['promo_cascos_hasta'] : null,
         ]);
 
         $this->data['whatsapp'] = $config->whatsapp;

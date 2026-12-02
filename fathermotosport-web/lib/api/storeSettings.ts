@@ -19,6 +19,18 @@ export interface StoreSettingsApi {
   payment_methods?: Partial<Record<ManualPaymentMethod, boolean>>;
   /** Pasarelas con credenciales cargadas en el servidor. */
   gateways?: { mercadopago?: boolean };
+  /** Promos automáticas configuradas en el panel. */
+  promos?: {
+    helmet_bundle?: { active?: boolean; percent?: number; min_qty?: number; category_id?: number; until?: string | null };
+  };
+}
+
+/** Promo "2 o más cascos": con min_qty cascos en el carrito, percent % a todos los cascos. */
+export interface HelmetBundlePromo {
+  percent: number;
+  minQty: number;
+  categoryId: number;
+  until: string | null;
 }
 
 /**
@@ -34,6 +46,8 @@ export interface StoreSettings {
   manualPaymentMethods: ManualPaymentMethod[];
   /** Mercado Pago México listo para cobrar (Access Token cargado en la API). */
   mercadopago: boolean;
+  /** null = sin promo activa. */
+  helmetBundle: HelmetBundlePromo | null;
 }
 
 /** Mismos dominios que StoreConfig::SOCIAL_DOMAINS (más su variante www.). */
@@ -57,6 +71,7 @@ export const FALLBACK_STORE_SETTINGS: StoreSettings = {
   // Sin API no se sabe si están configurados: no se ofrecen.
   manualPaymentMethods: [],
   mercadopago: false,
+  helmetBundle: null,
 };
 
 /** El enlace solo se pinta si es https y del dominio de esa red (la API ya lo valida). */
@@ -83,6 +98,13 @@ export function whatsappUrl(digits: string | null, message?: string): string | n
  * Respuesta de la API → ajustes de la web. null (la API falló) → respaldo completo.
  * Con API: un correo vacío usa el de respaldo, pero un WhatsApp vacío queda en null.
  */
+function resolverPromoCascos(p: NonNullable<StoreSettingsApi["promos"]>["helmet_bundle"]): HelmetBundlePromo | null {
+  const percent = Number(p?.percent);
+  const categoryId = Number(p?.category_id);
+  if (!p?.active || !(percent > 0) || !(categoryId > 0)) return null;
+  return { percent, minQty: Math.max(2, Number(p.min_qty) || 2), categoryId, until: p.until ?? null };
+}
+
 export function resolveStoreSettings(api: StoreSettingsApi | null): StoreSettings {
   if (!api) return FALLBACK_STORE_SETTINGS;
 
@@ -97,6 +119,7 @@ export function resolveStoreSettings(api: StoreSettingsApi | null): StoreSetting
     ) as Record<SocialNetwork, string | null>,
     manualPaymentMethods: MANUAL_PAYMENT_METHODS.filter((m) => api.payment_methods?.[m] === true),
     mercadopago: api.gateways?.mercadopago === true,
+    helmetBundle: resolverPromoCascos(api.promos?.helmet_bundle),
   };
 }
 

@@ -321,7 +321,9 @@
     "afterpay_selected": "Afterpay selecionado",
     "afterpay_continue": "Continuar com Afterpay",
     "afterpay_section": "Pague em parcelas",
-    "payment_method_other": "Outros métodos de pagamento"
+    "payment_method_other": "Outros métodos de pagamento",
+    "helmet_bundle_label": "Promo {n}+ capacetes (−{percent}%)",
+    "helmet_bundle_hint": "Adicione {missing, plural, one {mais # capacete} other {mais # capacetes}} e ganhe {percent}% OFF em todos os seus capacetes."
   },
   "pay_pending": {
     "title": "Conclua o pagamento do seu pedido",

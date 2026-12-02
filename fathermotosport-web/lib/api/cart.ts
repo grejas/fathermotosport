@@ -4,6 +4,7 @@ import type { Cart } from "@/lib/types";
 /** Precio de hoy de una variante del carrito (POST /cart/prices). */
 export interface CartPrice {
   variant_id: string;
+  category_id?: number | null;
   /** false: la talla o el producto ya no se venden. */
   available: boolean;
   stock: number;
