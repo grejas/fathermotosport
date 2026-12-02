@@ -716,7 +716,7 @@
     "wheel_label": "Roleta de descontos: 5% ou 10%",
     "spin": "Girar a roleta!",
     "spinning": "Girando…",
-    "odds": "Prêmios: 5% (95% de chance) ou 10% (5% de chance). Um giro por pessoa.",
+    "odds": "Prêmios: 5% (90% de chance) ou 10% (10% de chance). Um giro por pessoa.",
     "landed": "Você ganhou!",
     "claim_hint": "Deixe seu e-mail e WhatsApp para resgatar.",
     "error_spin": "Gire a roleta primeiro."

@@ -716,7 +716,7 @@
     "wheel_label": "Discount wheel: 5% or 10%",
     "spin": "Spin the wheel!",
     "spinning": "Spinning…",
-    "odds": "Prizes: 5% (95% chance) or 10% (5% chance). One spin per person.",
+    "odds": "Prizes: 5% (90% chance) or 10% (10% chance). One spin per person.",
     "landed": "You got it!",
     "claim_hint": "Leave your email and WhatsApp to claim it.",
     "error_spin": "Spin the wheel first."

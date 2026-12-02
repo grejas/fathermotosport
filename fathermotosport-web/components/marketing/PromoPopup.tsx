@@ -83,8 +83,8 @@ function guardar(v: Guardado): void {
 const RUTAS_EXCLUIDAS = /\/(checkout|auth|orders|account|profile|unsubscribe)(\/|$)/;
 
 /**
- * Popup de captación con ruleta: el visitante gira, descubre un cupón de 5 % (95 % de
- * probabilidad) o 10 % (5 %) y, para canjearlo, deja su correo y su WhatsApp. El cupón es de
+ * Popup de captación con ruleta: el visitante gira, descubre un cupón de 5 % (90 % de
+ * probabilidad) o 10 % (10 %) y, para canjearlo, deja su correo y su WhatsApp. El cupón es de
  * un solo uso y con vencimiento. El premio lo decide el servidor, nunca el navegador.
  *
  * Sale una vez (40 % de scroll, intención de salida o 25 s, nunca sobre el video con
