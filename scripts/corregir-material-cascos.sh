@@ -26,4 +26,12 @@ echo "actualizados: ".$ok.PHP_EOL;
 foreach ($saltados as $s) echo "saltado: ".$s.PHP_EOL;
 '
 rm -f storage/app/cascos-material.json
+# Originales (Alpinestars Supertech R10) sin ficha: especificaciones oficiales del fabricante.
+curl -fsSL "https://raw.githubusercontent.com/grejas/fathermotosport/$REF/scripts/data/specs-originales-2026-12-02.json" -o storage/app/specs-originales.json && $PHP artisan tinker --execute='
+foreach (json_decode(file_get_contents(storage_path("app/specs-originales.json")), true) as $d) {
+    $p = App\Models\Product::find($d["id"]);
+    if ($p && empty($p->specs)) { $p->update(["specs" => $d["specs"]]); echo "specs oficiales: ".$p->name.PHP_EOL; }
+}
+'
+rm -f storage/app/specs-originales.json
 echo "OK correccion material"
