@@ -124,6 +124,12 @@ export function Footer({ categories, settings }: { categories: MenuCategory[]; s
           <span aria-hidden className="hidden sm:inline">
             ·
           </span>
+          <Link href="/about" className="transition hover:text-brand-red">
+            {t("about")}
+          </Link>
+          <span aria-hidden className="hidden sm:inline">
+            ·
+          </span>
           <Link href="/returns-policy" className="transition hover:text-brand-red">
             {t("returns_policy")}
           </Link>

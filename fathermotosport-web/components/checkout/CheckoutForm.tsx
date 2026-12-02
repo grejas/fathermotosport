@@ -22,6 +22,7 @@ import { useCartPricesOnShow, useSyncCartPrices } from "@/lib/hooks/useCartPrice
 import { calculateShipping } from "@/lib/api/shipping";
 import {
   SHIPPING_COUNTRIES,
+  WEB_EXCLUDED_COUNTRIES,
   countryFlag,
   shippingCountryName,
 } from "@/lib/data/shippingCountries";
@@ -31,15 +32,17 @@ import { useStoreSettings } from "@/components/layout/StoreSettingsProvider";
 import { validateCheckout, hasErrors, isEmail, codigoPostalObligatorio, type FieldErrors } from "@/lib/validators";
 import { phoneWithCountryPrefix } from "@/lib/personalData";
 import { cn, formatPrice } from "@/lib/utils";
-import { deliveryRange, formatDeliveryDate } from "@/lib/utils/deliveryDates";
+import { christmasDeadline, deliveryRange, formatDeliveryDate } from "@/lib/utils/deliveryDates";
+import { getPreferredShipCountry, setPreferredShipCountry } from "@/lib/utils/shipCountry";
+import { CheckoutTrust } from "@/components/checkout/CheckoutTrust";
 import type { Order, PaymentMethod, ShippingQuote } from "@/lib/types";
 import toast from "react-hot-toast";
 
 /** Fecha de la versión vigente de Términos y Privacidad (se guarda con cada aceptación). */
 const TERMS_VERSION = "2026-11-27";
 
-/** Destinos que no se venden por la web: Brasil compra por Mercado Livre (decisión de Gerson). */
-const PAISES_FUERA_DE_LA_WEB = ["BR"];
+/** Destinos que no se venden por la web (ver WEB_EXCLUDED_COUNTRIES). */
+const PAISES_FUERA_DE_LA_WEB = WEB_EXCLUDED_COUNTRIES;
 
 /** Nombre del método de envío en el idioma del cliente (en la base está en español). */
 const METODOS_TRADUCIBLES: Record<string, string> = { "Estándar": "method_standard" };
@@ -94,7 +97,7 @@ export function CheckoutForm() {
     email: "",
     phone: "",
     // Código ISO, igual que el selector de países del registro.
-    country: "BO" as string,
+    country: "US" as string,
     state: "",
     city: "",
     address_line: "",
@@ -289,20 +292,19 @@ export function CheckoutForm() {
     };
   }, [form.country, items, weightKg]);
 
-  // País inicial según el navegador (es-MX → México, en-US → EE.UU.); Bolivia si no se
-  // reconoce o si es un destino que no se vende por la web. El teléfono toma su prefijo.
+  // País inicial: el que eligió en la ficha/carrito, el de su IP o el del navegador
+  // (es-MX → México); EE. UU. si no se reconoce. El teléfono toma su prefijo.
   useEffect(() => {
     const disponibles = new Set(countries.map((c) => c.code));
-    const region = (navigator.languages ?? [navigator.language])
-      .map((l) => l.split("-")[1]?.toUpperCase())
-      .find((r): r is string => !!r && disponibles.has(r));
+    const region = getPreferredShipCountry() ?? undefined;
     setForm((f) => {
-      const pais = region ?? (disponibles.has(f.country) ? f.country : "BO");
+      const pais = region && disponibles.has(region) ? region : disponibles.has(f.country) ? f.country : "US";
       return { ...f, country: pais, phone: phoneWithCountryPrefix(f.phone, f.country, pais) };
     });
     // Solo al entrar: después manda lo que elija el cliente.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
 
   // Autocompleta datos si el usuario está logueado.
   useEffect(() => {
@@ -571,7 +573,11 @@ export function CheckoutForm() {
   const actualizar = (campo: keyof typeof form, valor: string) => {
     const nuevos = { ...form, [campo]: valor };
     // Al cambiar de país, el teléfono arranca con su prefijo (nunca pisa un número escrito).
-    if (campo === "country") nuevos.phone = phoneWithCountryPrefix(form.phone, form.country, valor);
+    if (campo === "country") {
+      nuevos.phone = phoneWithCountryPrefix(form.phone, form.country, valor);
+      // El país elegido aquí también manda en la ficha y el carrito (fecha de llegada).
+      setPreferredShipCountry(valor);
+    }
     setForm(nuevos);
 
     setErrors((previos) => {
@@ -864,6 +870,11 @@ export function CheckoutForm() {
                                 from: formatDeliveryDate(rango.from, locale),
                                 to: formatDeliveryDate(rango.to, locale),
                               })}
+                              {christmasDeadline(option.estimated_days_max)?.arrives && (
+                                <span className="mt-0.5 block font-semibold text-cat-boots">
+                                  🎁 {t("xmas_arrives")}
+                                </span>
+                              )}
                             </span>
                           );
                         })()
@@ -885,9 +896,20 @@ export function CheckoutForm() {
                 );
               })}
               <p className="text-xs leading-relaxed text-brand-muted">{t("shipping_from_china")}</p>
-              <p className="rounded-lg border border-brand-gold/20 bg-brand-gold/5 px-3 py-2 text-xs leading-relaxed text-brand-gold">
-                {t("import_duties", { country: countryLabel })}
-              </p>
+              <div className="space-y-2 rounded-lg border border-brand-gold/20 bg-brand-gold/5 px-3 py-2 text-xs leading-relaxed text-brand-gold">
+                <p>{t("import_duties", { country: countryLabel })}</p>
+                {storeSettings.whatsappDigits && (
+                  <a
+                    href={whatsappUrl(storeSettings.whatsappDigits, t("customs_wa_message", { country: countryLabel })) ?? undefined}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackWhatsappClick("checkout_aduana")}
+                    className="inline-flex items-center gap-1.5 font-semibold text-[#25D366] hover:brightness-125"
+                  >
+                    💬 {t("customs_wa_cta")}
+                  </a>
+                )}
+              </div>
             </div>
           ) : (
             <div className="rounded-xl border border-brand-gold/30 bg-brand-gold/5 p-4">
@@ -1077,9 +1099,7 @@ export function CheckoutForm() {
                 </Button>
                 </>
               )}
-              <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-brand-muted">
-                <ShieldCheck size={14} className="text-cat-boots" /> {t("ssl_secure")}
-              </p>
+              <CheckoutTrust />
             </>
           ) : (
             <>

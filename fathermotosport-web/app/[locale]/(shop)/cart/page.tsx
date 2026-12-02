@@ -12,6 +12,7 @@ import { Spinner } from "@/components/ui/Spinner";
 import { CartNotice } from "@/components/cart/CartNotice";
 import { CouponFromLink } from "@/components/cart/CouponFromLink";
 import { CompleteYourGear } from "@/components/cart/CompleteYourGear";
+import { DeliveryEstimate } from "@/components/product/DeliveryEstimate";
 import { useAuthStore } from "@/store/authStore";
 import { formatDiscount, formatPrice, getImageUrl } from "@/lib/utils";
 import { useCartPricesOnShow } from "@/lib/hooks/useCartPrices";
@@ -206,6 +207,12 @@ export default function CartPage() {
                 <span>{formatPrice(total)}</span>
               </div>
             </div>
+
+            <DeliveryEstimate
+              compact
+              className="mt-4"
+              items={items.map((i) => ({ variantId: i.variantId, quantity: i.quantity }))}
+            />
 
             <Link href="/checkout" className="mt-5 block">
               <Button variant="primary" className="w-full">

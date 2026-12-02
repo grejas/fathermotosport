@@ -27,6 +27,8 @@ import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { SizeGuideModal, hasSizeGuide } from "@/components/product/SizeGuideModal";
 import { ShippingReturns } from "@/components/product/ShippingReturns";
+import { DeliveryEstimate } from "@/components/product/DeliveryEstimate";
+import { QuickFaq } from "@/components/product/QuickFaq";
 import { StockAlertForm } from "@/components/product/StockAlertForm";
 import { REVIEWS_ANCHOR, SHOW_REVIEWS_EVENT } from "@/components/product/ProductTabs";
 import { useStoreSettings } from "@/components/layout/StoreSettingsProvider";
@@ -58,6 +60,7 @@ export function ProductInfo({
 
   const { whatsappDigits } = useStoreSettings();
   const whatsappHref = whatsappUrl(whatsappDigits, tWhatsapp("product_message", { name: product.name }));
+  const sizeWhatsappHref = whatsappUrl(whatsappDigits, tWhatsapp("size_message", { name: product.name }));
   const variants = useMemo(() => (product.variants ?? []).filter((v) => v.is_active), [product]);
 
   const sizes = useMemo(
@@ -227,6 +230,12 @@ export function ProductInfo({
         </p>
       )}
 
+      {!soldOut && (
+        <DeliveryEstimate
+          items={selectedVariant ? [{ variantId: selectedVariant.id, quantity: qty }] : []}
+        />
+      )}
+
       {sizes.length > 0 && (
         <div ref={sizesRef} className="scroll-mt-24">
           <p className="mb-2 text-sm font-semibold text-brand-white">{optionLabel}</p>
@@ -253,13 +262,27 @@ export function ProductInfo({
           </div>
           {hasSizeGuide(product.category?.slug) && (
             <>
-              <button
-                onClick={() => setSizeGuideOpen(true)}
-                className="mt-2 flex items-center gap-1.5 text-xs font-medium text-brand-muted transition hover:text-brand-white"
-              >
-                <Ruler size={14} />
-                {t("size_guide")}
-              </button>
+              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+                <button
+                  onClick={() => setSizeGuideOpen(true)}
+                  className="flex items-center gap-1.5 text-xs font-medium text-brand-muted transition hover:text-brand-white"
+                >
+                  <Ruler size={14} />
+                  {t("size_guide")}
+                </button>
+                {optionsAreSizes && sizeWhatsappHref && (
+                  <a
+                    href={sizeWhatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackWhatsappClick("talla", product)}
+                    className="flex items-center gap-1.5 text-xs font-semibold text-[#25D366] transition hover:brightness-125"
+                  >
+                    <MessageCircle size={14} />
+                    {t("size_help")}
+                  </a>
+                )}
+              </div>
               <SizeGuideModal
                 open={sizeGuideOpen}
                 onClose={() => setSizeGuideOpen(false)}
@@ -406,6 +429,8 @@ export function ProductInfo({
       )}
 
       <ShippingReturns content={shippingReturns} />
+
+      <QuickFaq product={product} showSize={optionsAreSizes && sizes.length > 1} />
 
       {whatsappHref && (
         <a
