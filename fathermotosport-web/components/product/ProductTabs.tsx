@@ -18,6 +18,7 @@ export const SHOW_REVIEWS_EVENT = "product:show-reviews";
 
 export function ProductTabs({ product }: { product: Product }) {
   const t = useTranslations("reviews");
+  const tp = useTranslations("product");
   // Reseñas primero y abierta por defecto, aunque no haya ninguna (se ve el formulario).
   const [tab, setTab] = useState<Tab>("reviews");
   const idBase = useId();
@@ -40,8 +41,8 @@ export function ProductTabs({ product }: { product: Product }) {
 
   const tabs: { id: Tab; label: string }[] = [
     { id: "reviews", label: t("tab_label") },
-    { id: "description", label: "Descripción" },
-    { id: "specs", label: "Especificaciones" },
+    { id: "description", label: tp("tab_description") },
+    { id: "specs", label: tp("tab_specs") },
   ];
 
   // "N reseñas" de la ficha (o un enlace a #reviews): abre la pestaña y baja hasta ella.

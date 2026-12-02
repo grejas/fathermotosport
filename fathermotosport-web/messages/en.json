@@ -40,7 +40,10 @@
     "visor_choose": "Choose the visor color",
     "visor_required": "Choose the visor color before adding to cart",
     "visor_choose_on_page": "Choose the helmet size and visor color",
-    "original_invoice": "Guaranteed genuine product"
+    "original_invoice": "Guaranteed genuine product",
+    "back_to_catalog": "Back to catalog",
+    "tab_description": "Description",
+    "tab_specs": "Specifications"
   },
   "catalog": {
     "title": "Catalog",
