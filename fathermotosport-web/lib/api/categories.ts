@@ -30,6 +30,7 @@ const NAV_KEYS: Record<string, string> = {
   accesorios: "accessories",
   viseras: "visors",
   hoddie: "hoodies",
+  "breathe-divinity": "hoodies",
 };
 
 export function categoryHref(c: Pick<MenuCategory, "id">): string {
