@@ -49,6 +49,10 @@ class PopupLeadController extends Controller
         if ($porcentaje === null) {
             return response()->json(['status' => 'spin_required'], 422);
         }
+        // "Gracias por participar": no hay premio que canjear.
+        if ($porcentaje === 0) {
+            return response()->json(['status' => 'no_prize'], 422);
+        }
 
         $resultado = $this->leads->register($datos, $request->ip(), $porcentaje);
 

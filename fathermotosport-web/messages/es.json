@@ -689,9 +689,9 @@
   },
   "promo_popup": {
     "badge": "Solo para tu primera compra",
-    "title_before": "Gira y gana tu",
-    "title_highlight": "descuento",
-    "subtitle": "Gira la ruleta y descubre tu cupón para tu primera compra. Para canjearlo, déjanos tu correo y tu WhatsApp.",
+    "title_before": "Gira y gana hasta",
+    "title_highlight": "10% OFF",
+    "subtitle": "Gira la ruleta y descubre si ganas un cupón para tu primera compra. Si ganas, déjanos tu correo y tu WhatsApp para canjearlo.",
     "email_placeholder": "Tu correo electrónico",
     "whatsapp_placeholder": "WhatsApp con código de país +52 55…",
     "country": "Tu país",
@@ -713,13 +713,17 @@
     "error_limited": "Demasiados intentos desde esta conexión. Prueba más tarde.",
     "error_invalid": "Revisa los datos e inténtalo de nuevo.",
     "error_network": "No pudimos conectar. Inténtalo de nuevo en un momento.",
-    "wheel_label": "Ruleta de descuentos: 5% o 10%",
+    "wheel_label": "Ruleta de descuentos: 10%, 5% o gracias por participar",
     "spin": "¡Girar la ruleta!",
     "spinning": "Girando…",
-    "odds": "Premios: 5% (95% de probabilidad) o 10% (5% de probabilidad). Un giro por persona.",
+    "odds": "Probabilidades: 10% de descuento (5%), 5% de descuento (35%) o gracias por participar (60%). Un giro por persona.",
     "landed": "¡Te tocó!",
     "claim_hint": "Déjanos tu correo y WhatsApp para canjearlo.",
-    "error_spin": "Gira la ruleta primero."
+    "error_spin": "Gira la ruleta primero.",
+    "wheel_no_prize": "GRACIAS",
+    "no_prize_title": "¡Gracias por participar!",
+    "no_prize_text": "Esta vez no hubo premio. Igual puedes ver nuestras ofertas en la tienda.",
+    "no_prize_cta": "Ver la tienda"
   },
   "manual_payment": {
     "eyebrow": "Último paso",

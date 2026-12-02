@@ -689,9 +689,9 @@
   },
   "promo_popup": {
     "badge": "Só para a sua primeira compra",
-    "title_before": "Gire e ganhe seu",
-    "title_highlight": "desconto",
-    "subtitle": "Gire a roleta e descubra seu cupom para a primeira compra. Para resgatá-lo, deixe seu e-mail e WhatsApp.",
+    "title_before": "Gire e ganhe até",
+    "title_highlight": "10% OFF",
+    "subtitle": "Gire a roleta e descubra se você ganha um cupom para a primeira compra. Se ganhar, deixe seu e-mail e WhatsApp para resgatá-lo.",
     "email_placeholder": "Seu e-mail",
     "whatsapp_placeholder": "WhatsApp com código do país +55 11…",
     "country": "Seu país",
@@ -713,13 +713,17 @@
     "error_limited": "Muitas tentativas desta conexão. Tente mais tarde.",
     "error_invalid": "Revise os dados e tente novamente.",
     "error_network": "Não conseguimos conectar. Tente de novo em instantes.",
-    "wheel_label": "Roleta de descontos: 5% ou 10%",
+    "wheel_label": "Roleta de descontos: 10%, 5% ou obrigado por participar",
     "spin": "Girar a roleta!",
     "spinning": "Girando…",
-    "odds": "Prêmios: 5% (95% de chance) ou 10% (5% de chance). Um giro por pessoa.",
+    "odds": "Chances: 10% de desconto (5%), 5% de desconto (35%) ou obrigado por participar (60%). Um giro por pessoa.",
     "landed": "Você ganhou!",
     "claim_hint": "Deixe seu e-mail e WhatsApp para resgatar.",
-    "error_spin": "Gire a roleta primeiro."
+    "error_spin": "Gire a roleta primeiro.",
+    "wheel_no_prize": "OBRIGADO",
+    "no_prize_title": "Obrigado por participar!",
+    "no_prize_text": "Desta vez não houve prêmio. Mesmo assim, confira nossas ofertas na loja.",
+    "no_prize_cta": "Ver a loja"
   },
   "manual_payment": {
     "eyebrow": "Último passo",
