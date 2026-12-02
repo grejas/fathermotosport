@@ -172,7 +172,8 @@
     "coupon_from_link": "Your coupon {code} is ready: it applies in the cart and at checkout.",
     "coupon_login_needed": "You have the coupon {code}. It is personal: log in to your account to use it.",
     "coupon_login": "Log in",
-    "visor": "Visor"
+    "visor": "Visor",
+    "sales_tax": "Sales tax"
   },
   "checkout": {
     "shipping_address": "Recipient details",

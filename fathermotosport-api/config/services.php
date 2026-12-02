@@ -55,6 +55,8 @@ return [
         'secret' => env('STRIPE_SECRET'),
         'webhook_secret' => env('STRIPE_WEBHOOK_SECRET'),
         'currency' => env('STRIPE_CURRENCY', 'usd'),
+        // Sales tax de EE. UU. con Stripe Tax (solo cobra donde la LLC está registrada).
+        'tax_enabled' => env('STRIPE_TAX_ENABLED', true),
     ],
 
     'mercadopago' => [

@@ -138,6 +138,9 @@
       <span class="row-k">Envío{{ $order->shipping_method_name ? ' · ' . $order->shipping_method_name : '' }}</span>
       <span class="row-v">{{ $order->shipping > 0 ? '$' . number_format($order->shipping, 2) : 'Gratis' }}</span>
     </div>
+    @if($order->tax > 0)
+      <div class="row"><span class="row-k">Sales tax ({{ $order->address?->state }})</span><span class="row-v">${{ number_format($order->tax, 2) }}</span></div>
+    @endif
     <div class="total-row"><span class="total-k">Total</span><span class="total-v">${{ number_format($order->total, 2) }}</span></div>
   </div>
 

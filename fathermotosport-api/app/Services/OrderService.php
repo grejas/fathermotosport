@@ -10,6 +10,7 @@ use App\Models\ShippingOption;
 use App\Models\User;
 use App\Models\VisorColor;
 use App\Services\Payments\ManualPaymentService;
+use App\Services\Payments\StripeTaxService;
 use App\Support\Paises;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -139,8 +140,26 @@ class OrderService
             $shippingOption = $this->resolveShippingOption($data, $lines);
             $shipping = $shippingOption ? (float) $shippingOption->price : 0.00;
 
-            // 6. Crear el pedido. El total incluye el envío; tax sigue en 0.00.
-            $total = max(0, round($subtotal - $discount, 2)) + $shipping;
+            // 6. Sales tax de EE. UU. (Stripe Tax): solo en los estados donde la LLC está
+            // registrada; en el resto da 0. Se suma al total que se cobra.
+            $impuesto = app(StripeTaxService::class)->calcular(
+                StripeTaxService::aplicarDescuento(array_map(fn ($l) => [
+                    'reference' => $l['variant']->product->name.' '.$l['variant']->size,
+                    'amount' => (float) $l['subtotal'],
+                    'quantity' => (int) $l['quantity'],
+                ], $lines), (float) $discount),
+                (float) $shipping,
+                [
+                    'line1' => $address->address_line,
+                    'city' => $address->city,
+                    'state' => $address->state,
+                    'postal_code' => $address->postal_code,
+                    'country' => $address->country,
+                ],
+            );
+
+            // 7. Crear el pedido. El total incluye el envío y el impuesto (si corresponde).
+            $total = max(0, round($subtotal - $discount, 2)) + $shipping + $impuesto['tax'];
 
             $order = Order::create([
                 'user_id' => $user?->id,
@@ -155,7 +174,8 @@ class OrderService
                 'shipping' => $shipping,
                 'shipping_option_id' => $shippingOption?->id,
                 'shipping_method_name' => $shippingOption?->method_name,
-                'tax' => 0.00,
+                'tax' => $impuesto['tax'],
+                'tax_calculation_id' => $impuesto['calculation_id'],
                 'total' => round($total, 2),
                 'payment_status' => 'pending',
                 'shipping_status' => 'pending',
