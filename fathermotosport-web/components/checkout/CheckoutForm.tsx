@@ -81,9 +81,10 @@ export function CheckoutForm() {
   const setGiftVisor = useCartStore((s) => s.setGiftVisor);
   const [giftColor, setGiftColor] = useState<string | null>(null);
   const [giftError, setGiftError] = useState(false);
-  const conCasco = items.some(
+  const cascoDelCarrito = items.find(
     (i) => !!i.visorColorId || (i.categoryId != null && Number(i.categoryId) === (storeSettings.helmetBundle?.categoryId ?? 1))
   );
+  const conCasco = !!cascoDelCarrito;
   const regaloActivo = !!giftVisor && conCasco;
   const pendingCoupon = useCartStore((s) => s.pendingCoupon);
   const setPendingCoupon = useCartStore((s) => s.setPendingCoupon);
@@ -958,6 +959,7 @@ export function CheckoutForm() {
         {/* El pago va después de los datos y el envío: es el orden que más convierte. */}
         {regaloActivo && (
           <GiftVisorPicker
+            helmetSlug={cascoDelCarrito?.slug ?? null}
             value={giftColor}
             onChange={(id) => {
               setGiftColor(id);
