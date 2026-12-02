@@ -26,3 +26,15 @@ Route::get('/storage/v/{ancho}/{ruta}', VarianteDeImagenController::class)
         \Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class,
     ])
     ->name('imagen.variante');
+
+// Notificaciones al celular del personal (botón «Activar» del panel). Sesión del panel + CSRF.
+Route::middleware('auth')->prefix('admin/push')->group(function () {
+    Route::post('/suscribir', [\App\Http\Controllers\Panel\SuscripcionPushController::class, 'guardar'])
+        ->middleware('throttle:20,1')
+        ->name('panel.push.suscribir');
+    Route::post('/probar', [\App\Http\Controllers\Panel\SuscripcionPushController::class, 'probar'])
+        ->middleware('throttle:6,1')
+        ->name('panel.push.probar');
+    Route::post('/baja', [\App\Http\Controllers\Panel\SuscripcionPushController::class, 'borrar'])
+        ->name('panel.push.baja');
+});
