@@ -874,16 +874,22 @@ export function CheckoutForm() {
         </section>
 
         {/* El pago va después de los datos y el envío: es el orden que más convierte. */}
-        <section>
-          <h3 className="mb-3 text-lg font-bold text-brand-white">{t("payment_method")}</h3>
-          {/* Afterpay destacado para clientes de EE. UU.: las 4 cuotas a la vista. */}
-          {afterpayOk && (
+        {/* Afterpay en su propio apartado (solo envíos a EE. UU.): las 4 cuotas a la vista. */}
+        {afterpayOk && (
+          <section>
+            <h3 className="mb-3 text-lg font-bold text-brand-white">{t("afterpay_section")}</h3>
             <AfterpaySpotlight
               total={totalAfterpay}
               selected={method === "stripe_afterpay"}
               onSelect={() => setMethod("stripe_afterpay")}
             />
-          )}
+          </section>
+        )}
+
+        <section>
+          <h3 className="mb-3 text-lg font-bold text-brand-white">
+            {afterpayOk ? t("payment_method_other") : t("payment_method")}
+          </h3>
           <PaymentMethods
             value={method}
             onChange={setMethod}

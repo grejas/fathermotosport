@@ -314,7 +314,9 @@
     "afterpay_today": "Hoy",
     "afterpay_in_weeks": "En {n} semanas",
     "afterpay_selected": "Afterpay seleccionado",
-    "afterpay_continue": "Continuar con Afterpay"
+    "afterpay_continue": "Continuar con Afterpay",
+    "afterpay_section": "Paga en cuotas",
+    "payment_method_other": "Otros métodos de pago"
   },
   "pay_pending": {
     "title": "Completa el pago de tu pedido",
