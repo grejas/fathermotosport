@@ -397,7 +397,7 @@ export interface ProductFilters {
   min_price?: number;
   max_price?: number;
   search?: string;
-  sort?: "price_asc" | "price_desc" | "name_asc" | "newest" | "popular";
+  sort?: "recommended" | "price_asc" | "price_desc" | "name_asc" | "newest" | "popular";
   is_new?: boolean;
   is_featured?: boolean;
   is_popular?: boolean;

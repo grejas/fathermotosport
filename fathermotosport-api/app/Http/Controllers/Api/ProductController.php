@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\ProductResource;
+use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -100,6 +101,11 @@ class ProductController extends Controller
             'price_desc' => $query->orderByDesc('price'),
             'name_asc' => $query->orderBy('name'),
             'newest' => $query->orderByRaw('released_at IS NULL')->orderByDesc('released_at')->latest(),
+            // Orden por defecto del catálogo: por el orden de las categorías del panel
+            // (Cascos primero) y, dentro de cada una, lo más nuevo por fecha de lanzamiento.
+            'recommended' => $query
+                ->orderBy(Category::select('sort_order')->whereColumn('categories.id', 'products.category_id'))
+                ->orderByRaw('released_at IS NULL')->orderByDesc('released_at')->latest(),
             'popular' => $query->orderByDesc('is_popular')->latest(),
             default => $query->orderByDesc('is_featured')->latest(),
         };
