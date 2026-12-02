@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Concerns\HasUuid;
 use App\Services\MetaConversions;
+use App\Services\Payments\StripeTaxService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -75,6 +76,7 @@ class Order extends Model
         'shipping_option_id',
         'shipping_method_name',
         'tax',
+        'tax_calculation_id',
         'total',
         'payment_status',
         'shipping_status',
@@ -134,6 +136,18 @@ class Order extends Model
                     $pedido = Order::find($id);
                     if ($pedido) {
                         app(MetaConversions::class)->sendPurchase($pedido);
+                    }
+                })->afterResponse();
+            }
+
+            // Venta con sales tax pagada: se registra en Stripe Tax para la declaración.
+            if ($order->wasChanged('payment_status') && $order->payment_status === 'paid'
+                && (float) $order->tax > 0 && filled($order->tax_calculation_id)) {
+                $id = $order->id;
+                dispatch(function () use ($id) {
+                    $pedido = Order::find($id);
+                    if ($pedido) {
+                        app(StripeTaxService::class)->registrarVenta($pedido);
                     }
                 })->afterResponse();
             }

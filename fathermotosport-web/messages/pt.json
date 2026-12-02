@@ -172,7 +172,8 @@
     "coupon_from_link": "Seu cupom {code} está pronto: é aplicado no carrinho e no pagamento.",
     "coupon_login_needed": "Você tem o cupom {code}. Ele é pessoal: entre na sua conta para usá-lo.",
     "coupon_login": "Entrar",
-    "visor": "Viseira"
+    "visor": "Viseira",
+    "sales_tax": "Imposto (sales tax)"
   },
   "checkout": {
     "shipping_address": "Dados do destinatário",

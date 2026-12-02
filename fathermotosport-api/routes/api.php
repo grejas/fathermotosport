@@ -22,11 +22,12 @@ use App\Http\Controllers\Api\ReviewController;
 use App\Http\Controllers\Api\ShippingController;
 use App\Http\Controllers\Api\ShippingReturnsController;
 use App\Http\Controllers\Api\StockAlertController;
-use App\Http\Controllers\Api\WithdrawalController;
 use App\Http\Controllers\Api\StoreSettingsController;
+use App\Http\Controllers\Api\TaxController;
 use App\Http\Controllers\Api\UpsellController;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\VisorColorController;
+use App\Http\Controllers\Api\WithdrawalController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
@@ -50,6 +51,8 @@ Route::prefix('v1')->group(function () {
 
     // Costo de envío según país y peso del pedido
     Route::get('/shipping/calculate', [ShippingController::class, 'calculate']);
+    // Sales tax de EE. UU. (Stripe Tax) para el resumen del checkout.
+    Route::post('/tax/quote', [TaxController::class, 'quote'])->middleware('throttle:30,1');
 
     // Banners (home / hero / sidebar / footer)
     Route::get('/banners', [BannerController::class, 'index']);

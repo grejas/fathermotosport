@@ -7,6 +7,7 @@ import { Mail, ShieldCheck, Tag, Truck, Store } from "lucide-react";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { PaymentMethods } from "./PaymentMethods";
+import { quoteSalesTax } from "@/lib/api/tax";
 import { AfterpaySpotlight } from "./AfterpaySpotlight";
 import { PaypalButton } from "./PaypalButton";
 import { StripePaymentModal } from "./StripePaymentModal";
@@ -179,7 +180,36 @@ export function CheckoutForm() {
   // Afterpay (4 cuotas): solo envíos a EE. UU. y dentro de su límite de monto.
   const subtotalCarrito = useCartStore((s) => s.subtotal());
   const envioAfterpay = parseFloat(shipping?.options?.find((o) => o.id === optionId)?.price ?? "0") || 0;
-  const totalAfterpay = Math.max(0, subtotalCarrito - discount) + envioAfterpay;
+
+  // Sales tax de EE. UU. (Stripe Tax): solo hay en los estados donde la tienda está
+  // registrada. Se consulta con el código postal y se muestra en el resumen.
+  const [salesTax, setSalesTax] = useState(0);
+  useEffect(() => {
+    const zip = form.postal_code.trim();
+    if (form.country !== "US" || zip.length < 5) {
+      setSalesTax(0);
+      return;
+    }
+    let vigente = true;
+    const id = setTimeout(() => {
+      quoteSalesTax({
+        amount: Math.max(0, subtotalCarrito - discount),
+        shipping: envioAfterpay,
+        country: "US",
+        state: form.state.trim(),
+        city: form.city.trim(),
+        postalCode: zip,
+      })
+        .then((v) => vigente && setSalesTax(v))
+        .catch(() => vigente && setSalesTax(0));
+    }, 600);
+    return () => {
+      vigente = false;
+      clearTimeout(id);
+    };
+  }, [form.country, form.postal_code, form.state, form.city, subtotalCarrito, discount, envioAfterpay]);
+
+  const totalAfterpay = Math.max(0, subtotalCarrito - discount) + envioAfterpay + salesTax;
   const afterpayOk = isAfterpayAvailable(form.country, totalAfterpay);
   const pasarelasPais = useMemo<readonly PaymentMethod[]>(
     () => (afterpayOk ? [...pasarelas, "stripe_afterpay"] : pasarelas),
@@ -966,6 +996,7 @@ export function CheckoutForm() {
         <OrderSummary
           discount={discount}
           shipping={shippingCost}
+          tax={salesTax}
           shippingMethod={selectedOption ? nombreMetodo(selectedOption.method_name) : null}
           shippingNote={shippingLoading ? t("shipping_calculating") : t("shipping_to_coordinate")}
         >

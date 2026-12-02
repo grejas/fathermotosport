@@ -13,6 +13,8 @@ interface OrderSummaryProps {
   shippingNote?: string;
   /** Nombre del método elegido ("Express DHL"), bajo la etiqueta de envío. */
   shippingMethod?: string | null;
+  /** Sales tax de EE. UU. (solo en estados donde la tienda está registrada). */
+  tax?: number;
   children?: React.ReactNode;
 }
 
@@ -21,13 +23,14 @@ export function OrderSummary({
   shipping = null,
   shippingNote,
   shippingMethod,
+  tax = 0,
   children,
 }: OrderSummaryProps) {
   const t = useTranslations("checkout");
   const tCart = useTranslations("cart");
   const items = useCartStore((s) => s.items);
   const subtotal = useCartStore((s) => s.subtotal());
-  const total = Math.max(0, subtotal - discount) + (shipping ?? 0);
+  const total = Math.max(0, subtotal - discount) + (shipping ?? 0) + tax;
 
   return (
     <div className="rounded-2xl border border-white/10 bg-brand-card p-5">
@@ -79,6 +82,12 @@ export function OrderSummary({
             <span className="text-brand-white">{formatPrice(shipping)}</span>
           )}
         </div>
+        {tax > 0 && (
+          <div className="flex justify-between">
+            <span>{tCart("sales_tax")}</span>
+            <span className="text-brand-white">{formatPrice(tax)}</span>
+          </div>
+        )}
         <div className="flex justify-between border-t border-white/10 pt-2 text-base font-bold text-brand-white">
           <span>{tCart("total")}</span>
           <span>{formatPrice(total)}</span>
