@@ -1,7 +1,7 @@
 #!/bin/bash
 # Ruleta: el 10 % pasa de 5 % a 10 % de probabilidad (5 % queda en 90 %). Solo config/popup.php.
 set -u
-COMMIT="__COMMIT__"
+COMMIT="b5de92209eaf31fb60e6911e42de30a096321c5f"
 RAW="https://raw.githubusercontent.com/grejas/fathermotosport/$COMMIT/fathermotosport-api"
 APP="/home/u206357267/domains/fathermotosport.com/api"
 PHP="/opt/alt/php82/usr/bin/php"
