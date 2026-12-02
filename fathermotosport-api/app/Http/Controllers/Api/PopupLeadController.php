@@ -15,16 +15,27 @@ class PopupLeadController extends Controller
     public function __construct(private PopupLeadService $leads) {}
 
     /**
-     * Registra el email del popup y devuelve el cupón del cliente.
+     * Canjea el premio de la ruleta: registra email + WhatsApp y devuelve el cupón del cliente.
      *
      * 201 nuevo · 200 ya registrado con cupón vigente · 409 ya usó o venció su cupón ·
      * 429 demasiados registros desde la misma conexión.
      */
+    /** Gira la ruleta: devuelve el premio decidido por el servidor y un token para canjearlo. */
+    public function spin(Request $request): JsonResponse
+    {
+        $device = (string) $request->validate(['device' => ['nullable', 'string', 'max:64']])['device'] ?? '';
+        $clave = $device !== '' ? 'd:'.$device : 'ip:'.$request->ip();
+
+        return response()->json($this->leads->girarRuleta($clave));
+    }
+
     public function store(Request $request): JsonResponse
     {
         $datos = $request->validate([
             'email' => ['required', 'email:rfc', 'max:190'],
-            'whatsapp' => ['nullable', 'string', 'max:32', 'regex:/^\+?[0-9 ()\-]{7,20}$/'],
+            // Para canjear el premio, el correo y el WhatsApp son obligatorios.
+            'whatsapp' => ['required', 'string', 'max:32', 'regex:/^\+?[0-9 ()\-]{7,20}$/'],
+            'spin_token' => ['required', 'string', 'max:600'],
             'country' => ['nullable', 'string', 'size:2'],
             'locale' => ['nullable', 'string', 'in:es,en,pt'],
             'consent' => ['accepted'],
@@ -34,7 +45,12 @@ class PopupLeadController extends Controller
             'website' => ['prohibited'],
         ]);
 
-        $resultado = $this->leads->register($datos, $request->ip());
+        $porcentaje = $this->leads->porcentajeDelToken($datos['spin_token']);
+        if ($porcentaje === null) {
+            return response()->json(['status' => 'spin_required'], 422);
+        }
+
+        $resultado = $this->leads->register($datos, $request->ip(), $porcentaje);
 
         return match ($resultado['status']) {
             'limited' => response()->json(['status' => 'limited'], 429),

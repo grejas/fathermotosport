@@ -4,12 +4,13 @@ import { useEffect, useMemo, useState } from "react";
 import { useConsent } from "@/lib/analytics/consent";
 import { usePathname } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { Check, Copy, Gift, Mail, MessageCircle, Truck } from "lucide-react";
+import { Check, Copy, Gift, Mail, MessageCircle, Sparkles, Truck } from "lucide-react";
 import toast from "react-hot-toast";
 import { Modal } from "@/components/ui/Modal";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
-import { claimPopupCoupon, type PopupCoupon } from "@/lib/api/popup";
+import { claimPopupCoupon, spinPopupWheel, type PopupCoupon, type PopupSpin } from "@/lib/api/popup";
+import { PrizeWheel, anguloParaPremio } from "./PrizeWheel";
 import { trackLead } from "@/lib/analytics/events";
 import { SHIPPING_COUNTRIES } from "@/lib/data/shippingCountries";
 import { captureUtm, readUtm } from "@/lib/utm";
@@ -30,6 +31,35 @@ function hayVideoConSonido(): boolean {
 /** Si lo cierra sin dejar el email, no vuelve a salir en estos días. */
 const SNOOZE_DAYS = 7;
 const KEY = "fms-popup";
+const SPIN_KEY = "fms-popup-spin";
+const DEVICE_KEY = "fms-device";
+const SPIN_TTL_MS = 24 * 3_600_000;
+const SPIN_MS = 5_300;
+
+type SpinGuardado = PopupSpin & { at: number };
+
+function leerSpin(): SpinGuardado | null {
+  try {
+    const v = JSON.parse(localStorage.getItem(SPIN_KEY) || "null") as SpinGuardado | null;
+    return v && Date.now() - v.at < SPIN_TTL_MS ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Identificador anónimo del navegador: hace que girar de nuevo devuelva el mismo premio. */
+function dispositivo(): string {
+  try {
+    let id = localStorage.getItem(DEVICE_KEY);
+    if (!id) {
+      id = crypto.randomUUID();
+      localStorage.setItem(DEVICE_KEY, id);
+    }
+    return id;
+  } catch {
+    return "";
+  }
+}
 
 type Guardado = { state: "closed"; at: number } | { state: "claimed"; code: string; percent: number; expires_at: string | null };
 
@@ -53,9 +83,9 @@ function guardar(v: Guardado): void {
 const RUTAS_EXCLUIDAS = /\/(checkout|auth|orders|account|profile|unsubscribe)(\/|$)/;
 
 /**
- * Popup de captación: el visitante deja su email (y WhatsApp si quiere) y descubre un
- * cupón de 10, 15, 20 o 25 % para su primera compra, de un solo uso y con vencimiento.
- * El porcentaje lo decide el servidor, nunca el navegador.
+ * Popup de captación con ruleta: el visitante gira, descubre un cupón de 5 % (95 % de
+ * probabilidad) o 10 % (5 %) y, para canjearlo, deja su correo y su WhatsApp. El cupón es de
+ * un solo uso y con vencimiento. El premio lo decide el servidor, nunca el navegador.
  *
  * Sale una vez (40 % de scroll, intención de salida o 25 s, nunca sobre el video con
  * sonido), fuera del checkout. Cerrado sin dejar el email, vuelve a
@@ -78,6 +108,10 @@ export function PromoPopup() {
   const [sending, setSending] = useState(false);
   const [premio, setPremio] = useState<PopupCoupon | null>(null);
   const [copiado, setCopiado] = useState(false);
+  const [spin, setSpin] = useState<PopupSpin | null>(null);
+  const [rotation, setRotation] = useState(0);
+  const [spinning, setSpinning] = useState(false);
+  const [landed, setLanded] = useState(false);
 
   const excluida = RUTAS_EXCLUIDAS.test(pathname);
   // No se superpone al banner de cookies: espera a que el visitante elija.
@@ -144,6 +178,39 @@ export function PromoPopup() {
     [tCountries, locale]
   );
 
+  // Si ya giró y no canjeó (cerró el popup), conserva su premio: al volver, va directo al formulario.
+  useEffect(() => {
+    if (!open || spin) return;
+    const g = leerSpin();
+    if (g) {
+      setSpin(g);
+      setLanded(true);
+    }
+  }, [open, spin]);
+
+  const girar = async () => {
+    if (spinning || landed) return;
+    setError(null);
+    setSpinning(true);
+    const res = await spinPopupWheel(dispositivo());
+    if (!res) {
+      setSpinning(false);
+      return setError(t("error_network"));
+    }
+    try {
+      localStorage.setItem(SPIN_KEY, JSON.stringify({ ...res, at: Date.now() }));
+    } catch {
+      // Sin localStorage: si cierra el popup tendrá que girar de nuevo (verá el mismo premio).
+    }
+    setSpin(res);
+    const reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setRotation(anguloParaPremio(res.percent));
+    window.setTimeout(() => {
+      setSpinning(false);
+      setLanded(true);
+    }, reducido ? 0 : SPIN_MS);
+  };
+
   const cerrar = () => {
     setOpen(false);
     if (!premio) guardar({ state: "closed", at: Date.now() });
@@ -155,13 +222,15 @@ export function PromoPopup() {
     const mail = email.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) return setError(t("error_email"));
     const wa = whatsapp.trim();
-    if (wa && !/^\+[0-9 ()-]{7,20}$/.test(wa)) return setError(t("error_whatsapp"));
+    if (!/^\+[0-9 ()-]{7,20}$/.test(wa)) return setError(t("error_whatsapp"));
+    if (!spin) return setError(t("error_spin"));
     if (!consent) return setError(t("error_consent"));
 
     setSending(true);
     const res = await claimPopupCoupon({
       email: mail,
-      whatsapp: wa || undefined,
+      whatsapp: wa,
+      spin_token: spin.token,
       country: country || undefined,
       locale,
       consent: true,
@@ -172,14 +241,24 @@ export function PromoPopup() {
 
     if (!res.ok) {
       setError(t(`error_${res.reason}`));
+      if (res.reason === "spin_required") {
+        setSpin(null);
+        setLanded(false);
+        setRotation(0);
+      }
       if (res.reason === "already_used") guardar({ state: "claimed", code: "", percent: 0, expires_at: null });
       return;
     }
 
     setPremio(res.coupon);
+    try {
+      localStorage.removeItem(SPIN_KEY);
+    } catch {
+      // nada
+    }
     setPendingCoupon(res.coupon.code);
     guardar({ state: "claimed", code: res.coupon.code, percent: res.coupon.percent, expires_at: res.coupon.expires_at });
-    if (res.coupon.status === "new") trackLead(res.coupon.percent, mail, wa || undefined);
+    if (res.coupon.status === "new") trackLead(res.coupon.percent, mail, wa);
   };
 
   const copiar = async () => {
@@ -211,17 +290,29 @@ export function PromoPopup() {
             <p className="mt-2 text-sm text-brand-muted">{t("subtitle")}</p>
           </div>
 
-          <div className="grid grid-cols-4 gap-2" aria-hidden>
-            {[10, 15, 20, 25].map((p) => (
-              <div
-                key={p}
-                className="rounded-xl border border-white/10 bg-brand-card py-2 text-center text-lg font-black text-brand-gold"
-              >
-                {p}%
-              </div>
-            ))}
-          </div>
+          <PrizeWheel rotation={rotation} spinning={spinning} label={t("wheel_label")} />
 
+          {!landed ? (
+            <>
+              {error && (
+                <p role="alert" className="rounded-lg bg-brand-red/10 px-3 py-2 text-sm text-brand-red">
+                  {error}
+                </p>
+              )}
+              <Button type="button" className="w-full" size="lg" loading={spinning} onClick={girar}>
+                <Sparkles size={18} className="mr-2" /> {spinning ? t("spinning") : t("spin")}
+              </Button>
+              <p className="text-center text-xs text-brand-muted">{t("odds")}</p>
+            </>
+          ) : (
+            <>
+              <div className="rounded-xl border border-brand-gold/40 bg-brand-gold/10 px-4 py-3 text-center">
+                <p className="text-xs font-semibold uppercase tracking-wider text-brand-gold">{t("landed")}</p>
+                <p className="text-4xl font-black leading-none text-brand-white">
+                  {spin?.percent}% <span className="text-brand-red">OFF</span>
+                </p>
+                <p className="mt-1 text-xs text-brand-muted">{t("claim_hint")}</p>
+              </div>
           <Input
             name="email"
             type="email"
@@ -289,8 +380,10 @@ export function PromoPopup() {
           )}
 
           <Button type="submit" className="w-full" size="lg" loading={sending}>
-            {t("cta")}
+            {t("cta", { percent: spin?.percent ?? 0 })}
           </Button>
+            </>
+          )}
 
           <p className="flex items-center justify-center gap-1.5 text-center text-xs text-brand-muted">
             <Truck size={14} /> {t("footer")}

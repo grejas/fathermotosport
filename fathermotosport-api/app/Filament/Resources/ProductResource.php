@@ -126,6 +126,11 @@ class ProductResource extends Resource
                                     static::generarSkuProducto($get('brand_id'), $get('name'))
                                 )),
                         ),
+                    Forms\Components\DatePicker::make('released_at')
+                        ->label('Fecha de lanzamiento')
+                        ->helperText('Cuándo salió al mercado el modelo. Ordena el catálogo (más nuevo primero).')
+                        ->native(false)
+                        ->displayFormat('d/m/Y'),
                     Forms\Components\Toggle::make('is_featured')->label('Destacado'),
                     Forms\Components\Toggle::make('is_new')->label('Nuevo'),
                     Forms\Components\Toggle::make('is_popular')->label('Popular'),

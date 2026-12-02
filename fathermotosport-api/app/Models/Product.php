@@ -39,6 +39,7 @@ class Product extends Model
         'specs',
         'certification',
         'spin_url',
+        'released_at',
     ];
 
     protected $casts = [
@@ -52,6 +53,7 @@ class Product extends Model
         'is_new' => 'boolean',
         'is_popular' => 'boolean',
         'specs' => 'array',
+        'released_at' => 'date',
     ];
 
     protected $appends = [
