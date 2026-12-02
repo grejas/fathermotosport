@@ -15,10 +15,10 @@ class AvisosDelPanel
     public function __construct(private readonly WebPush $push) {}
 
     /**
-     * @param  int|null  $soloUsuario  manda solo a ese usuario (prueba).
+     * @param  string|null  $soloUsuario  manda solo a ese usuario (prueba).
      * @return int dispositivos a los que se entregó.
      */
-    public function enviar(string $titulo, string $texto, string $url, ?string $etiqueta = null, ?int $soloUsuario = null): int
+    public function enviar(string $titulo, string $texto, string $url, ?string $etiqueta = null, ?string $soloUsuario = null): int
     {
         if (! $this->push->configurado()) {
             return 0;

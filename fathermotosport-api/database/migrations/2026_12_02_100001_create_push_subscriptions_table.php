@@ -9,9 +9,12 @@ return new class extends Migration
 {
     public function up(): void
     {
+        // El primer deploy dejó la tabla a medias (la FK falló por el tipo): se recrea vacía.
+        Schema::dropIfExists('push_subscriptions');
+
         Schema::create('push_subscriptions', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->foreignUuid('user_id')->constrained('users')->cascadeOnDelete();
             $table->char('endpoint_hash', 64)->unique();
             $table->text('endpoint');
             $table->string('public_key', 255);

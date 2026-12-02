@@ -76,6 +76,16 @@ class NotificacionesPanelTest extends TestCase
         $this->assertSame(0, PushSubscription::count());
     }
 
+    public function test_el_boton_probar_envia_solo_a_mis_dispositivos(): void
+    {
+        Http::fake(['*' => Http::response('', 201)]);
+        $this->actingAs($this->admin())->postJson('/admin/push/suscribir', $this->suscripcionDeNavegador())->assertOk();
+
+        $this->actingAs($this->admin())->postJson('/admin/push/probar')
+            ->assertOk()
+            ->assertJson(['ok' => true, 'entregados' => 1]);
+    }
+
     public function test_un_invitado_o_cliente_no_puede_suscribirse(): void
     {
         $this->postJson('/admin/push/suscribir', $this->suscripcionDeNavegador())->assertUnauthorized();
