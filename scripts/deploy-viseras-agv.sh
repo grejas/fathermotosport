@@ -1,7 +1,7 @@
 #!/bin/bash
 # Crea el producto "Visera para Casco AGV K1, K3 y K5" (Repuestos, USD 49,99, 15 colores x 20 uds).
 set -u
-COMMIT="__COMMIT__"
+COMMIT="de8b439a634f6bd6362ad17199cc95c12e87a847"
 RAW="https://raw.githubusercontent.com/grejas/fathermotosport/$COMMIT/fathermotosport-api"
 APP="/home/u206357267/domains/fathermotosport.com/api"
 PHP="/opt/alt/php82/usr/bin/php"
