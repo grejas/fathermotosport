@@ -40,9 +40,9 @@ const TERMS_VERSION = "2026-11-27";
 
 /**
  * Destinos que no se venden por la web (decisión de Gerson): Brasil compra por Mercado Livre;
- * Bolivia, Paraguay y Haití no tienen envío. Haití ya no estaba en la lista; queda por si se agrega.
+ * Bolivia, Paraguay, Haití y Ecuador no tienen envío. Haití ya no estaba en la lista; queda por si se agrega.
  */
-const PAISES_FUERA_DE_LA_WEB = ["BR", "BO", "PY", "HT"];
+const PAISES_FUERA_DE_LA_WEB = ["BR", "BO", "PY", "HT", "EC"];
 
 /** País por defecto si el navegador no indica uno disponible: México, primer mercado. */
 const PAIS_POR_DEFECTO = "MX";
