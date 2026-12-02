@@ -307,7 +307,14 @@
     "pm_paypal_manual_desc": "Pay with your PayPal balance or card · in US dollars (USD)",
     "pm_paypal_manual_note": "After confirming you'll see the exact amount in USD and the PayPal account to send it to. You have 48 hours; we prepare your order once the payment is confirmed.",
     "afterpay_failed": "Your Afterpay payment wasn't completed. Your order is still reserved: try again or choose another payment method.",
-    "afterpay_other_method": "Choose another payment method"
+    "afterpay_other_method": "Choose another payment method",
+    "afterpay_badge": "US only",
+    "afterpay_headline": "Get it today and pay in 4 installments of <b>{amount}</b>",
+    "afterpay_sub": "Interest-free. Approve in seconds with your Afterpay account.",
+    "afterpay_today": "Today",
+    "afterpay_in_weeks": "In {n} weeks",
+    "afterpay_selected": "Afterpay selected",
+    "afterpay_continue": "Continue with Afterpay"
   },
   "pay_pending": {
     "title": "Complete your order payment",
