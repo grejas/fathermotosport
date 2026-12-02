@@ -180,6 +180,9 @@ export function ProductInfo({
         )}
 
         <div className="mt-2 flex items-center gap-3">
+          {/* Sin reseñas no se muestran 5 estrellas vacías ni «0 reseñas»: restan confianza. */}
+          {(product.reviews_count ?? 0) > 0 && (
+          <>
           <div className="flex">
             {Array.from({ length: 5 }).map((_, i) => (
               <Star
@@ -201,6 +204,8 @@ export function ProductInfo({
           >
             {tReviews("count", { count: product.reviews_count ?? 0 })}
           </a>
+          </>
+          )}
           {inStock ? (
             <Badge variant="green">{t("in_stock")}</Badge>
           ) : (

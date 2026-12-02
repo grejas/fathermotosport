@@ -1,3 +1,4 @@
+import { WEB_SHIPPING_COUNTRIES } from "@/lib/data/shippingCountries";
 import type { Metadata } from "next";
 import type { PaginatedResponse, Post, Product } from "@/lib/types";
 import { finalPrice } from "@/lib/utils";
@@ -139,6 +140,16 @@ export function productJsonLd(product: Product, locale: string) {
       availability: enStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
       itemCondition: "https://schema.org/NewCondition",
       seller: { "@type": "Organization", name: SITE_NAME },
+      // Envío gratis a los destinos que vende la web (Google Shopping / resultados de
+      // producto). Sin plazos: dependen del país y se muestran en la ficha.
+      shippingDetails: {
+        "@type": "OfferShippingDetails",
+        shippingRate: { "@type": "MonetaryAmount", value: "0", currency: "USD" },
+        shippingDestination: WEB_SHIPPING_COUNTRIES.map((c) => ({
+          "@type": "DefinedRegion",
+          addressCountry: c.code,
+        })),
+      },
     },
     ...(product.reviews_count && product.reviews_count > 0 && product.rating_avg
       ? {
@@ -149,6 +160,22 @@ export function productJsonLd(product: Product, locale: string) {
           },
         }
       : {}),
+  };
+}
+
+/** Migas de pan: Inicio › Categoría › Producto. */
+export function breadcrumbJsonLd(product: Product, locale: string) {
+  const items = [
+    { name: SITE_NAME, url: localeUrl("/", locale) },
+    ...(product.category?.name
+      ? [{ name: product.category.name, url: localeUrl(`/catalog?category=${product.category.id}`, locale) }]
+      : []),
+    { name: product.name, url: localeUrl(`/product/${product.slug}`, locale) },
+  ];
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: it.url })),
   };
 }
 
