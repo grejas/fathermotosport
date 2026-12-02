@@ -465,7 +465,8 @@ class PaymentController extends Controller
             'order_id' => 'required|uuid',
             'save_card' => 'sometimes|boolean',
             // card = solo el formulario de tarjeta; wallet = Apple Pay, Google Pay, Amazon Pay.
-            'mode' => 'sometimes|nullable|in:card,wallet',
+            // afterpay = paga en 4 cuotas con Afterpay (solo envíos a EE. UU.).
+            'mode' => 'sometimes|nullable|in:card,wallet,afterpay',
         ]);
         $modo = $datos['mode'] ?? null;
         $order = Order::findOrFail($datos['order_id']);
@@ -484,6 +485,12 @@ class PaymentController extends Controller
             return response()->json(['message' => 'Este pedido ya no se puede pagar.'], 409);
         }
 
+        if ($modo === 'afterpay' && ! StripeService::afterpayDisponible($order->loadMissing('address'))) {
+            return response()->json([
+                'message' => 'Afterpay está disponible solo para envíos a Estados Unidos y compras de hasta 4.000 USD. Elige otro método de pago.',
+            ], 422);
+        }
+
         // Reutiliza el intent creado hace menos de 30 minutos si Stripe lo sigue
         // aceptando: evita cobrar dos veces al cliente que recarga o vuelve atrás.
         if ($reusado = $this->intentReutilizable($order, $modo)) {
@@ -493,6 +500,13 @@ class PaymentController extends Controller
         try {
             // save_card: la web avisa que la tarjeta se guarda para la oferta en un toque.
             $intent = $this->stripe->createPaymentIntent($order, (bool) ($datos['save_card'] ?? false), $modo);
+        } catch (\RuntimeException $e) {
+            // Afterpay no activado en la cuenta de Stripe.
+            Log::error('Stripe: '.$e->getMessage(), ['order' => $order->id]);
+
+            return response()->json([
+                'message' => 'Afterpay no está disponible en este momento. Elige otro método de pago.',
+            ], 503);
         } catch (RequestException $e) {
             Log::error('Stripe rechazó la creación del PaymentIntent.', [
                 'order' => $order->id,
@@ -556,10 +570,12 @@ class PaymentController extends Controller
         $montoCoincide = (int) ($intent['amount'] ?? 0) === $this->stripe->montoEnCentavos($order);
 
         // Tiene que ser del mismo tipo: un intent de solo tarjeta no sirve para la
-        // billetera, ni al revés.
-        $soloTarjeta = filled($intent['payment_method_configuration_details']['id'] ?? null)
-            && ($intent['payment_method_configuration_details']['id'] ?? null) === $this->stripe->configuracionSoloTarjeta();
-        $mismoModo = $modo === null || ($modo === 'card') === $soloTarjeta;
+        // billetera ni para Afterpay, ni al revés.
+        $config = $intent['payment_method_configuration_details']['id'] ?? null;
+        $soloTarjeta = filled($config) && $config === $this->stripe->configuracionSoloTarjeta();
+        $soloAfterpay = filled($config) && $config === $this->stripe->configuracionSoloAfterpay();
+        $mismoModo = $modo === null
+            || (($modo === 'card') === $soloTarjeta && ($modo === 'afterpay') === $soloAfterpay);
 
         if (! $pagable || ! $montoCoincide || ! $mismoModo || blank($intent['client_secret'] ?? null)) {
             return null;

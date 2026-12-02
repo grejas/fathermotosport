@@ -1,20 +1,22 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Bitcoin, CreditCard, Landmark, Smartphone, Wallet } from "lucide-react";
+import { Bitcoin, CalendarClock, CreditCard, Landmark, Smartphone, Wallet } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { CRYPTO_PAYMENT_METHODS, isManualPaymentMethod } from "@/lib/data/paymentMethods";
 import type { ManualPaymentMethod, PaymentMethod } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import { CardLogos, MercadoPagoLogo, PaypalLogo, WalletLogos } from "@/components/ui/WalletLogos";
+import { AfterpayLogo, CardLogos, MercadoPagoLogo, PaypalLogo, WalletLogos } from "@/components/ui/WalletLogos";
 
-type Pasarela = "paypal" | "stripe_wallet" | "stripe" | "mercadopago";
+type Pasarela = "paypal" | "stripe_wallet" | "stripe" | "stripe_afterpay" | "mercadopago";
 
 const PASARELAS: { id: Pasarela; icon: typeof Wallet }[] = [
   { id: "paypal", icon: Wallet },
   // Billeteras primero: en el celular es el pago más rápido (un toque con Face ID).
   { id: "stripe_wallet", icon: Smartphone },
   { id: "stripe", icon: CreditCard },
+  // Afterpay (4 cuotas): solo aparece con envío a EE. UU. (lo decide el checkout).
+  { id: "stripe_afterpay", icon: CalendarClock },
   { id: "mercadopago", icon: Wallet },
 ];
 
@@ -66,7 +68,9 @@ export function PaymentMethods({ value, onChange, enabled, manual = [], comingSo
                 ? "bg-[#FFC439] text-[#003087]"
                 : m.id === "mercadopago"
                   ? "bg-[#00B1EA] text-white"
-                  : undefined
+                  : m.id === "stripe_afterpay"
+                    ? "bg-[#B2FCE4] text-black"
+                    : undefined
             }
             // Billeteras y tarjeta van separadas, cada una con sus logos.
             extra={
@@ -76,6 +80,8 @@ export function PaymentMethods({ value, onChange, enabled, manual = [], comingSo
                 <CardLogos className="mt-1.5" />
               ) : m.id === "mercadopago" ? (
                 <MercadoPagoLogo className="mt-1.5" />
+              ) : m.id === "stripe_afterpay" ? (
+                <AfterpayLogo className="mt-1.5" />
               ) : undefined
             }
             onClick={() => onChange(m.id)}

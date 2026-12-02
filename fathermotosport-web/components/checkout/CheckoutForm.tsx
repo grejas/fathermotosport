@@ -22,7 +22,7 @@ import {
   countryFlag,
   shippingCountryName,
 } from "@/lib/data/shippingCountries";
-import { ENABLED_PAYMENT_METHODS, isManualPaymentMethod, manualMethodsForCountry } from "@/lib/data/paymentMethods";
+import { ENABLED_PAYMENT_METHODS, isAfterpayAvailable, isManualPaymentMethod, manualMethodsForCountry } from "@/lib/data/paymentMethods";
 import { whatsappUrl } from "@/lib/api/storeSettings";
 import { useStoreSettings } from "@/components/layout/StoreSettingsProvider";
 import { validateCheckout, hasErrors, isEmail, codigoPostalObligatorio, type FieldErrors } from "@/lib/validators";
@@ -175,14 +175,25 @@ export function CheckoutForm() {
     }
   }, [method, manualDisponibles]);
 
+  // Afterpay (4 cuotas): solo envíos a EE. UU. y dentro de su límite de monto.
+  const subtotalCarrito = useCartStore((s) => s.subtotal());
+  const afterpayOk = isAfterpayAvailable(form.country, Math.max(0, subtotalCarrito - discount));
+  const pasarelasPais = useMemo<readonly PaymentMethod[]>(
+    () => (afterpayOk ? [...pasarelas, "stripe_afterpay"] : pasarelas),
+    [afterpayOk, pasarelas]
+  );
+  useEffect(() => {
+    if (method === "stripe_afterpay" && !afterpayOk) setMethod("stripe");
+  }, [method, afterpayOk]);
+
   const isManual = isManualPaymentMethod(method);
-  const methodEnabled = pasarelas.includes(method) || (isManual && manualDisponibles.includes(method));
+  const methodEnabled = pasarelasPais.includes(method) || (isManual && manualDisponibles.includes(method));
   const isMercadoPago = method === "mercadopago";
   // PayPal no usa el formulario de datos: la dirección la elige el cliente en PayPal.
   const isPaypal = method === "paypal";
   // Billetera y tarjeta son las dos Stripe; cambia solo qué se muestra para pagar.
-  const isStripe = method === "stripe" || method === "stripe_wallet";
-  const stripeModo = method === "stripe_wallet" ? "wallet" : "card";
+  const isStripe = method === "stripe" || method === "stripe_wallet" || method === "stripe_afterpay";
+  const stripeModo = method === "stripe_wallet" ? "wallet" : method === "stripe_afterpay" ? "afterpay" : "card";
 
   /**
    * URL absoluta de respaldo para Stripe, usada solo si el método elegido exige salir de
@@ -463,7 +474,8 @@ export function CheckoutForm() {
         // El monto real del pedido (con envío y cupón ya calculados por el servidor).
         if ("total" in pedido && pedido.total) setMontoCobro(parseFloat(String(pedido.total)));
         // El cobro sigue en el modal; el carrito queda intacto hasta confirmarlo.
-        const intent = await createStripeIntent(pedido.id, pedido.access_token ?? undefined, true, stripeModo);
+        // Afterpay no guarda tarjeta (no hay oferta en un toque después).
+        const intent = await createStripeIntent(pedido.id, pedido.access_token ?? undefined, stripeModo !== "afterpay", stripeModo);
         setSetupCobro(intent.setup_future_usage ?? null);
         setStripeSecret(intent.client_secret);
 
@@ -568,7 +580,7 @@ export function CheckoutForm() {
         postal_code: form.postal_code.trim() || undefined,
       },
       // La billetera es Stripe: el backend solo conoce la pasarela.
-      payment_method: method === "stripe_wallet" ? "stripe" : method,
+      payment_method: method === "stripe_wallet" || method === "stripe_afterpay" ? "stripe" : method,
       shipping_option_id: selectedOption?.id,
       shipping_country_code: selectedOption ? form.country : undefined,
       coupon_code: coupon.trim() || undefined,
@@ -864,7 +876,7 @@ export function CheckoutForm() {
           <PaymentMethods
             value={method}
             onChange={setMethod}
-            enabled={pasarelas}
+            enabled={pasarelasPais}
             manual={manualDisponibles}
             comingSoonLabel={t("payments_coming_soon")}
           />

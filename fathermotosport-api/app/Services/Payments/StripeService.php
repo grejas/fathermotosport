@@ -4,6 +4,7 @@ namespace App\Services\Payments;
 
 use App\Models\Order;
 use App\Models\Payment;
+use App\Support\Paises;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
@@ -63,6 +64,20 @@ class StripeService
             $datos['payment_method_configuration'] = $soloTarjeta;
         }
 
+        // Afterpay (4 cuotas, EE. UU.): su propia configuración y la dirección de envío,
+        // que Afterpay exige. Nunca guarda tarjeta.
+        if ($modo === 'afterpay') {
+            $soloAfterpay = $this->configuracionSoloAfterpay();
+            if (! $soloAfterpay) {
+                throw new \RuntimeException('Afterpay no está disponible en la cuenta de Stripe.');
+            }
+            $datos['payment_method_configuration'] = $soloAfterpay;
+            if ($envio = $this->envioParaStripe($order)) {
+                $datos['shipping'] = $envio;
+            }
+            $guardarTarjeta = false;
+        }
+
         // Pedido normal, y solo si la web lo pide (es la que muestra el aviso al cliente):
         // la tarjeta queda guardada en un Customer de Stripe para que la venta cruzada se
         // cobre en un toque, sin volver a escribirla. Solo la tarjeta (incluye Apple Pay
@@ -91,16 +106,39 @@ class StripeService
     /** Nombre de la configuración de métodos de pago "solo tarjeta" que crea la tienda. */
     public const CONFIG_SOLO_TARJETA = 'FMS solo tarjeta';
 
+    /** Nombre de la configuración "solo Afterpay" (paga en 4 cuotas, clientes de EE. UU.). */
+    public const CONFIG_SOLO_AFTERPAY = 'FMS solo Afterpay';
+
+    /** Límites de Afterpay en EE. UU. para el total del pedido, en USD. */
+    public const AFTERPAY_MIN_USD = 1.0;
+
+    public const AFTERPAY_MAX_USD = 4000.0;
+
     /**
      * Id de una configuración de métodos de pago con SOLO tarjeta (sin Apple Pay, Google
      * Pay, Link, Amazon Pay ni bancos). El formulario de tarjeta carga mucho más rápido
-     * así. Se busca por nombre y, si no existe, se crea copiando la de la cuenta con todo
-     * apagado salvo la tarjeta. Se recuerda un día. Null si Stripe no lo permite: entonces
-     * se cobra con la configuración normal.
+     * así. Null si Stripe no lo permite: entonces se cobra con la configuración normal.
      */
     public function configuracionSoloTarjeta(): ?string
     {
-        $id = Cache::get('stripe_config_solo_tarjeta');
+        return $this->configuracionSolo('card', self::CONFIG_SOLO_TARJETA);
+    }
+
+    /** Id de la configuración con SOLO Afterpay. Null si Stripe no la permite. */
+    public function configuracionSoloAfterpay(): ?string
+    {
+        return $this->configuracionSolo('afterpay_clearpay', self::CONFIG_SOLO_AFTERPAY);
+    }
+
+    /**
+     * Configuración de métodos de pago con un único método encendido. Se busca por nombre
+     * y, si no existe, se crea copiando la de la cuenta con todo apagado salvo ese método.
+     * Se recuerda un día.
+     */
+    private function configuracionSolo(string $metodo, string $nombre): ?string
+    {
+        $clave = 'stripe_config_'.md5($nombre);
+        $id = Cache::get($clave);
         if (is_string($id) && $id !== '') {
             return $id;
         }
@@ -108,23 +146,23 @@ class StripeService
         try {
             $lista = $this->client()->get('/v1/payment_method_configurations', ['limit' => 100])->throw()->json('data') ?? [];
 
-            $existente = collect($lista)->first(fn ($c) => ($c['name'] ?? null) === self::CONFIG_SOLO_TARJETA && ($c['active'] ?? false));
+            $existente = collect($lista)->first(fn ($c) => ($c['name'] ?? null) === $nombre && ($c['active'] ?? false));
             $id = $existente['id'] ?? null;
 
             if (! $id) {
                 $base = collect($lista)->first(fn ($c) => $c['is_default'] ?? false) ?? [];
-                $datos = ['name' => self::CONFIG_SOLO_TARJETA, 'card' => ['display_preference' => ['preference' => 'on']]];
+                $datos = ['name' => $nombre, $metodo => ['display_preference' => ['preference' => 'on']]];
 
-                foreach ($base as $metodo => $valor) {
-                    if ($metodo !== 'card' && is_array($valor) && isset($valor['display_preference'])) {
-                        $datos[$metodo] = ['display_preference' => ['preference' => 'off']];
+                foreach ($base as $otro => $valor) {
+                    if ($otro !== $metodo && is_array($valor) && isset($valor['display_preference'])) {
+                        $datos[$otro] = ['display_preference' => ['preference' => 'off']];
                     }
                 }
 
                 $id = $this->client()->post('/v1/payment_method_configurations', $datos)->throw()->json('id');
             }
         } catch (RequestException $e) {
-            Log::warning('Stripe: no se pudo obtener la configuración "solo tarjeta"; se usa la normal.', [
+            Log::warning("Stripe: no se pudo obtener la configuración \"{$nombre}\".", [
                 'status' => $e->response->status(),
                 'error' => $e->response->json('error.message'),
             ]);
@@ -136,9 +174,47 @@ class StripeService
             return null;
         }
 
-        Cache::put('stripe_config_solo_tarjeta', $id, now()->addDay());
+        Cache::put($clave, $id, now()->addDay());
 
         return $id;
+    }
+
+    /**
+     * ¿El pedido puede pagarse con Afterpay? Envío a EE. UU. y total dentro de los límites
+     * de Afterpay. La web aplica la misma regla para mostrar la opción.
+     */
+    public static function afterpayDisponible(Order $order): bool
+    {
+        $total = (float) $order->total;
+
+        return Paises::iso($order->address?->country) === 'US'
+            && $total >= self::AFTERPAY_MIN_USD
+            && $total <= self::AFTERPAY_MAX_USD;
+    }
+
+    /**
+     * Dirección de envío en el formato de Stripe. Afterpay la exige para aprobar la compra.
+     *
+     * @return array<string, mixed>|null
+     */
+    private function envioParaStripe(Order $order): ?array
+    {
+        $direccion = $order->address;
+        if (! $direccion) {
+            return null;
+        }
+
+        return [
+            'name' => (string) $direccion->full_name,
+            'phone' => (string) $direccion->phone,
+            'address' => array_filter([
+                'line1' => (string) $direccion->address_line,
+                'city' => (string) $direccion->city,
+                'state' => $direccion->state,
+                'postal_code' => $direccion->postal_code,
+                'country' => Paises::iso($direccion->country),
+            ]),
+        ];
     }
 
     /** Customer de Stripe para el comprador del pedido; null si Stripe lo rechaza. */

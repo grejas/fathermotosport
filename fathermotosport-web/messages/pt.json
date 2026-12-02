@@ -272,7 +272,11 @@
     "pm_us_bank_note": "Ao confirmar, você verá o valor exato em USD, o número da conta, o routing e a referência. Você tem 96 horas para transferir; preparamos seu pedido quando o pagamento for creditado.",
     "pm_stripe_wallet": "Carteira digital",
     "pm_stripe_wallet_desc": "Apple Pay, Google Pay ou Amazon Pay: pague com um toque",
+    "pm_stripe_afterpay": "Afterpay",
+    "pm_stripe_afterpay_desc": "Pague em 4 parcelas sem juros, a cada 2 semanas. Só para envios aos EUA.",
     "wallet_title": "Pagar com carteira digital",
+    "afterpay_title": "Pagar com Afterpay",
+    "afterpay_note": "Vamos levar você ao Afterpay para aprovar suas 4 parcelas e você volta aqui ao terminar.",
     "wallet_unavailable": "Este dispositivo não tem Apple Pay, Google Pay nem Amazon Pay configurados. Feche e escolha «Cartão de débito ou crédito».",
     "import_duties": "Envio internacional para {country}: o preço não inclui impostos nem tributos de importação. Se a alfândega os cobrar no recebimento, quem recebe o pedido paga.",
     "terms_accept": "Li e aceito os <terms>Termos e Condições</terms> e a <privacy>Política de Privacidade</privacy>. Sei que posso desistir da compra conforme a <returns>Política de devoluções</returns>.",
@@ -301,7 +305,9 @@
     "pm_mercadopago_mx_note": "Ao confirmar, você verá o valor exato em pesos mexicanos ao câmbio de hoje e o botão para pagar no Mercado Pago. Você tem 48 horas; preparamos seu pedido quando confirmarmos o pagamento.",
     "pm_paypal_manual": "PayPal",
     "pm_paypal_manual_desc": "Pague com seu saldo ou cartão no PayPal · em dólares (USD)",
-    "pm_paypal_manual_note": "Ao confirmar, você verá o valor exato em USD e a conta do PayPal para enviar o pagamento. Você tem 48 horas; preparamos seu pedido quando confirmarmos o pagamento."
+    "pm_paypal_manual_note": "Ao confirmar, você verá o valor exato em USD e a conta do PayPal para enviar o pagamento. Você tem 48 horas; preparamos seu pedido quando confirmarmos o pagamento.",
+    "afterpay_failed": "O pagamento com Afterpay não foi concluído. Seu pedido continua reservado: tente de novo ou escolha outro método.",
+    "afterpay_other_method": "Escolher outro método de pagamento"
   },
   "pay_pending": {
     "title": "Conclua o pagamento do seu pedido",

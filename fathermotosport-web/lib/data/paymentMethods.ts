@@ -16,6 +16,17 @@ import type { ManualPaymentMethod, PaymentMethod } from "@/lib/types";
 export const ENABLED_PAYMENT_METHODS: readonly PaymentMethod[] = ["stripe_wallet", "stripe"];
 
 /**
+ * Afterpay (paga en 4 cuotas sin intereses, por Stripe): solo envíos a EE. UU. y totales
+ * dentro de sus límites. La API aplica la misma regla (StripeService::afterpayDisponible).
+ */
+export const AFTERPAY_MIN_USD = 1;
+export const AFTERPAY_MAX_USD = 4000;
+
+export function isAfterpayAvailable(country: string | null | undefined, totalUsd: number): boolean {
+  return country?.toUpperCase() === "US" && totalUsd >= AFTERPAY_MIN_USD && totalUsd <= AFTERPAY_MAX_USD;
+}
+
+/**
  * Transferencia SEPA, transferencia en EE.UU. (ACH / wire, cuenta Mercury) y cripto. Se ofrecen solo si el panel tiene sus datos completos
  * (StoreSettings.manualPaymentMethods); el pago lo confirma una persona.
  */

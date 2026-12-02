@@ -1,16 +1,20 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
-import { Check } from "lucide-react";
+import { AlertTriangle, Check } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { UpsellOffer } from "@/components/checkout/UpsellOffer";
 import { CreateAccountFromOrder } from "@/components/checkout/CreateAccountFromOrder";
 import { OrderConversionTracker } from "@/components/checkout/OrderConversionTracker";
 import { getOrder } from "@/lib/api/orders";
+import { confirmStripePayment } from "@/lib/api/payments";
 import { useAuthStore } from "@/store/authStore";
+import { useCartStore } from "@/store/cartStore";
 
 /**
  * Consultas mientras el pago figura pendiente (el webhook de Stripe puede tardar):
@@ -26,13 +30,31 @@ export function SuccessClient() {
   const orderId = params.get("order");
   const accessToken = params.get("t") ?? undefined;
   const isAuth = useAuthStore((s) => s.isAuth);
+  const t = useTranslations("checkout");
+
+  // Vuelta de un pago con redirección (Afterpay): Stripe agrega redirect_status y el id
+  // del cobro. Si se aprobó, se vacía el carrito y se avisa al backend (que relee el cobro
+  // en Stripe; el webhook hace lo mismo). Si falló, el carrito sigue intacto.
+  const redirectStatus = params.get("redirect_status");
+  const paymentIntentId = params.get("payment_intent");
+  const pagoFallido = redirectStatus === "failed";
+  const clearCart = useCartStore((s) => s.clearCart);
+  const confirmado = useRef(false);
+  useEffect(() => {
+    if (redirectStatus !== "succeeded" || !paymentIntentId || confirmado.current) return;
+    confirmado.current = true;
+    clearCart();
+    confirmStripePayment(paymentIntentId, accessToken).catch(() => {
+      // Sin drama: el webhook de Stripe marca el pedido igual.
+    });
+  }, [redirectStatus, paymentIntentId, accessToken, clearCart]);
 
   // Se lee el pedido para saber si es de invitado, con cualquier método de pago.
   // Solo hace falta para ofrecer la cuenta, así que sin token o con sesión ni se pide.
   const { data: pedido } = useQuery({
     queryKey: ["order", orderId],
     queryFn: () => getOrder(orderId!, accessToken),
-    enabled: Boolean(orderId && accessToken && !isAuth),
+    enabled: Boolean(orderId && accessToken && !isAuth && !pagoFallido),
     retry: false,
     // Si se llegó por la redirección de Stripe (3-D Secure) el pago puede seguir
     // pendiente unos segundos, y el backend solo deja crear la cuenta si está pagado.
@@ -50,6 +72,23 @@ export function SuccessClient() {
 
   const ofrecerCuenta =
     !isAuth && accessToken && pedido?.is_guest && pedido.payment_status === "paid";
+
+  if (pagoFallido) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center px-4 pt-20 text-center">
+        <div className="flex h-24 w-24 items-center justify-center rounded-full bg-brand-red/15 ring-2 ring-brand-red/40">
+          <AlertTriangle size={44} className="text-brand-red" strokeWidth={2.5} />
+        </div>
+        <p className="mt-6 text-lg text-brand-red">{orderNumber}</p>
+        <p className="mt-3 max-w-md text-brand-white">{t("afterpay_failed")}</p>
+        <div className="mt-8 flex gap-3">
+          <Link href="/checkout">
+            <Button variant="primary">{t("afterpay_other_method")}</Button>
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center px-4 pt-20 text-center">

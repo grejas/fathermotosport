@@ -272,7 +272,11 @@
     "pm_us_bank_note": "After confirming you'll see the exact amount in USD, the account number, routing number and reference. You have 96 hours to transfer; we prepare your order once the payment clears.",
     "pm_stripe_wallet": "Digital wallet",
     "pm_stripe_wallet_desc": "Apple Pay, Google Pay or Amazon Pay: pay in one tap",
+    "pm_stripe_afterpay": "Afterpay",
+    "pm_stripe_afterpay_desc": "Pay in 4 interest-free installments, every 2 weeks. US shipping only.",
     "wallet_title": "Pay with a digital wallet",
+    "afterpay_title": "Pay with Afterpay",
+    "afterpay_note": "We'll take you to Afterpay to approve your 4 payments, and you'll come back here when you're done.",
     "wallet_unavailable": "This device has no Apple Pay, Google Pay or Amazon Pay set up. Close this and choose «Debit or credit card».",
     "import_duties": "International shipping to {country}: the price does not include import taxes or duties. If customs charges them on delivery, they are paid by the recipient.",
     "terms_accept": "I have read and accept the <terms>Terms and Conditions</terms> and the <privacy>Privacy Policy</privacy>. I know I can withdraw from the purchase under the <returns>Returns Policy</returns>.",
@@ -301,7 +305,9 @@
     "pm_mercadopago_mx_note": "After confirming you'll see the exact amount in Mexican pesos at today's exchange rate and a button to pay on Mercado Pago. You have 48 hours; we prepare your order once the payment is confirmed.",
     "pm_paypal_manual": "PayPal",
     "pm_paypal_manual_desc": "Pay with your PayPal balance or card · in US dollars (USD)",
-    "pm_paypal_manual_note": "After confirming you'll see the exact amount in USD and the PayPal account to send it to. You have 48 hours; we prepare your order once the payment is confirmed."
+    "pm_paypal_manual_note": "After confirming you'll see the exact amount in USD and the PayPal account to send it to. You have 48 hours; we prepare your order once the payment is confirmed.",
+    "afterpay_failed": "Your Afterpay payment wasn't completed. Your order is still reserved: try again or choose another payment method.",
+    "afterpay_other_method": "Choose another payment method"
   },
   "pay_pending": {
     "title": "Complete your order payment",

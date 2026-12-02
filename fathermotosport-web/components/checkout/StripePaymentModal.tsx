@@ -118,7 +118,11 @@ export function StripePaymentModal({
   }
 
   return (
-    <Modal open={open} onClose={onClose} title={modo === "wallet" ? t("wallet_title") : t("stripe_title")}>
+    <Modal
+      open={open}
+      onClose={onClose}
+      title={modo === "wallet" ? t("wallet_title") : modo === "afterpay" ? t("afterpay_title") : t("stripe_title")}
+    >
       {!stripePromise ? (
         <p className="text-sm text-brand-muted">{t("stripe_unavailable")}</p>
       ) : !clientSecret ? (
@@ -127,6 +131,9 @@ export function StripePaymentModal({
         <Elements stripe={stripePromise} options={{ clientSecret, appearance }}>
           {modo === "wallet" ? (
             <WalletForm accessToken={accessToken} returnUrl={returnUrl} onPaid={onPaid} guardaTarjeta={guardaTarjeta} />
+          ) : modo === "afterpay" ? (
+            // Afterpay nunca guarda tarjeta: se aprueba en su página y vuelve al return_url.
+            <StripeForm accessToken={accessToken} returnUrl={returnUrl} onPaid={onPaid} guardaTarjeta={false} afterpay />
           ) : (
             <StripeForm accessToken={accessToken} returnUrl={returnUrl} onPaid={onPaid} guardaTarjeta={guardaTarjeta} />
           )}
@@ -143,9 +150,12 @@ function StripeForm({
   onPaid,
   guardaTarjeta,
   clientSecret,
+  afterpay = false,
 }: Pick<Props, "accessToken" | "returnUrl" | "onPaid" | "guardaTarjeta"> & {
   /** Solo con el formulario precargado: el cobro, que puede llegar después. */
   clientSecret?: string | null;
+  /** Cobro con Afterpay (4 cuotas) en vez de tarjeta. */
+  afterpay?: boolean;
 }) {
   const stripe = useStripe();
   const elements = useElements();
@@ -248,10 +258,12 @@ function StripeForm({
       <PaymentElement
         options={{
           layout: { type: "tabs", defaultCollapsed: false },
-          paymentMethodOrder: ["card"],
+          paymentMethodOrder: afterpay ? ["afterpay_clearpay"] : ["card"],
           wallets: { applePay: "never", googlePay: "never" },
         }}
       />
+
+      {afterpay && <p className="text-xs leading-snug text-brand-muted">{t("afterpay_note")}</p>}
 
       {error && (
         <p className="rounded-xl border border-brand-red/40 bg-brand-red/10 p-3 text-sm text-brand-white">
@@ -260,7 +272,7 @@ function StripeForm({
       )}
 
       <Button type="button" variant="primary" className="w-full" loading={loading} onClick={pagar}>
-        {t("stripe_pay")}
+        {afterpay ? t("afterpay_title") : t("stripe_pay")}
       </Button>
 
       <p className="flex items-center justify-center gap-1.5 text-xs text-brand-muted">
