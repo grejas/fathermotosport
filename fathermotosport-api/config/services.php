@@ -74,6 +74,13 @@ return [
         'secret_key' => env('RECAPTCHA_SECRET_KEY'),
     ],
 
+    // Notificaciones push del panel (Web Push / VAPID). Las genera `php artisan push:vapid --write`.
+    'webpush' => [
+        'public_key' => env('VAPID_PUBLIC_KEY'),
+        'private_key' => env('VAPID_PRIVATE_KEY'),
+        'subject' => env('VAPID_SUBJECT', 'mailto:ventas@fathermotosport.com'),
+    ],
+
     'frontend_url' => env('FRONTEND_URL', 'http://localhost:5173'),
 
     // Revalidación on-demand de la caché de Next.js (POST {app.frontend_url}/api/revalidate).
