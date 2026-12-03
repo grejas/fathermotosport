@@ -242,13 +242,17 @@ class ReviewPhotosTest extends TestCase
         $this->getJson('/api/v1/reviews')->assertOk()->assertJsonCount(1, 'data.0.images');
     }
 
-    public function test_the_public_api_has_no_verified_purchase_label(): void
+    /**
+     * "Compra verificada" solo para reseñas atadas a un pedido pagado de la web o a una
+     * invitación que el equipo creó para quien compró por WhatsApp/TikTok. Una reseña
+     * suelta (como esta) nunca lo dice.
+     */
+    public function test_the_public_api_only_marks_verified_purchases_it_can_back(): void
     {
         $this->resenaConFoto();
 
-        $json = $this->getJson('/api/v1/reviews')->assertOk()->getContent();
-        $this->assertStringNotContainsStringIgnoringCase('verified', $json);
-        $this->assertStringNotContainsStringIgnoringCase('verificad', $json);
+        $this->getJson('/api/v1/reviews')->assertOk()->assertJsonPath('data.0.verified', false);
+        $this->assertStringNotContainsStringIgnoringCase('verificad', $this->getJson('/api/v1/reviews')->getContent());
     }
 
     public function test_deleting_a_photo_removes_its_files(): void

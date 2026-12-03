@@ -240,7 +240,16 @@ export type ShippingStatus = "pending" | "preparing" | "in_transit" | "delivered
  * "stripe_wallet" existe solo en el checkout (Apple Pay, Google Pay, Amazon Pay): al
  * crear el pedido se envía como "stripe", que es la pasarela.
  */
-export type PaymentMethod = "paypal" | "stripe" | "stripe_wallet" | "stripe_afterpay" | "mercadopago" | ManualPaymentMethod;
+export type PaymentMethod =
+  | "paypal"
+  | "stripe"
+  | "stripe_wallet"
+  | "stripe_afterpay"
+  | "stripe_affirm"
+  | "stripe_klarna"
+  | "stripe_scalapay"
+  | "mercadopago"
+  | ManualPaymentMethod;
 
 /** Cobros que el cliente hace por fuera (banco o billetera) y el equipo confirma a mano. */
 export type ManualPaymentMethod = "sepa" | "us_bank" | "usdt_trc20" | "usdt_bep20" | "btc" | "btc_bep20" | "binance_pay" | "mercadopago_mx" | "paypal_manual";

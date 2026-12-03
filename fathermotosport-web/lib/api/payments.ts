@@ -69,7 +69,10 @@ export async function getStripeCardConfig(): Promise<string | null> {
 }
 
 /** Cómo se cobra con Stripe: formulario de tarjeta o botones de billetera. */
-export type StripeMode = "card" | "wallet" | "afterpay";
+export type StripeMode = "card" | "wallet" | CuotasModo;
+
+/** Pago en cuotas con financieras aliadas de Stripe. */
+export type CuotasModo = "afterpay" | "affirm" | "klarna" | "scalapay";
 
 export interface StripeIntentResponse {
   client_secret: string;
@@ -78,6 +81,9 @@ export interface StripeIntentResponse {
   setup_future_usage?: "on_session" | "off_session" | null;
   /** true = se reutilizó el intent pendiente en vez de crear otro (evita cobro doble). */
   reused?: boolean;
+  /** Monto y moneda del cobro (Scalapay cobra en EUR). */
+  amount?: number;
+  currency?: string;
 }
 
 /**

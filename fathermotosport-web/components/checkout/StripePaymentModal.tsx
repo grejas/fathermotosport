@@ -14,7 +14,7 @@ import { useTranslations } from "next-intl";
 import { ShieldCheck } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
 import { Button } from "@/components/ui";
-import { confirmStripePayment, type PaymentStatusResponse, type StripeMode } from "@/lib/api/payments";
+import { confirmStripePayment, type CuotasModo, type PaymentStatusResponse, type StripeMode } from "@/lib/api/payments";
 
 /**
  * El SDK se carga una sola vez a nivel de módulo, no en cada render: es lo que
@@ -75,6 +75,8 @@ interface Props {
    * Stripe y el formulario no vuelve a pedirlos: el cliente solo toca el botón.
    */
   facturacion?: Facturacion | null;
+  /** Monto y moneda del cobro en cuotas: con Scalapay se avisa el total en euros. */
+  cobro?: { amount: number; currency: string } | null;
 }
 
 export interface Facturacion {
@@ -84,9 +86,21 @@ export interface Facturacion {
   address: { line1: string; line2: string; city: string; state: string; postal_code: string; country: string };
 }
 
-/** Completa: Afterpay exige nombre, email y dirección con código postal. */
+/** Completa: las financieras de cuotas exigen nombre, email y dirección con código postal. */
 function facturacionCompleta(f?: Facturacion | null): f is Facturacion {
   return Boolean(f && f.name && f.email && f.address.line1 && f.address.city && f.address.postal_code && f.address.country);
+}
+
+/** Tipo de método de Stripe de cada plan de cuotas (para el Payment Element). */
+const TIPO_STRIPE: Record<CuotasModo, string> = {
+  afterpay: "afterpay_clearpay",
+  affirm: "affirm",
+  klarna: "klarna",
+  scalapay: "scalapay",
+};
+
+function esCuotas(modo: StripeMode): modo is CuotasModo {
+  return modo in TIPO_STRIPE;
 }
 
 export function StripePaymentModal({
@@ -104,6 +118,7 @@ export function StripePaymentModal({
   setupFutureUsage,
   configuracionTarjeta = null,
   facturacion = null,
+  cobro = null,
 }: Props) {
   const t = useTranslations("checkout");
   const precargado = modo === "card" && monto !== null && monto > 0 && Boolean(configuracionTarjeta);
@@ -141,7 +156,15 @@ export function StripePaymentModal({
     <Modal
       open={open}
       onClose={onClose}
-      title={modo === "wallet" ? t("wallet_title") : modo === "afterpay" ? t("afterpay_title") : t("stripe_title")}
+      title={
+        modo === "wallet"
+          ? t("wallet_title")
+          : modo === "afterpay"
+            ? t("afterpay_title")
+            : esCuotas(modo)
+              ? t("cuotas_title", { name: t(`cuotas_${modo}_name`) })
+              : t("stripe_title")
+      }
     >
       {!stripePromise ? (
         <p className="text-sm text-brand-muted">{t("stripe_unavailable")}</p>
@@ -151,14 +174,16 @@ export function StripePaymentModal({
         <Elements stripe={stripePromise} options={{ clientSecret, appearance }}>
           {modo === "wallet" ? (
             <WalletForm accessToken={accessToken} returnUrl={returnUrl} onPaid={onPaid} guardaTarjeta={guardaTarjeta} />
-          ) : modo === "afterpay" ? (
-            // Afterpay nunca guarda tarjeta: se aprueba en su página y vuelve al return_url.
+          ) : esCuotas(modo) ? (
+            // Cuotas: nunca guarda tarjeta; se aprueba en la página de la financiera y
+            // vuelve al return_url.
             <StripeForm
               accessToken={accessToken}
               returnUrl={returnUrl}
               onPaid={onPaid}
               guardaTarjeta={false}
-              afterpay
+              cuotas={modo}
+              cobro={cobro}
               facturacion={facturacionCompleta(facturacion) ? facturacion : null}
             />
           ) : (
@@ -177,15 +202,16 @@ function StripeForm({
   onPaid,
   guardaTarjeta,
   clientSecret,
-  afterpay = false,
+  cuotas = null,
+  cobro = null,
   facturacion = null,
-}: Pick<Props, "accessToken" | "returnUrl" | "onPaid" | "guardaTarjeta"> & {
+}: Pick<Props, "accessToken" | "returnUrl" | "onPaid" | "guardaTarjeta" | "cobro"> & {
   /** Facturación completa: el formulario no la pide y va en la confirmación. */
   facturacion?: Facturacion | null;
   /** Solo con el formulario precargado: el cobro, que puede llegar después. */
   clientSecret?: string | null;
-  /** Cobro con Afterpay (4 cuotas) en vez de tarjeta. */
-  afterpay?: boolean;
+  /** Cobro en cuotas (Afterpay, Affirm, Klarna o Scalapay) en vez de tarjeta. */
+  cuotas?: CuotasModo | null;
 }) {
   const stripe = useStripe();
   const elements = useElements();
@@ -291,7 +317,7 @@ function StripeForm({
       <PaymentElement
         options={{
           layout: { type: "tabs", defaultCollapsed: false },
-          paymentMethodOrder: afterpay ? ["afterpay_clearpay"] : ["card"],
+          paymentMethodOrder: cuotas ? [TIPO_STRIPE[cuotas]] : ["card"],
           wallets: { applePay: "never", googlePay: "never" },
           // Los datos ya están en el checkout: no se piden dos veces.
           ...(facturacion
@@ -300,7 +326,18 @@ function StripeForm({
         }}
       />
 
-      {afterpay && <p className="text-xs leading-snug text-brand-muted">{t("afterpay_note")}</p>}
+      {cuotas === "afterpay" && <p className="text-xs leading-snug text-brand-muted">{t("afterpay_note")}</p>}
+      {cuotas && cuotas !== "afterpay" && (
+        <p className="text-xs leading-snug text-brand-muted">{t("cuotas_note", { name: t(`cuotas_${cuotas}_name`) })}</p>
+      )}
+      {/* Scalapay cobra en euros: el total exacto, al tipo de cambio de hoy. */}
+      {cuotas && cobro && cobro.currency !== "USD" && (
+        <p className="rounded-xl border border-brand-gold/30 bg-brand-gold/5 p-3 text-xs leading-snug text-brand-white">
+          {t("cuotas_eur_note", {
+            amount: new Intl.NumberFormat(undefined, { style: "currency", currency: cobro.currency }).format(cobro.amount),
+          })}
+        </p>
+      )}
 
       {error && (
         <p className="rounded-xl border border-brand-red/40 bg-brand-red/10 p-3 text-sm text-brand-white">
@@ -309,7 +346,11 @@ function StripeForm({
       )}
 
       <Button type="button" variant="primary" className="w-full" loading={loading} onClick={pagar}>
-        {afterpay ? t("afterpay_title") : t("stripe_pay")}
+        {cuotas === "afterpay"
+          ? t("afterpay_title")
+          : cuotas
+            ? t("cuotas_title", { name: t(`cuotas_${cuotas}_name`) })
+            : t("stripe_pay")}
       </Button>
 
       <p className="flex items-center justify-center gap-1.5 text-xs text-brand-muted">

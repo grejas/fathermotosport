@@ -465,8 +465,9 @@ class PaymentController extends Controller
             'order_id' => 'required|uuid',
             'save_card' => 'sometimes|boolean',
             // card = solo el formulario de tarjeta; wallet = Apple Pay, Google Pay, Amazon Pay.
-            // afterpay = paga en 4 cuotas con Afterpay (solo envíos a EE. UU.).
-            'mode' => 'sometimes|nullable|in:card,wallet,afterpay',
+            // Cuotas con financieras aliadas de Stripe: afterpay, affirm y klarna (envíos a
+            // EE. UU.) y scalapay (España, Francia, Italia, Países Bajos y Portugal, en EUR).
+            'mode' => 'sometimes|nullable|in:card,wallet,'.implode(',', array_keys(StripeService::CUOTAS)),
         ]);
         $modo = $datos['mode'] ?? null;
         $order = Order::findOrFail($datos['order_id']);
@@ -485,27 +486,47 @@ class PaymentController extends Controller
             return response()->json(['message' => 'Este pedido ya no se puede pagar.'], 409);
         }
 
-        if ($modo === 'afterpay' && ! StripeService::afterpayDisponible($order->loadMissing('address'))) {
-            return response()->json([
-                'message' => 'Afterpay está disponible solo para envíos a Estados Unidos y compras de hasta 4.000 USD. Elige otro método de pago.',
-            ], 422);
+        // Cuotas: país de envío y total dentro de los límites del plan. Scalapay cobra en
+        // euros: el total se convierte al tipo de cambio del BCE de hoy.
+        $plan = StripeService::CUOTAS[$modo] ?? null;
+        $montoLocal = null;
+        if ($plan) {
+            $order->loadMissing('address');
+            if ($plan['moneda'] === 'eur') {
+                $usdPorEur = app(ManualPaymentService::class)->usdPorEuro();
+                if (! $usdPorEur) {
+                    return response()->json([
+                        'message' => 'No pudimos obtener el tipo de cambio del euro. Intenta de nuevo en unos minutos o elige otro método de pago.',
+                    ], 503);
+                }
+                $montoLocal = round((float) $order->total / $usdPorEur, 2);
+            }
+            if (! StripeService::cuotasDisponible($modo, $order, $montoLocal)) {
+                return response()->json([
+                    'message' => $modo === 'scalapay'
+                        ? 'Scalapay está disponible solo para envíos a España, Francia, Italia, Países Bajos y Portugal, y compras de 5 a 4.999,99 EUR. Elige otro método de pago.'
+                        : sprintf('%s está disponible solo para envíos a Estados Unidos y compras de %s a %s USD. Elige otro método de pago.',
+                            $plan['nombre'], number_format($plan['min'], 0, ',', '.'), number_format($plan['max'], 0, ',', '.')),
+                ], 422);
+            }
         }
 
         // Reutiliza el intent creado hace menos de 30 minutos si Stripe lo sigue
         // aceptando: evita cobrar dos veces al cliente que recarga o vuelve atrás.
-        if ($reusado = $this->intentReutilizable($order, $modo)) {
+        // En euros no se reutiliza: el tipo de cambio pudo moverse desde el intento anterior.
+        if ($montoLocal === null && ($reusado = $this->intentReutilizable($order, $modo))) {
             return response()->json($reusado + ['reused' => true]);
         }
 
         try {
             // save_card: la web avisa que la tarjeta se guarda para la oferta en un toque.
-            $intent = $this->stripe->createPaymentIntent($order, (bool) ($datos['save_card'] ?? false), $modo);
+            $intent = $this->stripe->createPaymentIntent($order, (bool) ($datos['save_card'] ?? false), $modo, $montoLocal);
         } catch (\RuntimeException $e) {
-            // Afterpay no activado en la cuenta de Stripe.
+            // El método de cuotas no está activado en la cuenta de Stripe.
             Log::error('Stripe: '.$e->getMessage(), ['order' => $order->id]);
 
             return response()->json([
-                'message' => 'Afterpay no está disponible en este momento. Elige otro método de pago.',
+                'message' => ($plan['nombre'] ?? 'Este método').' no está disponible en este momento. Elige otro método de pago.',
             ], 503);
         } catch (RequestException $e) {
             Log::error('Stripe rechazó la creación del PaymentIntent.', [
@@ -519,11 +540,17 @@ class PaymentController extends Controller
             ], 502);
         }
 
-        $this->recordPayment($order, 'stripe', $intent['id'], strtoupper((string) config('services.stripe.currency', 'usd')));
+        // En euros se guarda lo que se cobra en EUR: el webhook lo compara contra eso.
+        $montoLocal !== null
+            ? $this->recordPayment($order, 'stripe', $intent['id'], 'EUR', $montoLocal)
+            : $this->recordPayment($order, 'stripe', $intent['id'], strtoupper((string) config('services.stripe.currency', 'usd')));
 
         return response()->json([
             'client_secret' => $intent['client_secret'],
             'payment_intent_id' => $intent['id'],
+            // Monto y moneda del cobro: con Scalapay la web muestra el total en euros.
+            'amount' => round(((int) ($intent['raw']['amount'] ?? 0)) / 100, 2),
+            'currency' => strtoupper((string) ($intent['raw']['currency'] ?? 'usd')),
             // Para que el formulario precargado coincida con el cobro (guarda o no la tarjeta).
             'setup_future_usage' => $intent['raw']['setup_future_usage'] ?? null,
         ]);
@@ -570,12 +597,16 @@ class PaymentController extends Controller
         $montoCoincide = (int) ($intent['amount'] ?? 0) === $this->stripe->montoEnCentavos($order);
 
         // Tiene que ser del mismo tipo: un intent de solo tarjeta no sirve para la
-        // billetera ni para Afterpay, ni al revés.
+        // billetera ni para las cuotas, ni al revés (ni uno de Affirm para Klarna).
         $config = $intent['payment_method_configuration_details']['id'] ?? null;
         $soloTarjeta = filled($config) && $config === $this->stripe->configuracionSoloTarjeta();
-        $soloAfterpay = filled($config) && $config === $this->stripe->configuracionSoloAfterpay();
-        $mismoModo = $modo === null
-            || (($modo === 'card') === $soloTarjeta && ($modo === 'afterpay') === $soloAfterpay);
+        $mismoModo = $modo === null || (($modo === 'card') === $soloTarjeta);
+        foreach (array_keys(StripeService::CUOTAS) as $cuotas) {
+            $esDeCuotas = filled($config) && $config === $this->stripe->configuracionDeCuotas($cuotas);
+            $mismoModo = $mismoModo && (($modo === $cuotas) === $esDeCuotas);
+        }
+        // Los intents en euros nunca se reutilizan.
+        $mismoModo = $mismoModo && strtolower((string) ($intent['currency'] ?? 'usd')) === 'usd';
 
         if (! $pagable || ! $montoCoincide || ! $mismoModo || blank($intent['client_secret'] ?? null)) {
             return null;
@@ -978,7 +1009,14 @@ class PaymentController extends Controller
         // alterarlo. Pero si el total del pedido se editó después, cobramos el importe
         // viejo: eso no se marca pagado en silencio.
         $cobrado = (int) ($intent['amount_received'] ?? $intent['amount'] ?? 0);
-        $esperado = $this->stripe->montoEnCentavos($order);
+        // Cobro en euros (Scalapay): se compara contra el monto en EUR fijado al crearlo.
+        $enEuros = $payment->currency === 'EUR';
+        $esperado = $enEuros
+            ? (int) round((float) $payment->amount * 100)
+            : $this->stripe->montoEnCentavos($order);
+        if ($enEuros && strtolower((string) ($intent['currency'] ?? '')) !== 'eur') {
+            $esperado = -1;
+        }
 
         if ($cobrado !== $esperado) {
             Log::error('Webhook Stripe con monto distinto al del pedido: requiere atención manual.', [
@@ -989,9 +1027,10 @@ class PaymentController extends Controller
             ]);
 
             $this->marcarParaAtencion($order, sprintf(
-                'Stripe cobró %s pero el pedido totaliza %s. Revisar antes de enviar.',
+                'Stripe cobró %s %s pero se esperaba %s. Revisar antes de enviar.',
                 number_format($cobrado / 100, 2),
-                number_format($esperado / 100, 2)
+                strtoupper((string) ($intent['currency'] ?? 'usd')),
+                $enEuros ? number_format((float) $payment->amount, 2).' EUR' : number_format($esperado / 100, 2).' USD'
             ));
 
             // No se marca pagado: el importe no es el acordado y lo decide una persona.
