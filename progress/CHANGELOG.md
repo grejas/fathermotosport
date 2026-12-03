@@ -35,6 +35,7 @@
 - Pendiente confirmar con el proveedor: material (policarbonato) y filtro UV.
 
 ## 2026-12-02
+- Hero: vuelve el primer video de la web (presentación de FatherMotoSport, 2:33, con sonido → modo VSL), recomprimido desde `storage/app/originales/banners/videos/01M4RKV8DHBNED9XWYJMZ2NHJX.mp4`: `fms-hero-720.mp4` (escritorio), `fms-hero-m.mp4` (celular 18:25) y póster. Banner activo id 6; el camaleón queda en el inactivo id 5. Script `scripts/restaurar-video-hero-original.sh`.
 - Hero: video de camaleón y cascos (sin sonido, bucle) en lugar del de Black Friday. Dos cortes: escritorio/tablet 16:9 y móvil 18:25; recursos en `fathermotosport-api/database/seed-assets/banners/`. El botón del hero va a `/catalog` (UTM `camaleon_cascos`). La migración 100001 tocó por error el banner inactivo id 5; la 100002 aplicó el cambio al activo (id 6). (PR #85, #87)
 - Popup de bienvenida con ruleta: 5 % (95 % de probabilidad) y 10 % (5 %); el premio lo decide el servidor (`/popup/spin`) y para canjear son obligatorios correo y WhatsApp. (PR #82)
 - Productos: campo `released_at` y orden "newest" por fecha de lanzamiento. (PR #82)
