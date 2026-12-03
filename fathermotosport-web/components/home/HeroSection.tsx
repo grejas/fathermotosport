@@ -12,6 +12,9 @@ import { useTextoTraducido } from "@/lib/hooks/useTextoTraducido";
 import { BannerVideo } from "@/components/media/BannerVideo";
 import { cn } from "@/lib/utils";
 import { HeroParticles } from "./HeroParticles";
+import { Nieve } from "./navidad/Nieve";
+import { Guirnalda } from "./navidad/Guirnalda";
+import { Snowflake } from "lucide-react";
 import { TextoConMarcas } from "@/components/ui/TextoConMarcas";
 
 /**
@@ -25,7 +28,8 @@ import { TextoConMarcas } from "@/components/ui/TextoConMarcas";
  * Con video, el video ocupa el lugar de la imagen: en escritorio a la derecha del texto;
  * en celulares y tablets, entre la descripción y los botones. Siempre con sus controles.
  */
-export function HeroSection({ banner }: { banner: Banner | null }) {
+/** `navidad`: temporada navideña (1-dic al 6-ene, lo decide el servidor): nieve, guirnalda y etiqueta. */
+export function HeroSection({ banner, navidad = false }: { banner: Banner | null; navidad?: boolean }) {
   const t = useTranslations("home");
   const locale = useLocale();
   const root = useRef<HTMLDivElement>(null);
@@ -85,6 +89,8 @@ export function HeroSection({ banner }: { banner: Banner | null }) {
         </div>
       )}
       <HeroParticles />
+      {navidad && <Nieve />}
+      {navidad && <Guirnalda />}
       {/* Sin imagen (sin banner o con video): el gradiente original. */}
       {!imagen && (
         <div className="absolute inset-0 bg-gradient-to-t from-brand-carbon via-brand-carbon/40 to-transparent" />
@@ -94,13 +100,23 @@ export function HeroSection({ banner }: { banner: Banner | null }) {
         {/* Con video, la columna no es "relative" en escritorio: así el video (que va
             dentro, entre el texto y los botones) se posiciona respecto del contenedor. */}
         <div className={cn("relative max-w-2xl", video && "lg:static lg:max-w-[44%]")}>
-          <span
-            data-hero-tag
-            className="inline-flex items-center gap-2 rounded-full border border-brand-red/30 bg-brand-red/10 px-3 py-1 text-xs font-semibold text-brand-red"
-          >
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-red" />
-            {t("collection_tag")}
-          </span>
+          {navidad ? (
+            <span
+              data-hero-tag
+              className="inline-flex items-center gap-2 rounded-full border border-brand-gold/40 bg-gradient-to-r from-brand-red/20 via-brand-gold/10 to-[#1F9D55]/20 px-3 py-1 text-xs font-semibold text-brand-gold"
+            >
+              <Snowflake size={13} className="animate-[spin_8s_linear_infinite] motion-reduce:animate-none" aria-hidden />
+              {t("xmas_tag")}
+            </span>
+          ) : (
+            <span
+              data-hero-tag
+              className="inline-flex items-center gap-2 rounded-full border border-brand-red/30 bg-brand-red/10 px-3 py-1 text-xs font-semibold text-brand-red"
+            >
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-red" />
+              {t("collection_tag")}
+            </span>
+          )}
 
           <h1 data-hero-title className="mt-5 text-5xl font-extrabold leading-[1.05] text-brand-white sm:text-6xl">
             {t("hero_title")} <span className="text-brand-red">{t("hero_highlight")}</span>

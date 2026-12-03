@@ -95,7 +95,8 @@
     "blog_view_all": "Ver todo el blog",
     "pay_in_installments": "Pago 100% seguro · varias formas de pago",
     "payment_desc": "Aceptamos tarjetas de crédito y débito (Visa, Mastercard, American Express), Apple Pay, Google Pay, Amazon Pay, transferencia bancaria en EE.UU. y cripto (USDT, USDC, Bitcoin y Binance Pay).",
-    "view_payment_methods": "Ver métodos de pago"
+    "view_payment_methods": "Ver métodos de pago",
+    "xmas_tag": "Navidad 2026 · Regalos para motociclistas"
   },
   "promo_1111": {
     "aria": "Promoción 11.11 Liquidación",
@@ -132,7 +133,8 @@
     "secure_payment_desc": "Encriptación SSL",
     "support": "Soporte",
     "support_desc": "WhatsApp directo",
-    "certified_helmets": "Cascos homologados"
+    "certified_helmets": "Cascos homologados",
+    "xmas_gifts": "Regalos de Navidad"
   },
   "footer": {
     "description": "Equipamiento premium para motociclistas. Cascos, guantes, botas y más, con envío gratis.",
@@ -958,5 +960,25 @@
     "invalid_title": "Este enlace no es válido",
     "invalid_body": "Puede que haya vencido o que esté incompleto. Si quieres dejar tu reseña, responde el correo que te enviamos y te ayudamos.",
     "back_store": "Volver a la tienda"
+  },
+  "navidad": {
+    "eyebrow": "Especial Navidad",
+    "title_1": "Regala adrenalina",
+    "title_2": "esta Navidad",
+    "subtitle": "Cascos, guantes y equipo de las marcas que corren en MotoGP, con envío gratis a toda América y Europa. El regalo que de verdad se usa.",
+    "ship_to": "Envío a",
+    "order_by": "Pide hasta el {date}",
+    "arrives_before": "y llega a {country} antes del 24 de diciembre (plazo estimado).",
+    "late": "A {country} ya no alcanza a llegar antes del 24: llega entre el {from} y el {to}. Igual es el regalo perfecto para empezar el año.",
+    "ask": "Escríbenos por WhatsApp y te confirmamos el plazo para tu país.",
+    "cta": "Ver todos los regalos",
+    "gift_helmets": "Cascos",
+    "gift_helmets_tag": "Réplicas de campeones",
+    "gift_gloves": "Guantes",
+    "gift_gloves_tag": "De pista y de calle",
+    "gift_hoodies": "Sudaderas",
+    "gift_hoodies_tag": "Estilo fuera de la moto",
+    "gift_accessories": "Accesorios",
+    "gift_accessories_tag": "Detalles que suman"
   }
 }

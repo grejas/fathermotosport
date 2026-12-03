@@ -78,3 +78,51 @@
     @apply border border-white/10 bg-white/5 backdrop-blur-md;
   }
 }
+
+/* ── Temporada navideña (portada) ───────────────────────────────────────── */
+.nieve-copo {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #fff 0%, rgba(255, 255, 255, 0.85) 45%, rgba(255, 255, 255, 0) 70%);
+  animation-name: nieve-caer;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+@keyframes nieve-caer {
+  0% { transform: translate3d(0, -12px, 0); }
+  50% { transform: translate3d(var(--deriva, 16px), 50vh, 0); }
+  100% { transform: translate3d(0, 105vh, 0); }
+}
+.guirnalda-foco {
+  display: block;
+  width: 7px;
+  height: 10px;
+  border-radius: 45% 45% 50% 50%;
+  animation: guirnalda-titilar 2.4s ease-in-out infinite;
+}
+@keyframes guirnalda-titilar {
+  0%, 100% { opacity: 1; filter: brightness(1.15); }
+  50% { opacity: 0.35; filter: brightness(0.7); }
+}
+.navidad-brillo {
+  background: linear-gradient(100deg, #E8C766 0%, #FFF4D6 35%, #E8C766 55%, #C9A84C 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: navidad-brillo 6s ease-in-out infinite;
+}
+@keyframes navidad-brillo {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nieve-copo { animation: none; top: auto; }
+  .nieve-copo:nth-child(n + 15) { display: none; }
+  .nieve-copo:nth-child(3n) { top: 20%; }
+  .nieve-copo:nth-child(3n + 1) { top: 55%; }
+  .nieve-copo:nth-child(3n + 2) { top: 80%; }
+  .guirnalda-foco, .navidad-brillo { animation: none; }
+}
