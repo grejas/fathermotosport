@@ -96,11 +96,12 @@
     "pay_in_installments": "Pago 100% seguro · varias formas de pago",
     "payment_desc": "Aceptamos tarjetas de crédito y débito (Visa, Mastercard, American Express), Apple Pay, Google Pay, Amazon Pay, transferencia bancaria en EE.UU. y cripto (USDT, USDC, Bitcoin y Binance Pay).",
     "view_payment_methods": "Ver métodos de pago",
-    "xmas_tag": "Gran Premio de Navidad 2026",
-    "xmas_title": "¡Pole position",
-    "xmas_highlight": "para esta Navidad!",
-    "xmas_desc": "Cascos, guantes y equipo de pista para regalar, con envío gratis a toda América y Europa. La certificación de cada modelo figura en su ficha.",
-    "xmas_cta": "Correr por mi regalo"
+    "xmas_tag": "Edición Navidad 2026",
+    "xmas_title": "Esta Navidad, regala",
+    "xmas_highlight": "equipo de campeón.",
+    "xmas_desc": "Cascos, guantes y equipo de las marcas que corren en MotoGP, seleccionados para regalar. Envío gratis a toda América y Europa. La certificación de cada modelo figura en su ficha.",
+    "xmas_cta": "Descubrir la colección",
+    "xmas_ribbon": "Navidad"
   },
   "promo_1111": {
     "aria": "Promoción 11.11 Liquidación",
@@ -966,16 +967,16 @@
     "back_store": "Volver a la tienda"
   },
   "navidad": {
-    "eyebrow": "Parrilla de regalos",
-    "title_1": "Regala adrenalina",
-    "title_2": "esta Navidad",
+    "eyebrow": "Colección de Navidad",
+    "title_1": "Regalos para quien vive",
+    "title_2": "a toda velocidad.",
     "subtitle": "Cascos, guantes y equipo de las marcas que corren en MotoGP, con envío gratis a toda América y Europa. El regalo que de verdad se usa.",
     "ship_to": "Envío a",
     "order_by": "Pide hasta el {date}",
     "arrives_before": "y llega a {country} antes del 24 de diciembre (plazo estimado).",
     "late": "A {country} ya no alcanza a llegar antes del 24: llega entre el {from} y el {to}. Igual es el regalo perfecto para empezar el año.",
     "ask": "Escríbenos por WhatsApp y te confirmamos el plazo para tu país.",
-    "cta": "Ver todos los regalos",
+    "cta": "Ver toda la colección",
     "gift_helmets": "Cascos",
     "gift_helmets_tag": "Réplicas de campeones",
     "gift_gloves": "Guantes",
@@ -984,9 +985,9 @@
     "gift_hoodies_tag": "Estilo fuera de la moto",
     "gift_accessories": "Accesorios",
     "gift_accessories_tag": "Detalles que suman",
-    "count_label": "Largada a Nochebuena",
-    "count_days": "días",
-    "count_hours": "h",
-    "count_minutes": "min"
+    "count_label": "Faltan para Nochebuena",
+    "count_days": "Días",
+    "count_hours": "Horas",
+    "count_minutes": "Min"
   }
 }
