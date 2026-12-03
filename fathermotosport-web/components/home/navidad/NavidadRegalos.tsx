@@ -3,7 +3,9 @@
 import Image from "next/image";
 import { useMemo } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowUpRight, Gift, MapPin, Snowflake, Truck } from "lucide-react";
+import { ArrowUpRight, Flag, MapPin, Truck } from "lucide-react";
+import { CascoSanta } from "./CascoSanta";
+import { CuentaRegresiva } from "./CuentaRegresiva";
 import { Link } from "@/lib/i18n/navigation";
 import { WEB_SHIPPING_COUNTRIES, countryFlag } from "@/lib/data/shippingCountries";
 import { useShipCountry } from "@/lib/hooks/useShipCountry";
@@ -64,7 +66,7 @@ export function NavidadRegalos({ regalos }: { regalos: Regalo[] }) {
   }
 
   return (
-    <section aria-labelledby="navidad-titulo" className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 md:pt-20">
+    <section id="regalos" aria-labelledby="navidad-titulo" className="mx-auto max-w-7xl scroll-mt-24 px-4 pt-14 sm:px-6 md:pt-20">
       <div
         className="relative overflow-hidden rounded-3xl border border-brand-gold/25 p-px"
         style={{ background: "linear-gradient(135deg, rgba(232,199,102,0.55), rgba(232,0,29,0.35) 45%, rgba(31,157,85,0.4))" }}
@@ -79,19 +81,24 @@ export function NavidadRegalos({ regalos }: { regalos: Regalo[] }) {
               "#0B0B0B",
           }}
         >
-          {/* Copos grandes de fondo, decorativos. */}
-          <Snowflake aria-hidden className="absolute -right-6 -top-6 h-40 w-40 text-white/[0.04]" strokeWidth={1} />
-          <Snowflake aria-hidden className="absolute bottom-6 left-[38%] hidden h-24 w-24 text-white/[0.03] lg:block" strokeWidth={1} />
+          {/* Fondo de bandera a cuadros, muy tenue, y la franja roja/verde arriba. */}
+          <span aria-hidden className="cuadros-fondo pointer-events-none absolute inset-0" />
+          <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-2 bg-[repeating-conic-gradient(#E8001D_0_25%,#1F9D55_0_50%)] bg-[length:8px_8px] opacity-80" />
 
           <div className="relative grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">
             <div>
-              <p className="inline-flex items-center gap-2 rounded-full border border-brand-gold/30 bg-brand-gold/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-brand-gold">
-                <Gift size={14} aria-hidden /> {t("eyebrow")}
-              </p>
+              {/* Etiqueta y casco en la misma fila: el casco no tapa el titular. */}
+              <div className="flex items-end justify-between gap-3">
+                <p className="mb-2 inline-flex items-center gap-2 rounded-full border border-brand-gold/30 bg-brand-gold/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.1em] sm:tracking-[0.18em] text-brand-gold">
+                  <Flag size={14} aria-hidden /> {t("eyebrow")}
+                </p>
+                <CascoSanta className="casco-flotar pointer-events-none -mb-3 w-24 shrink-0 drop-shadow-[0_16px_28px_rgba(0,0,0,0.7)] sm:w-28 lg:w-32" />
+              </div>
               <h2 id="navidad-titulo" className="mt-4 text-4xl font-black leading-[1.05] text-brand-white sm:text-5xl">
                 {t("title_1")} <span className="navidad-brillo">{t("title_2")}</span>
               </h2>
               <p className="mt-4 max-w-md text-base leading-relaxed text-brand-muted">{t("subtitle")}</p>
+              <CuentaRegresiva />
 
               <div className="mt-7 space-y-3 rounded-2xl border border-white/10 bg-black/40 p-4 backdrop-blur-sm">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
@@ -145,10 +152,12 @@ export function NavidadRegalos({ regalos }: { regalos: Regalo[] }) {
                         className="object-cover transition duration-700 group-hover:scale-110"
                       />
                     )}
-                    {/* Moño dorado en la esquina. */}
-                    <span aria-hidden className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-brand-red/90 text-white shadow-lg shadow-brand-red/40">
-                      <Gift size={15} />
+                    {/* Posición en la parrilla de salida: P1, P2... */}
+                    <span aria-hidden className="absolute left-3 top-3 z-[1] rounded-md bg-black/70 px-2 py-1 font-mono text-xs font-black italic tracking-wider text-white ring-1 ring-white/15 backdrop-blur">
+                      <span className="text-[#FF3347]">P</span>
+                      {i + 1}
                     </span>
+                    <span aria-hidden className="absolute right-3 top-3 z-[1] h-5 w-8 rounded-sm bg-[repeating-conic-gradient(#E8001D_0_25%,#F5F5F5_0_50%)] bg-[length:8px_8px] opacity-90 shadow" />
                     <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/55 to-transparent" />
                     <span className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/10 transition group-hover:ring-brand-gold/40" />
                     <span className="relative">

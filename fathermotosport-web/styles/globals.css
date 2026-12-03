@@ -118,7 +118,54 @@
   0%, 100% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
 }
+.bandera-cuadros {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  z-index: 2;
+  height: 10px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px -6px rgba(232, 0, 29, 0.55);
+}
+.bandera-cuadros__tela {
+  position: absolute;
+  inset: 0 -20px 0 0;
+  background: repeating-conic-gradient(#E8001D 0 25%, #1F9D55 0 50%) 0 0 / 10px 10px;
+  animation: bandera-correr 1.6s linear infinite;
+}
+@keyframes bandera-correr {
+  to { transform: translateX(-20px); }
+}
+.asfalto-linea {
+  background: repeating-linear-gradient(90deg, rgba(245, 245, 245, 0.75) 0 46px, transparent 46px 92px);
+  background-size: 92px 100%;
+  animation: asfalto-avanzar 0.9s linear infinite;
+}
+@keyframes asfalto-avanzar {
+  to { background-position: -92px 0; }
+}
+.navidad-brillo-rojo {
+  background: linear-gradient(100deg, #E8001D 0%, #FF4458 30%, #E8C766 50%, #FF4458 70%, #E8001D 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: navidad-brillo 5s ease-in-out infinite;
+}
+.cuadros-fondo {
+  background-image: repeating-conic-gradient(rgba(255, 255, 255, 0.035) 0 25%, transparent 0 50%);
+  background-size: 36px 36px;
+}
+.casco-flotar {
+  animation: casco-flotar 4.5s ease-in-out infinite;
+  transform-origin: 50% 80%;
+}
+@keyframes casco-flotar {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-7px) rotate(2deg); }
+}
 @media (prefers-reduced-motion: reduce) {
+  .bandera-cuadros__tela, .asfalto-linea, .casco-flotar, .navidad-brillo-rojo { animation: none; }
   .nieve-copo { animation: none; top: auto; }
   .nieve-copo:nth-child(n + 15) { display: none; }
   .nieve-copo:nth-child(3n) { top: 20%; }

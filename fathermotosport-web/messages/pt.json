@@ -96,7 +96,11 @@
     "pay_in_installments": "Pagamento 100% seguro · várias formas de pagamento",
     "payment_desc": "Aceitamos cartões de crédito e débito (Visa, Mastercard, American Express), Apple Pay, Google Pay, Amazon Pay, transferência bancária nos EUA e cripto (USDT, USDC, Bitcoin e Binance Pay).",
     "view_payment_methods": "Ver métodos de pagamento",
-    "xmas_tag": "Natal 2026 · Presentes para motociclistas"
+    "xmas_tag": "Grande Prêmio de Natal 2026",
+    "xmas_title": "Pole position",
+    "xmas_highlight": "neste Natal!",
+    "xmas_desc": "Capacetes, luvas e equipamento de pista para presentear, com frete grátis para toda a América e Europa. A certificação de cada modelo está na sua página.",
+    "xmas_cta": "Acelerar para o meu presente"
   },
   "promo_1111": {
     "aria": "Promoção 11.11 Liquidação",
@@ -962,7 +966,7 @@
     "back_store": "Voltar à loja"
   },
   "navidad": {
-    "eyebrow": "Especial de Natal",
+    "eyebrow": "Grid de presentes",
     "title_1": "Dê adrenalina de presente",
     "title_2": "neste Natal",
     "subtitle": "Capacetes, luvas e equipamentos das marcas que correm na MotoGP, com frete grátis para toda a América e Europa. O presente que realmente é usado.",
@@ -979,6 +983,10 @@
     "gift_hoodies": "Moletons",
     "gift_hoodies_tag": "Estilo fora da moto",
     "gift_accessories": "Acessórios",
-    "gift_accessories_tag": "Detalhes que fazem diferença"
+    "gift_accessories_tag": "Detalhes que fazem diferença",
+    "count_label": "Largada para a Véspera de Natal",
+    "count_days": "dias",
+    "count_hours": "h",
+    "count_minutes": "min"
   }
 }
