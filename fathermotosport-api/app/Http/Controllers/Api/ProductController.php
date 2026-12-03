@@ -100,14 +100,15 @@ class ProductController extends Controller
             'price_asc' => $query->orderBy('price'),
             'price_desc' => $query->orderByDesc('price'),
             'name_asc' => $query->orderBy('name'),
-            'newest' => $query->orderByRaw('released_at IS NULL')->orderByDesc('released_at')->latest(),
+            'newest' => $query->orderBy('show_last')->orderByRaw('released_at IS NULL')->orderByDesc('released_at')->latest(),
             // Orden por defecto del catálogo: por el orden de las categorías del panel
             // (Cascos primero) y, dentro de cada una, lo más nuevo por fecha de lanzamiento.
             'recommended' => $query
                 ->orderBy(Category::select('sort_order')->whereColumn('categories.id', 'products.category_id'))
+                ->orderBy('show_last')
                 ->orderByRaw('released_at IS NULL')->orderByDesc('released_at')->latest(),
             'popular' => $query->orderByDesc('is_popular')->latest(),
-            default => $query->orderByDesc('is_featured')->latest(),
+            default => $query->orderBy('show_last')->orderByDesc('is_featured')->latest(),
         };
     }
 }
