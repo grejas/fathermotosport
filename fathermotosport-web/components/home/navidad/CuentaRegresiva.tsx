@@ -37,7 +37,7 @@ export function CuentaRegresiva() {
       <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-brand-muted">{t("count_label")}</p>
       <div className="mt-3 flex items-stretch" aria-live="off">
         {partes.map((p, i) => (
-          <div key={p.l} className={i > 0 ? "border-l border-[#E8C766]/20 pl-5 ml-5" : ""}>
+          <div key={p.l} className={i > 0 ? "ml-5 border-l border-[#D2122E]/50 pl-5" : ""}>
             <span className="block text-4xl font-light tabular-nums leading-none text-brand-white">
               {String(p.v).padStart(2, "0")}
             </span>

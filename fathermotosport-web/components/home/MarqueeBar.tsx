@@ -9,6 +9,8 @@ interface MarqueeItem {
   /** Si es pill, se resalta con etiqueta dorada + ícono. */
   pill?: boolean;
   icon?: string;
+  /** Pill en rojo satinado con texto dorado (temporada navideña). */
+  rojo?: boolean;
   /** Nombre de marca: nunca se traduce (translate="no"). */
   brand?: boolean;
 }
@@ -20,7 +22,7 @@ export function MarqueeBar({ navidad = false }: { navidad?: boolean }) {
   const mercadopago = ajustes.mercadopago || ajustes.manualPaymentMethods.includes("mercadopago_mx");
 
   const items: MarqueeItem[] = [
-    ...(navidad ? [{ label: t("xmas_gifts"), pill: true, icon: "✦" }] : []),
+    ...(navidad ? [{ label: t("xmas_gifts"), pill: true, icon: "✦", rojo: true }] : []),
     { label: t("free_shipping"), pill: true },
     { label: t("international_shipping"), pill: true},
     // Solo lo que se anuncia como aceptado. PayPal no se anuncia (se cobra solo como pago manual en el checkout).
@@ -48,7 +50,12 @@ export function MarqueeBar({ navidad = false }: { navidad?: boolean }) {
         {row.map((item, i) => (
           <span key={i} className="flex items-center gap-8 text-sm font-semibold text-brand-white/80">
             {item.pill ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-gold px-3 py-1 text-xs font-bold text-brand-carbon">
+              <span
+                className={cn(
+                  "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold",
+                  item.rojo ? "boton-rojo shadow-none" : "bg-brand-gold text-brand-carbon"
+                )}
+              >
                 {item.icon && <span aria-hidden>{item.icon}</span>}
                 {item.label}
               </span>
