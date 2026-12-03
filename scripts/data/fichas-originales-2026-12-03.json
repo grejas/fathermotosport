@@ -1,0 +1,874 @@
+[
+ {
+  "id": "6b2f739d-ca4e-4a53-88c5-fa1291b66ddf",
+  "name": "Guantes Alpinestars GP Pro R2 White/Black/Red",
+  "specs": {
+   "es": {
+    "Tipo:": "Guante racing de caña larga",
+    "Nudillos:": "Protector de poliuretano con ventilación",
+    "Dedos:": "Precurvados, con puente entre meñique y anular",
+    "Palma:": "Refuerzos y deslizador en zonas de impacto",
+    "Cierre:": "Doble cierre en muñeca y puño",
+    "Uso:": "Pista y conducción deportiva",
+    "Material:": "Cuero con palma de canguro",
+    "Certificación:": "CE categoría II (EN 13594)"
+   },
+   "en": {
+    "Type:": "Long-cuff racing glove",
+    "Knuckles:": "Vented polyurethane protector",
+    "Fingers:": "Pre-curved, with little-finger bridge",
+    "Palm:": "Reinforcements and slider on impact zones",
+    "Closure:": "Dual closure at wrist and cuff",
+    "Use:": "Track and sport riding",
+    "Material:": "Leather with kangaroo palm",
+    "Certification:": "CE Category II (EN 13594)"
+   },
+   "pt": {
+    "Tipo:": "Luva racing de cano longo",
+    "Nós dos dedos:": "Protetor de poliuretano ventilado",
+    "Dedos:": "Pré-curvados, com ponte entre mínimo e anelar",
+    "Palma:": "Reforços e slider nas zonas de impacto",
+    "Fechamento:": "Fechamento duplo no pulso e no punho",
+    "Uso:": "Pista e pilotagem esportiva",
+    "Material:": "Couro com palma de canguru",
+    "Certificação:": "CE categoria II (EN 13594)"
+   }
+  },
+  "certification": "CE Cat. II · EN 13594"
+ },
+ {
+  "id": "d3f54e96-a6b2-4d11-8929-c3edbe15f447",
+  "name": "Guantes Alpinestars GP Pro SR Negro",
+  "specs": {
+   "es": {
+    "Tipo:": "Guante racing de caña larga",
+    "Nudillos:": "Dynamic Friction Shield (DFS) de doble densidad",
+    "Dedos:": "Precurvados, con puente entre meñique y anular",
+    "Palma:": "Refuerzos y deslizador en zonas de impacto",
+    "Cierre:": "Doble cierre en muñeca y puño",
+    "Uso:": "Pista y conducción deportiva",
+    "Material:": "Cuero bovino y de cabra"
+   },
+   "en": {
+    "Type:": "Long-cuff racing glove",
+    "Knuckles:": "Dual-density Dynamic Friction Shield (DFS)",
+    "Fingers:": "Pre-curved, with little-finger bridge",
+    "Palm:": "Reinforcements and slider on impact zones",
+    "Closure:": "Dual closure at wrist and cuff",
+    "Use:": "Track and sport riding",
+    "Material:": "Cow and goat leather"
+   },
+   "pt": {
+    "Tipo:": "Luva racing de cano longo",
+    "Nós dos dedos:": "Dynamic Friction Shield (DFS) de dupla densidade",
+    "Dedos:": "Pré-curvados, com ponte entre mínimo e anelar",
+    "Palma:": "Reforços e slider nas zonas de impacto",
+    "Fechamento:": "Fechamento duplo no pulso e no punho",
+    "Uso:": "Pista e pilotagem esportiva",
+    "Material:": "Couro bovino e de cabra"
+   }
+  },
+  "certification": null
+ },
+ {
+  "id": "deed1261-3af6-461f-bd7e-b8e87f364360",
+  "name": "Guantes Alpinestars GP Pro SR Negro/Blanco",
+  "specs": {
+   "es": {
+    "Tipo:": "Guante racing de caña larga",
+    "Nudillos:": "Dynamic Friction Shield (DFS) de doble densidad",
+    "Dedos:": "Precurvados, con puente entre meñique y anular",
+    "Palma:": "Refuerzos y deslizador en zonas de impacto",
+    "Cierre:": "Doble cierre en muñeca y puño",
+    "Uso:": "Pista y conducción deportiva",
+    "Material:": "Cuero bovino y de cabra"
+   },
+   "en": {
+    "Type:": "Long-cuff racing glove",
+    "Knuckles:": "Dual-density Dynamic Friction Shield (DFS)",
+    "Fingers:": "Pre-curved, with little-finger bridge",
+    "Palm:": "Reinforcements and slider on impact zones",
+    "Closure:": "Dual closure at wrist and cuff",
+    "Use:": "Track and sport riding",
+    "Material:": "Cow and goat leather"
+   },
+   "pt": {
+    "Tipo:": "Luva racing de cano longo",
+    "Nós dos dedos:": "Dynamic Friction Shield (DFS) de dupla densidade",
+    "Dedos:": "Pré-curvados, com ponte entre mínimo e anelar",
+    "Palma:": "Reforços e slider nas zonas de impacto",
+    "Fechamento:": "Fechamento duplo no pulso e no punho",
+    "Uso:": "Pista e pilotagem esportiva",
+    "Material:": "Couro bovino e de cabra"
+   }
+  },
+  "certification": null
+ },
+ {
+  "id": "c0215b24-85b3-441a-90e3-ef75be22f869",
+  "name": "Guantes Dainese Druid 4 N",
+  "specs": {
+   "es": {
+    "Tipo:": "Guante racing de caña larga",
+    "Nudillos y dorso:": "Insertos compuestos de fibra de carbono",
+    "Meñique:": "Sistema DCP contra torsión",
+    "Palma:": "Insertos de poliuretano en palma y falanges",
+    "Puño:": "Precurvado y termoformado, con correa ajustable",
+    "Uso:": "Pista y conducción deportiva",
+    "Material:": "Piel de oveja; palma de piel de cabra",
+    "Certificación:": "CE Cat. II · EN 13594:2015 · Nivel 1"
+   },
+   "en": {
+    "Type:": "Long-cuff racing glove",
+    "Knuckles and back:": "Carbon fiber composite inserts",
+    "Little finger:": "DCP anti-twist system",
+    "Palm:": "Polyurethane inserts on palm and finger joints",
+    "Cuff:": "Pre-curved, thermoformed, with adjustable strap",
+    "Use:": "Track and sport riding",
+    "Material:": "Sheepskin; goatskin palm",
+    "Certification:": "CE Cat. II · EN 13594:2015 · Level 1"
+   },
+   "pt": {
+    "Tipo:": "Luva racing de cano longo",
+    "Nós dos dedos e dorso:": "Insertos compostos de fibra de carbono",
+    "Dedo mínimo:": "Sistema DCP contra torção",
+    "Palma:": "Insertos de poliuretano na palma e nas falanges",
+    "Punho:": "Pré-curvado e termoformado, com tira ajustável",
+    "Uso:": "Pista e pilotagem esportiva",
+    "Material:": "Couro de ovelha; palma de couro de cabra",
+    "Certificação:": "CE Cat. II · EN 13594:2015 · Nível 1"
+   }
+  },
+  "certification": "CE Cat. II · EN 13594:2015 · Nivel 1"
+ },
+ {
+  "id": "9416eced-f968-4ad7-b853-f43138c75fe2",
+  "name": "Guantes Alpinestars GP Pro R2",
+  "specs": {
+   "es": {
+    "Tipo:": "Guante racing de caña larga",
+    "Nudillos:": "Protector de poliuretano con ventilación",
+    "Dedos:": "Precurvados, con puente entre meñique y anular",
+    "Palma:": "Refuerzos y deslizador en zonas de impacto",
+    "Cierre:": "Doble cierre en muñeca y puño",
+    "Uso:": "Pista y conducción deportiva",
+    "Material:": "Cuero con palma de canguro",
+    "Certificación:": "CE categoría II (EN 13594)"
+   },
+   "en": {
+    "Type:": "Long-cuff racing glove",
+    "Knuckles:": "Vented polyurethane protector",
+    "Fingers:": "Pre-curved, with little-finger bridge",
+    "Palm:": "Reinforcements and slider on impact zones",
+    "Closure:": "Dual closure at wrist and cuff",
+    "Use:": "Track and sport riding",
+    "Material:": "Leather with kangaroo palm",
+    "Certification:": "CE Category II (EN 13594)"
+   },
+   "pt": {
+    "Tipo:": "Luva racing de cano longo",
+    "Nós dos dedos:": "Protetor de poliuretano ventilado",
+    "Dedos:": "Pré-curvados, com ponte entre mínimo e anelar",
+    "Palma:": "Reforços e slider nas zonas de impacto",
+    "Fechamento:": "Fechamento duplo no pulso e no punho",
+    "Uso:": "Pista e pilotagem esportiva",
+    "Material:": "Couro com palma de canguru",
+    "Certificação:": "CE categoria II (EN 13594)"
+   }
+  },
+  "certification": "CE Cat. II · EN 13594"
+ },
+ {
+  "id": "ceb9a621-ccc0-444f-a8f1-17550edabd6f",
+  "name": "Guantes Druid 3 Negro/Blanco/Rojo",
+  "specs": {
+   "es": {
+    "Tipo:": "Guante racing de caña larga",
+    "Nudillos y dorso:": "Insertos compuestos de fibra de carbono",
+    "Meñique:": "Sistema DCP contra torsión",
+    "Palma:": "Insertos de poliuretano en palma y falanges",
+    "Puño:": "Precurvado y termoformado, con correa ajustable",
+    "Uso:": "Pista y conducción deportiva",
+    "Material:": "Piel de oveja; palma de piel de cabra",
+    "Certificación:": "CE categoría II (EN 13594)"
+   },
+   "en": {
+    "Type:": "Long-cuff racing glove",
+    "Knuckles and back:": "Carbon fiber composite inserts",
+    "Little finger:": "DCP anti-twist system",
+    "Palm:": "Polyurethane inserts on palm and finger joints",
+    "Cuff:": "Pre-curved, thermoformed, with adjustable strap",
+    "Use:": "Track and sport riding",
+    "Material:": "Sheepskin; goatskin palm",
+    "Certification:": "CE Category II (EN 13594)"
+   },
+   "pt": {
+    "Tipo:": "Luva racing de cano longo",
+    "Nós dos dedos e dorso:": "Insertos compostos de fibra de carbono",
+    "Dedo mínimo:": "Sistema DCP contra torção",
+    "Palma:": "Insertos de poliuretano na palma e nas falanges",
+    "Punho:": "Pré-curvado e termoformado, com tira ajustável",
+    "Uso:": "Pista e pilotagem esportiva",
+    "Material:": "Couro de ovelha; palma de couro de cabra",
+    "Certificação:": "CE categoria II (EN 13594)"
+   }
+  },
+  "certification": "CE Cat. II · EN 13594"
+ },
+ {
+  "id": "21ab21e2-5e76-47fb-b454-ec9b4226bffd",
+  "name": "Botas Alpinestars Supertech R Ventiladas",
+  "specs": {
+   "es": {
+    "Tipo:": "Bota racing ventilada",
+    "Exterior:": "Microfibra perforada con láser",
+    "Botín interior:": "Botín biomecánico separado",
+    "Protecciones:": "Placa de espinilla de TPU",
+    "Deslizadores:": "Puntera de TPU/aluminio, talón y espinilla, reemplazables",
+    "Cierre:": "Cremallera lateral y trinquete microajustable",
+    "Suela:": "Goma",
+    "Uso:": "Pista y conducción deportiva",
+    "Certificación:": "CE EN 13634:2017"
+   },
+   "en": {
+    "Type:": "Vented racing boot",
+    "Upper:": "Laser-perforated microfiber",
+    "Inner bootie:": "Separate biomechanical inner bootie",
+    "Protection:": "TPU shin plate",
+    "Sliders:": "TPU/aluminum toe, heel and shin, replaceable",
+    "Closure:": "Side zip and micro-adjustable ratchet",
+    "Sole:": "Rubber",
+    "Use:": "Track and sport riding",
+    "Certification:": "CE EN 13634:2017"
+   },
+   "pt": {
+    "Tipo:": "Bota racing ventilada",
+    "Exterior:": "Microfibra perfurada a laser",
+    "Botim interno:": "Botim biomecânico separado",
+    "Proteções:": "Placa de canela de TPU",
+    "Sliders:": "Ponteira de TPU/alumínio, calcanhar e canela, substituíveis",
+    "Fechamento:": "Zíper lateral e catraca microajustável",
+    "Sola:": "Borracha",
+    "Uso:": "Pista e pilotagem esportiva",
+    "Certificação:": "CE EN 13634:2017"
+   }
+  },
+  "certification": "CE EN 13634:2017"
+ },
+ {
+  "id": "898a6220-c500-4858-b1ed-f891464a3752",
+  "name": "Botas Dainese Torque 3 Pro vv",
+  "specs": {
+   "es": {
+    "Tipo:": "Bota racing",
+    "Exterior:": "Microfibra y tejido D-Stone",
+    "Anti-torsión:": "Sistema D-Axial de TPU",
+    "Deslizadores:": "De magnesio, reemplazables, en lateral y talón",
+    "Protecciones:": "Casco interior, talón y puntera de nylon reforzado",
+    "Cierre:": "Cordones rápidos interiores y cremallera trasera",
+    "Suela:": "Goma con insertos de agarre",
+    "Uso:": "Pista y conducción deportiva",
+    "Certificación:": "CE Cat. II · EN 13634:2017"
+   },
+   "en": {
+    "Type:": "Racing boot",
+    "Upper:": "Microfiber and D-Stone fabric",
+    "Anti-twist:": "TPU D-Axial system",
+    "Sliders:": "Replaceable magnesium sliders on side and heel",
+    "Protection:": "Reinforced nylon inner shell, heel and toe",
+    "Closure:": "Inner speed lacing and rear zip",
+    "Sole:": "Rubber with grip inserts",
+    "Use:": "Track and sport riding",
+    "Certification:": "CE Cat. II · EN 13634:2017"
+   },
+   "pt": {
+    "Tipo:": "Bota racing",
+    "Exterior:": "Microfibra e tecido D-Stone",
+    "Antitorção:": "Sistema D-Axial de TPU",
+    "Sliders:": "De magnésio, substituíveis, na lateral e no calcanhar",
+    "Proteções:": "Casco interno, calcanhar e ponteira de nylon reforçado",
+    "Fechamento:": "Cadarço rápido interno e zíper traseiro",
+    "Sola:": "Borracha com insertos de aderência",
+    "Uso:": "Pista e pilotagem esportiva",
+    "Certificação:": "CE Cat. II · EN 13634:2017"
+   }
+  },
+  "certification": "CE Cat. II · EN 13634:2017"
+ },
+ {
+  "id": "d42c0d3a-2073-498b-b7d6-744a63c381b0",
+  "name": "Botas Dainese Torque 3 pro nn",
+  "specs": {
+   "es": {
+    "Tipo:": "Bota racing",
+    "Exterior:": "Microfibra y tejido D-Stone",
+    "Anti-torsión:": "Sistema D-Axial de TPU",
+    "Deslizadores:": "De magnesio, reemplazables, en lateral y talón",
+    "Protecciones:": "Casco interior, talón y puntera de nylon reforzado",
+    "Cierre:": "Cordones rápidos interiores y cremallera trasera",
+    "Suela:": "Goma con insertos de agarre",
+    "Uso:": "Pista y conducción deportiva",
+    "Certificación:": "CE Cat. II · EN 13634:2017"
+   },
+   "en": {
+    "Type:": "Racing boot",
+    "Upper:": "Microfiber and D-Stone fabric",
+    "Anti-twist:": "TPU D-Axial system",
+    "Sliders:": "Replaceable magnesium sliders on side and heel",
+    "Protection:": "Reinforced nylon inner shell, heel and toe",
+    "Closure:": "Inner speed lacing and rear zip",
+    "Sole:": "Rubber with grip inserts",
+    "Use:": "Track and sport riding",
+    "Certification:": "CE Cat. II · EN 13634:2017"
+   },
+   "pt": {
+    "Tipo:": "Bota racing",
+    "Exterior:": "Microfibra e tecido D-Stone",
+    "Antitorção:": "Sistema D-Axial de TPU",
+    "Sliders:": "De magnésio, substituíveis, na lateral e no calcanhar",
+    "Proteções:": "Casco interno, calcanhar e ponteira de nylon reforçado",
+    "Fechamento:": "Cadarço rápido interno e zíper traseiro",
+    "Sola:": "Borracha com insertos de aderência",
+    "Uso:": "Pista e pilotagem esportiva",
+    "Certificação:": "CE Cat. II · EN 13634:2017"
+   }
+  },
+  "certification": "CE Cat. II · EN 13634:2017"
+ },
+ {
+  "id": "6d22b294-3ec7-49ad-95ed-777b4702fffc",
+  "name": "Botas Dainese Torque 3 Pro BN",
+  "specs": {
+   "es": {
+    "Tipo:": "Bota racing",
+    "Exterior:": "Microfibra y tejido D-Stone",
+    "Anti-torsión:": "Sistema D-Axial de TPU",
+    "Deslizadores:": "De magnesio, reemplazables, en lateral y talón",
+    "Protecciones:": "Casco interior, talón y puntera de nylon reforzado",
+    "Cierre:": "Cordones rápidos interiores y cremallera trasera",
+    "Suela:": "Goma con insertos de agarre",
+    "Uso:": "Pista y conducción deportiva",
+    "Certificación:": "CE Cat. II · EN 13634:2017"
+   },
+   "en": {
+    "Type:": "Racing boot",
+    "Upper:": "Microfiber and D-Stone fabric",
+    "Anti-twist:": "TPU D-Axial system",
+    "Sliders:": "Replaceable magnesium sliders on side and heel",
+    "Protection:": "Reinforced nylon inner shell, heel and toe",
+    "Closure:": "Inner speed lacing and rear zip",
+    "Sole:": "Rubber with grip inserts",
+    "Use:": "Track and sport riding",
+    "Certification:": "CE Cat. II · EN 13634:2017"
+   },
+   "pt": {
+    "Tipo:": "Bota racing",
+    "Exterior:": "Microfibra e tecido D-Stone",
+    "Antitorção:": "Sistema D-Axial de TPU",
+    "Sliders:": "De magnésio, substituíveis, na lateral e no calcanhar",
+    "Proteções:": "Casco interno, calcanhar e ponteira de nylon reforçado",
+    "Fechamento:": "Cadarço rápido interno e zíper traseiro",
+    "Sola:": "Borracha com insertos de aderência",
+    "Uso:": "Pista e pilotagem esportiva",
+    "Certificação:": "CE Cat. II · EN 13634:2017"
+   }
+  },
+  "certification": "CE Cat. II · EN 13634:2017"
+ },
+ {
+  "id": "d0211bb5-7378-42fc-b774-49587d2cf1c7",
+  "name": "Botas Dainese Torque 3 Pro",
+  "specs": {
+   "es": {
+    "Tipo:": "Bota racing",
+    "Exterior:": "Microfibra y tejido D-Stone",
+    "Anti-torsión:": "Sistema D-Axial de TPU",
+    "Deslizadores:": "De magnesio, reemplazables, en lateral y talón",
+    "Protecciones:": "Casco interior, talón y puntera de nylon reforzado",
+    "Cierre:": "Cordones rápidos interiores y cremallera trasera",
+    "Suela:": "Goma con insertos de agarre",
+    "Uso:": "Pista y conducción deportiva",
+    "Certificación:": "CE Cat. II · EN 13634:2017"
+   },
+   "en": {
+    "Type:": "Racing boot",
+    "Upper:": "Microfiber and D-Stone fabric",
+    "Anti-twist:": "TPU D-Axial system",
+    "Sliders:": "Replaceable magnesium sliders on side and heel",
+    "Protection:": "Reinforced nylon inner shell, heel and toe",
+    "Closure:": "Inner speed lacing and rear zip",
+    "Sole:": "Rubber with grip inserts",
+    "Use:": "Track and sport riding",
+    "Certification:": "CE Cat. II · EN 13634:2017"
+   },
+   "pt": {
+    "Tipo:": "Bota racing",
+    "Exterior:": "Microfibra e tecido D-Stone",
+    "Antitorção:": "Sistema D-Axial de TPU",
+    "Sliders:": "De magnésio, substituíveis, na lateral e no calcanhar",
+    "Proteções:": "Casco interno, calcanhar e ponteira de nylon reforçado",
+    "Fechamento:": "Cadarço rápido interno e zíper traseiro",
+    "Sola:": "Borracha com insertos de aderência",
+    "Uso:": "Pista e pilotagem esportiva",
+    "Certificação:": "CE Cat. II · EN 13634:2017"
+   }
+  },
+  "certification": "CE Cat. II · EN 13634:2017"
+ },
+ {
+  "id": "5d38363b-8fb6-4d34-9011-af3d956c9a7f",
+  "name": "Guantes Dainese Full Metal 6 Replica Rossi VR46",
+  "specs": {
+   "es": {
+    "Tipo:": "Guante racing de caña larga",
+    "Protecciones:": "Insertos de fibra de carbono y titanio en nudillos y dorso; fibra de carbono en falanges y cúbito",
+    "Meñique:": "Sistema DCP contra torsión",
+    "Palma:": "Refuerzo microinyectado",
+    "Puño:": "Preformado con cierre interno y correa de retención",
+    "Uso:": "Pista y conducción deportiva",
+    "Material:": "Piel de cabra con refuerzos internos de fibra de aramida",
+    "Costuras:": "Hilo de aramida",
+    "Certificación:": "CE Cat. II · EN 13594 · Nivel 1"
+   },
+   "en": {
+    "Type:": "Long-cuff racing glove",
+    "Protection:": "Carbon fiber and titanium inserts on knuckles and back; carbon fiber on finger joints and ulna",
+    "Little finger:": "DCP anti-twist system",
+    "Palm:": "Micro-injected reinforcement",
+    "Cuff:": "Preformed, with inner closure and retention strap",
+    "Use:": "Track and sport riding",
+    "Material:": "Goatskin with internal aramid fiber reinforcements",
+    "Stitching:": "Aramid thread",
+    "Certification:": "CE Cat. II · EN 13594 · Level 1"
+   },
+   "pt": {
+    "Tipo:": "Luva racing de cano longo",
+    "Proteções:": "Insertos de fibra de carbono e titânio nos nós dos dedos e dorso; fibra de carbono nas falanges e na ulna",
+    "Dedo mínimo:": "Sistema DCP contra torção",
+    "Palma:": "Reforço microinjetado",
+    "Punho:": "Pré-formado com fechamento interno e tira de retenção",
+    "Uso:": "Pista e pilotagem esportiva",
+    "Material:": "Couro de cabra com reforços internos de fibra de aramida",
+    "Costuras:": "Linha de aramida",
+    "Certificação:": "CE Cat. II · EN 13594 · Nível 1"
+   }
+  },
+  "certification": "CE Cat. II · EN 13594 · Nivel 1"
+ },
+ {
+  "id": "7b12f3c4-1102-43e0-98e8-5d02a5381d95",
+  "name": "Guantes Alpinestars GP Pro R3 Rojo/Negro",
+  "specs": {
+   "es": {
+    "Tipo:": "Guante racing de caña larga",
+    "Nudillos:": "Dynamic Friction Shield (DFS) de doble densidad",
+    "Dedos:": "Precurvados, con puente entre meñique y anular",
+    "Palma:": "Refuerzos y deslizador en zonas de impacto",
+    "Cierre:": "Doble cierre en muñeca y puño",
+    "Uso:": "Pista y conducción deportiva",
+    "Material:": "Cuero bovino, de cabra y canguro (palma)",
+    "Certificación:": "CE EN 13594:2015 · Nivel 2 KP"
+   },
+   "en": {
+    "Type:": "Long-cuff racing glove",
+    "Knuckles:": "Dual-density Dynamic Friction Shield (DFS)",
+    "Fingers:": "Pre-curved, with little-finger bridge",
+    "Palm:": "Reinforcements and slider on impact zones",
+    "Closure:": "Dual closure at wrist and cuff",
+    "Use:": "Track and sport riding",
+    "Material:": "Cow, goat and kangaroo leather (palm)",
+    "Certification:": "CE EN 13594:2015 · Level 2 KP"
+   },
+   "pt": {
+    "Tipo:": "Luva racing de cano longo",
+    "Nós dos dedos:": "Dynamic Friction Shield (DFS) de dupla densidade",
+    "Dedos:": "Pré-curvados, com ponte entre mínimo e anelar",
+    "Palma:": "Reforços e slider nas zonas de impacto",
+    "Fechamento:": "Fechamento duplo no pulso e no punho",
+    "Uso:": "Pista e pilotagem esportiva",
+    "Material:": "Couro bovino, de cabra e canguru (palma)",
+    "Certificação:": "CE EN 13594:2015 · Nível 2 KP"
+   }
+  },
+  "certification": "CE EN 13594:2015 · Nivel 2 KP"
+ },
+ {
+  "id": "06e305a0-e989-4165-a5a7-f4775c92ba4c",
+  "name": "Guantes Dainese Druid 4 Negro/Gris Carbon/Amarillo Fluor",
+  "specs": {
+   "es": {
+    "Tipo:": "Guante racing de caña larga",
+    "Nudillos y dorso:": "Insertos compuestos de fibra de carbono",
+    "Meñique:": "Sistema DCP contra torsión",
+    "Palma:": "Insertos de poliuretano en palma y falanges",
+    "Puño:": "Precurvado y termoformado, con correa ajustable",
+    "Uso:": "Pista y conducción deportiva",
+    "Material:": "Piel de oveja; palma de piel de cabra",
+    "Certificación:": "CE Cat. II · EN 13594:2015 · Nivel 1"
+   },
+   "en": {
+    "Type:": "Long-cuff racing glove",
+    "Knuckles and back:": "Carbon fiber composite inserts",
+    "Little finger:": "DCP anti-twist system",
+    "Palm:": "Polyurethane inserts on palm and finger joints",
+    "Cuff:": "Pre-curved, thermoformed, with adjustable strap",
+    "Use:": "Track and sport riding",
+    "Material:": "Sheepskin; goatskin palm",
+    "Certification:": "CE Cat. II · EN 13594:2015 · Level 1"
+   },
+   "pt": {
+    "Tipo:": "Luva racing de cano longo",
+    "Nós dos dedos e dorso:": "Insertos compostos de fibra de carbono",
+    "Dedo mínimo:": "Sistema DCP contra torção",
+    "Palma:": "Insertos de poliuretano na palma e nas falanges",
+    "Punho:": "Pré-curvado e termoformado, com tira ajustável",
+    "Uso:": "Pista e pilotagem esportiva",
+    "Material:": "Couro de ovelha; palma de couro de cabra",
+    "Certificação:": "CE Cat. II · EN 13594:2015 · Nível 1"
+   }
+  },
+  "certification": "CE Cat. II · EN 13594:2015 · Nivel 1"
+ },
+ {
+  "id": "dd7f8c3d-7e02-4b08-bacb-4fc3f9512932",
+  "name": "Guantes Apinestars GP Pro R3 Negro/Blanco",
+  "specs": {
+   "es": {
+    "Tipo:": "Guante racing de caña larga",
+    "Nudillos:": "Dynamic Friction Shield (DFS) de doble densidad",
+    "Dedos:": "Precurvados, con puente entre meñique y anular",
+    "Palma:": "Refuerzos y deslizador en zonas de impacto",
+    "Cierre:": "Doble cierre en muñeca y puño",
+    "Uso:": "Pista y conducción deportiva",
+    "Material:": "Cuero bovino, de cabra y canguro (palma)",
+    "Certificación:": "CE EN 13594:2015 · Nivel 2 KP"
+   },
+   "en": {
+    "Type:": "Long-cuff racing glove",
+    "Knuckles:": "Dual-density Dynamic Friction Shield (DFS)",
+    "Fingers:": "Pre-curved, with little-finger bridge",
+    "Palm:": "Reinforcements and slider on impact zones",
+    "Closure:": "Dual closure at wrist and cuff",
+    "Use:": "Track and sport riding",
+    "Material:": "Cow, goat and kangaroo leather (palm)",
+    "Certification:": "CE EN 13594:2015 · Level 2 KP"
+   },
+   "pt": {
+    "Tipo:": "Luva racing de cano longo",
+    "Nós dos dedos:": "Dynamic Friction Shield (DFS) de dupla densidade",
+    "Dedos:": "Pré-curvados, com ponte entre mínimo e anelar",
+    "Palma:": "Reforços e slider nas zonas de impacto",
+    "Fechamento:": "Fechamento duplo no pulso e no punho",
+    "Uso:": "Pista e pilotagem esportiva",
+    "Material:": "Couro bovino, de cabra e canguru (palma)",
+    "Certificação:": "CE EN 13594:2015 · Nível 2 KP"
+   }
+  },
+  "certification": "CE EN 13594:2015 · Nivel 2 KP"
+ },
+ {
+  "id": "787aa3d3-b0e9-4a14-8f01-0bdde1f74ca9",
+  "name": "Guantes Alpinestars GP Pro R3 Negro/Verde",
+  "specs": {
+   "es": {
+    "Tipo:": "Guante racing de caña larga",
+    "Nudillos:": "Dynamic Friction Shield (DFS) de doble densidad",
+    "Dedos:": "Precurvados, con puente entre meñique y anular",
+    "Palma:": "Refuerzos y deslizador en zonas de impacto",
+    "Cierre:": "Doble cierre en muñeca y puño",
+    "Uso:": "Pista y conducción deportiva",
+    "Material:": "Cuero bovino, de cabra y canguro (palma)",
+    "Certificación:": "CE EN 13594:2015 · Nivel 2 KP"
+   },
+   "en": {
+    "Type:": "Long-cuff racing glove",
+    "Knuckles:": "Dual-density Dynamic Friction Shield (DFS)",
+    "Fingers:": "Pre-curved, with little-finger bridge",
+    "Palm:": "Reinforcements and slider on impact zones",
+    "Closure:": "Dual closure at wrist and cuff",
+    "Use:": "Track and sport riding",
+    "Material:": "Cow, goat and kangaroo leather (palm)",
+    "Certification:": "CE EN 13594:2015 · Level 2 KP"
+   },
+   "pt": {
+    "Tipo:": "Luva racing de cano longo",
+    "Nós dos dedos:": "Dynamic Friction Shield (DFS) de dupla densidade",
+    "Dedos:": "Pré-curvados, com ponte entre mínimo e anelar",
+    "Palma:": "Reforços e slider nas zonas de impacto",
+    "Fechamento:": "Fechamento duplo no pulso e no punho",
+    "Uso:": "Pista e pilotagem esportiva",
+    "Material:": "Couro bovino, de cabra e canguru (palma)",
+    "Certificação:": "CE EN 13594:2015 · Nível 2 KP"
+   }
+  },
+  "certification": "CE EN 13594:2015 · Nivel 2 KP"
+ },
+ {
+  "id": "0ba99993-4761-47e5-97f0-33dd1c67a4f5",
+  "name": "Guantes Alpinestars GP Plus R V3 Yellow Fluo/Black",
+  "specs": {
+   "es": {
+    "Tipo:": "Guante racing de caña larga",
+    "Nudillos:": "Protector rígido",
+    "Puño:": "Tejido elástico de aramida con cierre de velcro",
+    "Ventilación:": "Perforaciones en el cuero",
+    "Dedos:": "Precurvados, con puente entre dedos",
+    "Pantalla táctil:": "Índice compatible",
+    "Uso:": "Pista y conducción deportiva",
+    "Material:": "Cuero de cabra en palma y dorso",
+    "Certificación:": "CE EN 13594:2015 · Nivel 1 KP"
+   },
+   "en": {
+    "Type:": "Long-cuff racing glove",
+    "Knuckles:": "Hard protector",
+    "Cuff:": "Aramid stretch fabric with hook-and-loop closure",
+    "Ventilation:": "Perforated leather",
+    "Fingers:": "Pre-curved, with finger bridge",
+    "Touchscreen:": "Compatible index finger",
+    "Use:": "Track and sport riding",
+    "Material:": "Goat leather on palm and back of hand",
+    "Certification:": "CE EN 13594:2015 · Level 1 KP"
+   },
+   "pt": {
+    "Tipo:": "Luva racing de cano longo",
+    "Nós dos dedos:": "Protetor rígido",
+    "Punho:": "Tecido elástico de aramida com fechamento de velcro",
+    "Ventilação:": "Couro perfurado",
+    "Dedos:": "Pré-curvados, com ponte entre dedos",
+    "Tela sensível ao toque:": "Indicador compatível",
+    "Uso:": "Pista e pilotagem esportiva",
+    "Material:": "Couro de cabra na palma e no dorso",
+    "Certificação:": "CE EN 13594:2015 · Nível 1 KP"
+   }
+  },
+  "certification": "CE EN 13594:2015 · Nivel 1 KP"
+ },
+ {
+  "id": "822bd9b4-0c04-4c92-99ef-59cc1e6678db",
+  "name": "Guantes Dainese Druid 4 Rojo",
+  "specs": {
+   "es": {
+    "Tipo:": "Guante racing de caña larga",
+    "Nudillos y dorso:": "Insertos compuestos de fibra de carbono",
+    "Meñique:": "Sistema DCP contra torsión",
+    "Palma:": "Insertos de poliuretano en palma y falanges",
+    "Puño:": "Precurvado y termoformado, con correa ajustable",
+    "Uso:": "Pista y conducción deportiva",
+    "Material:": "Piel de oveja; palma de piel de cabra",
+    "Certificación:": "CE Cat. II · EN 13594:2015 · Nivel 1"
+   },
+   "en": {
+    "Type:": "Long-cuff racing glove",
+    "Knuckles and back:": "Carbon fiber composite inserts",
+    "Little finger:": "DCP anti-twist system",
+    "Palm:": "Polyurethane inserts on palm and finger joints",
+    "Cuff:": "Pre-curved, thermoformed, with adjustable strap",
+    "Use:": "Track and sport riding",
+    "Material:": "Sheepskin; goatskin palm",
+    "Certification:": "CE Cat. II · EN 13594:2015 · Level 1"
+   },
+   "pt": {
+    "Tipo:": "Luva racing de cano longo",
+    "Nós dos dedos e dorso:": "Insertos compostos de fibra de carbono",
+    "Dedo mínimo:": "Sistema DCP contra torção",
+    "Palma:": "Insertos de poliuretano na palma e nas falanges",
+    "Punho:": "Pré-curvado e termoformado, com tira ajustável",
+    "Uso:": "Pista e pilotagem esportiva",
+    "Material:": "Couro de ovelha; palma de couro de cabra",
+    "Certificação:": "CE Cat. II · EN 13594:2015 · Nível 1"
+   }
+  },
+  "certification": "CE Cat. II · EN 13594:2015 · Nivel 1"
+ },
+ {
+  "id": "6091706a-e5d0-4f10-946e-a31d2eea32ec",
+  "name": "Guantes Dainese Full Metal 6",
+  "specs": {
+   "es": {
+    "Tipo:": "Guante racing de caña larga",
+    "Protecciones:": "Insertos de fibra de carbono y titanio en nudillos y dorso; fibra de carbono en falanges y cúbito",
+    "Meñique:": "Sistema DCP contra torsión",
+    "Palma:": "Refuerzo microinyectado",
+    "Puño:": "Preformado con cierre interno y correa de retención",
+    "Uso:": "Pista y conducción deportiva",
+    "Material:": "Piel de cabra con refuerzos internos de fibra de aramida",
+    "Costuras:": "Hilo de aramida",
+    "Certificación:": "CE Cat. II · EN 13594 · Nivel 1"
+   },
+   "en": {
+    "Type:": "Long-cuff racing glove",
+    "Protection:": "Carbon fiber and titanium inserts on knuckles and back; carbon fiber on finger joints and ulna",
+    "Little finger:": "DCP anti-twist system",
+    "Palm:": "Micro-injected reinforcement",
+    "Cuff:": "Preformed, with inner closure and retention strap",
+    "Use:": "Track and sport riding",
+    "Material:": "Goatskin with internal aramid fiber reinforcements",
+    "Stitching:": "Aramid thread",
+    "Certification:": "CE Cat. II · EN 13594 · Level 1"
+   },
+   "pt": {
+    "Tipo:": "Luva racing de cano longo",
+    "Proteções:": "Insertos de fibra de carbono e titânio nos nós dos dedos e dorso; fibra de carbono nas falanges e na ulna",
+    "Dedo mínimo:": "Sistema DCP contra torção",
+    "Palma:": "Reforço microinjetado",
+    "Punho:": "Pré-formado com fechamento interno e tira de retenção",
+    "Uso:": "Pista e pilotagem esportiva",
+    "Material:": "Couro de cabra com reforços internos de fibra de aramida",
+    "Costuras:": "Linha de aramida",
+    "Certificação:": "CE Cat. II · EN 13594 · Nível 1"
+   }
+  },
+  "certification": "CE Cat. II · EN 13594 · Nivel 1"
+ },
+ {
+  "id": "ce6740ba-a5e8-4e77-857c-1bd0195e64cc",
+  "name": "Guantes Alpinestars GP Plus R V3 Red Fluo/Black",
+  "specs": {
+   "es": {
+    "Tipo:": "Guante racing de caña larga",
+    "Nudillos:": "Protector rígido",
+    "Puño:": "Tejido elástico de aramida con cierre de velcro",
+    "Ventilación:": "Perforaciones en el cuero",
+    "Dedos:": "Precurvados, con puente entre dedos",
+    "Pantalla táctil:": "Índice compatible",
+    "Uso:": "Pista y conducción deportiva",
+    "Material:": "Cuero de cabra en palma y dorso",
+    "Certificación:": "CE EN 13594:2015 · Nivel 1 KP"
+   },
+   "en": {
+    "Type:": "Long-cuff racing glove",
+    "Knuckles:": "Hard protector",
+    "Cuff:": "Aramid stretch fabric with hook-and-loop closure",
+    "Ventilation:": "Perforated leather",
+    "Fingers:": "Pre-curved, with finger bridge",
+    "Touchscreen:": "Compatible index finger",
+    "Use:": "Track and sport riding",
+    "Material:": "Goat leather on palm and back of hand",
+    "Certification:": "CE EN 13594:2015 · Level 1 KP"
+   },
+   "pt": {
+    "Tipo:": "Luva racing de cano longo",
+    "Nós dos dedos:": "Protetor rígido",
+    "Punho:": "Tecido elástico de aramida com fechamento de velcro",
+    "Ventilação:": "Couro perfurado",
+    "Dedos:": "Pré-curvados, com ponte entre dedos",
+    "Tela sensível ao toque:": "Indicador compatível",
+    "Uso:": "Pista e pilotagem esportiva",
+    "Material:": "Couro de cabra na palma e no dorso",
+    "Certificação:": "CE EN 13594:2015 · Nível 1 KP"
+   }
+  },
+  "certification": "CE EN 13594:2015 · Nivel 1 KP"
+ },
+ {
+  "id": "584d0658-fa8f-43d2-9f64-1617247c25a6",
+  "name": "Guantes Dainese Carbon 3 Cortos V",
+  "specs": {
+   "es": {
+    "Tipo:": "Guante deportivo corto",
+    "Construcción:": "Cuero con insertos de malla en el dorso",
+    "Nudillos:": "Protector de fibra de carbono",
+    "Meñique:": "Sistema DCP contra torsión",
+    "Palma:": "Ante sintético",
+    "Puño:": "Neopreno con correa ajustable",
+    "Uso:": "Calle y conducción deportiva en clima cálido",
+    "Certificación:": "CE categoría II (EN 13594)"
+   },
+   "en": {
+    "Type:": "Short sport glove",
+    "Construction:": "Leather with mesh inserts on the back",
+    "Knuckles:": "Carbon fiber protector",
+    "Little finger:": "DCP anti-twist system",
+    "Palm:": "Synthetic suede",
+    "Cuff:": "Neoprene with adjustable strap",
+    "Use:": "Street and sport riding in warm weather",
+    "Certification:": "CE Category II (EN 13594)"
+   },
+   "pt": {
+    "Tipo:": "Luva esportiva curta",
+    "Construção:": "Couro com insertos de malha no dorso",
+    "Nós dos dedos:": "Protetor de fibra de carbono",
+    "Dedo mínimo:": "Sistema DCP contra torção",
+    "Palma:": "Camurça sintética",
+    "Punho:": "Neoprene com tira ajustável",
+    "Uso:": "Rua e pilotagem esportiva em clima quente",
+    "Certificação:": "CE categoria II (EN 13594)"
+   }
+  },
+  "certification": "CE Cat. II · EN 13594"
+ },
+ {
+  "id": "8139c05f-484d-4848-b828-d1f44520c141",
+  "name": "Guantes Dainese Carbon 3 Cortos",
+  "specs": {
+   "es": {
+    "Tipo:": "Guante deportivo corto",
+    "Construcción:": "Cuero con insertos de malla en el dorso",
+    "Nudillos:": "Protector de fibra de carbono",
+    "Meñique:": "Sistema DCP contra torsión",
+    "Palma:": "Ante sintético",
+    "Puño:": "Neopreno con correa ajustable",
+    "Uso:": "Calle y conducción deportiva en clima cálido",
+    "Certificación:": "CE categoría II (EN 13594)"
+   },
+   "en": {
+    "Type:": "Short sport glove",
+    "Construction:": "Leather with mesh inserts on the back",
+    "Knuckles:": "Carbon fiber protector",
+    "Little finger:": "DCP anti-twist system",
+    "Palm:": "Synthetic suede",
+    "Cuff:": "Neoprene with adjustable strap",
+    "Use:": "Street and sport riding in warm weather",
+    "Certification:": "CE Category II (EN 13594)"
+   },
+   "pt": {
+    "Tipo:": "Luva esportiva curta",
+    "Construção:": "Couro com insertos de malha no dorso",
+    "Nós dos dedos:": "Protetor de fibra de carbono",
+    "Dedo mínimo:": "Sistema DCP contra torção",
+    "Palma:": "Camurça sintética",
+    "Punho:": "Neoprene com tira ajustável",
+    "Uso:": "Rua e pilotagem esportiva em clima quente",
+    "Certificação:": "CE categoria II (EN 13594)"
+   }
+  },
+  "certification": "CE Cat. II · EN 13594"
+ },
+ {
+  "id": "a83f24f4-9177-4176-b6a1-ca651d0c252e",
+  "name": "Guantes Dainese Carbon 3 Long",
+  "specs": {
+   "es": {
+    "Tipo:": "Guante racing de caña larga",
+    "Construcción:": "Cuero con insertos elásticos",
+    "Nudillos:": "Protector de fibra de carbono",
+    "Meñique:": "Sistema DCP contra torsión",
+    "Palma:": "Refuerzo entre pulgar e índice; insertos de poliuretano",
+    "Puño:": "Largo con correa ajustable",
+    "Uso:": "Pista y conducción deportiva",
+    "Certificación:": "CE categoría II (EN 13594)"
+   },
+   "en": {
+    "Type:": "Long-cuff racing glove",
+    "Construction:": "Leather with stretch inserts",
+    "Knuckles:": "Carbon fiber protector",
+    "Little finger:": "DCP anti-twist system",
+    "Palm:": "Thumb-to-index reinforcement; polyurethane inserts",
+    "Cuff:": "Long, with adjustable strap",
+    "Use:": "Track and sport riding",
+    "Certification:": "CE Category II (EN 13594)"
+   },
+   "pt": {
+    "Tipo:": "Luva racing de cano longo",
+    "Construção:": "Couro com insertos elásticos",
+    "Nós dos dedos:": "Protetor de fibra de carbono",
+    "Dedo mínimo:": "Sistema DCP contra torção",
+    "Palma:": "Reforço entre polegar e indicador; insertos de poliuretano",
+    "Punho:": "Longo com tira ajustável",
+    "Uso:": "Pista e pilotagem esportiva",
+    "Certificação:": "CE categoria II (EN 13594)"
+   }
+  },
+  "certification": "CE Cat. II · EN 13594"
+ }
+]
