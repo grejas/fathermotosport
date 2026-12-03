@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { Globe, Star } from "lucide-react";
+import { BadgeCheck, Globe, Star } from "lucide-react";
 import type { Review } from "@/lib/types";
 import { formatDate } from "@/lib/utils";
 
@@ -71,8 +71,13 @@ export function ReviewAuthor({ review, nameId }: { review: Review; nameId?: stri
             </Globe>
           )}
         </p>
-        <p className="text-xs text-brand-muted">
+        <p className="flex flex-wrap items-center gap-x-2 text-xs text-brand-muted">
           <time dateTime={review.created_at}>{formatDate(review.created_at, locale)}</time>
+          {review.verified && (
+            <span className="inline-flex items-center gap-1 font-semibold text-[#00C897]">
+              <BadgeCheck size={13} aria-hidden /> {t("verified")}
+            </span>
+          )}
         </p>
       </div>
     </div>

@@ -77,8 +77,7 @@ export function OrderReviewClient({ orderId }: { orderId: string }) {
       {ordenados.map((p) => (
         <ProductoResena
           key={p.id}
-          orderId={orderId}
-          token={token}
+          enviarResena={(r) => submitOrderReview(orderId, token, { ...r, productId: p.id })}
           producto={p}
           estrellasIniciales={p.id === productoInicial ? estrellasIniciales : 0}
           onHecha={() => setProductos((ps) => ps.map((x) => (x.id === p.id ? { ...x, reviewed: true } : x)))}
@@ -99,18 +98,24 @@ export function OrderReviewClient({ orderId }: { orderId: string }) {
   );
 }
 
-function ProductoResena({
-  orderId,
-  token,
+export interface ResenaEnviada {
+  rating: number;
+  title?: string;
+  comment?: string;
+  photos: File[];
+}
+
+/** Bloque de reseña de un producto (estrellas, título, comentario y fotos). */
+export function ProductoResena({
   producto,
   estrellasIniciales,
   onHecha,
+  enviarResena,
 }: {
-  orderId: string;
-  token: string;
-  producto: ProductoParaResenar;
+  producto: Pick<ProductoParaResenar, "id" | "name" | "image" | "reviewed">;
   estrellasIniciales: number;
   onHecha: () => void;
+  enviarResena: (r: ResenaEnviada) => Promise<void>;
 }) {
   const t = useTranslations("order_review");
   const tReviews = useTranslations("reviews");
@@ -145,8 +150,7 @@ function ProductoResena({
     setError(null);
     setEnviando(true);
     try {
-      await submitOrderReview(orderId, token, {
-        productId: producto.id,
+      await enviarResena({
         rating,
         title: titulo.trim() || undefined,
         comment: comentario.trim() || undefined,
@@ -222,7 +226,7 @@ function ProductoResena({
   );
 }
 
-function Miniatura({ producto }: { producto: ProductoParaResenar }) {
+function Miniatura({ producto }: { producto: Pick<ProductoParaResenar, "name" | "image"> }) {
   return (
     <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-white">
       {producto.image && (

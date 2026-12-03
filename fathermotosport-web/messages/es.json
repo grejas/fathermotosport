@@ -624,7 +624,8 @@
     "next_photo": "Foto siguiente",
     "show_photo": "Ver foto {n}",
     "photo_counter": "{n} / {total}",
-    "photo_alt": "Foto {n} de {total} de la reseña de {name}"
+    "photo_alt": "Foto {n} de {total} de la reseña de {name}",
+    "verified": "Compra verificada"
   },
   "shipping_returns": {
     "free_shipping": "Envío gratuito",
@@ -964,7 +965,11 @@
     "see_catalog": "Ver el catálogo",
     "invalid_title": "Este enlace no es válido",
     "invalid_body": "Puede que haya vencido o que esté incompleto. Si quieres dejar tu reseña, responde el correo que te enviamos y te ayudamos.",
-    "back_store": "Volver a la tienda"
+    "back_store": "Volver a la tienda",
+    "invite_title": "{name}, ¿qué te pareció tu {product}?",
+    "invite_used_title": "¡Gracias, {name}!",
+    "invite_used_body": "Ya recibimos tu reseña. La publicaremos en la tienda después de revisarla.",
+    "invite_expired_body": "Este enlace venció. Escríbenos por WhatsApp y te mandamos uno nuevo."
   },
   "navidad": {
     "eyebrow": "Colección de Navidad",

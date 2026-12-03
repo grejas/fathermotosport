@@ -17,6 +17,9 @@ class ReviewResource extends JsonResource
             'title' => $this->title,
             'comment' => $this->comment,
             'is_approved' => $this->is_approved,
+            // Compra verificada: escrita desde el enlace de un pedido pagado de la web o desde
+            // una invitación que el equipo creó para quien lo compró por WhatsApp/TikTok.
+            'verified' => $this->order_id !== null || $this->review_invitation_id !== null,
             // Reseña escrita desde el correo por quien compró sin cuenta: el nombre y el
             // país que quedaron guardados en la reseña ("Juan P.").
             'user' => $this->user_id === null
