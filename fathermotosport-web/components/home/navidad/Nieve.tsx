@@ -1,17 +1,19 @@
 /**
- * Nieve del hero navideño: solo CSS (sin JS ni canvas), copos con posiciones fijas
- * (calculadas, no aleatorias: el HTML del servidor y el del navegador coinciden).
- * Con "reducir movimiento" activado no cae: quedan algunos copos quietos.
+ * Nieve fina con polvo dorado del hero navideño: solo CSS (sin JS ni canvas), partículas
+ * con posiciones fijas (calculadas, no aleatorias: el HTML del servidor y el del
+ * navegador coinciden). Una de cada tres es dorada y titila. Pocas, lentas y pequeñas:
+ * ambiente, no decoración infantil. Con "reducir movimiento" quedan quietas.
  */
-const COPOS = Array.from({ length: 42 }, (_, i) => {
+const COPOS = Array.from({ length: 30 }, (_, i) => {
   // Secuencias deterministas que se ven irregulares.
   const x = (i * 37.7) % 100;
-  const tam = 2 + ((i * 7) % 5); // 2–6 px
-  const dur = 9 + ((i * 13) % 11); // 9–19 s
-  const delay = -((i * 5.3) % 19); // ya cayendo al cargar
+  const tam = 1.5 + ((i * 7) % 4) * 0.8; // 1,5–3,9 px
+  const dur = 16 + ((i * 13) % 14); // 16–29 s: caída lenta
+  const delay = -((i * 5.3) % 29); // ya cayendo al cargar
   const deriva = ((i * 11) % 2 === 0 ? 1 : -1) * (12 + ((i * 3) % 24));
-  const opacidad = 0.35 + ((i * 17) % 50) / 100;
-  return { x, tam, dur, delay, deriva, opacidad };
+  const opacidad = 0.3 + ((i * 17) % 45) / 100;
+  const oro = i % 3 === 0;
+  return { x, tam, dur, delay, deriva, opacidad, oro };
 });
 
 export function Nieve() {
@@ -20,7 +22,7 @@ export function Nieve() {
       {COPOS.map((c, i) => (
         <span
           key={i}
-          className="nieve-copo"
+          className={c.oro ? "nieve-copo nieve-copo--oro" : "nieve-copo"}
           style={
             {
               left: `${c.x}%`,

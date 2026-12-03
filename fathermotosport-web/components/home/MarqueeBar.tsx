@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import { useStoreSettings } from "@/components/layout/StoreSettingsProvider";
 
@@ -19,7 +20,7 @@ export function MarqueeBar({ navidad = false }: { navidad?: boolean }) {
   const mercadopago = ajustes.mercadopago || ajustes.manualPaymentMethods.includes("mercadopago_mx");
 
   const items: MarqueeItem[] = [
-    ...(navidad ? [{ label: t("xmas_gifts"), pill: true, icon: "🎁" }] : []),
+    ...(navidad ? [{ label: t("xmas_gifts"), pill: true, icon: "✦" }] : []),
     { label: t("free_shipping"), pill: true },
     { label: t("international_shipping"), pill: true},
     // Solo lo que se anuncia como aceptado. PayPal no se anuncia (se cobra solo como pago manual en el checkout).
@@ -37,7 +38,12 @@ export function MarqueeBar({ navidad = false }: { navidad?: boolean }) {
   const row = [...items, ...items];
 
   return (
-    <div className="overflow-hidden border-y border-brand-red/20 bg-brand-red/[0.07] py-3">
+    <div
+      className={cn(
+        "overflow-hidden border-y py-3",
+        navidad ? "border-[#E8C766]/20 bg-[#E8C766]/[0.035]" : "border-brand-red/20 bg-brand-red/[0.07]"
+      )}
+    >
       <div className="flex w-max animate-marquee gap-8 whitespace-nowrap">
         {row.map((item, i) => (
           <span key={i} className="flex items-center gap-8 text-sm font-semibold text-brand-white/80">
@@ -51,7 +57,7 @@ export function MarqueeBar({ navidad = false }: { navidad?: boolean }) {
             ) : (
               item.label
             )}
-            <span className="text-brand-red">·</span>
+            <span className={navidad ? "text-[#E8C766]/70" : "text-brand-red"}>·</span>
           </span>
         ))}
       </div>

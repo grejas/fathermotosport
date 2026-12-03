@@ -95,17 +95,6 @@
   50% { transform: translate3d(var(--deriva, 16px), 50vh, 0); }
   100% { transform: translate3d(0, 105vh, 0); }
 }
-.guirnalda-foco {
-  display: block;
-  width: 7px;
-  height: 10px;
-  border-radius: 45% 45% 50% 50%;
-  animation: guirnalda-titilar 2.4s ease-in-out infinite;
-}
-@keyframes guirnalda-titilar {
-  0%, 100% { opacity: 1; filter: brightness(1.15); }
-  50% { opacity: 0.35; filter: brightness(0.7); }
-}
 .navidad-brillo {
   background: linear-gradient(100deg, #E8C766 0%, #FFF4D6 35%, #E8C766 55%, #C9A84C 100%);
   background-size: 220% 100%;
@@ -118,58 +107,41 @@
   0%, 100% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
 }
-.bandera-cuadros {
-  position: absolute;
-  inset-inline: 0;
-  top: 0;
-  z-index: 2;
-  height: 10px;
-  overflow: hidden;
-  box-shadow: 0 6px 18px -6px rgba(232, 0, 29, 0.55);
+.nieve-copo--oro {
+  background: radial-gradient(circle, #FFF4D6 0%, #E8C766 40%, rgba(232, 199, 102, 0) 72%);
+  box-shadow: 0 0 6px 1px rgba(232, 199, 102, 0.45);
 }
-.bandera-cuadros__tela {
-  position: absolute;
-  inset: 0 -20px 0 0;
-  background: repeating-conic-gradient(#E8001D 0 25%, #1F9D55 0 50%) 0 0 / 10px 10px;
-  animation: bandera-correr 1.6s linear infinite;
-}
-@keyframes bandera-correr {
-  to { transform: translateX(-20px); }
-}
-.asfalto-linea {
-  background: repeating-linear-gradient(90deg, rgba(245, 245, 245, 0.75) 0 46px, transparent 46px 92px);
-  background-size: 92px 100%;
-  animation: asfalto-avanzar 0.9s linear infinite;
-}
-@keyframes asfalto-avanzar {
-  to { background-position: -92px 0; }
-}
-.navidad-brillo-rojo {
-  background: linear-gradient(100deg, #E8001D 0%, #FF4458 30%, #E8C766 50%, #FF4458 70%, #E8001D 100%);
-  background-size: 250% 100%;
+/* Texto dorado metálico (champagne → oro → bronce) con un brillo que pasa lento. */
+.oro-metal {
+  background: linear-gradient(105deg, #B8913A 0%, #E8C766 22%, #FFF4D6 38%, #E8C766 52%, #C9A84C 72%, #8E6E2A 100%);
+  background-size: 240% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: navidad-brillo 5s ease-in-out infinite;
+  animation: navidad-brillo 9s ease-in-out infinite;
 }
-.cuadros-fondo {
-  background-image: repeating-conic-gradient(rgba(255, 255, 255, 0.035) 0 25%, transparent 0 50%);
-  background-size: 36px 36px;
+.boton-oro {
+  background: linear-gradient(135deg, #FFF4D6 0%, #E8C766 35%, #C9A84C 70%, #A8842F 100%);
+  color: #0A0A0A;
+  box-shadow: 0 14px 34px -14px rgba(232, 199, 102, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  transition: transform 250ms, box-shadow 250ms, filter 250ms;
 }
-.casco-flotar {
-  animation: casco-flotar 4.5s ease-in-out infinite;
-  transform-origin: 50% 80%;
+.boton-oro:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 18px 40px -14px rgba(232, 199, 102, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  transform: translateY(-1px);
 }
-@keyframes casco-flotar {
-  0%, 100% { transform: translateY(0) rotate(-4deg); }
-  50% { transform: translateY(-7px) rotate(2deg); }
+/* Cinta dorada en la esquina, como un regalo envuelto. */
+.cinta-oro {
+  background: linear-gradient(90deg, #A8842F, #E8C766 30%, #FFF4D6 50%, #E8C766 70%, #A8842F);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
 }
 @media (prefers-reduced-motion: reduce) {
-  .bandera-cuadros__tela, .asfalto-linea, .casco-flotar, .navidad-brillo-rojo { animation: none; }
+  .oro-metal { animation: none; }
   .nieve-copo { animation: none; top: auto; }
   .nieve-copo:nth-child(n + 15) { display: none; }
   .nieve-copo:nth-child(3n) { top: 20%; }
   .nieve-copo:nth-child(3n + 1) { top: 55%; }
   .nieve-copo:nth-child(3n + 2) { top: 80%; }
-  .guirnalda-foco, .navidad-brillo { animation: none; }
+  .navidad-brillo { animation: none; }
 }

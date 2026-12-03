@@ -96,11 +96,12 @@
     "pay_in_installments": "100% secure checkout · several ways to pay",
     "payment_desc": "We accept credit and debit cards (Visa, Mastercard, American Express), Apple Pay, Google Pay, Amazon Pay, US bank transfer and crypto (USDT, USDC, Bitcoin and Binance Pay).",
     "view_payment_methods": "View payment methods",
-    "xmas_tag": "Christmas Grand Prix 2026",
-    "xmas_title": "Pole position",
-    "xmas_highlight": "for Christmas!",
-    "xmas_desc": "Helmets, gloves and track gear to give, with free shipping across the Americas and Europe. Each model’s certification is listed on its page.",
-    "xmas_cta": "Race to my gift"
+    "xmas_tag": "Christmas Edition 2026",
+    "xmas_title": "This Christmas, give",
+    "xmas_highlight": "champion-grade gear.",
+    "xmas_desc": "Helmets, gloves and gear from the brands that race in MotoGP, curated for gifting. Free shipping across the Americas and Europe. Each model’s certification is listed on its page.",
+    "xmas_cta": "Discover the collection",
+    "xmas_ribbon": "Christmas"
   },
   "promo_1111": {
     "aria": "11.11 Clearance promotion",
@@ -966,16 +967,16 @@
     "back_store": "Back to the store"
   },
   "navidad": {
-    "eyebrow": "Gift starting grid",
-    "title_1": "Gift pure adrenaline",
-    "title_2": "this Christmas",
+    "eyebrow": "Christmas Collection",
+    "title_1": "Gifts for those who live",
+    "title_2": "at full speed.",
     "subtitle": "Helmets, gloves and gear from the brands that race in MotoGP, with free shipping across the Americas and Europe. The gift that actually gets used.",
     "ship_to": "Ship to",
     "order_by": "Order by {date}",
     "arrives_before": "and it reaches {country} before December 24 (estimated).",
     "late": "It can no longer reach {country} by the 24th: it arrives between {from} and {to}. Still the perfect gift to start the year.",
     "ask": "Message us on WhatsApp and we will confirm the delivery time for your country.",
-    "cta": "See all gifts",
+    "cta": "View the full collection",
     "gift_helmets": "Helmets",
     "gift_helmets_tag": "Champion replicas",
     "gift_gloves": "Gloves",
@@ -984,9 +985,9 @@
     "gift_hoodies_tag": "Off-bike style",
     "gift_accessories": "Accessories",
     "gift_accessories_tag": "Details that count",
-    "count_label": "Countdown to Christmas Eve",
-    "count_days": "days",
-    "count_hours": "h",
-    "count_minutes": "min"
+    "count_label": "Until Christmas Eve",
+    "count_days": "Days",
+    "count_hours": "Hours",
+    "count_minutes": "Min"
   }
 }
