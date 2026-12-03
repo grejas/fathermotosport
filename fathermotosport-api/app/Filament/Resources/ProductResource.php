@@ -180,6 +180,23 @@ class ProductResource extends Resource
                         ->columnSpanFull(),
                 ]),
 
+            // Traducciones guardadas (la web las muestra en /en y /pt). Si un campo queda
+            // vacío, se muestra el español. Al cambiar el texto en español, revisarlas.
+            Forms\Components\Section::make('Traducciones (inglés y portugués)')
+                ->description('Lo que ve la web en /en y /pt. Vacío = se muestra el español. Si cambias el texto en español, actualiza también estas.')
+                ->collapsed()
+                ->schema([
+                    Forms\Components\Tabs::make('Idiomas')->tabs(
+                        collect(['en' => 'Inglés', 'pt' => 'Portugués'])->map(fn (string $nombre, string $idioma) => Forms\Components\Tabs\Tab::make($nombre)->schema([
+                            Forms\Components\TextInput::make("translations.{$idioma}.name")->label('Nombre')->maxLength(255),
+                            Forms\Components\TextInput::make("translations.{$idioma}.color")->label('Color')->maxLength(255),
+                            Forms\Components\Textarea::make("translations.{$idioma}.short_description")->label('Descripción corta')->rows(2),
+                            Forms\Components\RichEditor::make("translations.{$idioma}.description")->label('Descripción completa')->columnSpanFull(),
+                            Forms\Components\KeyValue::make("translations.{$idioma}.specs")->label('Especificaciones')->keyLabel('Atributo')->valueLabel('Valor')->columnSpanFull(),
+                        ]))->values()->all()
+                    ),
+                ]),
+
             Forms\Components\Section::make('Imágenes y videos')
                 ->description('Arrastra los elementos para ordenarlos: el primero es el que se ve al abrir el producto, y puede ser un video.')
                 ->schema([

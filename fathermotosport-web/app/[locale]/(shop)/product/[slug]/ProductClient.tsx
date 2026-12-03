@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useCallback, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Eye } from "lucide-react";
 import { useRouter } from "@/lib/i18n/navigation";
 import { useProduct } from "@/lib/hooks/useProducts";
@@ -15,7 +15,6 @@ import { ProductFlashPromo } from "@/components/product/ProductFlashPromo";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { Button } from "@/components/ui/Button";
 import { VisorColorsModal } from "@/components/3d/VisorColorsModal";
-import { translateText } from "@/lib/utils/translate";
 import { isHelmet } from "@/lib/utils";
 import { variantImage } from "@/lib/utils/variantImage";
 import type { ShippingReturnsSummary } from "@/lib/shippingReturns";
@@ -32,7 +31,6 @@ export function ProductClient({
   inicial?: Product | null;
 }) {
   const t = useTranslations("product");
-  const locale = useLocale();
   const router = useRouter();
   const { data: product, isLoading, isError } = useProduct(slug, inicial);
   const [showVisorModal, setShowVisorModal] = useState(false);
@@ -51,29 +49,6 @@ export function ProductClient({
       router.push("/catalog");
     }
   };
-  const [translated, setTranslated] = useState<{ name: string; description: string | null } | null>(null);
-
-  // Traduce silenciosamente name/description al idioma activo (pt/en) usando la
-  // API pública de Google Translate. El contenido en la base de datos vive en
-  // español; en 'es' no se traduce nada.
-  useEffect(() => {
-    if (!product || locale === "es") {
-      setTranslated(null);
-      return;
-    }
-    let cancelled = false;
-    (async () => {
-      const [name, description] = await Promise.all([
-        translateText(product.name, locale),
-        product.description ? translateText(product.description, locale) : Promise.resolve(product.description),
-      ]);
-      if (!cancelled) setTranslated({ name, description });
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [product, locale]);
-
   if (isLoading) {
     return (
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 pb-16 pt-16 sm:px-6 sm:pt-20 lg:grid-cols-2 lg:gap-10 lg:pt-24">
@@ -97,7 +72,8 @@ export function ProductClient({
   }
 
   const helmet = isHelmet(product);
-  const displayProduct = translated ? { ...product, name: translated.name, description: translated.description } : product;
+  // Nombre, descripción y ficha ya llegan en el idioma de la página (traducciones guardadas en la API).
+  const displayProduct = product;
 
   return (
     <div className="mx-auto max-w-7xl px-4 pb-28 pt-16 sm:px-6 sm:pt-20 lg:pb-16 lg:pt-24">

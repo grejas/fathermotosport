@@ -40,6 +40,7 @@ class Product extends Model
         'certification',
         'spin_url',
         'released_at',
+        'translations',
     ];
 
     protected $casts = [
@@ -54,12 +55,32 @@ class Product extends Model
         'is_popular' => 'boolean',
         'specs' => 'array',
         'released_at' => 'date',
+        'translations' => 'array',
     ];
 
     protected $appends = [
         'discount_percent',
         'has_3d_model',
     ];
+
+    /** Campos que se traducen (en, pt). El español queda en sus columnas. */
+    public const CAMPOS_TRADUCIBLES = ['name', 'color', 'short_description', 'description', 'specs'];
+
+    /**
+     * Un campo en el idioma pedido: la traducción guardada si existe y no está vacía,
+     * si no el valor en español. Para 'es' (o sin idioma), siempre el español.
+     */
+    public function traducido(string $campo, ?string $idioma = null): mixed
+    {
+        $idioma ??= app()->getLocale();
+        $original = $this->getAttribute($campo);
+        if ($idioma === 'es' || ! in_array($campo, self::CAMPOS_TRADUCIBLES, true)) {
+            return $original;
+        }
+        $valor = $this->translations[$idioma][$campo] ?? null;
+
+        return ($valor === null || $valor === '' || $valor === []) ? $original : $valor;
+    }
 
     protected static function booted(): void
     {

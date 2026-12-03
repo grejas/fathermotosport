@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useParams } from "next/navigation";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "react-hot-toast";
 import { LazyMotion, domAnimation } from "framer-motion";
@@ -15,6 +16,17 @@ export function Providers({ children }: { children: ReactNode }) {
         },
       })
   );
+
+  // Los productos llegan traducidos según el idioma de la página. Al cambiar de idioma
+  // se descarta lo cacheado, para no mostrar un nombre o una ficha en el idioma anterior.
+  const { locale } = useParams<{ locale?: string }>() ?? {};
+  const idiomaPrevio = useRef(locale);
+  useEffect(() => {
+    if (idiomaPrevio.current !== locale) {
+      idiomaPrevio.current = locale;
+      queryClient.removeQueries();
+    }
+  }, [locale, queryClient]);
 
   // Refresca el usuario DESPUÉS de que Zustand rehidrate desde localStorage.
   // Antes se leía isAuth en el primer render, cuando todavía era false porque la

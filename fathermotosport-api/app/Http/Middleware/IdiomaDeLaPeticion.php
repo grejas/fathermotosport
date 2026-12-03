@@ -8,7 +8,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 /**
  * Idioma de los mensajes de la API (validación del registro, avisos): la cabecera
- * X-Locale que manda la web (es, pt o en). Sin cabecera o con otro valor, español.
+ * X-Locale (o el parámetro ?locale=) que manda la web: es, pt o en. Sin él, español.
  */
 class IdiomaDeLaPeticion
 {
@@ -24,7 +24,10 @@ class IdiomaDeLaPeticion
     /** Idioma pedido por la web, o null si no mandó uno válido. */
     public static function desde(Request $request): ?string
     {
-        $idioma = strtolower(substr(trim((string) $request->header('X-Locale')), 0, 2));
+        // La cabecera la manda el navegador; el parámetro ?locale= lo usa el servidor de
+        // la web (sus fetch cacheados se distinguen por URL, no por cabecera).
+        $pedido = $request->header('X-Locale') ?: $request->query('locale');
+        $idioma = strtolower(substr(trim((string) $pedido), 0, 2));
 
         return in_array($idioma, self::IDIOMAS, true) ? $idioma : null;
     }
