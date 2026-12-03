@@ -44,7 +44,9 @@
     "back_to_catalog": "Voltar ao catálogo",
     "tab_description": "Descrição",
     "tab_specs": "Especificações",
-    "size_help": "Dúvidas sobre o tamanho? Fale conosco"
+    "size_help": "Dúvidas sobre o tamanho? Fale conosco",
+    "related_title": "Você também pode gostar",
+    "not_found": "Produto não encontrado."
   },
   "catalog": {
     "title": "Catálogo",
