@@ -60,7 +60,33 @@ class Order extends Model
 
     use HasUuid;
 
+    /** Campos de origen (UTM e ids de clic) que se guardan con el pedido. */
+    public const CAMPOS_ORIGEN = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'landing', 'ttclid', 'fbclid', 'gclid'];
+
+    /**
+     * Origen limpio: solo los campos conocidos, texto de hasta 200 caracteres. Null si no
+     * vino nada.
+     *
+     * @return array<string, string>|null
+     */
+    public static function origenLimpio(mixed $datos): ?array
+    {
+        if (! is_array($datos)) {
+            return null;
+        }
+        $limpio = [];
+        foreach (self::CAMPOS_ORIGEN as $campo) {
+            $valor = $datos[$campo] ?? null;
+            if (is_string($valor) && trim($valor) !== '') {
+                $limpio[$campo] = mb_substr(strip_tags(trim($valor)), 0, 200);
+            }
+        }
+
+        return $limpio ?: null;
+    }
+
     protected $fillable = [
+        'attribution',
         'order_number',
         'access_token',
         'user_id',
@@ -99,6 +125,7 @@ class Order extends Model
     ];
 
     protected $casts = [
+        'attribution' => 'array',
         'terms_accepted_at' => 'datetime',
         'subtotal' => 'decimal:2',
         'discount' => 'decimal:2',

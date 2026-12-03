@@ -203,6 +203,7 @@ class OrderService
                 'terms_accepted_at' => ! empty($data['terms_accepted']) ? now() : null,
                 'terms_version' => ! empty($data['terms_accepted']) ? ($data['terms_version'] ?? null) : null,
                 'notes' => $data['notes'] ?? null,
+                'attribution' => Order::origenLimpio($data['attribution'] ?? null),
                 'gift_visor_color_id' => $visorRegalo?->id,
                 'gift_visor_color' => $visorRegalo?->name,
                 'gift_from_order_id' => $origenRegalo?->id,

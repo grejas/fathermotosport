@@ -242,9 +242,24 @@ class OrderResource extends Resource
                 Tables\Columns\TextColumn::make('payment_method')->label('Método')->badge()
                     ->formatStateUsing(fn (?string $state) => Order::METODOS_DE_PAGO[$state] ?? $state),
                 Tables\Columns\TextColumn::make('country')->label('País')->badge(),
+                // De dónde llegó: la red o cuenta (utm_source) y la campaña, si vino con UTM.
+                Tables\Columns\TextColumn::make('origen')
+                    ->label('Origen')
+                    ->getStateUsing(fn (Order $r) => $r->attribution['utm_source'] ?? (isset($r->attribution['ttclid']) ? 'tiktok (anuncio)' : (isset($r->attribution['fbclid']) ? 'meta (anuncio)' : null)))
+                    ->description(fn (Order $r) => $r->attribution['utm_campaign'] ?? null)
+                    ->placeholder('Directo')
+                    ->toggleable(),
                 Tables\Columns\TextColumn::make('created_at')->label('Fecha')->dateTime('d/m/Y H:i')->sortable(),
             ])
             ->filters([
+                Tables\Filters\SelectFilter::make('origen')
+                    ->label('Origen')
+                    ->options(fn () => Order::query()->whereNotNull('attribution')->pluck('attribution')
+                        ->map(fn ($a) => is_array($a) ? ($a['utm_source'] ?? null) : null)->filter()->unique()->sort()
+                        ->mapWithKeys(fn ($v) => [$v => $v])->all())
+                    ->query(fn (Builder $query, array $data) => filled($data['value'] ?? null)
+                        ? $query->where('attribution->utm_source', $data['value'])
+                        : $query),
                 // Los abandonos de PayPal se acumulan como pedidos cancelados y tapan lo
                 // que sí hay que atender. No se borran: solo se ocultan de la vista general.
                 // El estado por defecto de un filtro ternario es "blank", y ese es el que
