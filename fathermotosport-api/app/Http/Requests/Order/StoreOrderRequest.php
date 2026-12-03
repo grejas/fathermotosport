@@ -50,6 +50,9 @@ class StoreOrderRequest extends FormRequest
             // recalculado, OrderService rechaza el pedido para que la web lo refresque.
             'expected_subtotal' => ['nullable', 'numeric', 'min:0'],
             'notes' => ['nullable', 'string', 'max:1000'],
+            // De dónde llegó el comprador (UTM / ids de clic). Se filtra en Order::origenLimpio.
+            'attribution' => ['nullable', 'array', 'max:12'],
+            'attribution.*' => ['nullable', 'string', 'max:300'],
             // Idioma de la tienda al comprar. No se rechaza uno desconocido (un idioma no
             // vale perder una venta): OrderService lo descarta y queda el de respaldo.
             'locale' => ['nullable', 'string', 'max:5'],

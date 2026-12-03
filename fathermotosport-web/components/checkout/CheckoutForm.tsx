@@ -11,6 +11,7 @@ import { quoteSalesTax } from "@/lib/api/tax";
 import { helmetBundleDiscount, helmetsMissing } from "@/lib/promoCascos";
 import { AfterpaySpotlight } from "./AfterpaySpotlight";
 import { CuotasOpciones } from "./CuotasOpciones";
+import { readUtm } from "@/lib/utm";
 import { PaypalButton } from "./PaypalButton";
 import { StripePaymentModal } from "./StripePaymentModal";
 import { OrderSummary } from "./OrderSummary";
@@ -668,6 +669,8 @@ export function CheckoutForm() {
       payment_method: method === "stripe_wallet" || cuotasElegidas ? "stripe" : method,
       shipping_option_id: selectedOption?.id,
       shipping_country_code: selectedOption ? form.country : undefined,
+      // De dónde llegó (UTM guardado en su primera visita): mide qué cuenta trae ventas.
+      attribution: Object.keys(readUtm()).length ? readUtm() : undefined,
       coupon_code: coupon.trim() || undefined,
       gift_visor:
         regaloActivo && giftVisor && giftColor

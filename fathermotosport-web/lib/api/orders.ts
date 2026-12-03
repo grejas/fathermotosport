@@ -33,6 +33,8 @@ export interface CreateOrderPayload {
   terms_accepted?: boolean;
   /** Versión de los Términos aceptados (fecha de la última actualización). */
   terms_version?: string;
+  /** De dónde llegó el comprador (UTM e ids de clic), para medir qué cuenta trae ventas. */
+  attribution?: Record<string, string>;
 }
 
 /** PayPal Express: pedido creado desde el carrito, sin formulario previo. */
