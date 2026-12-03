@@ -1,6 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import { useTranslations } from "next-intl";
 import type { Product } from "@/lib/types";
 import { getRelatedProducts } from "@/lib/api/products";
 import { ProductCard } from "./ProductCard";
@@ -11,6 +12,7 @@ interface Props {
 }
 
 export function RelatedProducts({ categoryId, currentSlug }: Props) {
+  const t = useTranslations("product");
   const { data } = useQuery({
     queryKey: ["related", categoryId, currentSlug],
     queryFn: () => getRelatedProducts(categoryId!, currentSlug),
@@ -25,7 +27,7 @@ export function RelatedProducts({ categoryId, currentSlug }: Props) {
 
   return (
     <section className="mt-16">
-      <h2 className="mb-6 text-2xl font-bold text-brand-white">También te puede interesar</h2>
+      <h2 className="mb-6 text-2xl font-bold text-brand-white">{t("related_title")}</h2>
       <div className="grid grid-cols-2 gap-5 lg:grid-cols-4">
         {products.map((p) => (
           <ProductCard key={p.id} product={p} />

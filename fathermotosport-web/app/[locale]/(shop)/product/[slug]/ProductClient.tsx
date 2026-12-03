@@ -66,7 +66,7 @@ export function ProductClient({
   if (isError || !product) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center text-brand-muted">
-        Producto no encontrado.
+        {t("not_found")}
       </div>
     );
   }
