@@ -95,7 +95,8 @@
     "blog_view_all": "Ver tudo o blog",
     "pay_in_installments": "Pagamento 100% seguro · várias formas de pagamento",
     "payment_desc": "Aceitamos cartões de crédito e débito (Visa, Mastercard, American Express), Apple Pay, Google Pay, Amazon Pay, transferência bancária nos EUA e cripto (USDT, USDC, Bitcoin e Binance Pay).",
-    "view_payment_methods": "Ver métodos de pagamento"
+    "view_payment_methods": "Ver métodos de pagamento",
+    "xmas_tag": "Natal 2026 · Presentes para motociclistas"
   },
   "promo_1111": {
     "aria": "Promoção 11.11 Liquidação",
@@ -132,7 +133,8 @@
     "secure_payment_desc": "Criptografia SSL",
     "support": "Suporte",
     "support_desc": "WhatsApp direto",
-    "certified_helmets": "Capacetes homologados"
+    "certified_helmets": "Capacetes homologados",
+    "xmas_gifts": "Presentes de Natal"
   },
   "footer": {
     "description": "Equipamento premium para motociclistas. Capacetes, luvas, botas e mais, com frete grátis.",
@@ -958,5 +960,25 @@
     "invalid_title": "Este link não é válido",
     "invalid_body": "Pode estar incompleto. Se quiser deixar sua avaliação, responda o e-mail que enviamos e ajudamos.",
     "back_store": "Voltar à loja"
+  },
+  "navidad": {
+    "eyebrow": "Especial de Natal",
+    "title_1": "Dê adrenalina de presente",
+    "title_2": "neste Natal",
+    "subtitle": "Capacetes, luvas e equipamentos das marcas que correm na MotoGP, com frete grátis para toda a América e Europa. O presente que realmente é usado.",
+    "ship_to": "Envio para",
+    "order_by": "Peça até {date}",
+    "arrives_before": "e chega a {country} antes de 24 de dezembro (prazo estimado).",
+    "late": "Para {country} já não chega antes do dia 24: chega entre {from} e {to}. Mesmo assim, é o presente perfeito para começar o ano.",
+    "ask": "Fale com a gente no WhatsApp e confirmamos o prazo para o seu país.",
+    "cta": "Ver todos os presentes",
+    "gift_helmets": "Capacetes",
+    "gift_helmets_tag": "Réplicas de campeões",
+    "gift_gloves": "Luvas",
+    "gift_gloves_tag": "Pista e rua",
+    "gift_hoodies": "Moletons",
+    "gift_hoodies_tag": "Estilo fora da moto",
+    "gift_accessories": "Acessórios",
+    "gift_accessories_tag": "Detalhes que fazem diferença"
   }
 }

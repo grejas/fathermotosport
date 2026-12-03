@@ -12,12 +12,14 @@ interface MarqueeItem {
   brand?: boolean;
 }
 
-export function MarqueeBar() {
+/** `navidad`: suma la etiqueta de regalos de temporada al inicio de la cinta. */
+export function MarqueeBar({ navidad = false }: { navidad?: boolean }) {
   const t = useTranslations("benefits");
   const ajustes = useStoreSettings();
   const mercadopago = ajustes.mercadopago || ajustes.manualPaymentMethods.includes("mercadopago_mx");
 
   const items: MarqueeItem[] = [
+    ...(navidad ? [{ label: t("xmas_gifts"), pill: true, icon: "🎁" }] : []),
     { label: t("free_shipping"), pill: true },
     { label: t("international_shipping"), pill: true},
     // Solo lo que se anuncia como aceptado. PayPal no se anuncia (se cobra solo como pago manual en el checkout).
