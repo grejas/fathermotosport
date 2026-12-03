@@ -132,8 +132,15 @@ export function BannerVideo({
   const pidioReproducir = useRef(false);
   const ocultarTactil = useRef<number | null>(null);
 
+  // Ancho del poster del <video>: el mismo que elige next/image para la imagen de abajo
+  // (el loader lo lleva al mismo tamaño), así no se baja una segunda versión. Antes era
+  // siempre 1280 px: en celular era el LCP de la ficha y pesaba el doble (2-dic-2026).
+  const [anchoPoster, setAnchoPoster] = useState(1280);
+
   // 1. Al montar: qué archivo usar y si puede arrancar solo.
   useEffect(() => {
+    const ancho = contenedorRef.current?.clientWidth || window.innerWidth;
+    setAnchoPoster(Math.ceil(ancho * (window.devicePixelRatio || 1)));
     const reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const ahorro = Boolean((navigator as Navigator & { connection?: ConexionConAhorro }).connection?.saveData);
     const movil = window.matchMedia(CONSULTA_MOVIL).matches;
@@ -154,6 +161,17 @@ export function BannerVideo({
       setMontado(true);
       return;
     }
+    // Sección arriba de todo (la galería de la ficha): el poster es el LCP. El video
+    // se pide recién cuando terminó de cargar la página, para no competir con él.
+    if (prioridad) {
+      const montar = () => setMontado(true);
+      if (document.readyState === "complete") {
+        montar();
+        return;
+      }
+      window.addEventListener("load", montar, { once: true });
+      return () => window.removeEventListener("load", montar);
+    }
     const el = contenedorRef.current;
     if (!el) return;
     const cerca = new IntersectionObserver(
@@ -167,7 +185,7 @@ export function BannerVideo({
     );
     cerca.observe(el);
     return () => cerca.disconnect();
-  }, [autoPermitido, modo, montado, posterUrl]);
+  }, [autoPermitido, modo, montado, posterUrl, prioridad]);
 
   const intentarReproducir = useCallback(() => {
     const v = videoRef.current;
@@ -340,7 +358,7 @@ export function BannerVideo({
         <video
           ref={videoRef}
           src={src}
-          poster={posterUrl ? imageLoader({ src: posterUrl, width: 1280 }) : undefined}
+          poster={posterUrl ? imageLoader({ src: posterUrl, width: anchoPoster }) : undefined}
           autoPlay={modo === "hero" && Boolean(autoPermitido)}
           muted={!vslActivo}
           loop={!vsl || !vslActivo}
