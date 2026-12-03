@@ -26,6 +26,7 @@ use App\Http\Controllers\Api\StoreSettingsController;
 use App\Http\Controllers\Api\TaxController;
 use App\Http\Controllers\Api\UpsellController;
 use App\Http\Controllers\Api\UserController;
+use App\Http\Controllers\Api\InvitacionResenaController;
 use App\Http\Controllers\Api\VentasController;
 use App\Http\Controllers\Api\VisorColorController;
 use App\Http\Controllers\Api\WithdrawalController;
@@ -179,6 +180,11 @@ Route::prefix('v1')->group(function () {
     Route::get('/cart/restore/{order}', [VentasController::class, 'restaurarCarrito'])->middleware('throttle:30,1');
     Route::get('/orders/{order}/review-items', [VentasController::class, 'productosParaResenar'])->middleware('throttle:30,1');
     Route::post('/orders/{order}/reviews', [VentasController::class, 'resenar'])->middleware('throttle:10,1');
+    // Reseña desde el enlace que el equipo manda por WhatsApp a quien compró fuera de la web.
+    Route::get('/review-invitations/{token}', [InvitacionResenaController::class, 'show'])
+        ->where('token', '[A-Za-z0-9]{16,40}')->middleware('throttle:30,1');
+    Route::post('/review-invitations/{token}', [InvitacionResenaController::class, 'store'])
+        ->where('token', '[A-Za-z0-9]{16,40}')->middleware('throttle:10,1');
     Route::match(['get', 'post'], '/ventas/unsubscribe/{order}', [VentasController::class, 'baja'])
         ->middleware(['signed', 'throttle:20,1'])
         ->name('ventas.unsubscribe');

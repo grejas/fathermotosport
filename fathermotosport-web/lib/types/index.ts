@@ -111,6 +111,8 @@ export interface Review {
   title: string | null;
   comment: string | null;
   is_approved: boolean;
+  /** Compra verificada: desde el enlace de un pedido pagado o de una invitación por WhatsApp. */
+  verified?: boolean;
   user?: { id: string; name: string; avatar: string | null; country?: string | null };
   product?: { id: string; name: string; slug: string };
   /** Solo las fotos aprobadas por el admin (las pendientes no llegan a la API pública). */

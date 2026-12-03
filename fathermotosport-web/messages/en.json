@@ -624,7 +624,8 @@
     "next_photo": "Next photo",
     "show_photo": "Show photo {n}",
     "photo_counter": "{n} / {total}",
-    "photo_alt": "Photo {n} of {total} from {name}'s review"
+    "photo_alt": "Photo {n} of {total} from {name}'s review",
+    "verified": "Verified purchase"
   },
   "shipping_returns": {
     "free_shipping": "Free shipping",
@@ -964,7 +965,11 @@
     "see_catalog": "Browse the catalog",
     "invalid_title": "This link is not valid",
     "invalid_body": "It may be incomplete. If you'd like to leave a review, reply to the email we sent you and we'll help.",
-    "back_store": "Back to the store"
+    "back_store": "Back to the store",
+    "invite_title": "{name}, how do you like your {product}?",
+    "invite_used_title": "Thank you, {name}!",
+    "invite_used_body": "We already received your review. We will publish it on the store after checking it.",
+    "invite_expired_body": "This link has expired. Message us on WhatsApp and we will send you a new one."
   },
   "navidad": {
     "eyebrow": "Christmas Collection",

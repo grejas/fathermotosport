@@ -18,6 +18,7 @@ class Review extends Model
     protected $fillable = [
         'user_id',
         'order_id',
+        'review_invitation_id',
         'author_name',
         'author_country',
         'product_id',
@@ -50,6 +51,12 @@ class Review extends Model
     public function order(): BelongsTo
     {
         return $this->belongsTo(Order::class);
+    }
+
+    /** Invitación de WhatsApp/TikTok desde la que se escribió, si fue así. */
+    public function invitation(): BelongsTo
+    {
+        return $this->belongsTo(ReviewInvitation::class, 'review_invitation_id');
     }
 
     public function product(): BelongsTo

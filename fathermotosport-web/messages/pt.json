@@ -624,7 +624,8 @@
     "next_photo": "Próxima foto",
     "show_photo": "Ver foto {n}",
     "photo_counter": "{n} / {total}",
-    "photo_alt": "Foto {n} de {total} da avaliação de {name}"
+    "photo_alt": "Foto {n} de {total} da avaliação de {name}",
+    "verified": "Compra verificada"
   },
   "shipping_returns": {
     "free_shipping": "Frete grátis",
@@ -964,7 +965,11 @@
     "see_catalog": "Ver o catálogo",
     "invalid_title": "Este link não é válido",
     "invalid_body": "Pode estar incompleto. Se quiser deixar sua avaliação, responda o e-mail que enviamos e ajudamos.",
-    "back_store": "Voltar à loja"
+    "back_store": "Voltar à loja",
+    "invite_title": "{name}, o que você achou do seu {product}?",
+    "invite_used_title": "Obrigado, {name}!",
+    "invite_used_body": "Já recebemos sua avaliação. Vamos publicá-la na loja depois de revisá-la.",
+    "invite_expired_body": "Este link expirou. Fale conosco pelo WhatsApp e enviamos um novo."
   },
   "navidad": {
     "eyebrow": "Coleção de Natal",

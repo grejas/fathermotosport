@@ -46,3 +46,27 @@ export async function submitOrderReview(
     headers: { "Content-Type": "multipart/form-data" },
   });
 }
+
+/** Invitación a reseñar que el equipo manda por WhatsApp (fathermotosport.com/r/{token}). */
+export interface InvitacionResena {
+  first_name: string;
+  status: "pendiente" | "usada" | "vencida";
+  product: Omit<ProductoParaResenar, "reviewed">;
+}
+
+export async function getInvitacionResena(token: string, locale: string): Promise<InvitacionResena> {
+  const { data } = await apiClient.get(`/review-invitations/${token}`, { params: { locale } });
+  return data.data;
+}
+
+export async function submitInvitacionResena(
+  token: string,
+  review: { rating: number; title?: string; comment?: string; photos: File[] }
+): Promise<void> {
+  const form = new FormData();
+  form.append("rating", String(review.rating));
+  if (review.title) form.append("title", review.title);
+  if (review.comment) form.append("comment", review.comment);
+  review.photos.forEach((f) => form.append("photos[]", f));
+  await apiClient.post(`/review-invitations/${token}`, form, { headers: { "Content-Type": "multipart/form-data" } });
+}
