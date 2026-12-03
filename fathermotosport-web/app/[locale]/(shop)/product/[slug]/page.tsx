@@ -70,7 +70,7 @@ export default async function ProductPage({ params }: Params) {
           <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(breadcrumbJsonLd(product, params.locale))} />
         </>
       )}
-      <ProductClient slug={params.slug} shippingReturns={summary} />
+      <ProductClient slug={params.slug} shippingReturns={summary} inicial={product} />
     </>
   );
 }

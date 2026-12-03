@@ -19,18 +19,22 @@ import { translateText } from "@/lib/utils/translate";
 import { isHelmet } from "@/lib/utils";
 import { variantImage } from "@/lib/utils/variantImage";
 import type { ShippingReturnsSummary } from "@/lib/shippingReturns";
+import type { Product } from "@/lib/types";
 
 export function ProductClient({
   slug,
   shippingReturns,
+  inicial,
 }: {
   slug: string;
   shippingReturns: ShippingReturnsSummary;
+  /** El producto leído en el servidor (null si no se pudo): se pinta sin esperar al fetch. */
+  inicial?: Product | null;
 }) {
   const t = useTranslations("product");
   const locale = useLocale();
   const router = useRouter();
-  const { data: product, isLoading, isError } = useProduct(slug);
+  const { data: product, isLoading, isError } = useProduct(slug, inicial);
   const [showVisorModal, setShowVisorModal] = useState(false);
   const [option, setOption] = useState<string | null>(null);
   const handleOptionChange = useCallback((o: string | null) => setOption(o), []);
