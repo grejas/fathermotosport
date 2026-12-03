@@ -40,6 +40,7 @@ class Product extends Model
         'certification',
         'spin_url',
         'released_at',
+        'show_last',
         'translations',
     ];
 
@@ -55,6 +56,7 @@ class Product extends Model
         'is_popular' => 'boolean',
         'specs' => 'array',
         'released_at' => 'date',
+        'show_last' => 'boolean',
         'translations' => 'array',
     ];
 

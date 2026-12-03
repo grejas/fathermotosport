@@ -131,6 +131,9 @@ class ProductResource extends Resource
                         ->helperText('Cuándo salió al mercado el modelo. Ordena el catálogo (más nuevo primero).')
                         ->native(false)
                         ->displayFormat('d/m/Y'),
+                    Forms\Components\Toggle::make('show_last')
+                        ->label('Mostrar al final')
+                        ->helperText('Lo manda al final de su categoría en el catálogo, aunque sea más nuevo.'),
                     Forms\Components\Toggle::make('is_featured')->label('Destacado'),
                     Forms\Components\Toggle::make('is_new')->label('Nuevo'),
                     Forms\Components\Toggle::make('is_popular')->label('Popular'),
