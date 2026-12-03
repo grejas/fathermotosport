@@ -110,6 +110,26 @@ class MailCampaign extends Model
         }
     }
 
+    /** Contactos del popup (sin cuenta): user_id null y su correo. */
+    public function agregarDestinatariosPopup(Collection $leads): void
+    {
+        $ahora = now();
+        $ya = $this->recipients()->pluck('email')->map(fn ($e) => mb_strtolower(trim((string) $e)))->flip();
+        $nuevos = $leads->reject(fn (PopupLead $l) => $ya->has(mb_strtolower(trim($l->email))));
+        foreach ($nuevos->chunk(500) as $tanda) {
+            MailCampaignRecipient::insert($tanda->map(fn (PopupLead $l) => [
+                'mail_campaign_id' => $this->id,
+                'user_id' => null,
+                'email' => trim($l->email),
+                'locale' => $l->idioma(),
+                'status' => MailCampaignRecipient::PENDIENTE,
+                'attempts' => 0,
+                'created_at' => $ahora,
+                'updated_at' => $ahora,
+            ])->values()->all());
+        }
+    }
+
     /**
      * Cancela lo que falta (pendientes y los tomados por una tanda en curso) y deja el
      * motivo. Lo enviado queda como está. Devuelve cuántos destinatarios se cancelaron.
