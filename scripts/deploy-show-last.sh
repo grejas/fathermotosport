@@ -1,7 +1,7 @@
 #!/bin/bash
 # Campo "Mostrar al final" en productos + Pista GP R Gloss Black al final de cascos.
 set -u
-COMMIT="__COMMIT__"
+COMMIT="9747c0d82fb9936c7bd9fb6973c5193ad4ced998"
 RAW="https://raw.githubusercontent.com/grejas/fathermotosport/$COMMIT/fathermotosport-api"
 APP="/home/u206357267/domains/fathermotosport.com/api"
 PHP="/opt/alt/php82/usr/bin/php"
