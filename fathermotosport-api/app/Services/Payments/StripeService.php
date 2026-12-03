@@ -44,7 +44,7 @@ class StripeService
      *                             rápido); 'wallet' o null = métodos automáticos (Apple
      *                             Pay, Google Pay, Amazon Pay y tarjeta).
      */
-    public function createPaymentIntent(Order $order, bool $guardarTarjeta = false, ?string $modo = null): array
+    public function createPaymentIntent(Order $order, bool $guardarTarjeta = false, ?string $modo = null, ?float $montoLocal = null): array
     {
         $datos = [
             'amount' => $this->montoEnCentavos($order),
@@ -64,16 +64,26 @@ class StripeService
             $datos['payment_method_configuration'] = $soloTarjeta;
         }
 
-        // Afterpay (4 cuotas, EE. UU.): su propia configuración y la dirección de envío,
-        // que Afterpay exige. Nunca guarda tarjeta.
-        if ($modo === 'afterpay') {
-            $soloAfterpay = $this->configuracionSoloAfterpay();
-            if (! $soloAfterpay) {
-                throw new \RuntimeException('Afterpay no está disponible en la cuenta de Stripe.');
+        // Pago en cuotas (Afterpay, Affirm, Klarna, Scalapay): cada uno con su propia
+        // configuración de un solo método y la dirección de envío, que las financieras usan
+        // para aprobar. Nunca guarda tarjeta. Scalapay se cobra en euros.
+        if (isset(self::CUOTAS[$modo])) {
+            $plan = self::CUOTAS[$modo];
+            $config = $this->configuracionSolo($plan['metodo'], $plan['config']);
+            if (! $config) {
+                throw new \RuntimeException("{$plan['nombre']} no está disponible en la cuenta de Stripe.");
             }
-            $datos['payment_method_configuration'] = $soloAfterpay;
+            $datos['payment_method_configuration'] = $config;
             if ($envio = $this->envioParaStripe($order)) {
                 $datos['shipping'] = $envio;
+            }
+            if ($plan['moneda'] !== 'usd') {
+                if ($montoLocal === null) {
+                    throw new \RuntimeException("Falta la cotización en {$plan['moneda']} para {$plan['nombre']}.");
+                }
+                $datos['currency'] = $plan['moneda'];
+                $datos['amount'] = (int) round($montoLocal * 100);
+                $datos['metadata']['total_usd'] = number_format((float) $order->total, 2, '.', '');
             }
             $guardarTarjeta = false;
         }
@@ -113,6 +123,53 @@ class StripeService
     public const AFTERPAY_MIN_USD = 1.0;
 
     public const AFTERPAY_MAX_USD = 4000.0;
+
+    /**
+     * Pagos en cuotas por financieras aliadas de Stripe. La financiera evalúa al cliente,
+     * le da el crédito y cobra las cuotas; la tienda recibe el total al aprobarse. Una
+     * cuenta de Stripe de EE. UU. solo puede ofrecerlas a estos países (docs de Stripe,
+     * dic-2026). Límites del total del pedido en la moneda del cobro. La web aplica las
+     * mismas reglas para mostrar cada opción.
+     *
+     * @var array<string, array{metodo: string, config: string, nombre: string, paises: list<string>, moneda: string, min: float, max: float}>
+     */
+    public const CUOTAS = [
+        'afterpay' => ['metodo' => 'afterpay_clearpay', 'config' => self::CONFIG_SOLO_AFTERPAY, 'nombre' => 'Afterpay',
+            'paises' => ['US'], 'moneda' => 'usd', 'min' => self::AFTERPAY_MIN_USD, 'max' => self::AFTERPAY_MAX_USD],
+        // Affirm: desde 50 USD; 4 cuotas sin interés o pagos mensuales hasta 36 meses.
+        'affirm' => ['metodo' => 'affirm', 'config' => 'FMS solo Affirm', 'nombre' => 'Affirm',
+            'paises' => ['US'], 'moneda' => 'usd', 'min' => 50.0, 'max' => 30000.0],
+        // Klarna (EE. UU.): 4 cuotas, a 30 días o financiación; Pay in 4 llega a 10.000 USD.
+        'klarna' => ['metodo' => 'klarna', 'config' => 'FMS solo Klarna', 'nombre' => 'Klarna',
+            'paises' => ['US'], 'moneda' => 'usd', 'min' => 1.0, 'max' => 10000.0],
+        // Scalapay: 3 o 4 cuotas para clientes de España, Francia, Italia, Países Bajos y
+        // Portugal, cobrando en euros (5 a 4.999,99 EUR).
+        'scalapay' => ['metodo' => 'scalapay', 'config' => 'FMS solo Scalapay', 'nombre' => 'Scalapay',
+            'paises' => ['ES', 'FR', 'IT', 'NL', 'PT'], 'moneda' => 'eur', 'min' => 5.0, 'max' => 4999.99],
+    ];
+
+    /** Id de la configuración de un solo método para un modo de cuotas; null si no hay. */
+    public function configuracionDeCuotas(string $modo): ?string
+    {
+        $plan = self::CUOTAS[$modo] ?? null;
+
+        return $plan ? $this->configuracionSolo($plan['metodo'], $plan['config']) : null;
+    }
+
+    /**
+     * ¿El pedido puede pagarse con este plan de cuotas? País de envío y total (en la
+     * moneda del cobro: $montoLocal para los que no cobran en USD).
+     */
+    public static function cuotasDisponible(string $modo, Order $order, ?float $montoLocal = null): bool
+    {
+        $plan = self::CUOTAS[$modo] ?? null;
+        if (! $plan || ! in_array(Paises::iso($order->address?->country), $plan['paises'], true)) {
+            return false;
+        }
+        $monto = $plan['moneda'] === 'usd' ? (float) $order->total : $montoLocal;
+
+        return $monto !== null && $monto >= $plan['min'] && $monto <= $plan['max'];
+    }
 
     /**
      * Id de una configuración de métodos de pago con SOLO tarjeta (sin Apple Pay, Google
@@ -185,15 +242,11 @@ class StripeService
      */
     public static function afterpayDisponible(Order $order): bool
     {
-        $total = (float) $order->total;
-
-        return Paises::iso($order->address?->country) === 'US'
-            && $total >= self::AFTERPAY_MIN_USD
-            && $total <= self::AFTERPAY_MAX_USD;
+        return self::cuotasDisponible('afterpay', $order);
     }
 
     /**
-     * Dirección de envío en el formato de Stripe. Afterpay la exige para aprobar la compra.
+     * Dirección de envío en el formato de Stripe. Las financieras de cuotas la usan para aprobar la compra.
      *
      * @return array<string, mixed>|null
      */

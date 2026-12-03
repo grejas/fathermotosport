@@ -10,6 +10,7 @@ import { PaymentMethods } from "./PaymentMethods";
 import { quoteSalesTax } from "@/lib/api/tax";
 import { helmetBundleDiscount, helmetsMissing } from "@/lib/promoCascos";
 import { AfterpaySpotlight } from "./AfterpaySpotlight";
+import { CuotasOpciones } from "./CuotasOpciones";
 import { PaypalButton } from "./PaypalButton";
 import { StripePaymentModal } from "./StripePaymentModal";
 import { OrderSummary } from "./OrderSummary";
@@ -26,7 +27,15 @@ import {
   countryFlag,
   shippingCountryName,
 } from "@/lib/data/shippingCountries";
-import { ENABLED_PAYMENT_METHODS, isAfterpayAvailable, isManualPaymentMethod, manualMethodsForCountry } from "@/lib/data/paymentMethods";
+import {
+  CUOTAS_MODOS,
+  ENABLED_PAYMENT_METHODS,
+  METODO_DE_CUOTAS,
+  cuotasDeMetodo,
+  isCuotasAvailable,
+  isManualPaymentMethod,
+  manualMethodsForCountry,
+} from "@/lib/data/paymentMethods";
 import { whatsappUrl } from "@/lib/api/storeSettings";
 import { useStoreSettings } from "@/components/layout/StoreSettingsProvider";
 import { validateCheckout, hasErrors, isEmail, codigoPostalObligatorio, type FieldErrors } from "@/lib/validators";
@@ -154,6 +163,8 @@ export function CheckoutForm() {
   // Monto con el que se precarga el formulario de tarjeta; al crearse el pedido, el real.
   const [montoCobro, setMontoCobro] = useState<number | null>(null);
   const [setupCobro, setSetupCobro] = useState<"on_session" | "off_session" | null | undefined>(undefined);
+  // Monto y moneda del cobro en cuotas (Scalapay cobra en euros: se le muestra al cliente).
+  const [cobroCuotas, setCobroCuotas] = useState<{ amount: number; currency: string } | null>(null);
   // Configuración "solo tarjeta": se pide al entrar al checkout para precargar el formulario.
   const [configTarjeta, setConfigTarjeta] = useState<string | null>(null);
   useEffect(() => {
@@ -230,14 +241,21 @@ export function CheckoutForm() {
   }, [form.country, form.postal_code, form.state, form.city, subtotalCarrito, discount, envioAfterpay]);
 
   const totalAfterpay = Math.max(0, subtotalCarrito - discount) + envioAfterpay + salesTax;
-  const afterpayOk = isAfterpayAvailable(form.country, totalAfterpay);
-  const pasarelasPais = useMemo<readonly PaymentMethod[]>(
-    () => (afterpayOk ? [...pasarelas, "stripe_afterpay"] : pasarelas),
-    [afterpayOk, pasarelas]
+  // Cuotas con financieras aliadas de Stripe que sirven para este país y este total.
+  const cuotasDisponibles = useMemo(
+    () => CUOTAS_MODOS.filter((m) => isCuotasAvailable(m, form.country, totalAfterpay)),
+    [form.country, totalAfterpay]
   );
+  const afterpayOk = cuotasDisponibles.includes("afterpay");
+  const hayCuotas = cuotasDisponibles.length > 0;
+  const pasarelasPais = useMemo<readonly PaymentMethod[]>(
+    () => [...pasarelas, ...cuotasDisponibles.map((m) => METODO_DE_CUOTAS[m])],
+    [cuotasDisponibles, pasarelas]
+  );
+  const cuotasElegidas = cuotasDeMetodo(method);
   useEffect(() => {
-    if (method === "stripe_afterpay" && !afterpayOk) setMethod("stripe");
-  }, [method, afterpayOk]);
+    if (cuotasElegidas && !cuotasDisponibles.includes(cuotasElegidas)) setMethod("stripe");
+  }, [cuotasElegidas, cuotasDisponibles]);
 
   const isManual = isManualPaymentMethod(method);
   const methodEnabled = pasarelasPais.includes(method) || (isManual && manualDisponibles.includes(method));
@@ -245,8 +263,8 @@ export function CheckoutForm() {
   // PayPal no usa el formulario de datos: la dirección la elige el cliente en PayPal.
   const isPaypal = method === "paypal";
   // Billetera y tarjeta son las dos Stripe; cambia solo qué se muestra para pagar.
-  const isStripe = method === "stripe" || method === "stripe_wallet" || method === "stripe_afterpay";
-  const stripeModo = method === "stripe_wallet" ? "wallet" : method === "stripe_afterpay" ? "afterpay" : "card";
+  const isStripe = method === "stripe" || method === "stripe_wallet" || cuotasElegidas !== null;
+  const stripeModo = method === "stripe_wallet" ? "wallet" : cuotasElegidas ?? "card";
 
   /**
    * URL absoluta de respaldo para Stripe, usada solo si el método elegido exige salir de
@@ -535,6 +553,7 @@ export function CheckoutForm() {
         // Afterpay no guarda tarjeta (no hay oferta en un toque después).
         const intent = await createStripeIntent(pedido.id, pedido.access_token ?? undefined, false, stripeModo);
         setSetupCobro(intent.setup_future_usage ?? null);
+        setCobroCuotas(intent.amount && intent.currency ? { amount: intent.amount, currency: intent.currency } : null);
         setStripeSecret(intent.client_secret);
 
         return;
@@ -646,7 +665,7 @@ export function CheckoutForm() {
         postal_code: form.postal_code.trim() || undefined,
       },
       // La billetera es Stripe: el backend solo conoce la pasarela.
-      payment_method: method === "stripe_wallet" || method === "stripe_afterpay" ? "stripe" : method,
+      payment_method: method === "stripe_wallet" || cuotasElegidas ? "stripe" : method,
       shipping_option_id: selectedOption?.id,
       shipping_country_code: selectedOption ? form.country : undefined,
       coupon_code: coupon.trim() || undefined,
@@ -969,21 +988,32 @@ export function CheckoutForm() {
           />
         )}
 
-        {/* Afterpay en su propio apartado (solo envíos a EE. UU.): las 4 cuotas a la vista. */}
-        {afterpayOk && (
+        {/* Cuotas en su propio apartado: Afterpay destacado (EE. UU.) y debajo las demás
+            financieras que sirven para el país (Affirm y Klarna en EE. UU.; Scalapay en
+            España, Francia, Italia, Países Bajos y Portugal). */}
+        {hayCuotas && (
           <section>
             <h3 className="mb-3 text-lg font-bold text-brand-white">{t("afterpay_section")}</h3>
-            <AfterpaySpotlight
-              total={totalAfterpay}
-              selected={method === "stripe_afterpay"}
-              onSelect={() => setMethod("stripe_afterpay")}
-            />
+            <div className="space-y-3">
+              {afterpayOk && (
+                <AfterpaySpotlight
+                  total={totalAfterpay}
+                  selected={method === "stripe_afterpay"}
+                  onSelect={() => setMethod("stripe_afterpay")}
+                />
+              )}
+              <CuotasOpciones
+                modos={cuotasDisponibles}
+                selected={cuotasElegidas}
+                onSelect={(m) => setMethod(METODO_DE_CUOTAS[m])}
+              />
+            </div>
           </section>
         )}
 
         <section>
           <h3 className="mb-3 text-lg font-bold text-brand-white">
-            {afterpayOk ? t("payment_method_other") : t("payment_method")}
+            {hayCuotas ? t("payment_method_other") : t("payment_method")}
           </h3>
           <PaymentMethods
             value={method}
@@ -1133,7 +1163,7 @@ export function CheckoutForm() {
                 </label>
                 <Button type="submit" variant="primary" className="mt-3 w-full" loading={loading}>
                   {/* Con tarjeta el botón lleva al formulario de pago, no cierra la compra. */}
-                  {method === "stripe_afterpay" ? t("afterpay_continue") : isStripe ? t("stripe_continue") : isManual ? t("manual_continue") : t("confirm_order")}
+                  {cuotasElegidas === "afterpay" ? t("afterpay_continue") : cuotasElegidas ? t("cuotas_continue", { name: t(`cuotas_${cuotasElegidas}_name`) }) : isStripe ? t("stripe_continue") : isManual ? t("manual_continue") : t("confirm_order")}
                 </Button>
                 </>
               )}
@@ -1169,8 +1199,9 @@ export function CheckoutForm() {
         monto={stripeModo === "card" ? montoCobro : null}
         setupFutureUsage={setupCobro}
         configuracionTarjeta={configTarjeta}
+        cobro={cobroCuotas}
         facturacion={
-          stripeModo === "afterpay"
+          cuotasElegidas
             ? {
                 name: form.first_name.trim(),
                 email: (isAuth ? user?.email : form.email)?.trim() ?? "",

@@ -290,8 +290,8 @@ class ManualPaymentService
 
     // ───────────────────────── Cotizaciones ─────────────────────────
 
-    /** USD por 1 EUR. */
-    private function usdPorEuro(): ?float
+    /** USD por 1 EUR (tasa del BCE). La usa también Scalapay, que cobra en euros. */
+    public function usdPorEuro(): ?float
     {
         return $this->cotizacionCacheada('fx_usd_por_eur', function () {
             // Frankfurter publica las tasas de referencia del BCE.

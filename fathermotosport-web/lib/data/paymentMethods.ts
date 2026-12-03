@@ -1,4 +1,5 @@
 import type { ManualPaymentMethod, PaymentMethod } from "@/lib/types";
+import type { CuotasModo } from "@/lib/api/payments";
 import { EUROPE_COUNTRIES } from "./shippingCountries";
 
 /**
@@ -24,7 +25,40 @@ export const AFTERPAY_MIN_USD = 1;
 export const AFTERPAY_MAX_USD = 4000;
 
 export function isAfterpayAvailable(country: string | null | undefined, totalUsd: number): boolean {
-  return country?.toUpperCase() === "US" && totalUsd >= AFTERPAY_MIN_USD && totalUsd <= AFTERPAY_MAX_USD;
+  return isCuotasAvailable("afterpay", country, totalUsd);
+}
+
+/**
+ * Pagos en cuotas por financieras aliadas de Stripe (la financiera aprueba al cliente, le
+ * da el crédito y cobra las cuotas; la tienda recibe el total). Una cuenta de Stripe de
+ * EE. UU. solo puede ofrecerlas a estos países. Montos en USD; Scalapay cobra en EUR
+ * (5–4.999,99 EUR) y acá se usa un margen en USD: el servidor valida el monto exacto.
+ * Misma regla en la API: StripeService::CUOTAS.
+ */
+export const CUOTAS: Record<CuotasModo, { paises: readonly string[]; minUsd: number; maxUsd: number }> = {
+  afterpay: { paises: ["US"], minUsd: AFTERPAY_MIN_USD, maxUsd: AFTERPAY_MAX_USD },
+  affirm: { paises: ["US"], minUsd: 50, maxUsd: 30000 },
+  klarna: { paises: ["US"], minUsd: 1, maxUsd: 10000 },
+  scalapay: { paises: ["ES", "FR", "IT", "NL", "PT"], minUsd: 6, maxUsd: 5000 },
+};
+
+export const CUOTAS_MODOS = Object.keys(CUOTAS) as CuotasModo[];
+
+export function isCuotasAvailable(modo: CuotasModo, country: string | null | undefined, totalUsd: number): boolean {
+  const plan = CUOTAS[modo];
+  return !!country && plan.paises.includes(country.toUpperCase()) && totalUsd >= plan.minUsd && totalUsd <= plan.maxUsd;
+}
+
+/** Método de pago del checkout para cada plan de cuotas. */
+export const METODO_DE_CUOTAS: Record<CuotasModo, PaymentMethod> = {
+  afterpay: "stripe_afterpay",
+  affirm: "stripe_affirm",
+  klarna: "stripe_klarna",
+  scalapay: "stripe_scalapay",
+};
+
+export function cuotasDeMetodo(method: string): CuotasModo | null {
+  return CUOTAS_MODOS.find((m) => METODO_DE_CUOTAS[m] === method) ?? null;
 }
 
 /**
