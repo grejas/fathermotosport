@@ -12,6 +12,10 @@ use App\Filament\Resources\MailCampaignResource\Pages\ListMailCampaigns;
 use App\Filament\Resources\MailCampaignResource\Pages\ViewMailCampaign;
 use App\Filament\Resources\MailCampaignResource\RelationManagers\DestinatariosRelationManager;
 use App\Mail\CorreoCampana;
+use App\Mail\CorreoCampanaPopup;
+use App\Filament\Resources\PopupLeadResource;
+use App\Models\PopupLead;
+use Illuminate\Support\Facades\DB;
 use App\Mail\CorreoPromocional;
 use App\Models\Category;
 use App\Models\MailCampaign;
@@ -786,5 +790,55 @@ class CampanaManualTest extends TestCase
         foreach ($mensajes as $m) {
             $this->assertStringNotContainsString('@gmail.com', $m);
         }
+    }
+
+    public function test_con_incluir_popup_tambien_van_los_contactos_del_popup_una_vez_y_desde_ventas(): void
+    {
+        config(['mail.ventas.address' => 'ventas@fathermotosport.com']);
+        $this->cliente('ana@gmail.com');
+        $lead = fn (string $email, array $datos = []) => PopupLead::create(['email' => $email, 'consent' => true, 'consent_at' => now(), 'percent' => 5, 'locale' => 'es', ...$datos]);
+        $lead('popu@gmail.com', ['whatsapp' => '+1 305 555 0101']);
+        $lead('POPU@gmail.com');                                  // mismo correo: una sola vez
+        $lead('ana@gmail.com');                                   // ya es cliente: va como cliente
+        $lead('baja@gmail.com', ['unsubscribed_at' => now()]);    // se dio de baja
+        $lead('sinpermiso@gmail.com', ['consent' => false]);      // sin consentimiento
+        DB::table('mail_unsubscribes')->insert(['email' => 'bloq@gmail.com', 'source' => 'admin', 'created_at' => now()]);
+        $lead('bloq@gmail.com');                                  // bloqueado
+
+        $sinPopup = $this->servicio()->programar($this->campana());
+        $this->assertSame(1, $sinPopup->total_count, 'sin la marca, solo clientes');
+
+        $campana = $this->servicio()->programar($this->campana(['payload' => $this->payload(['incluir_popup' => true])]));
+        $this->assertSame(2, $campana->fresh()->total_count);
+
+        $this->tanda();
+        $this->tanda();
+        $this->assertSame(MailCampaign::COMPLETADA, $campana->fresh()->status);
+        $correo = Mail::sent(CorreoCampanaPopup::class, fn ($m) => $m->hasTo('popu@gmail.com'))->sole();
+        $this->assertSame('ventas@fathermotosport.com', $correo->envelope()->from->address);
+        $this->assertStringContainsString('/popup/unsubscribe', $correo->headers()->text['List-Unsubscribe']);
+        $this->assertSame(0, Mail::sent(CorreoCampanaPopup::class, fn ($m) => $m->hasTo('ana@gmail.com'))->count());
+        foreach (['baja@gmail.com', 'sinpermiso@gmail.com', 'bloq@gmail.com'] as $fuera) {
+            $this->assertSame(0, Mail::sent(CorreoCampanaPopup::class, fn ($m) => $m->hasTo($fuera))->count(), $fuera);
+        }
+
+        // Si se da de baja entre el inicio y la tanda, se omite.
+        $otra = $this->servicio()->programar($this->campana(['payload' => $this->payload(['incluir_popup' => true])]));
+        PopupLead::where('email', 'popu@gmail.com')->update(['unsubscribed_at' => now()]);
+        $this->tanda();
+        $this->assertSame(1, Mail::sent(CorreoCampanaPopup::class, fn ($m) => $m->hasTo('popu@gmail.com'))->count());
+        $this->assertSame(MailCampaignRecipient::OMITIDO, $otra->recipients()->whereNull('user_id')->value('status'));
+    }
+
+    public function test_el_boton_de_whatsapp_del_panel_lleva_el_numero_y_el_texto(): void
+    {
+        config(['popup.whatsapp_texto' => 'Hola cupón NAVIDAD20']);
+        $con = PopupLead::create(['email' => 'w@gmail.com', 'whatsapp' => '+1 (305) 555-0101', 'consent' => true, 'percent' => 5]);
+        $sin = PopupLead::create(['email' => 'x@gmail.com', 'consent' => true, 'percent' => 5]);
+        $baja = PopupLead::create(['email' => 'y@gmail.com', 'whatsapp' => '+59170000000', 'consent' => true, 'percent' => 5, 'unsubscribed_at' => now()]);
+
+        $this->assertSame('https://wa.me/13055550101?text=Hola%20cup%C3%B3n%20NAVIDAD20', PopupLeadResource::urlWhatsapp($con));
+        $this->assertNull(PopupLeadResource::urlWhatsapp($sin));
+        $this->assertNull(PopupLeadResource::urlWhatsapp($baja));
     }
 }

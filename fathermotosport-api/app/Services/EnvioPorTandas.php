@@ -4,9 +4,11 @@ namespace App\Services;
 
 use App\Mail\CorreoAvisoDescuento;
 use App\Mail\CorreoCampana;
+use App\Mail\CorreoCampanaPopup;
 use App\Mail\CorreoPromocional;
 use App\Models\MailCampaign;
 use App\Models\MailCampaignRecipient;
+use App\Models\PopupLead;
 use Illuminate\Support\Str;
 
 /**
@@ -129,13 +131,23 @@ class EnvioPorTandas
     private function enviarA(MailCampaign $campana, MailCampaignRecipient $destinatario): string
     {
         $user = $destinatario->user;
-        if (! $user) {
+        $lead = null;
+        if (! $user && $destinatario->user_id === null && $campana->type === MailCampaign::TIPO_MANUAL
+            && ! empty($campana->payload['incluir_popup'])) {
+            // Contacto del popup (sin cuenta): CampanaManual lo agregó con user_id null.
+            $lead = PopupLead::whereRaw('LOWER(email) = ?', [mb_strtolower(trim($destinatario->email))])
+                ->orderBy('id')->first();
+        }
+
+        if (! $user && ! $lead) {
             $destinatario->update(['status' => MailCampaignRecipient::OMITIDO, 'reason' => 'omitido: cuenta borrada', 'claim_token' => null]);
 
             return 'omitido';
         }
 
-        $resultado = $this->envio->enviar($this->correoPara($campana, $user));
+        $resultado = $lead
+            ? $this->envio->enviarAPopup(new CorreoCampanaPopup($lead, $campana->payload ?? [], "campaign:{$campana->id}"))
+            : $this->envio->enviar($this->correoPara($campana, $user));
 
         match ($resultado['estado']) {
             'enviado' => $destinatario->update(['status' => MailCampaignRecipient::ENVIADO, 'sent_at' => now(), 'reason' => null, 'claim_token' => null]),

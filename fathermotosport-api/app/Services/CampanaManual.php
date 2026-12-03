@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Mail\CorreoCampana;
 use App\Models\MailCampaign;
+use App\Models\PopupLead;
 use App\Models\User;
 use App\Support\HtmlDeCorreo;
 use Illuminate\Database\Eloquent\Builder;
@@ -159,6 +160,30 @@ class CampanaManual
     }
 
     /**
+     * Contactos del popup que pueden recibir una campaña con payload.incluir_popup: con
+     * consentimiento, sin baja, correo válido y no bloqueado, y sin cuenta en la tienda (los
+     * que tienen cuenta reciben la campaña como clientes o quedan fuera por sus propias
+     * reglas). Uno por correo.
+     *
+     * @return Collection<int, PopupLead>
+     */
+    public function destinatariosPopup(): Collection
+    {
+        $bloqueo = app(CorreosDelPopup::class);
+
+        return PopupLead::query()
+            ->where('consent', true)
+            ->whereNull('unsubscribed_at')
+            ->whereNotNull('email')
+            ->whereNotExists(fn ($q) => $q->from('users')->whereRaw('LOWER(users.email) = LOWER(popup_leads.email)'))
+            ->orderBy('id')
+            ->get()
+            ->filter(fn (PopupLead $l) => User::correoConFormatoValido($l->email) && ! $bloqueo->bloqueado($l->email))
+            ->unique(fn (PopupLead $l) => mb_strtolower(trim($l->email)))
+            ->values();
+    }
+
+    /**
      * Números del segmento para el panel. Una cuenta puede estar en más de un grupo de
      * excluidos (por ejemplo sin evidencia y dada de baja).
      */
@@ -175,6 +200,7 @@ class CampanaManual
             'baja' => $base()->whereNotNull('promo_unsubscribed_at')->count(),
             'caben_hoy' => min($recibirian, $libresHoy),
             'por_dia' => (int) config('marketing.limits.per_day', 100),
+            'popup' => ! empty($campana->payload['incluir_popup']) ? $this->destinatariosPopup()->count() : 0,
             'idiomas_con_espanol' => self::idiomasConEspanol($campana->payload ?? []),
         ];
     }
@@ -211,6 +237,9 @@ class CampanaManual
 
             $campana->refresh();
             $campana->agregarDestinatarios($this->destinatarios($campana));
+            if (! empty($campana->payload['incluir_popup'])) {
+                $campana->agregarDestinatariosPopup($this->destinatariosPopup());
+            }
             $campana->recontar();
 
             if ($campana->total_count === 0) {
