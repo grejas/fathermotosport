@@ -13,8 +13,10 @@ import { BannerVideo } from "@/components/media/BannerVideo";
 import { cn } from "@/lib/utils";
 import { HeroParticles } from "./HeroParticles";
 import { Nieve } from "./navidad/Nieve";
-import { Guirnalda } from "./navidad/Guirnalda";
-import { Snowflake } from "lucide-react";
+import { BanderaCuadros } from "./navidad/BanderaCuadros";
+import { AsfaltoNevado } from "./navidad/AsfaltoNevado";
+import { CascoSanta } from "./navidad/CascoSanta";
+import { Flag, Gift } from "lucide-react";
 import { TextoConMarcas } from "@/components/ui/TextoConMarcas";
 
 /**
@@ -28,7 +30,11 @@ import { TextoConMarcas } from "@/components/ui/TextoConMarcas";
  * Con video, el video ocupa el lugar de la imagen: en escritorio a la derecha del texto;
  * en celulares y tablets, entre la descripción y los botones. Siempre con sus controles.
  */
-/** `navidad`: temporada navideña (1-dic al 6-ene, lo decide el servidor): nieve, guirnalda y etiqueta. */
+/**
+ * `navidad`: temporada navideña (1-dic al 6-ene, lo decide el servidor). Tema "Gran Premio
+ * de Navidad": bandera a cuadros roja y verde, nieve, casco con gorro de Papá Noel sobre el
+ * video, asfalto nevado abajo y titular/CTA de temporada que lleva al bloque de regalos.
+ */
 export function HeroSection({ banner, navidad = false }: { banner: Banner | null; navidad?: boolean }) {
   const t = useTranslations("home");
   const locale = useLocale();
@@ -64,7 +70,10 @@ export function HeroSection({ banner, navidad = false }: { banner: Banner | null
       //   · first:pt-24 / md:first:pt-32 => SIN promo el hero es :first-child y tiene que
       //     despejar él mismo el navbar fijo (h-16 = 64px); el resto es aire.
       //   · pb-16 / md:pb-24       => separación con el marquee de abajo.
-      className="relative flex items-start overflow-hidden pt-6 pb-16 first:pt-24 md:pt-10 md:pb-24 md:first:pt-32"
+      className={cn(
+        "relative flex items-start overflow-hidden pt-6 first:pt-24 md:pt-10 md:first:pt-32",
+        navidad ? "pb-28 md:pb-36" : "pb-16 md:pb-24"
+      )}
     >
       {/* Fondo: imagen del banner del admin, detrás de partículas y contenido.
           La imagen es cuadrada (874x874); se limita al 55% del ancho y se alinea
@@ -90,7 +99,8 @@ export function HeroSection({ banner, navidad = false }: { banner: Banner | null
       )}
       <HeroParticles />
       {navidad && <Nieve />}
-      {navidad && <Guirnalda />}
+      {navidad && <BanderaCuadros />}
+      {navidad && <AsfaltoNevado />}
       {/* Sin imagen (sin banner o con video): el gradiente original. */}
       {!imagen && (
         <div className="absolute inset-0 bg-gradient-to-t from-brand-carbon via-brand-carbon/40 to-transparent" />
@@ -105,7 +115,7 @@ export function HeroSection({ banner, navidad = false }: { banner: Banner | null
               data-hero-tag
               className="inline-flex items-center gap-2 rounded-full border border-brand-gold/40 bg-gradient-to-r from-brand-red/20 via-brand-gold/10 to-[#1F9D55]/20 px-3 py-1 text-xs font-semibold text-brand-gold"
             >
-              <Snowflake size={13} className="animate-[spin_8s_linear_infinite] motion-reduce:animate-none" aria-hidden />
+              <Flag size={13} aria-hidden />
               {t("xmas_tag")}
             </span>
           ) : (
@@ -119,11 +129,19 @@ export function HeroSection({ banner, navidad = false }: { banner: Banner | null
           )}
 
           <h1 data-hero-title className="mt-5 text-5xl font-extrabold leading-[1.05] text-brand-white sm:text-6xl">
-            {t("hero_title")} <span className="text-brand-red">{t("hero_highlight")}</span>
+            {navidad ? (
+              <>
+                {t("xmas_title")} <span className="navidad-brillo-rojo">{t("xmas_highlight")}</span>
+              </>
+            ) : (
+              <>
+                {t("hero_title")} <span className="text-brand-red">{t("hero_highlight")}</span>
+              </>
+            )}
           </h1>
 
           <p data-hero-sub className="mt-5 max-w-lg text-lg text-brand-muted">
-            {t("hero_desc")}
+            {navidad ? t("xmas_desc") : t("hero_desc")}
           </p>
 
           {video && (
@@ -133,7 +151,11 @@ export function HeroSection({ banner, navidad = false }: { banner: Banner | null
             // 25:16 en tablet (la columna mide 672px: 430px de alto). La proporción la reserva el CSS: no hay salto de layout.
             // En escritorio, el lugar de la imagen: a la derecha del texto (que se
             // angosta para no taparlo), centrado en alto.
-            <div className="relative mt-8 lg:absolute lg:right-6 lg:top-1/2 lg:mt-0 lg:w-[52%] lg:-translate-y-1/2">
+            <div className={cn("relative lg:absolute lg:right-6 lg:top-1/2 lg:mt-0 lg:w-[52%] lg:-translate-y-1/2", navidad ? "mt-16" : "mt-8")}>
+              {/* El casco con gorro "se asoma" por la esquina del video. */}
+              {navidad && (
+                <CascoSanta className="casco-flotar pointer-events-none absolute -left-5 -top-12 z-10 w-24 drop-shadow-[0_12px_24px_rgba(0,0,0,0.6)] sm:w-32 lg:-left-14 lg:-top-20 lg:w-44" />
+              )}
               <BannerVideo
                 videoUrl={video.video_url!}
                 videoMobileUrl={video.video_mobile_url}
@@ -160,16 +182,34 @@ export function HeroSection({ banner, navidad = false }: { banner: Banner | null
           )}
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/catalog" data-hero-cta>
-              <Button variant="primary" size="lg" icon={<ArrowRight size={18} />}>
-                {t("view_catalog")}
-              </Button>
-            </Link>
-            <Link href="/catalog" data-hero-cta>
-              <Button variant="glass" size="lg" icon={<Box size={18} />}>
-                {t("view_3d")}
-              </Button>
-            </Link>
+            {navidad ? (
+              <>
+                {/* Ancla al bloque de regalos de la misma página. */}
+                <a href="#regalos" data-hero-cta>
+                  <Button variant="primary" size="lg" icon={<Gift size={18} />}>
+                    {t("xmas_cta")}
+                  </Button>
+                </a>
+                <Link href="/catalog" data-hero-cta>
+                  <Button variant="glass" size="lg" icon={<ArrowRight size={18} />}>
+                    {t("view_catalog")}
+                  </Button>
+                </Link>
+              </>
+            ) : (
+              <>
+                <Link href="/catalog" data-hero-cta>
+                  <Button variant="primary" size="lg" icon={<ArrowRight size={18} />}>
+                    {t("view_catalog")}
+                  </Button>
+                </Link>
+                <Link href="/catalog" data-hero-cta>
+                  <Button variant="glass" size="lg" icon={<Box size={18} />}>
+                    {t("view_3d")}
+                  </Button>
+                </Link>
+              </>
+            )}
 
             {/* Botón configurado en el admin (button_text), con el mismo estilo
                 glass/pill que "Ver en 3D". Si no hay link_url, cae a /catalog.

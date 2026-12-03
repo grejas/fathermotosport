@@ -96,7 +96,11 @@
     "pay_in_installments": "Pago 100% seguro · varias formas de pago",
     "payment_desc": "Aceptamos tarjetas de crédito y débito (Visa, Mastercard, American Express), Apple Pay, Google Pay, Amazon Pay, transferencia bancaria en EE.UU. y cripto (USDT, USDC, Bitcoin y Binance Pay).",
     "view_payment_methods": "Ver métodos de pago",
-    "xmas_tag": "Navidad 2026 · Regalos para motociclistas"
+    "xmas_tag": "Gran Premio de Navidad 2026",
+    "xmas_title": "¡Pole position",
+    "xmas_highlight": "para esta Navidad!",
+    "xmas_desc": "Cascos, guantes y equipo de pista para regalar, con envío gratis a toda América y Europa. La certificación de cada modelo figura en su ficha.",
+    "xmas_cta": "Correr por mi regalo"
   },
   "promo_1111": {
     "aria": "Promoción 11.11 Liquidación",
@@ -962,7 +966,7 @@
     "back_store": "Volver a la tienda"
   },
   "navidad": {
-    "eyebrow": "Especial Navidad",
+    "eyebrow": "Parrilla de regalos",
     "title_1": "Regala adrenalina",
     "title_2": "esta Navidad",
     "subtitle": "Cascos, guantes y equipo de las marcas que corren en MotoGP, con envío gratis a toda América y Europa. El regalo que de verdad se usa.",
@@ -979,6 +983,10 @@
     "gift_hoodies": "Sudaderas",
     "gift_hoodies_tag": "Estilo fuera de la moto",
     "gift_accessories": "Accesorios",
-    "gift_accessories_tag": "Detalles que suman"
+    "gift_accessories_tag": "Detalles que suman",
+    "count_label": "Largada a Nochebuena",
+    "count_days": "días",
+    "count_hours": "h",
+    "count_minutes": "min"
   }
 }
