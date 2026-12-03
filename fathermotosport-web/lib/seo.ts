@@ -67,9 +67,15 @@ export function plainText(html: string | null | undefined, max = 160): string {
  * Producto leído en el servidor (fetch nativo, Data Cache de 10 min) solo para los
  * metadatos y el JSON-LD. La ficha en sí la sigue pintando ProductClient.
  */
-export async function getProductServidor(slug: string): Promise<Product | null> {
+/**
+ * El producto en el idioma de la página: la API devuelve nombre, descripción y ficha
+ * traducidos (guardados en la base). Va por parámetro y no por cabecera porque la caché
+ * de datos de Next distingue los fetch por URL.
+ */
+export async function getProductServidor(slug: string, locale = "es"): Promise<Product | null> {
   try {
-    const res = await fetch(`${API_URL}/products/${encodeURIComponent(slug)}`, {
+    const idioma = locale === "es" ? "" : `?locale=${encodeURIComponent(locale)}`;
+    const res = await fetch(`${API_URL}/products/${encodeURIComponent(slug)}${idioma}`, {
       headers: { Accept: "application/json" },
       next: { revalidate: 600, tags: [PRODUCTS_TAG] },
     });

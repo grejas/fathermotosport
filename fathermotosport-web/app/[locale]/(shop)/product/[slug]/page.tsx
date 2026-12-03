@@ -21,7 +21,7 @@ type Params = { params: { locale: string; slug: string } };
  * vista previa al compartir el link por WhatsApp, Instagram o Facebook.
  */
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const product = await getProductServidor(params.slug);
+  const product = await getProductServidor(params.slug, params.locale);
   if (!product) return {};
 
   const precio = formatPrice(finalPrice(product));
@@ -59,7 +59,7 @@ export default async function ProductPage({ params }: Params) {
   // El producto sale de la caché de datos (misma lectura que generateMetadata).
   const [{ summary }, product] = await Promise.all([
     getShippingReturnsContent(params.locale),
-    getProductServidor(params.slug),
+    getProductServidor(params.slug, params.locale),
   ]);
 
   return (
