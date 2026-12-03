@@ -171,17 +171,17 @@ def md_informacion(datos):
 
 def md_catalogo(datos):
     f = fecha_larga(datos["fecha"])
-    bloques = [f"Precios y tallas con stock leídos de la web el {f} ({len(datos['productos'])} productos). Se actualiza solo cada semana; cada nombre lleva al producto en la web."]
+    bloques = [f"Precios y tallas con stock leídos de la web el {f} ({len(datos['productos'])} productos). Se actualiza solo cada semana."]
     grupos = {}
     for p in datos["productos"]:
         grupos.setdefault(p["categoria"], []).append(p)
     for cat in sorted(grupos, key=lambda c: ORDEN_CATEGORIAS.index(c) if c in ORDEN_CATEGORIAS else 99):
         filas = []
         for p in grupos[cat]:
-            precio = usd(p["final"]) if p["final"] >= p["precio"] else f"{usd(p['final'])} (antes {usd(p['precio'])})"
+            precio = usd(p["final"]).replace(".00", "") if p["final"] >= p["precio"] else f"{usd(p['final'])} (antes {usd(p['precio'])})"
             t = ", ".join(p["tallas"]) if p["tallas"] else ("Única" if p["stock"] else "Agotado")
             nombre = p["nombre"].replace("|", "/")
-            filas.append(f"| [{nombre}]({WEB}/product/{p['slug']}) | {precio} | {t} |")
+            filas.append(f"| {nombre} | {precio} | {t} |")
         bloques.append(f"**{cat}**\n\n| Producto | Precio (USD) | Tallas con stock |\n| --- | --- | --- |\n" + "\n".join(filas))
     return "\n\n".join(bloques)
 
