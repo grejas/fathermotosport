@@ -131,13 +131,41 @@
   box-shadow: 0 18px 40px -14px rgba(232, 199, 102, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.7);
   transform: translateY(-1px);
 }
+/* Esferas colgantes: balanceo lento desde el hilo. */
+.esfera-balanceo {
+  transform-origin: 50% 0;
+  animation: esfera-balanceo 6s ease-in-out infinite;
+}
+@keyframes esfera-balanceo {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(2.5deg); }
+}
+/* Rojo satinado premium (cinta de regalo), con filos dorados. */
+.cinta-roja {
+  background: linear-gradient(180deg, #5E0612 0%, #A80F27 30%, #D7193A 50%, #A80F27 70%, #5E0612 100%);
+  border-top: 1px solid rgba(232, 199, 102, 0.85);
+  border-bottom: 1px solid rgba(232, 199, 102, 0.85);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+  color: #F3E3B5;
+}
+.boton-rojo {
+  background: linear-gradient(135deg, #C8102E 0%, #9E0C24 55%, #6E0716 100%);
+  color: #F3E3B5;
+  box-shadow: 0 14px 34px -14px rgba(200, 16, 46, 0.8), inset 0 0 0 1px rgba(232, 199, 102, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: transform 250ms, box-shadow 250ms, filter 250ms;
+}
+.boton-rojo:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 18px 40px -14px rgba(200, 16, 46, 0.95), inset 0 0 0 1px rgba(232, 199, 102, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
 /* Cinta dorada en la esquina, como un regalo envuelto. */
 .cinta-oro {
   background: linear-gradient(90deg, #A8842F, #E8C766 30%, #FFF4D6 50%, #E8C766 70%, #A8842F);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
 }
 @media (prefers-reduced-motion: reduce) {
-  .oro-metal { animation: none; }
+  .oro-metal, .esfera-balanceo { animation: none; }
   .nieve-copo { animation: none; top: auto; }
   .nieve-copo:nth-child(n + 15) { display: none; }
   .nieve-copo:nth-child(3n) { top: 20%; }

@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 import { HeroParticles } from "./HeroParticles";
 import { Nieve } from "./navidad/Nieve";
 import { Sparkles } from "lucide-react";
+import { Esferas } from "./navidad/Esferas";
 import { TextoConMarcas } from "@/components/ui/TextoConMarcas";
 
 /**
@@ -29,7 +30,7 @@ import { TextoConMarcas } from "@/components/ui/TextoConMarcas";
  */
 /**
  * `navidad`: temporada navideña (1-dic al 6-ene, lo decide el servidor). Edición premium
- * negro y oro: filo dorado arriba, resplandor cálido, nieve fina con polvo dorado, titular
+ * negro y oro con detalles en rojo satinado (esferas colgantes, cinta, resplandor): filo dorado arriba, resplandor cálido, nieve fina con polvo dorado, titular
  * y botón dorados que llevan a la colección de regalos, el video "envuelto" con una cinta
  * dorada en la esquina y un ornamento dorado al pie.
  */
@@ -107,13 +108,35 @@ export function HeroSection({ banner, navidad = false }: { banner: Banner | null
             style={{
               background:
                 "radial-gradient(ellipse 60% 55% at 18% 32%, rgba(232,199,102,0.10) 0%, transparent 70%), " +
-                "radial-gradient(ellipse 45% 50% at 78% 50%, rgba(232,199,102,0.06) 0%, transparent 70%)",
+                "radial-gradient(ellipse 45% 50% at 78% 50%, rgba(232,199,102,0.06) 0%, transparent 70%), " +
+                "radial-gradient(ellipse 55% 50% at 92% 92%, rgba(168,15,39,0.22) 0%, transparent 70%), " +
+                "radial-gradient(ellipse 35% 35% at 0% 100%, rgba(168,15,39,0.12) 0%, transparent 70%)",
             }}
+          />
+          {/* Esferas rojas colgando bajo el navbar: a la derecha, sobre el video. */}
+          <Esferas
+            className="inset-x-0 top-16 hidden h-48 lg:block"
+            esferas={[
+              { x: "60%", hilo: 24, ritmo: 6.5 },
+              { x: "71%", hilo: 70, escala: 1.15, ritmo: 7.4 },
+              { x: "83%", hilo: 40, escala: 0.85, ritmo: 5.8 },
+            ]}
+          />
+          <Esferas
+            className="inset-x-0 top-16 h-28 lg:hidden"
+            esferas={[
+              { x: "74%", hilo: 6, escala: 0.6, ritmo: 6.2 },
+              { x: "86%", hilo: 22, escala: 0.75, ritmo: 7.1 },
+            ]}
           />
           {/* Ornamento al pie: líneas doradas y una estrella. */}
           <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-8 z-[1] flex items-center justify-center gap-4 px-6 md:bottom-12">
             <span className="h-px w-full max-w-[280px] bg-gradient-to-r from-transparent to-[#E8C766]/60" />
-            <span className="text-sm text-[#E8C766]">✦</span>
+            <span className="flex items-center gap-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#D2122E] shadow-[0_0_8px_#D2122E]" />
+              <span className="text-sm text-[#E8C766]">✦</span>
+              <span className="h-1.5 w-1.5 rounded-full bg-[#D2122E] shadow-[0_0_8px_#D2122E]" />
+            </span>
             <span className="h-px w-full max-w-[280px] bg-gradient-to-l from-transparent to-[#E8C766]/60" />
           </div>
         </>
@@ -132,6 +155,7 @@ export function HeroSection({ banner, navidad = false }: { banner: Banner | null
               data-hero-tag
               className="inline-flex items-center gap-2.5 rounded-full border border-[#E8C766]/35 bg-black/40 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#E8C766] backdrop-blur-sm"
             >
+              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#D2122E] shadow-[0_0_8px_2px_rgba(210,18,46,0.7)]" />
               <Sparkles size={13} aria-hidden />
               {t("xmas_tag")}
             </span>
@@ -169,10 +193,10 @@ export function HeroSection({ banner, navidad = false }: { banner: Banner | null
             // En escritorio, el lugar de la imagen: a la derecha del texto (que se
             // angosta para no taparlo), centrado en alto.
             <div className={cn("relative lg:absolute lg:right-6 lg:top-1/2 lg:mt-0 lg:w-[52%] lg:-translate-y-1/2", "mt-8")}>
-              {/* Cinta dorada en la esquina: el video "envuelto" como regalo. */}
+              {/* Cinta roja satinada con filos dorados: el video "envuelto" como regalo. */}
               {navidad && (
                 <span aria-hidden className="pointer-events-none absolute right-0 top-0 z-10 h-28 w-28 overflow-hidden rounded-tr-2xl">
-                  <span className="cinta-oro absolute -right-10 top-6 block w-44 rotate-45 py-1.5 text-center text-[10px] font-bold uppercase tracking-[0.28em] text-black">
+                  <span className="cinta-roja absolute -right-10 top-6 block w-44 rotate-45 py-1.5 text-center text-[10px] font-bold uppercase tracking-[0.28em]">
                     {t("xmas_ribbon")}
                   </span>
                 </span>
@@ -189,7 +213,7 @@ export function HeroSection({ banner, navidad = false }: { banner: Banner | null
                 proporcion="aspect-[18/25] max-h-[58svh] md:aspect-[25/16] md:max-h-none lg:aspect-video"
                 className={cn(
                   "shadow-[0_24px_64px_rgba(0,0,0,0.5)]",
-                  navidad && "shadow-[0_24px_64px_rgba(0,0,0,0.55),0_0_0_1px_rgba(232,199,102,0.45),0_0_60px_-10px_rgba(232,199,102,0.25)]"
+                  navidad && "shadow-[0_24px_64px_rgba(0,0,0,0.55),0_0_0_1px_rgba(232,199,102,0.45),0_0_70px_-12px_rgba(168,15,39,0.45)]"
                 )}
                 // Video con sonido = VSL: adelanto en silencio, botón "con sonido" y, al
                 // final, el botón del banner (texto y link del admin) debajo del video.
