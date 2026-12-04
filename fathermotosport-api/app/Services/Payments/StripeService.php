@@ -74,6 +74,10 @@ class StripeService
                 throw new \RuntimeException("{$plan['nombre']} no está disponible en la cuenta de Stripe.");
             }
             $datos['payment_method_configuration'] = $config;
+            if ($modo === 'oxxo') {
+                // El voucher vence a los 3 días; el pedido pendiente se cancela con el cron de abandonos.
+                $datos['payment_method_options'] = ['oxxo' => ['expires_after_days' => 3]];
+            }
             if ($envio = $this->envioParaStripe($order)) {
                 $datos['shipping'] = $envio;
             }
@@ -146,7 +150,42 @@ class StripeService
         // Portugal, cobrando en euros (5 a 4.999,99 EUR).
         'scalapay' => ['metodo' => 'scalapay', 'config' => 'FMS solo Scalapay', 'nombre' => 'Scalapay',
             'paises' => ['ES', 'FR', 'IT', 'NL', 'PT'], 'moneda' => 'eur', 'min' => 5.0, 'max' => 4999.99],
+        // Klarna en Europa: se cobra en euros (el de EE. UU. sigue siendo 'klarna', en USD).
+        'klarna_eu' => ['metodo' => 'klarna', 'config' => 'FMS solo Klarna', 'nombre' => 'Klarna',
+            'paises' => ['AT', 'BE', 'DE', 'ES', 'FI', 'FR', 'IE', 'IT', 'NL', 'PT'], 'moneda' => 'eur', 'min' => 1.0, 'max' => 10000.0],
+        // OXXO Pay (México): voucher que se paga en efectivo en tienda; solo MXN y hasta
+        // 10.000 MXN por pedido. El pago es diferido: lo confirma el webhook.
+        'oxxo' => ['metodo' => 'oxxo', 'config' => 'FMS solo OXXO', 'nombre' => 'OXXO',
+            'paises' => ['MX'], 'moneda' => 'mxn', 'min' => 10.0, 'max' => 10000.0],
+        // Bizum (España): pago inmediato en euros desde la app del banco. Solo se ofrece
+        // cuando Stripe lo aprobó (STRIPE_BIZUM_ENABLED).
+        'bizum' => ['metodo' => 'bizum', 'config' => 'FMS solo Bizum', 'nombre' => 'Bizum',
+            'paises' => ['ES'], 'moneda' => 'eur', 'min' => 1.0, 'max' => 1000.0, 'flag' => 'bizum'],
+        // Cripto y stablecoins (USDC): se liquida en USD. Solo cuando Stripe lo aprobó
+        // (STRIPE_CRYPTO_ENABLED). paises null = todos los países.
+        'crypto' => ['metodo' => 'crypto', 'config' => 'FMS solo Cripto', 'nombre' => 'Cripto',
+            'paises' => null, 'moneda' => 'usd', 'min' => 1.0, 'max' => 20000.0, 'flag' => 'crypto'],
     ];
+
+    /**
+     * ¿El modo está habilitado en la cuenta? Los que dependen de una aprobación de Stripe
+     * (Bizum, cripto) se encienden con una variable de entorno cuando llega.
+     */
+    public static function modoHabilitado(string $modo): bool
+    {
+        $plan = self::CUOTAS[$modo] ?? null;
+        if (! $plan) {
+            return false;
+        }
+
+        return empty($plan['flag']) || (bool) config('services.stripe.habilitar_'.$plan['flag'], false);
+    }
+
+    /** Modos extra (no USD ni cuotas de EE. UU.) que la web puede ofrecer ahora. */
+    public static function modosHabilitados(): array
+    {
+        return array_values(array_filter(array_keys(self::CUOTAS), fn ($m) => self::modoHabilitado($m)));
+    }
 
     /** Id de la configuración de un solo método para un modo de cuotas; null si no hay. */
     public function configuracionDeCuotas(string $modo): ?string
@@ -163,7 +202,10 @@ class StripeService
     public static function cuotasDisponible(string $modo, Order $order, ?float $montoLocal = null): bool
     {
         $plan = self::CUOTAS[$modo] ?? null;
-        if (! $plan || ! in_array(Paises::iso($order->address?->country), $plan['paises'], true)) {
+        if (! $plan || ! self::modoHabilitado($modo)) {
+            return false;
+        }
+        if ($plan['paises'] !== null && ! in_array(Paises::iso($order->address?->country), $plan['paises'], true)) {
             return false;
         }
         $monto = $plan['moneda'] === 'usd' ? (float) $order->total : $montoLocal;

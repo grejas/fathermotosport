@@ -14,12 +14,18 @@ interface Props {
   modos: CuotasModo[];
   selected: CuotasModo | null;
   onSelect: (modo: CuotasModo) => void;
+  /** Métodos locales (OXXO, Bizum, cripto): sin el aviso legal de las financieras. */
+  local?: boolean;
 }
 
 const MARCA: Record<Exclude<CuotasModo, "afterpay">, { nombre: string; fondo: string; texto: string }> = {
   affirm: { nombre: "Affirm", fondo: "#4A4AF4", texto: "#FFFFFF" },
   klarna: { nombre: "Klarna", fondo: "#FFB3C7", texto: "#0A0B09" },
   scalapay: { nombre: "Scalapay", fondo: "#F5F5F5", texto: "#0A0A0A" },
+  klarna_eu: { nombre: "Klarna", fondo: "#FFB3C7", texto: "#0A0B09" },
+  oxxo: { nombre: "OXXO", fondo: "#FFD100", texto: "#E2231A" },
+  bizum: { nombre: "Bizum", fondo: "#05B4D3", texto: "#FFFFFF" },
+  crypto: { nombre: "USDC", fondo: "#2775CA", texto: "#FFFFFF" },
 };
 
 function Logo({ modo }: { modo: Exclude<CuotasModo, "afterpay"> }) {
@@ -35,7 +41,7 @@ function Logo({ modo }: { modo: Exclude<CuotasModo, "afterpay"> }) {
   );
 }
 
-export function CuotasOpciones({ modos, selected, onSelect }: Props) {
+export function CuotasOpciones({ modos, selected, onSelect, local = false }: Props) {
   const t = useTranslations("checkout");
   const otros = modos.filter((m): m is Exclude<CuotasModo, "afterpay"> => m !== "afterpay");
   if (otros.length === 0) return null;
@@ -80,7 +86,7 @@ export function CuotasOpciones({ modos, selected, onSelect }: Props) {
           </li>
         );
       })}
-      <li className="px-1 text-[11px] leading-snug text-brand-muted">{t("cuotas_legal")}</li>
+      {!local && <li className="px-1 text-[11px] leading-snug text-brand-muted">{t("cuotas_legal")}</li>}
     </ul>
   );
 }

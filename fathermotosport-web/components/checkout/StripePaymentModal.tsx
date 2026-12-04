@@ -14,6 +14,7 @@ import { useTranslations } from "next-intl";
 import { ShieldCheck } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
 import { Button } from "@/components/ui";
+import { LOCALES_MODOS } from "@/lib/data/paymentMethods";
 import { confirmStripePayment, type CuotasModo, type PaymentStatusResponse, type StripeMode } from "@/lib/api/payments";
 
 /**
@@ -50,6 +51,8 @@ interface Props {
   returnUrl: string;
   onClose: () => void;
   onPaid: (result: PaymentStatusResponse) => void;
+  /** Pago diferido (voucher de OXXO): el pedido queda pendiente hasta que el cliente paga en tienda. */
+  onPending?: () => void;
   /**
    * El pago guarda la tarjeta (pedido normal, para la oferta en un toque) y hay que
    * avisarlo. En la venta cruzada no se guarda nada: false.
@@ -97,6 +100,10 @@ const TIPO_STRIPE: Record<CuotasModo, string> = {
   affirm: "affirm",
   klarna: "klarna",
   scalapay: "scalapay",
+  klarna_eu: "klarna",
+  oxxo: "oxxo",
+  bizum: "bizum",
+  crypto: "crypto",
 };
 
 function esCuotas(modo: StripeMode): modo is CuotasModo {
@@ -110,6 +117,7 @@ export function StripePaymentModal({
   returnUrl,
   onClose,
   onPaid,
+  onPending,
   // Sin guardar la tarjeta: el aviso de "cobros futuros" que muestra Stripe al guardarla
   // espantaba a clientes nuevos en el paso de pago (QA 2026-12-02).
   guardaTarjeta = false,
@@ -181,6 +189,7 @@ export function StripePaymentModal({
               accessToken={accessToken}
               returnUrl={returnUrl}
               onPaid={onPaid}
+              onPending={onPending}
               guardaTarjeta={false}
               cuotas={modo}
               cobro={cobro}
@@ -200,12 +209,13 @@ function StripeForm({
   accessToken,
   returnUrl,
   onPaid,
+  onPending,
   guardaTarjeta,
   clientSecret,
   cuotas = null,
   cobro = null,
   facturacion = null,
-}: Pick<Props, "accessToken" | "returnUrl" | "onPaid" | "guardaTarjeta" | "cobro"> & {
+}: Pick<Props, "accessToken" | "returnUrl" | "onPaid" | "onPending" | "guardaTarjeta" | "cobro"> & {
   /** Facturación completa: el formulario no la pide y va en la confirmación. */
   facturacion?: Facturacion | null;
   /** Solo con el formulario precargado: el cobro, que puede llegar después. */
@@ -288,6 +298,14 @@ function StripeForm({
       return;
     }
 
+    // OXXO: Stripe mostró el voucher y el pago llega cuando el cliente paga en tienda (lo
+    // confirma el webhook). El pedido queda pendiente: se lo lleva a su página de pedido.
+    if (cuotas === "oxxo" && onPending && ["requires_action", "processing"].includes(paymentIntent.status)) {
+      setLoading(false);
+      onPending();
+      return;
+    }
+
     // Lo que diga el navegador no alcanza: el backend relee el intent desde Stripe y es
     // el que marca el pedido como pagado y descuenta el stock.
     try {
@@ -328,12 +346,15 @@ function StripeForm({
 
       {cuotas === "afterpay" && <p className="text-xs leading-snug text-brand-muted">{t("afterpay_note")}</p>}
       {cuotas && cuotas !== "afterpay" && (
-        <p className="text-xs leading-snug text-brand-muted">{t("cuotas_note", { name: t(`cuotas_${cuotas}_name`) })}</p>
+        <p className="text-xs leading-snug text-brand-muted">
+          {LOCALES_MODOS.includes(cuotas) ? t(`local_${cuotas}_note`) : t("cuotas_note", { name: t(`cuotas_${cuotas}_name`) })}
+        </p>
       )}
-      {/* Scalapay cobra en euros: el total exacto, al tipo de cambio de hoy. */}
+      {/* Scalapay, Klarna Europa y Bizum cobran en euros; OXXO en pesos: el total exacto, al tipo de cambio de hoy. */}
       {cuotas && cobro && cobro.currency !== "USD" && (
         <p className="rounded-xl border border-brand-gold/30 bg-brand-gold/5 p-3 text-xs leading-snug text-brand-white">
           {t("cuotas_eur_note", {
+            name: t(`cuotas_${cuotas}_name`),
             amount: new Intl.NumberFormat(undefined, { style: "currency", currency: cobro.currency }).format(cobro.amount),
           })}
         </p>

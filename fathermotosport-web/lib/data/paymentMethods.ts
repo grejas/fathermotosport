@@ -40,13 +40,28 @@ export const CUOTAS: Record<CuotasModo, { paises: readonly string[]; minUsd: num
   affirm: { paises: ["US"], minUsd: 50, maxUsd: 30000 },
   klarna: { paises: ["US"], minUsd: 1, maxUsd: 10000 },
   scalapay: { paises: ["ES", "FR", "IT", "NL", "PT"], minUsd: 6, maxUsd: 5000 },
+  // Klarna en Europa (se cobra en euros).
+  klarna_eu: { paises: ["AT", "BE", "DE", "ES", "FI", "FR", "IE", "IT", "NL", "PT"], minUsd: 2, maxUsd: 10000 },
+  // OXXO Pay (México): voucher en efectivo, hasta 10.000 MXN; margen en USD, la API valida el monto exacto.
+  oxxo: { paises: ["MX"], minUsd: 1, maxUsd: 500 },
+  // Bizum (España) y cripto: solo si la API los habilita (aprobación de Stripe).
+  bizum: { paises: ["ES"], minUsd: 2, maxUsd: 1100 },
+  crypto: { paises: [], minUsd: 1, maxUsd: 20000 },
 };
+
+/** Métodos locales por país (no son cuotas): van en su propio apartado del checkout. */
+export const LOCALES_MODOS: readonly CuotasModo[] = ["oxxo", "bizum", "crypto"];
+
+/** Los que Stripe debe aprobar antes: solo se ofrecen si la API los lista como habilitados. */
+export const MODOS_CON_APROBACION: readonly CuotasModo[] = ["bizum", "crypto"];
 
 export const CUOTAS_MODOS = Object.keys(CUOTAS) as CuotasModo[];
 
 export function isCuotasAvailable(modo: CuotasModo, country: string | null | undefined, totalUsd: number): boolean {
   const plan = CUOTAS[modo];
-  return !!country && plan.paises.includes(country.toUpperCase()) && totalUsd >= plan.minUsd && totalUsd <= plan.maxUsd;
+  // Sin lista de países (cripto) sirve en todos, pero hace falta saber el país de envío.
+  const paisOk = !!country && (plan.paises.length === 0 || plan.paises.includes(country.toUpperCase()));
+  return paisOk && totalUsd >= plan.minUsd && totalUsd <= plan.maxUsd;
 }
 
 /** Método de pago del checkout para cada plan de cuotas. */
@@ -55,6 +70,10 @@ export const METODO_DE_CUOTAS: Record<CuotasModo, PaymentMethod> = {
   affirm: "stripe_affirm",
   klarna: "stripe_klarna",
   scalapay: "stripe_scalapay",
+  klarna_eu: "stripe_klarna_eu",
+  oxxo: "stripe_oxxo",
+  bizum: "stripe_bizum",
+  crypto: "stripe_crypto",
 };
 
 export function cuotasDeMetodo(method: string): CuotasModo | null {

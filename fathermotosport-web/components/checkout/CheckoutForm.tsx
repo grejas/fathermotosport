@@ -18,7 +18,7 @@ import { OrderSummary } from "./OrderSummary";
 import { useCartStore, cartWeightKg } from "@/store/cartStore";
 import { useAuthStore } from "@/store/authStore";
 import { createOrder, createExpressOrder } from "@/lib/api/orders";
-import { createMercadoPagoPreference, createPaypalOrder, createStripeIntent, getStripeCardConfig } from "@/lib/api/payments";
+import { createMercadoPagoPreference, createPaypalOrder, createStripeIntent, getStripeConfig, type CuotasModo } from "@/lib/api/payments";
 import { validateCoupon } from "@/lib/api/coupons";
 import { useCartPricesOnShow, useSyncCartPrices } from "@/lib/hooks/useCartPrices";
 import { calculateShipping } from "@/lib/api/shipping";
@@ -30,6 +30,8 @@ import {
 } from "@/lib/data/shippingCountries";
 import {
   CUOTAS_MODOS,
+  LOCALES_MODOS,
+  MODOS_CON_APROBACION,
   ENABLED_PAYMENT_METHODS,
   METODO_DE_CUOTAS,
   cuotasDeMetodo,
@@ -170,7 +172,7 @@ export function CheckoutForm() {
   const [configTarjeta, setConfigTarjeta] = useState<string | null>(null);
   useEffect(() => {
     if (!ENABLED_PAYMENT_METHODS.includes("stripe")) return;
-    getStripeCardConfig().then(setConfigTarjeta).catch(() => setConfigTarjeta(null));
+    getStripeConfig().then((c) => setConfigTarjeta(c.card_configuration)).catch(() => setConfigTarjeta(null));
   }, []);
 
   // Lista fija de 40 destinos (América y Europa), con el nombre en el idioma activo
@@ -243,20 +245,32 @@ export function CheckoutForm() {
 
   const totalAfterpay = Math.max(0, subtotalCarrito - discount) + envioAfterpay + salesTax;
   // Cuotas con financieras aliadas de Stripe que sirven para este país y este total.
-  const cuotasDisponibles = useMemo(
-    () => CUOTAS_MODOS.filter((m) => isCuotasAvailable(m, form.country, totalAfterpay)),
-    [form.country, totalAfterpay]
+  const [modosStripe, setModosStripe] = useState<readonly CuotasModo[]>([]);
+  useEffect(() => {
+    getStripeConfig().then((c) => setModosStripe(c.modos)).catch(() => setModosStripe([]));
+  }, []);
+  const modosDisponibles = useMemo(
+    () =>
+      CUOTAS_MODOS.filter(
+        (m) =>
+          isCuotasAvailable(m, form.country, totalAfterpay) &&
+          (!MODOS_CON_APROBACION.includes(m) || modosStripe.includes(m))
+      ),
+    [form.country, totalAfterpay, modosStripe]
   );
+  // Financieras en cuotas, y aparte los métodos locales (OXXO, Bizum, cripto).
+  const cuotasDisponibles = useMemo(() => modosDisponibles.filter((m) => !LOCALES_MODOS.includes(m)), [modosDisponibles]);
+  const localesDisponibles = useMemo(() => modosDisponibles.filter((m) => LOCALES_MODOS.includes(m)), [modosDisponibles]);
   const afterpayOk = cuotasDisponibles.includes("afterpay");
   const hayCuotas = cuotasDisponibles.length > 0;
   const pasarelasPais = useMemo<readonly PaymentMethod[]>(
-    () => [...pasarelas, ...cuotasDisponibles.map((m) => METODO_DE_CUOTAS[m])],
-    [cuotasDisponibles, pasarelas]
+    () => [...pasarelas, ...modosDisponibles.map((m) => METODO_DE_CUOTAS[m])],
+    [modosDisponibles, pasarelas]
   );
   const cuotasElegidas = cuotasDeMetodo(method);
   useEffect(() => {
-    if (cuotasElegidas && !cuotasDisponibles.includes(cuotasElegidas)) setMethod("stripe");
-  }, [cuotasElegidas, cuotasDisponibles]);
+    if (cuotasElegidas && !modosDisponibles.includes(cuotasElegidas)) setMethod("stripe");
+  }, [cuotasElegidas, modosDisponibles]);
 
   const isManual = isManualPaymentMethod(method);
   const methodEnabled = pasarelasPais.includes(method) || (isManual && manualDisponibles.includes(method));
@@ -1014,9 +1028,21 @@ export function CheckoutForm() {
           </section>
         )}
 
+        {localesDisponibles.length > 0 && (
+          <section>
+            <h3 className="mb-3 text-lg font-bold text-brand-white">{t("local_section")}</h3>
+            <CuotasOpciones
+              local
+              modos={localesDisponibles}
+              selected={cuotasElegidas}
+              onSelect={(m) => setMethod(METODO_DE_CUOTAS[m])}
+            />
+          </section>
+        )}
+
         <section>
           <h3 className="mb-3 text-lg font-bold text-brand-white">
-            {hayCuotas ? t("payment_method_other") : t("payment_method")}
+            {hayCuotas || localesDisponibles.length > 0 ? t("payment_method_other") : t("payment_method")}
           </h3>
           <PaymentMethods
             value={method}
@@ -1225,6 +1251,15 @@ export function CheckoutForm() {
         onClose={() => {
           setStripeAbierto(false);
           setStripeSecret(null);
+        }}
+        onPending={() => {
+          // Voucher de OXXO generado: el pedido queda pendiente de pago en tienda.
+          clearCart();
+          setStripeAbierto(false);
+          setStripeSecret(null);
+          toast.success(t("local_oxxo_voucher_ok"));
+          if (pedidoEnCurso) irAExito(pedidoEnCurso);
+          setPedidoEnCurso(null);
         }}
         onPaid={() => {
           clearCart();
