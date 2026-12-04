@@ -44,6 +44,22 @@ jobs:
           printf '%s\n' "$KEY" > ~/.ssh/id_hostinger && chmod 600 ~/.ssh/id_hostinger
           ssh-keyscan -p 65002 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
 
+      - name: Credenciales de WhatsApp al servidor (si existen los secrets)
+        env:
+          HOST: ${{ secrets.HOSTINGER_SSH_HOST || secrets.HOSTINGUER_SSH_HOST }}
+          USER_SSH: ${{ secrets.HOSTINGER_SSH_USER || secrets.HOSTINGUER_SSH_USER || 'u206357267' }}
+          WA_TOKEN: ${{ secrets.WA_TOKEN }}
+          WA_PHONE_ID: ${{ secrets.WA_PHONE_ID }}
+          WA_WABA_ID: ${{ secrets.WA_WABA_ID }}
+          SCRIPT: ${{ inputs.script }}
+        if: ${{ startsWith(inputs.script, 'wa-') }}
+        run: |
+          # Solo para scripts wa-*: deja un archivo temporal (600) que el script vuelca al .env y borra.
+          [ -n "$WA_TOKEN" ] && [ -n "$WA_PHONE_ID" ] && [ -n "$WA_WABA_ID" ] || { echo "Sin secrets WA_TOKEN / WA_PHONE_ID / WA_WABA_ID: se usa lo que ya tenga el .env"; exit 0; }
+          printf 'WHATSAPP_TOKEN=%s\nWHATSAPP_PHONE_ID=%s\nWHATSAPP_WABA_ID=%s\n' "$WA_TOKEN" "$WA_PHONE_ID" "$WA_WABA_ID" | \
+            ssh -i ~/.ssh/id_hostinger -p 65002 -o BatchMode=yes "${USER_SSH}@${HOST}" 'umask 077; cat > ~/.wa_env'
+          echo "Credenciales de WhatsApp entregadas al servidor."
+
       - name: Ejecutar script en el servidor
         env:
           HOST: ${{ secrets.HOSTINGER_SSH_HOST || secrets.HOSTINGUER_SSH_HOST }}
