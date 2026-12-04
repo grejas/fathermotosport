@@ -248,6 +248,10 @@ export type PaymentMethod =
   | "stripe_affirm"
   | "stripe_klarna"
   | "stripe_scalapay"
+  | "stripe_klarna_eu"
+  | "stripe_oxxo"
+  | "stripe_bizum"
+  | "stripe_crypto"
   | "mercadopago"
   | ManualPaymentMethod;
 

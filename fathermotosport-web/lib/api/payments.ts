@@ -64,15 +64,34 @@ export async function capturePaypalOrder(
  * de tarjeta se precarga antes de crear el cobro.
  */
 export async function getStripeCardConfig(): Promise<string | null> {
-  const { data } = await apiClient.get<{ card_configuration: string | null }>("/payments/stripe/config");
-  return data.card_configuration ?? null;
+  return (await getStripeConfig()).card_configuration;
+}
+
+export interface StripeConfig {
+  card_configuration: string | null;
+  /** Modos que el servidor ofrece ahora: Bizum y cripto aparecen solo con la aprobación de Stripe. */
+  modos: CuotasModo[];
+}
+
+/** Configuración pública de Stripe: id de "solo tarjeta" y modos habilitados. */
+export async function getStripeConfig(): Promise<StripeConfig> {
+  const { data } = await apiClient.get<Partial<StripeConfig>>("/payments/stripe/config");
+  return { card_configuration: data.card_configuration ?? null, modos: data.modos ?? [] };
 }
 
 /** Cómo se cobra con Stripe: formulario de tarjeta o botones de billetera. */
 export type StripeMode = "card" | "wallet" | CuotasModo;
 
-/** Pago en cuotas con financieras aliadas de Stripe. */
-export type CuotasModo = "afterpay" | "affirm" | "klarna" | "scalapay";
+/** Cuotas con financieras aliadas de Stripe (Afterpay, Affirm, Klarna, Scalapay) y métodos locales por país (OXXO, Bizum, cripto). */
+export type CuotasModo =
+  | "afterpay"
+  | "affirm"
+  | "klarna"
+  | "klarna_eu"
+  | "scalapay"
+  | "oxxo"
+  | "bizum"
+  | "crypto";
 
 export interface StripeIntentResponse {
   client_secret: string;

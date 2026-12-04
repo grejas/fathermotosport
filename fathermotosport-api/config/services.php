@@ -57,6 +57,9 @@ return [
         'currency' => env('STRIPE_CURRENCY', 'usd'),
         // Sales tax de EE. UU. con Stripe Tax (solo cobra donde la LLC está registrada).
         'tax_enabled' => env('STRIPE_TAX_ENABLED', true),
+        // Métodos que Stripe debe aprobar antes: se encienden cuando llega la aprobación.
+        'habilitar_bizum' => env('STRIPE_BIZUM_ENABLED', false),
+        'habilitar_crypto' => env('STRIPE_CRYPTO_ENABLED', false),
     ],
 
     'mercadopago' => [
