@@ -171,4 +171,18 @@ class CuponPersonalTest extends TestCase
             $this->assertSame(1, $cupon->fresh()->used_count);
         }
     }
+
+    public function test_un_cupon_de_5_sin_duenio_no_gasta_el_de_bienvenida(): void
+    {
+        Coupon::create([
+            'user_id' => null, 'code' => 'RESENA-5', 'type' => 'fixed', 'value' => 5,
+            'minimum_amount' => 0, 'max_uses' => 1, 'used_count' => 0, 'is_active' => true,
+            'expires_at' => now()->addDays(30),
+        ]);
+        Sanctum::actingAs($this->duenia);
+
+        $this->pedir('RESENA-5')->assertCreated()->assertJsonPath('order.discount', '5.00');
+
+        $this->assertFalse((bool) $this->duenia->fresh()->loyalty_discount_used);
+    }
 }

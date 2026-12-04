@@ -29,6 +29,7 @@ class ReviewInvitation extends Model
         'customer_country',
         'customer_phone',
         'channel',
+        'incentivized',
         'locale',
         'note',
         'created_by',
@@ -38,6 +39,7 @@ class ReviewInvitation extends Model
     protected $casts = [
         'used_at' => 'datetime',
         'expires_at' => 'datetime',
+        'incentivized' => 'boolean',
     ];
 
     protected static function booted(): void

@@ -109,6 +109,11 @@ class ReviewInvitationResource extends Resource
                 ->default('whatsapp')
                 ->required()
                 ->selectablePlaceholder(false),
+            Forms\Components\Toggle::make('incentivized')
+                ->label('Con cupón de $5 por opinar')
+                ->helperText('Márcalo si a este cliente le ofreciste un cupón por dejar su reseña: la web mostrará "Recibió un cupón de $5 por opinar" (obligatorio en EE. UU. y Reino Unido). El cupón se da por cualquier reseña honesta, buena o mala.')
+                ->default(false)
+                ->columnSpanFull(),
             Forms\Components\TextInput::make('note')
                 ->label('Nota interna')
                 ->helperText('Opcional: nº de pedido, fecha, vendedor…')

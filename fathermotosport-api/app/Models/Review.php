@@ -26,11 +26,13 @@ class Review extends Model
         'title',
         'comment',
         'is_approved',
+        'incentivized',
     ];
 
     protected $casts = [
         'rating' => 'integer',
         'is_approved' => 'boolean',
+        'incentivized' => 'boolean',
     ];
 
     protected static function booted(): void

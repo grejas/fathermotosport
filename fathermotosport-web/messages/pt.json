@@ -669,7 +669,8 @@
     "show_photo": "Ver foto {n}",
     "photo_counter": "{n} / {total}",
     "photo_alt": "Foto {n} de {total} da avaliação de {name}",
-    "verified": "Compra verificada"
+    "verified": "Compra verificada",
+    "incentivized": "Recebeu um cupom de US$ 5 por avaliar"
   },
   "shipping_returns": {
     "free_shipping": "Frete grátis",
