@@ -551,7 +551,13 @@
     "item_gif": "GIF {current} of {total}",
     "item_video": "Video {current} of {total}",
     "view_3d": "View 3D model",
-    "view_spin": "View 360° spin"
+    "view_spin": "View 360° spin",
+    "zoom_open": "Zoom photo",
+    "zoom_close": "Close",
+    "zoom_in": "Zoom in",
+    "zoom_out": "Zoom out",
+    "zoom_reset": "Reset zoom",
+    "zoom_hint": "Pinch or scroll to zoom · drag to move · double-tap to magnify"
   },
   "upsell": {
     "context": "Only now, with your order",

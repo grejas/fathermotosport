@@ -551,7 +551,13 @@
     "item_gif": "GIF {current} de {total}",
     "item_video": "Video {current} de {total}",
     "view_3d": "Ver modelo 3D",
-    "view_spin": "Ver spin 360°"
+    "view_spin": "Ver spin 360°",
+    "zoom_open": "Ampliar foto",
+    "zoom_close": "Cerrar",
+    "zoom_in": "Acercar",
+    "zoom_out": "Alejar",
+    "zoom_reset": "Restablecer zoom",
+    "zoom_hint": "Pellizca o usa la rueda para acercar · arrastra para moverte · doble toque para ampliar"
   },
   "upsell": {
     "context": "Solo ahora, con tu pedido",

@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Box, ChevronLeft, ChevronRight } from "lucide-react";
+import { Box, ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
 import type { ProductImage } from "@/lib/types";
-import { cn } from "@/lib/utils";
-import { MedioPrincipal, MiniaturaDeMedio, primeraImagen, useEtiquetaDeMiniatura } from "./MedioDeGaleria";
+import { cn, getImageUrl } from "@/lib/utils";
+import { ImageLightbox } from "./ImageLightbox";
+import { MedioPrincipal, MiniaturaDeMedio, primeraImagen, tipoDeMedio, useEtiquetaDeMiniatura } from "./MedioDeGaleria";
 
 // Distancia mínima de swipe (px) para contar como cambio de imagen y no un tap.
 const SWIPE_THRESHOLD = 40;
@@ -37,6 +38,21 @@ export function ProductGallery({
   const respaldo = primeraImagen(images);
   const touchStartX = useRef<number | null>(null);
 
+  // Zoom: las fotos (no los videos) se amplían al pasar el mouse y a pantalla completa al tocar.
+  const fotos = images.filter((m) => tipoDeMedio(m) !== "video");
+  const esFoto = current ? tipoDeMedio(current) !== "video" : false;
+  const [visor, setVisor] = useState<number | null>(null);
+  const [lupa, setLupa] = useState<{ x: number; y: number } | null>(null);
+  const abrirVisor = () => {
+    const i = fotos.findIndex((m) => m.id === current?.id);
+    if (i >= 0) setVisor(i);
+  };
+  const moverLupa = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    setLupa({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 });
+  };
+
   const goTo = (delta: number) => setActive((i) => (i + delta + images.length) % images.length);
 
   const onTouchStart = (e: React.TouchEvent) => {
@@ -67,12 +83,40 @@ export function ProductGallery({
             nombre={name}
             prioridad={active === 0}
             respaldoUrl={respaldo}
-            claseImagen="object-contain transition-transform duration-500 group-hover:scale-105"
+            claseImagen="object-contain"
           />
         ) : (
           <div className="flex h-full items-center justify-center">
             <Box size={64} className="text-brand-muted opacity-30" />
           </div>
+        )}
+
+        {esFoto && current && (
+          <>
+            <button
+              type="button"
+              onClick={abrirVisor}
+              onPointerEnter={moverLupa}
+              onPointerMove={moverLupa}
+              onPointerLeave={() => setLupa(null)}
+              aria-label={t("zoom_open")}
+              className="absolute inset-0 z-[5] cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
+            />
+            {lupa && (
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-0 z-[4] bg-brand-dark bg-no-repeat"
+                style={{
+                  backgroundImage: `url("${getImageUrl(current.url)}")`,
+                  backgroundSize: "240%",
+                  backgroundPosition: `${lupa.x}% ${lupa.y}%`,
+                }}
+              />
+            )}
+            <span aria-hidden className="pointer-events-none absolute right-2 top-2 z-[6] rounded-full bg-black/50 p-2 text-white backdrop-blur-sm">
+              <Maximize2 size={16} />
+            </span>
+          </>
         )}
 
         {images.length > 1 && (
@@ -113,6 +157,8 @@ export function ProductGallery({
           ))}
         </div>
       )}
+
+      {visor !== null && <ImageLightbox fotos={fotos} inicio={visor} nombre={name} onClose={() => setVisor(null)} />}
     </div>
   );
 }
