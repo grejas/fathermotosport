@@ -669,7 +669,8 @@
     "show_photo": "Ver foto {n}",
     "photo_counter": "{n} / {total}",
     "photo_alt": "Foto {n} de {total} de la reseña de {name}",
-    "verified": "Compra verificada"
+    "verified": "Compra verificada",
+    "incentivized": "Recibió un cupón de $5 por opinar"
   },
   "shipping_returns": {
     "free_shipping": "Envío gratuito",

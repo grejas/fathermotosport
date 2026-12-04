@@ -103,10 +103,16 @@ class ReviewResource extends Resource
                         : (string) $r->images_count)
                     ->color(fn (Review $r) => $r->fotos_pendientes_count > 0 ? 'warning' : 'gray'),
                 Tables\Columns\IconColumn::make('is_approved')->label('Aprobada')->boolean(),
+                // Compra verificada: vino del enlace de un pedido o de una invitación de WhatsApp/TikTok.
+                Tables\Columns\IconColumn::make('verificada')->label('Verificada')->boolean()
+                    ->getStateUsing(fn (Review $r) => $r->order_id !== null || $r->review_invitation_id !== null),
+                Tables\Columns\IconColumn::make('incentivized')->label('Con cupón')->boolean()
+                    ->trueIcon('heroicon-o-gift')->trueColor('warning')->falseIcon('heroicon-o-minus')->falseColor('gray'),
                 Tables\Columns\TextColumn::make('created_at')->label('Fecha')->date()->sortable(),
             ])
             ->filters([
                 Tables\Filters\TernaryFilter::make('is_approved')->label('Aprobada'),
+                Tables\Filters\TernaryFilter::make('incentivized')->label('Con cupón'),
                 Tables\Filters\Filter::make('fotos_pendientes')
                     ->label('Con fotos pendientes')
                     ->query(fn (Builder $query) => $query->whereHas('images', fn (Builder $q) => $q->where('status', ReviewImage::PENDIENTE))),
@@ -147,6 +153,12 @@ class ReviewResource extends Resource
                     ->color('danger')
                     ->visible(fn (Review $r) => $r->is_approved)
                     ->action(fn (Review $r) => $r->update(['is_approved' => false])),
+                // Marca (o quita) que recibió un cupón por opinar; la web lo muestra en la reseña.
+                Tables\Actions\Action::make('cupon')
+                    ->label(fn (Review $r) => $r->incentivized ? 'Quitar marca de cupón' : 'Marcar con cupón')
+                    ->icon('heroicon-o-gift')
+                    ->color('gray')
+                    ->action(fn (Review $r) => $r->update(['incentivized' => ! $r->incentivized])),
                 Tables\Actions\DeleteAction::make(),
             ])
             ->bulkActions([
@@ -155,6 +167,20 @@ class ReviewResource extends Resource
                         ->label('Aprobar seleccionadas')
                         ->icon('heroicon-o-check')
                         ->action(fn ($records) => $records->each->update(['is_approved' => true])),
+                    // Deja de publicarlas (reversible: se pueden volver a aprobar).
+                    Tables\Actions\BulkAction::make('retirar_todas')
+                        ->label('Retirar seleccionadas')
+                        ->icon('heroicon-o-x-mark')
+                        ->color('danger')
+                        ->requiresConfirmation()
+                        ->modalDescription('Las reseñas dejan de mostrarse en la web. Se pueden volver a aprobar cuando quieras.')
+                        ->deselectRecordsAfterCompletion()
+                        ->action(fn ($records) => $records->each->update(['is_approved' => false])),
+                    Tables\Actions\BulkAction::make('marcar_cupon')
+                        ->label('Marcar con cupón')
+                        ->icon('heroicon-o-gift')
+                        ->deselectRecordsAfterCompletion()
+                        ->action(fn ($records) => $records->each->update(['incentivized' => true])),
                     // Cada reseña en su propia transacción: una que falle no frena a las demás.
                     Tables\Actions\BulkAction::make('aprobar_todo')
                         ->label('Aprobar todo en las seleccionadas')

@@ -133,4 +133,25 @@ class InvitacionResenaTest extends TestCase
         $this->assertSame($this->admin()->id, $inv->created_by);
         $this->assertSame('Ana G.', $inv->autor());
     }
+
+    public function test_invitacion_con_cupon_marca_la_resena_como_incentivada(): void
+    {
+        $inv = $this->invitacion(['incentivized' => true]);
+
+        $this->postJson("/api/v1/review-invitations/{$inv->token}", ['rating' => 4, 'comment' => 'Buen casco, la talla me quedó justa.'])
+            ->assertCreated()
+            ->assertJsonPath('data.incentivized', true)
+            ->assertJsonPath('data.verified', true);
+
+        $this->assertTrue(Review::firstOrFail()->incentivized);
+    }
+
+    public function test_invitacion_sin_cupon_no_marca_la_resena(): void
+    {
+        $inv = $this->invitacion();
+
+        $this->postJson("/api/v1/review-invitations/{$inv->token}", ['rating' => 5, 'comment' => 'Excelente casco, llegó perfecto.'])
+            ->assertCreated()
+            ->assertJsonPath('data.incentivized', false);
+    }
 }

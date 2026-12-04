@@ -68,6 +68,8 @@ class InvitacionResenaController extends Controller
                     'title' => $data['title'] ?? null,
                     'comment' => $data['comment'] ?? null,
                     'is_approved' => false,
+                    // Invitación con cupón por opinar: la reseña lo muestra (FTC/DMCC).
+                    'incentivized' => (bool) $inv->incentivized,
                 ]);
 
                 foreach (array_values($request->file('photos', [])) as $orden => $archivo) {

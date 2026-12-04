@@ -669,7 +669,8 @@
     "show_photo": "Show photo {n}",
     "photo_counter": "{n} / {total}",
     "photo_alt": "Photo {n} of {total} from {name}'s review",
-    "verified": "Verified purchase"
+    "verified": "Verified purchase",
+    "incentivized": "Received a $5 coupon for this review"
   },
   "shipping_returns": {
     "free_shipping": "Free shipping",

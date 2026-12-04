@@ -168,7 +168,9 @@ class CouponService
         ]);
 
         // Marca el descuento de fidelidad como usado si corresponde al cupón de bienvenida.
-        if ($user && $coupon->type === 'fixed' && (float) $coupon->value === self::WELCOME_AMOUNT && ! $user->loyalty_discount_used) {
+        // Solo el de bienvenida (con dueño = este cliente): un cupón de $5 sin dueño, como el de
+        // reseñas, no debe gastar el beneficio de bienvenida.
+        if ($user && $coupon->user_id === $user->id && $coupon->type === 'fixed' && (float) $coupon->value === self::WELCOME_AMOUNT && ! $user->loyalty_discount_used) {
             $user->forceFill(['loyalty_discount_used' => true])->save();
         }
 

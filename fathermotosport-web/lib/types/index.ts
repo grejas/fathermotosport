@@ -113,6 +113,8 @@ export interface Review {
   is_approved: boolean;
   /** Compra verificada: desde el enlace de un pedido pagado o de una invitación por WhatsApp. */
   verified?: boolean;
+  /** Recibió un cupón por opinar: se muestra en la reseña (FTC/DMCC). */
+  incentivized?: boolean;
   user?: { id: string; name: string; avatar: string | null; country?: string | null };
   product?: { id: string; name: string; slug: string };
   /** Solo las fotos aprobadas por el admin (las pendientes no llegan a la API pública). */
