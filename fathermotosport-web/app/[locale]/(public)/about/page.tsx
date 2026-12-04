@@ -11,7 +11,7 @@ export async function generateMetadata({ params: { locale } }: { params: { local
 
 /**
  * «Quiénes somos»: responde «¿es confiable?» con hechos que Gerson confirmó (2-dic-2026):
- * +6 años importando, +13.000 pedidos entregados, operada por FATHERSON IMP LLC (Wyoming).
+ * +6 años importando, +15.000 pedidos entregados, operada por FATHERSON IMP LLC (Wyoming).
  */
 export default async function AboutPage({ params: { locale } }: { params: { locale: string } }) {
   const t = await getTranslations({ locale, namespace: "about" });
