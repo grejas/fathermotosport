@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Heart, Minus, Plus, Ruler, ShieldCheck, Star, Truck, MessageCircle, Award } from "lucide-react";
+import { Heart, Minus, Plus, Ruler, ShieldCheck, Star, Truck, MessageCircle, Award, Lock } from "lucide-react";
 
 /** Precio (USD) desde el que el producto se vende con factura de originalidad. */
 const ORIGINAL_CON_FACTURA_DESDE = 1000;
@@ -454,6 +454,7 @@ export function ProductInfo({
         {[
           { icon: Truck, label: t("free_shipping") },
           { icon: ShieldCheck, label: t("warranty") },
+          { icon: Lock, label: t("secure_payment") },
           // Solo la certificación cargada para ESTE modelo: sin dato no se afirma ninguna.
           ...(product.certification ? [{ icon: Award, label: product.certification }] : []),
           { icon: MessageCircle, label: t("support") },

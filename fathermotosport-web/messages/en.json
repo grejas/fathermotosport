@@ -46,7 +46,8 @@
     "tab_specs": "Specifications",
     "size_help": "Not sure about your size? Message us",
     "related_title": "You may also like",
-    "not_found": "Product not found."
+    "not_found": "Product not found.",
+    "secure_payment": "Secure payment"
   },
   "catalog": {
     "title": "Catalog",
@@ -942,11 +943,15 @@
     "a_size": "Measure around your head just above your eyebrows and compare it with the size guide. If you're between two sizes or unsure, message us your measurement and we'll help you choose. And if it doesn't fit when it arrives, we'll exchange it for another size: you pay the return shipping and the new shipment is free.",
     "cta_size": "Help me with my size",
     "wa_size": "Hi! I want the *{name}* and I'm not sure about the size. My head measurement is: ___ cm",
+    "q_original": "Is it original?",
+    "a_original": "Each product page only states what is verified: models marked “Original product guaranteed” come with a certificate of authenticity, and each helmet’s certification appears on its page once confirmed. If you have doubts about a model, message us before buying and we’ll tell you exactly what you will receive.",
+    "cta_original": "Ask about this model",
+    "wa_original": "Hi! Before buying the *{name}* I’d like to know exactly what I get: brand, origin and certification.",
     "q_returns": "What if I change my mind?",
     "a_returns": "You can withdraw from your purchase without giving a reason within the period set by your country's law, counted from delivery, and we refund everything you paid, including the original shipping. If it arrives damaged or wrong, we send the right one at no cost or refund your money.",
     "returns_link": "See return policy",
     "q_trust": "Is this store trustworthy?",
-    "a_trust": "FatherMotoSport is the online store of FATHERSON IMP LLC, a company registered in Wyoming (USA), with over 6 years importing motorcycle gear and more than 15,000 orders delivered. Payments are processed by Stripe, the same platform used by Amazon and Shopify, and you get your shipment's tracking by email. Prefer to talk to someone before buying? Message us on WhatsApp.",
+    "a_trust": "FatherMotoSport is the online store of FATHERSON IMP LLC, a company registered in Wyoming (USA), with over 6 years importing motorcycle gear and more than 15,000 orders delivered. Payments are processed by Stripe, the same platform used by Amazon and Shopify, and you get your shipment's tracking by email. We also have a physical store in Cochabamba (Bolivia), where customers can see and try on our helmets. Prefer to talk to someone before buying? Message us on WhatsApp.",
     "cta_trust": "Talk to a person",
     "wa_trust": "Hi! I'm looking at the *{name}* on your website and have a few questions before buying.",
     "about_link": "Learn who we are"
@@ -991,7 +996,7 @@
     "cta_whatsapp": "Talk to the team",
     "wa_message": "Hi! I saw the FatherMotoSport website and have a few questions.",
     "legal_title": "Company",
-    "legal_body": "FatherMotoSport is operated by a company registered in the United States.",
+    "legal_body": "FatherMotoSport is operated by FATHERSON IMP LLC, a company registered in the United States. Our physical store is in Cochabamba, Bolivia (Edificio Eminence, Cala Cala), open Monday to Saturday from 8:00 to 18:00.",
     "link_returns": "Shipping & returns policy",
     "link_terms": "Terms & conditions"
   },
