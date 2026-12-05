@@ -11,7 +11,7 @@ import { useStoreSettings } from "@/components/layout/StoreSettingsProvider";
 import { trackWhatsappClick } from "@/lib/analytics/events";
 import type { Product } from "@/lib/types";
 
-type Key = "delivery" | "customs" | "payment" | "size" | "returns" | "trust";
+type Key = "delivery" | "customs" | "payment" | "size" | "original" | "returns" | "trust";
 
 /**
  * Preguntas rápidas de la ficha: responden las objeciones típicas antes del carrito.
@@ -23,10 +23,11 @@ export function QuickFaq({ product, showSize }: { product: Pick<Product, "id" | 
   const { whatsappDigits } = useStoreSettings();
   const [open, setOpen] = useState<Key | null>(null);
 
-  const keys: Key[] = ["delivery", "customs", "payment", ...(showSize ? (["size"] as Key[]) : []), "returns", "trust"];
+  const keys: Key[] = ["delivery", "customs", "payment", ...(showSize ? (["size"] as Key[]) : []), "original", "returns", "trust"];
   const conWhatsapp: Partial<Record<Key, string>> = {
     customs: "customs",
     size: "size",
+    original: "original",
     trust: "trust",
   };
 
