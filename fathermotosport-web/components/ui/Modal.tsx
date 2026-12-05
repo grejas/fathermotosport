@@ -49,20 +49,22 @@ export function Modal({ open, onClose, title, children }: ModalProps) {
             aria-hidden
           />
           <motion.div
-            className="relative z-10 w-full max-w-lg rounded-2xl border border-white/10 bg-brand-dark p-6 shadow-card-hover"
+            className="relative z-10 max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-brand-dark p-6 shadow-card-hover"
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.94 }}
             transition={{ duration: 0.2 }}
           >
-            <div className="mb-4 flex items-center justify-between">
+            {/* La X queda fija arriba aunque el contenido sea más alto que la pantalla
+                (en el celular, la ruleta + el formulario no entran): siempre se puede cerrar. */}
+            <div className="sticky -top-6 z-20 -mx-6 -mt-6 mb-4 flex items-center justify-between bg-brand-dark/95 px-6 pb-2 pt-4 backdrop-blur-sm">
               {title && <h3 className="text-lg font-bold text-brand-white">{title}</h3>}
               {/* type="button" explícito: un <button> sin type es submit, y si este
                   modal volviera a quedar dentro de un formulario, la X lo enviaría. */}
               <button
                 type="button"
                 onClick={onClose}
-                className="ml-auto rounded-lg p-1 text-brand-muted transition hover:bg-white/10 hover:text-brand-white"
+                className="ml-auto rounded-full bg-white/10 p-1.5 text-brand-white transition hover:bg-white/20"
                 aria-label="Cerrar"
               >
                 <X size={20} />
