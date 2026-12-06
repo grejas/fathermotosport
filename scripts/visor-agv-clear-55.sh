@@ -5,7 +5,7 @@ set -u
 APP="/home/u206357267/domains/fathermotosport.com/api"
 PHP="/opt/alt/php82/usr/bin/php"
 cd "$APP" || exit 1
-$PHP artisan migrate --force --no-interaction 2>&1 | tail -3
+
 $PHP artisan tinker --execute='
 $p = App\Models\Product::where("slug","visor-pista-agv-gp-rgp-rrcorsa-r")->firstOrFail();
 $clear = $p->visorColors()->where("visor_colors.name","like","%Clear%")->get();
