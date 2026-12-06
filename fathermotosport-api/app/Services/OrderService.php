@@ -92,13 +92,14 @@ class OrderService
                     ]);
                 }
 
-                $unitPrice = $this->resolveUnitPrice($variant);
+                $visor = $this->resolveVisorColor($variant, $line['visor_color_id'] ?? null);
+                $unitPrice = $this->resolveUnitPrice($variant, $visor);
                 $lineSubtotal = round($unitPrice * $qty, 2);
                 $subtotal += $lineSubtotal;
 
                 $lines[] = [
                     'variant' => $variant,
-                    'visor' => $this->resolveVisorColor($variant, $line['visor_color_id'] ?? null),
+                    'visor' => $visor,
                     'quantity' => $qty,
                     'unit_price' => $unitPrice,
                     'subtotal' => $lineSubtotal,
@@ -340,8 +341,8 @@ class OrderService
      * entre su precio propio y el descuento de su categoría, ver PrecioFinal). El precio
      * no varía por talla; product_variants.price queda en la BD sin uso y se ignora.
      */
-    private function resolveUnitPrice(ProductVariant $variant): float
+    private function resolveUnitPrice(ProductVariant $variant, ?VisorColor $visor = null): float
     {
-        return $this->precios->precio($variant->product);
+        return $this->precios->precioConVisor($variant->product, $visor?->id);
     }
 }

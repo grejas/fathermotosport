@@ -89,10 +89,17 @@ export function ProductInfo({
   const helmet = isHelmet(product);
   const ownVisors = product.visor_colors ?? [];
   const { data: globalVisors } = useVisorColors(helmet && ownVisors.length === 0);
-  const visors = helmet ? (ownVisors.length > 0 ? ownVisors : globalVisors ?? []) : [];
+  // Fuera de cascos solo se elige color cuando el producto le fijó precio propio a alguno
+  // (p. ej. la visera transparente); así no se pide color donde nunca se pidió.
+  const colorPricing = !helmet && ownVisors.some((v) => v.price != null);
+  const visors = helmet ? (ownVisors.length > 0 ? ownVisors : globalVisors ?? []) : colorPricing ? ownVisors : [];
   const [visorId, setVisorId] = useState<string | null>(null);
   const selectedVisor = visors.find((v) => v.id === visorId) ?? null;
   const needsVisor = visors.length > 0;
+  // Precio con el color elegido: el propio del color si lo tiene; si no, el del producto.
+  const colorPrice = selectedVisor?.price != null ? parseFloat(selectedVisor.price) : null;
+  const unitPrice = colorPrice ?? finalPrice(product);
+  const showDiscount = colorPrice == null && hasDiscount(product);
 
   // El color es del producto, así que la variante depende solo de la talla.
   // Productos sin talla (ej. viseras): la primera variante con stock.
@@ -160,7 +167,7 @@ export function ProductInfo({
       selectedVariant,
       qty,
       variantImage(product.images, selectedVariant.size)?.url,
-      selectedVisor ? { id: selectedVisor.id, name: selectedVisor.name } : null
+      selectedVisor ? { id: selectedVisor.id, name: selectedVisor.name, price: selectedVisor.price } : null
     );
     trackAddToCart(product, qty);
     toast.success(`${product.name} agregado al carrito`);
@@ -216,9 +223,9 @@ export function ProductInfo({
 
       <div className="flex items-baseline gap-3">
         <span className="text-3xl font-extrabold text-brand-white">
-          {formatPrice(finalPrice(product))}
+          {formatPrice(unitPrice)}
         </span>
-        {hasDiscount(product) && (
+        {showDiscount && (
           <>
             <span className="text-lg text-brand-muted line-through">{formatPrice(product.price)}</span>
             {product.discount_percent > 0 && (
@@ -398,8 +405,8 @@ export function ProductInfo({
             <div className="min-w-0 flex-1">
               <p className="truncate text-xs text-brand-muted">{product.name}</p>
               <p className="flex items-baseline gap-2">
-                <span className="text-lg font-extrabold text-brand-white">{formatPrice(finalPrice(product))}</span>
-                {hasDiscount(product) && (
+                <span className="text-lg font-extrabold text-brand-white">{formatPrice(unitPrice)}</span>
+                {showDiscount && (
                   <span className="text-xs text-brand-muted line-through">{formatPrice(product.price)}</span>
                 )}
               </p>

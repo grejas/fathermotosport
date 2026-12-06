@@ -65,7 +65,7 @@ interface CartState {
     variant: ProductVariant,
     quantity?: number,
     image?: string | null,
-    visor?: Pick<VisorColor, "id" | "name"> | null
+    visor?: Pick<VisorColor, "id" | "name" | "price"> | null
   ) => void;
   /** Por línea: cartLineId(item). */
   removeItem: (lineId: string) => void;
@@ -119,8 +119,11 @@ export const useCartStore = create<CartState>()(
         const variantId = variant.id;
         const lineId = buildLineId(variantId, visor?.id);
         // El precio es del producto (no varía por talla): el final, con el mejor descuento.
-        const price = finalPrice(product);
-        const listPrice = parseFloat(product.price);
+        // Un color con precio propio (p. ej. visor transparente) cobra ese precio.
+        const colorPrice = visor?.price != null ? parseFloat(visor.price) : null;
+        const price = colorPrice ?? finalPrice(product);
+        const listPrice = colorPrice ?? parseFloat(product.price);
+        const discountPercent = colorPrice != null ? 0 : product.discount_percent;
         const existing = get().items.find((i) => cartLineId(i) === lineId);
 
         if (existing) {
@@ -132,7 +135,7 @@ export const useCartStore = create<CartState>()(
                     quantity: Math.min(i.quantity + quantity, variant.stock),
                     price,
                     listPrice,
-                    discountPercent: product.discount_percent,
+                    discountPercent,
                     image: image ?? i.image,
                   }
                 : i
@@ -157,7 +160,7 @@ export const useCartStore = create<CartState>()(
                 visorColor: visor?.name ?? null,
                 price,
                 listPrice,
-                discountPercent: product.discount_percent,
+                discountPercent,
                 quantity: Math.min(quantity, variant.stock),
                 stock: variant.stock,
                 weightKg: product.weight ? parseFloat(product.weight) : null,
@@ -199,14 +202,16 @@ export const useCartStore = create<CartState>()(
           // Sin precio (ya no se vende): se deja como está; el pedido lo rechaza con su mensaje.
           if (!hoy?.available || hoy.final_price == null) return i;
 
-          const price = parseFloat(hoy.final_price);
+          // Color con precio propio: manda ese precio, sin descuentos encima.
+          const propio = i.visorColorId ? (hoy.visor_prices as Record<string, string> | undefined)?.[i.visorColorId] : undefined;
+          const price = parseFloat(propio ?? hoy.final_price);
           if (Math.round(price * 100) !== Math.round(i.price * 100)) cambiados.push(i.name);
 
           return {
             ...i,
             price,
-            listPrice: hoy.price != null ? parseFloat(hoy.price) : i.listPrice,
-            discountPercent: hoy.discount_percent,
+            listPrice: propio != null ? price : hoy.price != null ? parseFloat(hoy.price) : i.listPrice,
+            discountPercent: propio != null ? 0 : hoy.discount_percent,
             stock: hoy.stock,
             categoryId: hoy.category_id ?? i.categoryId ?? null,
           };
