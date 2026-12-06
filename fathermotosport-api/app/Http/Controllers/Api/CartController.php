@@ -10,6 +10,7 @@ use App\Models\ProductVariant;
 use App\Services\CartService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 class CartController extends Controller
@@ -54,6 +55,11 @@ class CartController extends Controller
                 'stock' => $disponible ? (int) $variante->stock : 0,
                 'price' => $disponible ? $producto->price : null,
                 ...($disponible ? $producto->precioFinal() : ['final_price' => null, 'discount_percent' => 0, 'discount_source' => null]),
+                // Precio de cada color con precio propio: { visor_color_id: precio }.
+                'visor_prices' => $disponible
+                    ? DB::table('product_visor_colors')->where('product_id', $producto->id)->whereNotNull('price')
+                        ->pluck('price', 'visor_color_id')->map(fn ($p) => number_format((float) $p, 2, '.', ''))
+                    : (object) [],
             ];
         });
 

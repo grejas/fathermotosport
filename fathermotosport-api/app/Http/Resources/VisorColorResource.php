@@ -16,6 +16,10 @@ class VisorColorResource extends JsonResource
             'hex_color' => $this->hex_color,
             'image_url' => ProductImage::publicUrl($this->image_url),
             'sort_order' => $this->sort_order,
+            // Precio propio de este color en el producto (null = el del producto).
+            'price' => $this->whenPivotLoaded('product_visor_colors', fn () => $this->pivot->price !== null
+                ? number_format((float) $this->pivot->price, 2, '.', '')
+                : null),
         ];
     }
 }

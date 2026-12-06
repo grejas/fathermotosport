@@ -14,6 +14,8 @@ export interface CartPrice {
   final_price: string | null;
   discount_percent: number;
   discount_source: "product" | "category" | null;
+  /** Colores de visor con precio propio: { visor_color_id: precio }. */
+  visor_prices?: Record<string, string> | [];
 }
 
 export async function getCartPrices(variantIds: string[]): Promise<CartPrice[]> {

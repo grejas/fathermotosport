@@ -139,7 +139,7 @@ class Product extends Model
 
     public function visorColors(): BelongsToMany
     {
-        return $this->belongsToMany(VisorColor::class, 'product_visor_colors');
+        return $this->belongsToMany(VisorColor::class, 'product_visor_colors')->withPivot('price');
     }
 
     // Scopes

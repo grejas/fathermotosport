@@ -67,6 +67,26 @@ class PrecioFinal
     }
 
     /**
+     * Precio con el color de visor elegido: si el producto le fijó un precio propio a ese
+     * color, es ése (precio final, sin sumar descuentos); si no, el precio final normal.
+     */
+    public function precioConVisor(Product $product, ?string $visorColorId): float
+    {
+        if ($visorColorId) {
+            $propio = DB::table('product_visor_colors')
+                ->where('product_id', $product->id)
+                ->where('visor_color_id', $visorColorId)
+                ->value('price');
+
+            if ($propio !== null) {
+                return round((float) $propio, 2);
+            }
+        }
+
+        return $this->precio($product);
+    }
+
+    /**
      * El mayor porcentaje vigente entre la categoría del producto y sus padres, salvo las
      * categorías que lo excluyen. 0 si no hay ninguno.
      */
