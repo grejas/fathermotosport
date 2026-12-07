@@ -1,0 +1,691 @@
+[
+ {
+  "id": "cb6ce5d5-d6a4-4d8a-a841-790cdc20ac48",
+  "antes": {
+   "es": "Casco AGV Pista GP R Soleluna 2017",
+   "en": "AGV Pista GP R Soleluna 2017 Helmet",
+   "pt": "Capacete AGV Pista GP R Soleluna 2017"
+  },
+  "nuevo": {
+   "es": "Casco compatible con AGV Pista GP R Soleluna 2017",
+   "en": "Helmet compatible with AGV Pista GP R Soleluna 2017",
+   "pt": "Capacete compatível com AGV Pista GP R Soleluna 2017"
+  }
+ },
+ {
+  "id": "210228de-cbcf-4a3c-9e50-ea171d9f0d45",
+  "antes": {
+   "es": "Casco AGV Pista GP R Soleluna 2018",
+   "en": "AGV Pista GP R Soleluna 2018 Helmet",
+   "pt": "Capacete AGV Pista GP R Soleluna 2018"
+  },
+  "nuevo": {
+   "es": "Casco compatible con AGV Pista GP R Soleluna 2018",
+   "en": "Helmet compatible with AGV Pista GP R Soleluna 2018",
+   "pt": "Capacete compatível com AGV Pista GP R Soleluna 2018"
+  }
+ },
+ {
+  "id": "6e99d195-932e-453f-8d44-54e95230b23f",
+  "antes": {
+   "es": "Casco AGV Pista GP R World Title 2002",
+   "en": "AGV Pista GP R World Title 2002 Helmet",
+   "pt": "Capacete AGV Pista GP R World Title 2002"
+  },
+  "nuevo": {
+   "es": "Casco compatible con AGV Pista GP R World Title 2002",
+   "en": "Helmet compatible with AGV Pista GP R World Title 2002",
+   "pt": "Capacete compatível com AGV Pista GP R World Title 2002"
+  }
+ },
+ {
+  "id": "b88a5b4b-221c-46a6-89de-b16a77475c92",
+  "antes": {
+   "es": "Casco AGV Pista GP R Rossi Mugello 2019",
+   "en": "AGV Pista GP R Rossi Mugello 2019 Helmet",
+   "pt": "Capacete AGV Pista GP R Rossi Mugello 2019"
+  },
+  "nuevo": {
+   "es": "Casco compatible con AGV Pista GP R Rossi Mugello 2019",
+   "en": "Helmet compatible with AGV Pista GP R Rossi Mugello 2019",
+   "pt": "Capacete compatível com AGV Pista GP R Rossi Mugello 2019"
+  }
+ },
+ {
+  "id": "e05f80c8-a135-4091-9668-a6433059d9bd",
+  "antes": {
+   "es": "Casco AGV Pista GP RR Black Carbon",
+   "en": "AGV Pista GP RR Black Carbon Helmet",
+   "pt": "Capacete AGV Pista GP RR Black Carbon"
+  },
+  "nuevo": {
+   "es": "Casco compatible con AGV Pista GP RR Black Carbon",
+   "en": "Helmet compatible with AGV Pista GP RR Black Carbon",
+   "pt": "Capacete compatível com AGV Pista GP RR Black Carbon"
+  }
+ },
+ {
+  "id": "689eb847-ebfa-49a0-b6a0-cb98986c88a6",
+  "antes": {
+   "es": "Casco AGV Pista GP R Joan Mir Monster 2021",
+   "en": "AGV Pista GP R Joan Mir Monster 2021 Helmet",
+   "pt": "Capacete AGV Pista GP R Joan Mir Monster 2021"
+  },
+  "nuevo": {
+   "es": "Casco compatible con AGV Pista GP R Joan Mir Monster 2021",
+   "en": "Helmet compatible with AGV Pista GP R Joan Mir Monster 2021",
+   "pt": "Capacete compatível com AGV Pista GP R Joan Mir Monster 2021"
+  }
+ },
+ {
+  "id": "a6dfe650-b15e-4b19-844b-b1b66e2b7773",
+  "antes": {
+   "es": "Casco AGV Pista GP R Joan Mir World Champion",
+   "en": "AGV Pista GP R Joan Mir World Champion Helmet",
+   "pt": "Capacete AGV Pista GP R Joan Mir World Champion"
+  },
+  "nuevo": {
+   "es": "Casco compatible con AGV Pista GP R Joan Mir World Champion",
+   "en": "Helmet compatible with AGV Pista GP R Joan Mir World Champion",
+   "pt": "Capacete compatível com AGV Pista GP R Joan Mir World Champion"
+  }
+ },
+ {
+  "id": "35e0f908-76f9-46a3-8ced-324829a9d306",
+  "antes": {
+   "es": "Casco AGV Pista GP R American",
+   "en": "AGV Pista GP R American Helmet",
+   "pt": "Capacete AGV Pista GP R American"
+  },
+  "nuevo": {
+   "es": "Casco compatible con AGV Pista GP R American",
+   "en": "Helmet compatible with AGV Pista GP R American",
+   "pt": "Capacete compatível com AGV Pista GP R American"
+  }
+ },
+ {
+  "id": "093cd6c4-7e57-42b6-8f58-84928b4871d0",
+  "antes": {
+   "es": "Casco AGV Pista GP R Black",
+   "en": "AGV Pista GP R Black Helmet",
+   "pt": "Capacete AGV Pista GP R Black"
+  },
+  "nuevo": {
+   "es": "Casco compatible con AGV Pista GP R Black",
+   "en": "Helmet compatible with AGV Pista GP R Black",
+   "pt": "Capacete compatível com AGV Pista GP R Black"
+  }
+ },
+ {
+  "id": "c4c82c6c-9b7b-4158-980f-aa56c69a207d",
+  "antes": {
+   "es": "Casco AGV Pista GP R Red Bull",
+   "en": "AGV Pista GP R Red Bull Helmet",
+   "pt": "Capacete AGV Pista GP R Red Bull"
+  },
+  "nuevo": {
+   "es": "Casco compatible con AGV Pista GP R Red Bull",
+   "en": "Helmet compatible with AGV Pista GP R Red Bull",
+   "pt": "Capacete compatível com AGV Pista GP R Red Bull"
+  }
+ },
+ {
+  "id": "f2bd405a-dcf0-4c6d-98f2-ced23b24009d",
+  "antes": {
+   "es": "Casco AGV Corsa R Mir Winter Test 2018",
+   "en": "AGV Corsa R Mir Winter Test 2018 Helmet",
+   "pt": "Capacete AGV Corsa R Mir Winter Test 2018"
+  },
+  "nuevo": {
+   "es": "Casco compatible con AGV Corsa R Mir Winter Test 2018",
+   "en": "Helmet compatible with AGV Corsa R Mir Winter Test 2018",
+   "pt": "Capacete compatível com AGV Corsa R Mir Winter Test 2018"
+  }
+ },
+ {
+  "id": "59844ba7-b91b-4a59-85dd-978afa9d5dbe",
+  "antes": {
+   "es": "Casco AGV Pista GP R Winter Test 2018 Mexican",
+   "en": "AGV Pista GP R Winter Test 2018 Mexican Helmet",
+   "pt": "Capacete AGV Pista GP R Winter Test 2018 Mexican"
+  },
+  "nuevo": {
+   "es": "Casco compatible con AGV Pista GP R Winter Test 2018 Mexican",
+   "en": "Helmet compatible with AGV Pista GP R Winter Test 2018 Mexican",
+   "pt": "Capacete compatível com AGV Pista GP R Winter Test 2018 Mexican"
+  }
+ },
+ {
+  "id": "1af7c187-2ce4-4e41-acf4-0dbcac064b24",
+  "antes": {
+   "es": "Casco AGV Pista GP R Soleluna 2022",
+   "en": "AGV Pista GP R Soleluna 2022 Helmet",
+   "pt": "Capacete AGV Pista GP R Soleluna 2022"
+  },
+  "nuevo": {
+   "es": "Casco compatible con AGV Pista GP R Soleluna 2022",
+   "en": "Helmet compatible with AGV Pista GP R Soleluna 2022",
+   "pt": "Capacete compatível com AGV Pista GP R Soleluna 2022"
+  }
+ },
+ {
+  "id": "75545a13-47cc-48c8-ae58-308ab4f4f0a3",
+  "antes": {
+   "es": "Casco AGV Pista GP R Misano 2 2021",
+   "en": "AGV Pista GP R Misano 2 2021 Helmet",
+   "pt": "Capacete AGV Pista GP R Misano 2 2021"
+  },
+  "nuevo": {
+   "es": "Casco compatible con AGV Pista GP R Misano 2 2021",
+   "en": "Helmet compatible with AGV Pista GP R Misano 2 2021",
+   "pt": "Capacete compatível com AGV Pista GP R Misano 2 2021"
+  }
+ },
+ {
+  "id": "b6ecd6f7-d156-492b-8092-41ce1bbf0a89",
+  "antes": {
+   "es": "Casco AGV Pista GP R Rossi Morbidelli",
+   "en": "AGV Pista GP R Rossi Morbidelli Helmet",
+   "pt": "Capacete AGV Pista GP R Rossi Morbidelli"
+  },
+  "nuevo": {
+   "es": "Casco compatible con AGV Pista GP R Rossi Morbidelli",
+   "en": "Helmet compatible with AGV Pista GP R Rossi Morbidelli",
+   "pt": "Capacete compatível com AGV Pista GP R Rossi Morbidelli"
+  }
+ },
+ {
+  "id": "75137395-854b-48ea-b7de-7b714ac91617",
+  "antes": {
+   "es": "Casco AGV Pista GP R Misano Hands 2014",
+   "en": "AGV Pista GP R Misano Hands 2014 Helmet",
+   "pt": "Capacete AGV Pista GP R Misano Hands 2014"
+  },
+  "nuevo": {
+   "es": "Casco compatible con AGV Pista GP R Misano Hands 2014",
+   "en": "Helmet compatible with AGV Pista GP R Misano Hands 2014",
+   "pt": "Capacete compatível com AGV Pista GP R Misano Hands 2014"
+  }
+ },
+ {
+  "id": "efd8461e-5337-4588-8c0a-7c79572c76a6",
+  "antes": {
+   "es": "Casco AGV Pista GP R Project 46 3.0 Carbon",
+   "en": "AGV Pista GP R Project 46 3.0 Carbon Helmet",
+   "pt": "Capacete AGV Pista GP R Project 46 3.0 Carbon"
+  },
+  "nuevo": {
+   "es": "Casco compatible con AGV Pista GP R Project 46 3.0 Carbon",
+   "en": "Helmet compatible with AGV Pista GP R Project 46 3.0 Carbon",
+   "pt": "Capacete compatível com AGV Pista GP R Project 46 3.0 Carbon"
+  }
+ },
+ {
+  "id": "89352f55-8146-4e9f-ac33-cdb3063729cf",
+  "antes": {
+   "es": "Casco AGV Pista GP R Gold",
+   "en": "AGV Pista GP R Gold Helmet",
+   "pt": "Capacete AGV Pista GP R Gold"
+  },
+  "nuevo": {
+   "es": "Casco compatible con AGV Pista GP R Gold",
+   "en": "Helmet compatible with AGV Pista GP R Gold",
+   "pt": "Capacete compatível com AGV Pista GP R Gold"
+  }
+ },
+ {
+  "id": "e530f906-2d84-4179-b8be-93caca78c1c4",
+  "antes": {
+   "es": "Casco AGV Pista GP R Futuro / Carbonio Forjado",
+   "en": "AGV Pista GP R Futuro / Carbonio Forjado Helmet",
+   "pt": "Capacete AGV Pista GP R Futuro / Carbonio Forjado"
+  },
+  "nuevo": {
+   "es": "Casco compatible con AGV Pista GP R Futuro / Carbonio Forjado",
+   "en": "Helmet compatible with AGV Pista GP R Futuro / Carbonio Forjado",
+   "pt": "Capacete compatível com AGV Pista GP R Futuro / Carbonio Forjado"
+  }
+ },
+ {
+  "id": "0c8946c2-d645-4602-bd64-7515ab53dfd1",
+  "antes": {
+   "es": "Alerón de Casco AGV Pista GP R Misano 2 2021",
+   "en": "AGV Pista GP R Misano 2 2021 Helmet Spoiler",
+   "pt": "Spoiler de Capacete AGV Pista GP R Misano 2 2021"
+  },
+  "nuevo": {
+   "es": "Alerón compatible con AGV Pista GP R Misano 2 2021",
+   "en": "Spoiler compatible with AGV Pista GP R Misano 2 2021",
+   "pt": "Spoiler compatível com AGV Pista GP R Misano 2 2021"
+  }
+ },
+ {
+  "id": "d8248140-8426-4dfa-b9e5-fb4f58895bd6",
+  "antes": {
+   "es": "Casco AGV Pista GP R Rossi Misano 2019 Watermelon",
+   "en": "AGV Pista GP R Rossi Misano 2019 Watermelon Helmet",
+   "pt": "Capacete AGV Pista GP R Rossi Misano 2019 Watermelon"
+  },
+  "nuevo": {
+   "es": "Casco compatible con AGV Pista GP R Rossi Misano 2019 Watermelon",
+   "en": "Helmet compatible with AGV Pista GP R Rossi Misano 2019 Watermelon",
+   "pt": "Capacete compatível com AGV Pista GP R Rossi Misano 2019 Watermelon"
+  }
+ },
+ {
+  "id": "9c11d95d-dfab-4440-adb7-c8d0a2cb318e",
+  "antes": {
+   "es": "Casco AGV Pista GP R Joan Mir Leopard",
+   "en": "AGV Pista GP R Joan Mir Leopard Helmet",
+   "pt": "Capacete AGV Pista GP R Joan Mir Leopard"
+  },
+  "nuevo": {
+   "es": "Casco compatible con AGV Pista GP R Joan Mir Leopard",
+   "en": "Helmet compatible with AGV Pista GP R Joan Mir Leopard",
+   "pt": "Capacete compatível com AGV Pista GP R Joan Mir Leopard"
+  }
+ },
+ {
+  "id": "0ec0932d-0d01-463f-b19c-3a72b18d80bd",
+  "antes": {
+   "es": "Casco AGV Pista GP R Carbon Iridium",
+   "en": "AGV Pista GP R Carbon Iridium Helmet",
+   "pt": "Capacete AGV Pista GP R Carbon Iridium"
+  },
+  "nuevo": {
+   "es": "Casco compatible con AGV Pista GP R Carbon Iridium",
+   "en": "Helmet compatible with AGV Pista GP R Carbon Iridium",
+   "pt": "Capacete compatível com AGV Pista GP R Carbon Iridium"
+  }
+ },
+ {
+  "id": "287ee6fa-a8e6-43de-bed2-bbaa39b95c89",
+  "antes": {
+   "es": "Visera para Casco AGV K1, K3 y K5",
+   "en": "Visor for AGV K1, K3 and K5 Helmets",
+   "pt": "Viseira para Capacete AGV K1, K3 e K5"
+  },
+  "nuevo": {
+   "es": "Visera compatible con AGV K1, K3 y K5",
+   "en": "Visor compatible with AGV K1, K3 and K5",
+   "pt": "Viseira compatível com AGV K1, K3 e K5"
+  }
+ },
+ {
+  "id": "9aabb40a-581d-4d90-9934-b24923f4a4ff",
+  "antes": {
+   "es": "Bolts AGV Pista GP R/RR/Corsa/Corsa R/Pista GP RRS",
+   "en": "AGV Bolt Kit for Pista GP R/RR/Corsa/Corsa R/Pista GP RRS",
+   "pt": "Kit de Parafusos AGV para Pista GP R/RR/Corsa/Corsa R/Pista GP RRS"
+  },
+  "nuevo": {
+   "es": "Tornillos compatibles con AGV Pista GP R / RR / Corsa / Corsa R / Pista GP RRS",
+   "en": "Bolt Kit compatible with AGV Pista GP R / RR / Corsa / Corsa R / Pista GP RRS",
+   "pt": "Kit de Parafusos compatível com AGV Pista GP R / RR / Corsa / Corsa R / Pista GP RRS"
+  }
+ },
+ {
+  "id": "6c95d426-932e-41dc-b476-6818f39a4290",
+  "antes": {
+   "es": "Casco AGV Pista GP R Rossi Winter Test 2019",
+   "en": "AGV Pista GP R Rossi Winter Test 2019 Helmet",
+   "pt": "Capacete AGV Pista GP R Rossi Winter Test 2019"
+  },
+  "nuevo": {
+   "es": "Casco compatible con AGV Pista GP R Rossi Winter Test 2019",
+   "en": "Helmet compatible with AGV Pista GP R Rossi Winter Test 2019",
+   "pt": "Capacete compatível com AGV Pista GP R Rossi Winter Test 2019"
+  }
+ },
+ {
+  "id": "1095c001-8071-4e68-a5c9-21a279ba1f98",
+  "antes": {
+   "es": "Casco AGV Pista GP R World Title 2003",
+   "en": "AGV Pista GP R World Title 2003 Helmet",
+   "pt": "Capacete AGV Pista GP R World Title 2003"
+  },
+  "nuevo": {
+   "es": "Casco compatible con AGV Pista GP R World Title 2003",
+   "en": "Helmet compatible with AGV Pista GP R World Title 2003",
+   "pt": "Capacete compatível com AGV Pista GP R World Title 2003"
+  }
+ },
+ {
+  "id": "7f1e0d5b-5685-456b-a38f-d2e772de80ba",
+  "antes": {
+   "es": "Almohadilla AGV Crown Pad Pista GP R/GP RR/ Corsa R",
+   "en": "AGV Crown Pad for Pista GP R / GP RR / Corsa R",
+   "pt": "Almofada Superior (Crown Pad) AGV para Pista GP R / GP RR / Corsa R"
+  },
+  "nuevo": {
+   "es": "Almohadilla Crown Pad compatible con AGV Pista GP R / GP RR / Corsa R",
+   "en": "Crown Pad compatible with AGV Pista GP R / GP RR / Corsa R",
+   "pt": "Almofada Superior (Crown Pad) compatível com AGV Pista GP R / GP RR / Corsa R"
+  }
+ },
+ {
+  "id": "bc477f4c-1744-47fb-9c03-3bb41d190675",
+  "antes": {
+   "es": "Lente Pinlock 120 Max Vision AGV Pista GP R/ GP RR/ Corsa-R",
+   "en": "AGV Pinlock 120 Max Vision Lens for Pista GP R / GP RR / Corsa R",
+   "pt": "Lente Pinlock 120 Max Vision AGV para Pista GP R / GP RR / Corsa R"
+  },
+  "nuevo": {
+   "es": "Lente Pinlock 120 Max Vision compatible con AGV Pista GP R / GP RR / Corsa-R",
+   "en": "Pinlock 120 Max Vision Lens compatible with AGV Pista GP R / GP RR / Corsa-R",
+   "pt": "Lente Pinlock 120 Max Vision compatível com AGV Pista GP R / GP RR / Corsa-R"
+  }
+ },
+ {
+  "id": "990d2f33-06c9-44d1-84ab-c25de1f62738",
+  "antes": {
+   "es": "Alerón de Casco AGV Pista GP R Soleluna 2022",
+   "en": "AGV Pista GP R Soleluna 2022 Helmet Spoiler",
+   "pt": "Spoiler de Capacete AGV Pista GP R Soleluna 2022"
+  },
+  "nuevo": {
+   "es": "Alerón compatible con AGV Pista GP R Soleluna 2022",
+   "en": "Spoiler compatible with AGV Pista GP R Soleluna 2022",
+   "pt": "Spoiler compatível com AGV Pista GP R Soleluna 2022"
+  }
+ },
+ {
+  "id": "1d0d18d6-f1e4-4b42-bcc0-ce24fa3676a6",
+  "antes": {
+   "es": "Alerón de Casco AGV Pista GP R Soleluna 2019",
+   "en": "AGV Pista GP R Soleluna 2019 Helmet Spoiler",
+   "pt": "Spoiler de Capacete AGV Pista GP R Soleluna 2019"
+  },
+  "nuevo": {
+   "es": "Alerón compatible con AGV Pista GP R Soleluna 2019",
+   "en": "Spoiler compatible with AGV Pista GP R Soleluna 2019",
+   "pt": "Spoiler compatível com AGV Pista GP R Soleluna 2019"
+  }
+ },
+ {
+  "id": "7e7f9963-4835-4cb1-965b-b8418e7075bb",
+  "antes": {
+   "es": "Alerón de Casco AGV Pista GP R / GP RR / Corsa R Transparente",
+   "en": "AGV Pista GP R / GP RR / Corsa R Clear Helmet Spoiler",
+   "pt": "Spoiler de Capacete AGV Pista GP R / GP RR / Corsa R Transparente"
+  },
+  "nuevo": {
+   "es": "Alerón compatible con AGV Pista GP R / GP RR / Corsa R Transparente",
+   "en": "Spoiler compatible with AGV Pista GP R / GP RR / Corsa R Clear",
+   "pt": "Spoiler compatível com AGV Pista GP R / GP RR / Corsa R Transparente"
+  }
+ },
+ {
+  "id": "08264f55-2563-46af-ab4e-75e203979535",
+  "antes": {
+   "es": "Alerón de Casco AGV GP R Ducati V4S",
+   "en": "AGV GP R Ducati V4S Helmet Spoiler",
+   "pt": "Spoiler de Capacete AGV GP R Ducati V4S"
+  },
+  "nuevo": {
+   "es": "Alerón compatible con AGV GP R Ducati V4S",
+   "en": "Spoiler compatible with AGV GP R Ducati V4S",
+   "pt": "Spoiler compatível com AGV GP R Ducati V4S"
+  }
+ },
+ {
+  "id": "e1572517-41ac-41ce-9505-a7d1ac728489",
+  "antes": {
+   "es": "Alerón de Casco AGV Pista GP R Yamaha R1M",
+   "en": "AGV Pista GP R Yamaha R1M Helmet Spoiler",
+   "pt": "Spoiler de Capacete AGV Pista GP R Yamaha R1M"
+  },
+  "nuevo": {
+   "es": "Alerón compatible con AGV Pista GP R Yamaha R1M",
+   "en": "Spoiler compatible with AGV Pista GP R Yamaha R1M",
+   "pt": "Spoiler compatível com AGV Pista GP R Yamaha R1M"
+  }
+ },
+ {
+  "id": "17390cad-6b13-4085-a86f-ed05b71d4123",
+  "antes": {
+   "es": "Alerón de Casco AGV GP R/GP RR",
+   "en": "AGV GP R/GP RR Helmet Spoiler",
+   "pt": "Spoiler de Capacete AGV GP R/GP RR"
+  },
+  "nuevo": {
+   "es": "Alerón compatible con AGV GP R / GP RR",
+   "en": "Spoiler compatible with AGV GP R / GP RR",
+   "pt": "Spoiler compatível com AGV GP R / GP RR"
+  }
+ },
+ {
+  "id": "6bd2cd42-a5ba-463e-9fb5-71e44afb68a6",
+  "antes": {
+   "es": "Alerón de Casco AGV Pista GP R Winter Test",
+   "en": "AGV Pista GP R Winter Test Helmet Spoiler",
+   "pt": "Spoiler de Capacete AGV Pista GP R Winter Test"
+  },
+  "nuevo": {
+   "es": "Alerón compatible con AGV Pista GP R Winter Test",
+   "en": "Spoiler compatible with AGV Pista GP R Winter Test",
+   "pt": "Spoiler compatível com AGV Pista GP R Winter Test"
+  }
+ },
+ {
+  "id": "b38d5cae-415b-4b85-affe-7ac77c6d4ddf",
+  "antes": {
+   "es": "Alerón de Casco AGV Pista GP R Joan Mir",
+   "en": "AGV Pista GP R Joan Mir Helmet Spoiler",
+   "pt": "Spoiler de Capacete AGV Pista GP R Joan Mir"
+  },
+  "nuevo": {
+   "es": "Alerón compatible con AGV Pista GP R Joan Mir",
+   "en": "Spoiler compatible with AGV Pista GP R Joan Mir",
+   "pt": "Spoiler compatível com AGV Pista GP R Joan Mir"
+  }
+ },
+ {
+  "id": "3e954696-8015-4ede-8027-f037da03310c",
+  "antes": {
+   "es": "Deflector de Nariz de Visor GP R/GP RR/Corsa R",
+   "en": "Visor Nose Deflector for GP R/GP RR/Corsa R",
+   "pt": "Defletor de Nariz para GP R/GP RR/Corsa R"
+  },
+  "nuevo": {
+   "es": "Deflector de Nariz de Visor compatible con AGV GP R / GP RR / Corsa R",
+   "en": "Visor Nose Deflector compatible with AGV GP R / GP RR / Corsa R",
+   "pt": "Defletor de Nariz compatível com AGV GP R / GP RR / Corsa R"
+  }
+ },
+ {
+  "id": "8471749a-dae7-4b47-8ce8-6bcada1ceb62",
+  "antes": {
+   "es": "Kit de Botón de Cierre de Pantalla de Visera Pista GP R/GP RR/Corsa R",
+   "en": "Visor Lock Button Kit for Pista GP R/GP RR/Corsa R",
+   "pt": "Kit de Botão de Trava da Viseira Pista GP R/GP RR/Corsa R"
+  },
+  "nuevo": {
+   "es": "Kit de Botón de Cierre de Visera compatible con AGV Pista GP R / GP RR / Corsa R",
+   "en": "Visor Lock Button Kit compatible with AGV Pista GP R / GP RR / Corsa R",
+   "pt": "Kit de Botão de Trava da Viseira compatível com AGV Pista GP R / GP RR / Corsa R"
+  }
+ },
+ {
+  "id": "d9116082-65d2-4cc3-b557-5fd326ba6de6",
+  "antes": {
+   "es": "Mecanismo de Bloqueo de Visera Pista GP R/GP RR/Corsa R",
+   "en": "Visor Locking Mechanism for Pista GP R/GP RR/Corsa R",
+   "pt": "Mecanismo de Trava da Viseira Pista GP R/GP RR/Corsa R"
+  },
+  "nuevo": {
+   "es": "Mecanismo de Bloqueo de Visera compatible con AGV Pista GP R / GP RR / Corsa R",
+   "en": "Visor Locking Mechanism compatible with AGV Pista GP R / GP RR / Corsa R",
+   "pt": "Mecanismo de Trava da Viseira compatível com AGV Pista GP R / GP RR / Corsa R"
+  }
+ },
+ {
+  "id": "3f45263f-7186-4503-a0e8-cdce50cfca73",
+  "antes": {
+   "es": "Kit de Pivote Visor Pista GP R/GP RR/Corsa R",
+   "en": "Visor Pivot Kit for Pista GP R/GP RR/Corsa R",
+   "pt": "Kit de Pivô da Viseira Pista GP R/GP RR/Corsa R"
+  },
+  "nuevo": {
+   "es": "Kit de Pivote de Visor compatible con AGV Pista GP R / GP RR / Corsa R",
+   "en": "Visor Pivot Kit compatible with AGV Pista GP R / GP RR / Corsa R",
+   "pt": "Kit de Pivô da Viseira compatível com AGV Pista GP R / GP RR / Corsa R"
+  }
+ },
+ {
+  "id": "0a2b4948-353b-45c9-ab06-979ed48623c3",
+  "antes": {
+   "es": "Visor Pista AGV GP R/GP RR/Corsa R",
+   "en": "AGV Pista Visor for GP R/GP RR/Corsa R",
+   "pt": "Viseira Pista AGV GP R/GP RR/Corsa R"
+  },
+  "nuevo": {
+   "es": "Visor compatible con AGV Pista GP R / GP RR / Corsa R",
+   "en": "Visor compatible with AGV Pista GP R / GP RR / Corsa R",
+   "pt": "Viseira compatível com AGV Pista GP R / GP RR / Corsa R"
+  }
+ },
+ {
+  "id": "c13341c4-5390-41d0-90df-5e32c55e8b81",
+  "antes": {
+   "es": "Casco AGV Pista GP R Rossi Winter Test 2017 Tavullia",
+   "en": "AGV Pista GP R Rossi Winter Test 2017 Tavullia Helmet",
+   "pt": "Capacete AGV Pista GP R Rossi Winter Test 2017 Tavullia"
+  },
+  "nuevo": {
+   "es": "Casco compatible con AGV Pista GP R Rossi Winter Test 2017 Tavullia",
+   "en": "Helmet compatible with AGV Pista GP R Rossi Winter Test 2017 Tavullia",
+   "pt": "Capacete compatível com AGV Pista GP R Rossi Winter Test 2017 Tavullia"
+  }
+ },
+ {
+  "id": "97fc8fe0-0794-44b2-a5fd-c1ea6bf73848",
+  "antes": {
+   "es": "Casco AGV Pista GP R Mugello 2017",
+   "en": "AGV Pista GP R Mugello 2017 Helmet",
+   "pt": "Capacete AGV Pista GP R Mugello 2017"
+  },
+  "nuevo": {
+   "es": "Casco compatible con AGV Pista GP R Mugello 2017",
+   "en": "Helmet compatible with AGV Pista GP R Mugello 2017",
+   "pt": "Capacete compatível com AGV Pista GP R Mugello 2017"
+  }
+ },
+ {
+  "id": "54f3a96d-fe24-48fc-ad31-3c78bc55491d",
+  "antes": {
+   "es": "Casco AGV Pista GP R Ducati Panigale V4S",
+   "en": "AGV Pista GP R Ducati Panigale V4S Helmet",
+   "pt": "Capacete AGV Pista GP R Ducati Panigale V4S"
+  },
+  "nuevo": {
+   "es": "Casco compatible con AGV Pista GP R Ducati Panigale V4S",
+   "en": "Helmet compatible with AGV Pista GP R Ducati Panigale V4S",
+   "pt": "Capacete compatível com AGV Pista GP R Ducati Panigale V4S"
+  }
+ },
+ {
+  "id": "668699ee-f9ef-47e3-994d-7b51618c4302",
+  "antes": {
+   "es": "Casco AGV Pista GP R Misano 2021 Pink",
+   "en": "AGV Pista GP R Misano 2021 Pink Helmet",
+   "pt": "Capacete AGV Pista GP R Misano 2021 Pink"
+  },
+  "nuevo": {
+   "es": "Casco compatible con AGV Pista GP R Misano 2021 Pink",
+   "en": "Helmet compatible with AGV Pista GP R Misano 2021 Pink",
+   "pt": "Capacete compatível com AGV Pista GP R Misano 2021 Pink"
+  }
+ },
+ {
+  "id": "0d6d90e9-b881-4e0c-9137-8283e48da19d",
+  "antes": {
+   "es": "Casco AGV Pista GP R Project 2.0 46 Carbono 2017",
+   "en": "AGV Pista GP R Project 2.0 46 Carbono 2017 Helmet",
+   "pt": "Capacete AGV Pista GP R Project 2.0 46 Carbono 2017"
+  },
+  "nuevo": {
+   "es": "Casco compatible con AGV Pista GP R Project 2.0 46 Carbono 2017",
+   "en": "Helmet compatible with AGV Pista GP R Project 2.0 46 Carbono 2017",
+   "pt": "Capacete compatível com AGV Pista GP R Project 2.0 46 Carbono 2017"
+  }
+ },
+ {
+  "id": "c535e55b-e97e-4107-82fe-da9ee5dd0fef",
+  "antes": {
+   "es": "Casco AGV Pista GP R Gran Premio Carbon/Italy",
+   "en": "AGV Pista GP R Gran Premio Carbon/Italy Helmet",
+   "pt": "Capacete AGV Pista GP R Gran Premio Carbon/Italy"
+  },
+  "nuevo": {
+   "es": "Casco compatible con AGV Pista GP R Gran Premio Carbon / Italy",
+   "en": "Helmet compatible with AGV Pista GP R Gran Premio Carbon / Italy",
+   "pt": "Capacete compatível com AGV Pista GP R Gran Premio Carbon / Italy"
+  }
+ },
+ {
+  "id": "056884e1-12b4-4896-b067-2c525b2788c8",
+  "antes": {
+   "es": "Casco AGV Pista GP R Yamaha R1M",
+   "en": "AGV Pista GP R Yamaha R1M Helmet",
+   "pt": "Capacete AGV Pista GP R Yamaha R1M"
+  },
+  "nuevo": {
+   "es": "Casco compatible con AGV Pista GP R Yamaha R1M",
+   "en": "Helmet compatible with AGV Pista GP R Yamaha R1M",
+   "pt": "Capacete compatível com AGV Pista GP R Yamaha R1M"
+  }
+ },
+ {
+  "id": "9d336284-9dc2-45e9-8bce-6ed96729062a",
+  "antes": {
+   "es": "Casco AGV Pista GP RR Performante Carbon/Red",
+   "en": "AGV Pista GP RR Performante Carbon/Red Helmet",
+   "pt": "Capacete AGV Pista GP RR Performante Carbon/Red"
+  },
+  "nuevo": {
+   "es": "Casco compatible con AGV Pista GP RR Performante Carbon / Red",
+   "en": "Helmet compatible with AGV Pista GP RR Performante Carbon / Red",
+   "pt": "Capacete compatível com AGV Pista GP RR Performante Carbon / Red"
+  }
+ },
+ {
+  "id": "b5c6012f-d829-4cf2-8f34-ff04e019171a",
+  "antes": {
+   "es": "Alerón de Casco AGV GP R/GP RR/Corsa R",
+   "en": "AGV GP R/GP RR/Corsa R Helmet Spoiler",
+   "pt": "Spoiler de Capacete AGV GP R/GP RR/Corsa R"
+  },
+  "nuevo": {
+   "es": "Alerón compatible con AGV GP R / GP RR / Corsa R",
+   "en": "Spoiler compatible with AGV GP R / GP RR / Corsa R",
+   "pt": "Spoiler compatível com AGV GP R / GP RR / Corsa R"
+  }
+ },
+ {
+  "id": "e2216de3-200e-4656-8325-d19543293695",
+  "antes": {
+   "es": "Alerón de Casco AGV Pista GP R / GP RR / Corsa R",
+   "en": "AGV Pista GP R / GP RR / Corsa R Helmet Spoiler",
+   "pt": "Spoiler de Capacete AGV Pista GP R / GP RR / Corsa R"
+  },
+  "nuevo": {
+   "es": "Alerón compatible con AGV Pista GP R / GP RR / Corsa R",
+   "en": "Spoiler compatible with AGV Pista GP R / GP RR / Corsa R",
+   "pt": "Spoiler compatível com AGV Pista GP R / GP RR / Corsa R"
+  }
+ },
+ {
+  "id": "0278aa63-2943-4829-9610-87236b17eadf",
+  "antes": {
+   "es": "Casco AGV Pista GP R Gloss Black",
+   "en": "AGV Pista GP R Gloss Black Helmet",
+   "pt": "Capacete AGV Pista GP R Gloss Black"
+  },
+  "nuevo": {
+   "es": "Casco compatible con AGV Pista GP R Gloss Black",
+   "en": "Helmet compatible with AGV Pista GP R Gloss Black",
+   "pt": "Capacete compatível com AGV Pista GP R Gloss Black"
+  }
+ }
+]
