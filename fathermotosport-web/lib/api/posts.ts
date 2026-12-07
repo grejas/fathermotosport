@@ -6,7 +6,11 @@ export async function getPosts(page = 1): Promise<PaginatedResponse<Post>> {
   return data;
 }
 
-export async function getPostBySlug(slug: string): Promise<Post> {
-  const { data } = await apiClient.get<{ data: Post }>(`/posts/${slug}`);
+/** `locale`: desde el servidor hay que pasarlo (el X-Locale solo lo pone el navegador). */
+export async function getPostBySlug(slug: string, locale?: string): Promise<Post> {
+  const { data } = await apiClient.get<{ data: Post }>(`/posts/${slug}`, {
+    params: locale && locale !== "es" ? { locale } : undefined,
+    headers: locale ? { "X-Locale": locale } : undefined,
+  });
   return data.data;
 }

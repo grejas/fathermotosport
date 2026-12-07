@@ -8,9 +8,9 @@ import { alternatesFor, ogLocale } from "@/lib/seo";
 import { translateText } from "@/lib/utils/translate";
 import type { Post } from "@/lib/types";
 
-const getPost = cache(async (slug: string) => {
+const getPost = cache(async (slug: string, locale = "es") => {
   try {
-    return await getPostBySlug(slug);
+    return await getPostBySlug(slug, locale);
   } catch {
     return null;
   }
@@ -22,8 +22,9 @@ const getPost = cache(async (slug: string) => {
  * original en español, como antes.
  */
 const getPostTraducido = cache(async (slug: string, locale: string): Promise<Post | null> => {
-  const post = await getPost(slug);
-  if (!post || locale === "es") return post;
+  const post = await getPost(slug, locale);
+  // Escrito a mano en ese idioma: se usa tal cual. Si no, traducción automática.
+  if (!post || locale === "es" || post.translated) return post;
   const [title, excerpt, content] = await Promise.all([
     translateText(post.title, locale),
     post.excerpt ? translateText(post.excerpt, locale) : Promise.resolve(post.excerpt),
