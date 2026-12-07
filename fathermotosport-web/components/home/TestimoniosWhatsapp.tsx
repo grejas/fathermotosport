@@ -21,9 +21,9 @@ export function TestimoniosWhatsapp() {
         <p className="text-sm text-brand-muted">{t("wa_subtitle")}</p>
       </div>
 
-      <ul className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-3">
+      <ul className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:mx-0 md:flex-wrap md:justify-center md:overflow-visible md:px-0">
         {TESTIMONIOS_WHATSAPP.map((item) => (
-          <li key={item.id} className="w-[85%] shrink-0 snap-center md:w-auto">
+          <li key={item.id} className="w-[85%] shrink-0 snap-center md:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.75rem)]">
             <figure className="flex h-full flex-col rounded-2xl border border-white/[0.08] bg-brand-card p-5">
               <div className="relative rounded-2xl rounded-tl-sm bg-[#1f2c33] px-4 py-3 shadow-[0_1px_0_rgba(0,0,0,0.4)]">
                 <blockquote lang="es" className="text-[15px] leading-relaxed text-[#e9edef]">
