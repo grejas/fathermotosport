@@ -24,7 +24,6 @@ const LISTA: TestimonioWhatsapp[] = [
   {
     id: "jaime-z-2026-12-02",
     nombre: "Jaime Z.",
-    ciudad: "Tarija, Bolivia",
     fecha: "2026-12-02",
     texto: "Saludos buen día ya recogí mi pedido llegó en buen estado muchas gracias funciona perfectamente",
     permiso: "2026-12-06, por llamada telefónica",
@@ -32,7 +31,6 @@ const LISTA: TestimonioWhatsapp[] = [
   {
     id: "walter-h-2026-11-28",
     nombre: "Walter H.",
-    ciudad: "Bermejo, Tarija, Bolivia",
     fecha: "2026-11-28",
     texto:
       "Cómo está buenas noches hoy día acabo de recoger el pedido y ya lo calzamos y todo y está todo de 10 así que cualquier cosa le aviso",
@@ -41,7 +39,6 @@ const LISTA: TestimonioWhatsapp[] = [
   {
     id: "antonio-a-2026-12-02",
     nombre: "Antonio A.",
-    ciudad: "Mallorca, España",
     fecha: "2026-12-02",
     texto:
       "Buenos días...el casco ha llegado pero no es original creo yo..no viene empaquetado como agv... gracias de todas formas",
@@ -50,7 +47,6 @@ const LISTA: TestimonioWhatsapp[] = [
   {
     id: "wilver-y-2026-11-30",
     nombre: "Wilver Y.",
-    ciudad: "La Paz, Bolivia",
     fecha: "2026-11-30",
     texto: "Ya recogí",
     permiso: "2026-12-07, autorización confirmada por Gerson",
@@ -58,7 +54,6 @@ const LISTA: TestimonioWhatsapp[] = [
   {
     id: "david-p-2026-11-21",
     nombre: "David P.",
-    ciudad: "El Alto, Bolivia",
     fecha: "2026-11-21",
     texto: "Ya me llegó",
     permiso: "2026-12-07, autorización confirmada por Gerson",
@@ -66,7 +61,6 @@ const LISTA: TestimonioWhatsapp[] = [
   {
     id: "ivan-s-2026-11-16",
     nombre: "Iván S.",
-    ciudad: "La Paz, Bolivia",
     fecha: "2026-11-16",
     texto: "Buenas tardes ya lo recoji muchas gracias",
     permiso: "2026-12-07, autorización confirmada por Gerson",
@@ -74,7 +68,6 @@ const LISTA: TestimonioWhatsapp[] = [
   {
     id: "ricardo-s-2026-11-16",
     nombre: "Ricardo S.",
-    ciudad: "Cochabamba, Bolivia",
     fecha: "2026-11-16",
     texto: "Muchas gracias a Ustedes, que tengan un buen dia!",
     permiso: "2026-12-07, autorización confirmada por Gerson",
@@ -82,7 +75,6 @@ const LISTA: TestimonioWhatsapp[] = [
   {
     id: "gary-b-2026-11-09",
     nombre: "Gary B.",
-    ciudad: "Santa Cruz, Bolivia",
     fecha: "2026-11-09",
     texto: "Mi estimado buenas tardes ya lo recogí muchas gracias",
     permiso: "2026-12-07, autorización confirmada por Gerson",
@@ -90,7 +82,6 @@ const LISTA: TestimonioWhatsapp[] = [
   {
     id: "jonathan-o-2026-11-26",
     nombre: "Jonathan O.",
-    ciudad: "Santa Cruz, Bolivia",
     fecha: "2026-11-26",
     texto: "Recibido",
     permiso: "2026-12-07, autorización confirmada por Gerson",
@@ -105,7 +96,6 @@ const LISTA: TestimonioWhatsapp[] = [
   {
     id: "edwin-m-2026-07-26",
     nombre: "Edwin M.",
-    ciudad: "Tupiza, Potosí, Bolivia",
     fecha: "2026-07-26",
     texto: "Muchas gracias por el servicio 👍",
     permiso: "2026-12-07, autorización confirmada por Gerson",
@@ -113,7 +103,6 @@ const LISTA: TestimonioWhatsapp[] = [
   {
     id: "samuel-o-2026-06-25",
     nombre: "Samuel O.",
-    ciudad: "Sucre, Bolivia",
     fecha: "2026-06-25",
     texto: "Ya lo recogí, todo bien, gracias",
     permiso: "2026-12-07, autorización confirmada por Gerson",
@@ -121,7 +110,6 @@ const LISTA: TestimonioWhatsapp[] = [
   {
     id: "alvaro-c-2026-07-06",
     nombre: "Álvaro C.",
-    ciudad: "El Alto, Bolivia",
     fecha: "2026-07-06",
     texto: "Ya lo recogí gracias me gusto los guantes",
     permiso: "2026-12-07, autorización confirmada por Gerson",
@@ -129,7 +117,6 @@ const LISTA: TestimonioWhatsapp[] = [
   {
     id: "elson-m-2025-10-20",
     nombre: "Elson M.",
-    ciudad: "El Alto, Bolivia",
     fecha: "2025-10-20",
     texto: "Ya lo recogí",
     permiso: "2026-12-07, autorización confirmada por Gerson",
