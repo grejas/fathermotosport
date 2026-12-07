@@ -40,7 +40,7 @@ def guia_aleron(loc):
 <p>Mueve el alerón con la mano: no debe tener juego ni hacer ruido. Si al desmontar viste fisuras en la calota, el problema ya no es el alerón: un casco con la calota dañada debe reemplazarse.</p>
 <h2>¿Qué alerón elegir?</h2>
 <p>Si quieres el aspecto original, el {a(prod(loc, S), "alerón transparente compatible con Pista GP R / GP RR / Corsa R")} es la opción más discreta. Si prefieres darle otro carácter al casco, tenemos alerones decorados con las pinturas de Rossi, Mir y los equipos de MotoGP. Todos están en la página de {a(P, "repuestos para AGV Pista GP R")}.</p>
-<p><em>Repuestos compatibles. FatherMotoSport no es distribuidor oficial de AGV; AGV y Pista GP R son marcas de sus dueños.</em></p>""",
+<p><em>Repuestos compatibles con AGV Pista GP R.</em></p>""",
         }
     if loc == "en":
         return {
@@ -57,7 +57,7 @@ def guia_aleron(loc):
 <p>Wiggle the spoiler by hand: it shouldn't move or rattle. If you saw cracks in the shell while it was apart, the spoiler is no longer the issue: a helmet with a damaged shell must be replaced.</p>
 <h2>Which spoiler should you choose?</h2>
 <p>For a stock look, the {a(prod(loc, S), "clear spoiler compatible with the Pista GP R / GP RR / Corsa R")} is the most discreet choice. If you'd rather give your helmet a new character, we carry spoilers in Rossi, Mir and MotoGP team liveries. You'll find them all on our {a(P, "AGV Pista GP R parts")} page.</p>
-<p><em>Compatible parts. FatherMotoSport is not an authorized AGV dealer; AGV and Pista GP R are trademarks of their respective owners.</em></p>""",
+<p><em>Parts compatible with the AGV Pista GP R.</em></p>""",
         }
     return {
         "title": "Como trocar o aerofólio do AGV Pista GP R passo a passo",
@@ -73,7 +73,7 @@ def guia_aleron(loc):
 <p>Mexa o aerofólio com a mão: ele não deve ter folga nem fazer barulho. Se ao desmontar você viu trincas no casco, o problema já não é o aerofólio: um capacete com o casco danificado deve ser substituído.</p>
 <h2>Qual aerofólio escolher?</h2>
 <p>Para o visual original, o {a(prod(loc, S), "aerofólio transparente compatível com Pista GP R / GP RR / Corsa R")} é a opção mais discreta. Se preferir dar outra cara ao capacete, temos aerofólios com as pinturas de Rossi, Mir e das equipes da MotoGP. Estão todos na página de {a(P, "peças para AGV Pista GP R")}.</p>
-<p><em>Peças compatíveis. A FatherMotoSport não é revendedora oficial AGV; AGV e Pista GP R são marcas de seus donos.</em></p>""",
+<p><em>Peças compatíveis com AGV Pista GP R.</em></p>""",
     }
 
 
@@ -99,7 +99,7 @@ def guia_compat(loc):
 <p>El alerón es la pieza que más cambia entre modelos. La propia AGV vende alerones distintos según el casco, así que revisa siempre el nombre del repuesto. Nuestros alerones decorados (Soleluna, Winter Test, Joan Mir, Ducati, Yamaha) están hechos para el Pista GP R; los lisos indican en su nombre si sirven también para GP RR y Corsa R.</p>
 <h2>Regla rápida</h2>
 <p>Si el nombre del repuesto menciona tu modelo, es compatible. Si no lo menciona, pregúntanos antes de comprar. Todas las piezas, agrupadas por tipo y con su compatibilidad, están en la página de {a(P, "repuestos para AGV Pista GP R")}.</p>
-<p><em>Repuestos compatibles. FatherMotoSport no es distribuidor oficial de AGV; AGV, Pista GP R, Pista GP RR y Corsa R son marcas de sus dueños.</em></p>""",
+<p><em>Repuestos compatibles con AGV Pista GP R, Pista GP RR y Corsa R.</em></p>""",
         }
     if loc == "en":
         return {
@@ -114,7 +114,7 @@ def guia_compat(loc):
 <p>The spoiler is the part that changes most between models. AGV itself sells different spoilers depending on the helmet, so always check the part name. Our livery spoilers (Soleluna, Winter Test, Joan Mir, Ducati, Yamaha) are made for the Pista GP R; the plain ones state in their names whether they also fit the GP RR and Corsa R.</p>
 <h2>Quick rule</h2>
 <p>If the part name mentions your model, it fits. If it doesn't, ask us before you buy. Every part, grouped by type with its fitment, is on our {a(P, "AGV Pista GP R parts")} page.</p>
-<p><em>Compatible parts. FatherMotoSport is not an authorized AGV dealer; AGV, Pista GP R, Pista GP RR and Corsa R are trademarks of their respective owners.</em></p>""",
+<p><em>Parts compatible with the AGV Pista GP R, Pista GP RR and Corsa R.</em></p>""",
         }
     return {
         "title": "AGV Pista GP R, GP RR ou Corsa R: quais peças servem no seu capacete",
@@ -128,7 +128,7 @@ def guia_compat(loc):
 <p>O aerofólio é a peça que mais muda entre modelos. A própria AGV vende aerofólios diferentes conforme o capacete, então confira sempre o nome da peça. Nossos aerofólios decorados (Soleluna, Winter Test, Joan Mir, Ducati, Yamaha) são feitos para o Pista GP R; os lisos informam no nome se servem também no GP RR e no Corsa R.</p>
 <h2>Regra rápida</h2>
 <p>Se o nome da peça cita o seu modelo, é compatível. Se não cita, pergunte antes de comprar. Todas as peças, agrupadas por tipo e com a compatibilidade, estão na página de {a(P, "peças para AGV Pista GP R")}.</p>
-<p><em>Peças compatíveis. A FatherMotoSport não é revendedora oficial AGV; AGV, Pista GP R, Pista GP RR e Corsa R são marcas de seus donos.</em></p>""",
+<p><em>Peças compatíveis com AGV Pista GP R, Pista GP RR e Corsa R.</em></p>""",
     }
 
 
@@ -161,7 +161,7 @@ def guia_liveries(loc):
 <p>Todos tienen el mismo precio y se montan con los tornillos del alerón, igual que el original. Si es tu primera vez, sigue nuestra guía para cambiar el alerón paso a paso.</p>
 <h2>Antes de comprar</h2>
 <p>Estos alerones están hechos para el Pista GP R. Si tu casco es un GP RR o un Corsa R, revisa el nombre de cada repuesto o escríbenos antes de comprar. Puedes ver todos los alerones y el resto de piezas en la página de {a(P, "repuestos para AGV Pista GP R")}.</p>
-<p><em>Alerones compatibles de diseño réplica, no fabricados por AGV. FatherMotoSport no es distribuidor oficial de AGV; los nombres de marcas, pilotos y equipos se usan solo para describir la decoración.</em></p>""",
+<p><em>Alerones compatibles con AGV Pista GP R.</em></p>""",
         }
     if loc == "en":
         return {
@@ -175,7 +175,7 @@ def guia_liveries(loc):
 <p>They're all the same price and mount with the spoiler screws, just like the original. If it's your first time, follow our step-by-step guide to replacing the spoiler.</p>
 <h2>Before you buy</h2>
 <p>These spoilers are made for the Pista GP R. If you have a GP RR or Corsa R, check each part name or message us before you order. You can see every spoiler and the rest of the parts on our {a(P, "AGV Pista GP R parts")} page.</p>
-<p><em>Compatible replica-design spoilers, not made by AGV. FatherMotoSport is not an authorized AGV dealer; brand, rider and team names are used only to describe the livery.</em></p>""",
+<p><em>Spoilers compatible with the AGV Pista GP R.</em></p>""",
         }
     return {
         "title": "Aerofólios decorados para AGV Pista GP R: Soleluna, Winter Test e mais",
@@ -188,7 +188,7 @@ def guia_liveries(loc):
 <p>Todos têm o mesmo preço e são fixados com os parafusos do aerofólio, como o original. Se é a primeira vez, siga nosso guia para trocar o aerofólio passo a passo.</p>
 <h2>Antes de comprar</h2>
 <p>Estes aerofólios são feitos para o Pista GP R. Se o seu capacete é um GP RR ou Corsa R, confira o nome de cada peça ou fale com a gente antes de comprar. Veja todos os aerofólios e as demais peças na página de {a(P, "peças para AGV Pista GP R")}.</p>
-<p><em>Aerofólios compatíveis de design réplica, não fabricados pela AGV. A FatherMotoSport não é revendedora oficial AGV; nomes de marcas, pilotos e equipes são usados só para descrever a pintura.</em></p>""",
+<p><em>Aerofólios compatíveis com AGV Pista GP R.</em></p>""",
     }
 
 
