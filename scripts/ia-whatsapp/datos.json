@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-03",
+ "fecha": "2026-12-07",
  "pagos": {
   "sepa": true,
   "us_bank": true,
@@ -291,7 +291,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-american",
-   "nombre": "Casco AGV Pista GP R American",
+   "nombre": "Casco compatible con AGV Pista GP R American",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -305,7 +305,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-black",
-   "nombre": "Casco AGV Pista GP R Black",
+   "nombre": "Casco compatible con AGV Pista GP R Black",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -319,7 +319,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-carbon-iridium",
-   "nombre": "Casco AGV Pista GP R Carbon Iridium",
+   "nombre": "Casco compatible con AGV Pista GP R Carbon Iridium",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -333,7 +333,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-ducati-panigale-v4s",
-   "nombre": "Casco AGV Pista GP R Ducati Panigale V4S",
+   "nombre": "Casco compatible con AGV Pista GP R Ducati Panigale V4S",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -346,7 +346,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-futuro-carbonio-forjado",
-   "nombre": "Casco AGV Pista GP R Futuro / Carbonio Forjado",
+   "nombre": "Casco compatible con AGV Pista GP R Futuro / Carbonio Forjado",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -360,7 +360,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-gloss-black",
-   "nombre": "Casco AGV Pista GP R Gloss Black",
+   "nombre": "Casco compatible con AGV Pista GP R Gloss Black",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -374,7 +374,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-gold",
-   "nombre": "Casco AGV Pista GP R Gold",
+   "nombre": "Casco compatible con AGV Pista GP R Gold",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -388,7 +388,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-gran-premio-carbonitaly",
-   "nombre": "Casco AGV Pista GP R Gran Premio Carbon/Italy",
+   "nombre": "Casco compatible con AGV Pista GP R Gran Premio Carbon / Italy",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -402,7 +402,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-joan-mir-leopard",
-   "nombre": "Casco AGV Pista GP R Joan Mir Leopard",
+   "nombre": "Casco compatible con AGV Pista GP R Joan Mir Leopard",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -416,7 +416,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-joan-mir-monster-2021",
-   "nombre": "Casco AGV Pista GP R Joan Mir Monster 2021",
+   "nombre": "Casco compatible con AGV Pista GP R Joan Mir Monster 2021",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -430,7 +430,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-joan-mir-world-champion",
-   "nombre": "Casco AGV Pista GP R Joan Mir World Champion",
+   "nombre": "Casco compatible con AGV Pista GP R Joan Mir World Champion",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -443,7 +443,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-missano-2-2021",
-   "nombre": "Casco AGV Pista GP R Misano 2 2021",
+   "nombre": "Casco compatible con AGV Pista GP R Misano 2 2021",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -457,7 +457,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-missano-2021-pink",
-   "nombre": "Casco AGV Pista GP R Misano 2021 Pink",
+   "nombre": "Casco compatible con AGV Pista GP R Misano 2021 Pink",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -471,7 +471,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-missano-hans-2014",
-   "nombre": "Casco AGV Pista GP R Misano Hands 2014",
+   "nombre": "Casco compatible con AGV Pista GP R Misano Hands 2014",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -485,7 +485,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-muguello-2017",
-   "nombre": "Casco AGV Pista GP R Mugello 2017",
+   "nombre": "Casco compatible con AGV Pista GP R Mugello 2017",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -498,7 +498,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-project-46-30-carbon",
-   "nombre": "Casco AGV Pista GP R Project 46 3.0 Carbon",
+   "nombre": "Casco compatible con AGV Pista GP R Project 46 3.0 Carbon",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -512,7 +512,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-red-bull",
-   "nombre": "Casco AGV Pista GP R Red Bull",
+   "nombre": "Casco compatible con AGV Pista GP R Red Bull",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -526,7 +526,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-rossi-missano-2019-watermelon",
-   "nombre": "Casco AGV Pista GP R Rossi Misano 2019 Watermelon",
+   "nombre": "Casco compatible con AGV Pista GP R Rossi Misano 2019 Watermelon",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -540,7 +540,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-rossi-morbidelli",
-   "nombre": "Casco AGV Pista GP R Rossi Morbidelli",
+   "nombre": "Casco compatible con AGV Pista GP R Rossi Morbidelli",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -554,7 +554,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-rossi-mugello-2019",
-   "nombre": "Casco AGV Pista GP R Rossi Mugello 2019",
+   "nombre": "Casco compatible con AGV Pista GP R Rossi Mugello 2019",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -563,7 +563,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-rossi-winter-test-2017-tavullia",
-   "nombre": "Casco AGV Pista GP R Rossi Winter Test 2017 Tavullia",
+   "nombre": "Casco compatible con AGV Pista GP R Rossi Winter Test 2017 Tavullia",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -577,7 +577,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-rossi-winter-test-2019",
-   "nombre": "Casco AGV Pista GP R Rossi Winter Test 2019",
+   "nombre": "Casco compatible con AGV Pista GP R Rossi Winter Test 2019",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -591,7 +591,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-soleluna-2017",
-   "nombre": "Casco AGV Pista GP R Soleluna 2017",
+   "nombre": "Casco compatible con AGV Pista GP R Soleluna 2017",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -605,7 +605,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-soleluna-2018",
-   "nombre": "Casco AGV Pista GP R Soleluna 2018",
+   "nombre": "Casco compatible con AGV Pista GP R Soleluna 2018",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -619,7 +619,7 @@
   },
   {
    "slug": "casco-pista-gp-r-soleluna-2022",
-   "nombre": "Casco AGV Pista GP R Soleluna 2022",
+   "nombre": "Casco compatible con AGV Pista GP R Soleluna 2022",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -633,7 +633,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-winter-test-2018-mexican",
-   "nombre": "Casco AGV Pista GP R Winter Test 2018 Mexican",
+   "nombre": "Casco compatible con AGV Pista GP R Winter Test 2018 Mexican",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -647,7 +647,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-world-title-2002",
-   "nombre": "Casco AGV Pista GP R World Title 2002",
+   "nombre": "Casco compatible con AGV Pista GP R World Title 2002",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -656,7 +656,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-world-title-2003",
-   "nombre": "Casco AGV Pista GP R World Title 2003",
+   "nombre": "Casco compatible con AGV Pista GP R World Title 2003",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -670,7 +670,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-yamaha-r1m",
-   "nombre": "Casco AGV Pista GP R Yamaha R1M",
+   "nombre": "Casco compatible con AGV Pista GP R Yamaha R1M",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -683,21 +683,8 @@
    "stock": true
   },
   {
-   "slug": "casco-shoei-x-fourteen-marquez-6-tc-1",
-   "nombre": "Casco SHOEI X-Fourteen - Marquez 6 TC-1",
-   "categoria": "Cascos",
-   "precio": 430.0,
-   "final": 430.0,
-   "tallas": [
-    "M",
-    "L",
-    "XL"
-   ],
-   "stock": true
-  },
-  {
    "slug": "casco-shoei-x-fifteen-marquez-7",
-   "nombre": "Casco Shoei X-Fifteen Marquez 7",
+   "nombre": "Casco compatible con Shoei X-Fifteen Marquez 7",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -711,7 +698,7 @@
   },
   {
    "slug": "casco-shoei-x-fifteen-marquez-8",
-   "nombre": "Casco Shoei X-Fifteen Marquez 8",
+   "nombre": "Casco compatible con Shoei X-Fifteen Marquez 8",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -725,7 +712,7 @@
   },
   {
    "slug": "casco-shoei-x-fifteen-alex-marquez-73",
-   "nombre": "Casco Shoei X-Fifteen Álex Márquez 73",
+   "nombre": "Casco compatible con Shoei X-Fifteen Álex Márquez 73",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -734,7 +721,20 @@
   },
   {
    "slug": "casco-shoei-x-fourtheen-bmw",
-   "nombre": "Casco Shoei X-Fourteen BMW",
+   "nombre": "Casco compatible con Shoei X-Fourteen BMW",
+   "categoria": "Cascos",
+   "precio": 430.0,
+   "final": 430.0,
+   "tallas": [
+    "M",
+    "L",
+    "XL"
+   ],
+   "stock": true
+  },
+  {
+   "slug": "casco-shoei-x-fourteen-marquez-6-tc-1",
+   "nombre": "Casco compatible con Shoei X-Fourteen Marquez 6 TC-1",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -747,7 +747,7 @@
   },
   {
    "slug": "casco-shoei-x-spirit-iii",
-   "nombre": "Casco Shoei X-Spirit III",
+   "nombre": "Casco compatible con Shoei X-Spirit III",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -760,7 +760,7 @@
   },
   {
    "slug": "casco-shoei-x-spirit-iii-am73-tc-2",
-   "nombre": "Casco Shoei X-Spirit III AM73 TC-2",
+   "nombre": "Casco compatible con Shoei X-Spirit III AM73 TC-2",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -774,24 +774,10 @@
   },
   {
    "slug": "casco-shoei-x-spirit-lii-ktm-1290-super-duke-r",
-   "nombre": "Casco Shoei X-Spirit III KTM 1290 Super Duke R",
+   "nombre": "Casco compatible con Shoei X-Spirit III KTM 1290 Super Duke R",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
-   "tallas": [
-    "M",
-    "L",
-    "XL",
-    "XXL"
-   ],
-   "stock": true
-  },
-  {
-   "slug": "casco-agv-pista-gp-r-project-20-46-carbono-2017",
-   "nombre": "Casco AGV Pista GP R Project 2.0 46 Carbono 2017",
-   "categoria": "Cascos",
-   "precio": 600.0,
-   "final": 600.0,
    "tallas": [
     "M",
     "L",
@@ -850,7 +836,7 @@
   },
   {
    "slug": "casco-agv-corsa-r-mir-winter-test-2018",
-   "nombre": "Casco AGV Corsa R Mir Winter Test 2018",
+   "nombre": "Casco compatible con AGV Corsa R Mir Winter Test 2018",
    "categoria": "Cascos",
    "precio": 799.0,
    "final": 799.0,
@@ -860,8 +846,22 @@
    "stock": true
   },
   {
+   "slug": "casco-agv-pista-gp-r-project-20-46-carbono-2017",
+   "nombre": "Casco AGV Pista GP R Project 2.0 46 Carbono 2017",
+   "categoria": "Cascos",
+   "precio": 800.0,
+   "final": 800.0,
+   "tallas": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "stock": true
+  },
+  {
    "slug": "casco-agv-pista-gp-rr-performante-carbonred",
-   "nombre": "Casco AGV Pista GP RR Performante Carbon/Red",
+   "nombre": "Casco compatible con AGV Pista GP RR Performante Carbon / Red",
    "categoria": "Cascos",
    "precio": 800.0,
    "final": 800.0,
@@ -874,7 +874,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-rr-black-carbon",
-   "nombre": "Casco AGV Pista GP RR Black Carbon",
+   "nombre": "Casco compatible con AGV Pista GP RR Black Carbon",
    "categoria": "Cascos",
    "precio": 909.99,
    "final": 909.99,
@@ -1888,7 +1888,7 @@
   },
   {
    "slug": "lente-pinlock-120-max-vision-agv-pista-gp-r-gp-rr-corsa-r",
-   "nombre": "Lente Pinlock 120 Max Vision AGV Pista GP R/ GP RR/ Corsa-R",
+   "nombre": "Lente Pinlock 120 Max Vision compatible con AGV Pista GP R / GP RR / Corsa-R",
    "categoria": "Accesorios",
    "precio": 30.0,
    "final": 30.0,
@@ -1968,27 +1968,8 @@
    "stock": true
   },
   {
-   "slug": "alas-led-decorativo-iluminado",
-   "nombre": "ALAS LED DECORATIVO ILUMINADO",
-   "categoria": "Accesorios",
-   "precio": 99.99,
-   "final": 99.99,
-   "tallas": [
-    "Azul",
-    "Blanco",
-    "Dorado",
-    "Dragón Azul",
-    "Fénix Amarillo",
-    "Lobo Lila",
-    "Rojo",
-    "Rosado",
-    "Verde"
-   ],
-   "stock": true
-  },
-  {
-   "slug": "bolts-agv-pista-gp-r-rr-corsa-corsa-r-pista-gp-rrs",
-   "nombre": "Bolts AGV Pista GP R/RR/Corsa/Corsa R/Pista GP RRS",
+   "slug": "kit-de-boton-de-cierre-de-pantalla-de-visera-pista-gp-rgp-rrcorsa-r",
+   "nombre": "Kit de Botón de Cierre de Visera compatible con AGV Pista GP R / GP RR / Corsa R",
    "categoria": "Repuestos",
    "precio": 19.99,
    "final": 19.99,
@@ -1996,8 +1977,8 @@
    "stock": true
   },
   {
-   "slug": "kit-de-boton-de-cierre-de-pantalla-de-visera-pista-gp-rgp-rrcorsa-r",
-   "nombre": "Kit de Botón de Cierre de Pantalla de Visera Pista GP R/GP RR/Corsa R",
+   "slug": "bolts-agv-pista-gp-r-rr-corsa-corsa-r-pista-gp-rrs",
+   "nombre": "Tornillos compatibles con AGV Pista GP R / RR / Corsa / Corsa R / Pista GP RRS",
    "categoria": "Repuestos",
    "precio": 19.99,
    "final": 19.99,
@@ -2006,7 +1987,7 @@
   },
   {
    "slug": "deflector-de-nariz-de-visor-gp-rgp-rrcorsa-r",
-   "nombre": "Deflector de Nariz de Visor GP R/GP RR/Corsa R",
+   "nombre": "Deflector de Nariz de Visor compatible con AGV GP R / GP RR / Corsa R",
    "categoria": "Repuestos",
    "precio": 29.99,
    "final": 29.99,
@@ -2015,7 +1996,7 @@
   },
   {
    "slug": "kit-de-pivote-visor-pista-gp-rgp-rrcorsa-r",
-   "nombre": "Kit de Pivote Visor Pista GP R/GP RR/Corsa R",
+   "nombre": "Kit de Pivote de Visor compatible con AGV Pista GP R / GP RR / Corsa R",
    "categoria": "Repuestos",
    "precio": 29.99,
    "final": 29.99,
@@ -2024,7 +2005,7 @@
   },
   {
    "slug": "mecanismo-de-bloqueo-de-visera-pista-gp-rgp-rrcorsa-r",
-   "nombre": "Mecanismo de Bloqueo de Visera Pista GP R/GP RR/Corsa R",
+   "nombre": "Mecanismo de Bloqueo de Visera compatible con AGV Pista GP R / GP RR / Corsa R",
    "categoria": "Repuestos",
    "precio": 49.99,
    "final": 49.99,
@@ -2033,7 +2014,7 @@
   },
   {
    "slug": "visera-para-casco-agv-k1-k3-y-k5",
-   "nombre": "Visera para Casco AGV K1, K3 y K5",
+   "nombre": "Visera compatible con AGV K1, K3 y K5",
    "categoria": "Repuestos",
    "precio": 49.99,
    "final": 49.99,
@@ -2058,7 +2039,7 @@
   },
   {
    "slug": "almuadilla-agv-crown-pad-pista-gp-rgp-rr-corsa-r",
-   "nombre": "Almohadilla AGV Crown Pad Pista GP R/GP RR/ Corsa R",
+   "nombre": "Almohadilla Crown Pad compatible con AGV Pista GP R / GP RR / Corsa R",
    "categoria": "Repuestos",
    "precio": 69.99,
    "final": 69.99,
@@ -2067,7 +2048,7 @@
   },
   {
    "slug": "visor-pista-agv-gp-rgp-rrcorsa-r",
-   "nombre": "Visor Pista AGV GP R/GP RR/Corsa R",
+   "nombre": "Visor compatible con AGV Pista GP R / GP RR / Corsa R",
    "categoria": "Repuestos",
    "precio": 69.99,
    "final": 69.99,
@@ -2075,21 +2056,8 @@
    "stock": true
   },
   {
-   "slug": "aleron-de-casco-agv-gp-r-ducati-v4s",
-   "nombre": "Alerón de Casco AGV GP R Ducati V4S",
-   "categoria": "Repuestos",
-   "precio": 105.0,
-   "final": 105.0,
-   "tallas": [
-    "M",
-    "L",
-    "XXL"
-   ],
-   "stock": true
-  },
-  {
    "slug": "aleron-de-casco-agv-gp-rgp-rr",
-   "nombre": "Alerón de Casco AGV GP R/GP RR",
+   "nombre": "Alerón compatible con AGV GP R / GP RR",
    "categoria": "Repuestos",
    "precio": 105.0,
    "final": 105.0,
@@ -2102,7 +2070,20 @@
   },
   {
    "slug": "aleron-de-casco-agv-gp-rgp-rrcorsa-r",
-   "nombre": "Alerón de Casco AGV GP R/GP RR/Corsa R",
+   "nombre": "Alerón compatible con AGV GP R / GP RR / Corsa R",
+   "categoria": "Repuestos",
+   "precio": 105.0,
+   "final": 105.0,
+   "tallas": [
+    "M",
+    "L",
+    "XXL"
+   ],
+   "stock": true
+  },
+  {
+   "slug": "aleron-de-casco-agv-gp-r-ducati-v4s",
+   "nombre": "Alerón compatible con AGV GP R Ducati V4S",
    "categoria": "Repuestos",
    "precio": 105.0,
    "final": 105.0,
@@ -2115,7 +2096,7 @@
   },
   {
    "slug": "aleron-de-casco-agv-pista-gp-r-gp-rr-corsa-r",
-   "nombre": "Alerón de Casco AGV Pista GP R / GP RR / Corsa R",
+   "nombre": "Alerón compatible con AGV Pista GP R / GP RR / Corsa R",
    "categoria": "Repuestos",
    "precio": 105.0,
    "final": 105.0,
@@ -2128,7 +2109,7 @@
   },
   {
    "slug": "aleron-de-casco-agv-pista-gp-r-gp-rr-corsa-r-transparente",
-   "nombre": "Alerón de Casco AGV Pista GP R / GP RR / Corsa R Transparente",
+   "nombre": "Alerón compatible con AGV Pista GP R / GP RR / Corsa R Transparente",
    "categoria": "Repuestos",
    "precio": 105.0,
    "final": 105.0,
@@ -2141,7 +2122,7 @@
   },
   {
    "slug": "aleron-de-casco-agv-pista-gp-r-joan-mir",
-   "nombre": "Alerón de Casco AGV Pista GP R Joan Mir",
+   "nombre": "Alerón compatible con AGV Pista GP R Joan Mir",
    "categoria": "Repuestos",
    "precio": 105.0,
    "final": 105.0,
@@ -2154,7 +2135,7 @@
   },
   {
    "slug": "aleron-de-casco-agv-pista-gp-r-missano-2-2021",
-   "nombre": "Alerón de Casco AGV Pista GP R Misano 2 2021",
+   "nombre": "Alerón compatible con AGV Pista GP R Misano 2 2021",
    "categoria": "Repuestos",
    "precio": 105.0,
    "final": 105.0,
@@ -2167,7 +2148,7 @@
   },
   {
    "slug": "aleron-de-casco-agv-pista-gp-r-soleluna-2019",
-   "nombre": "Alerón de Casco AGV Pista GP R Soleluna 2019",
+   "nombre": "Alerón compatible con AGV Pista GP R Soleluna 2019",
    "categoria": "Repuestos",
    "precio": 105.0,
    "final": 105.0,
@@ -2180,7 +2161,7 @@
   },
   {
    "slug": "aleron-de-casco-agv-pista-gp-r-soleluna-2022",
-   "nombre": "Alerón de Casco AGV Pista GP R Soleluna 2022",
+   "nombre": "Alerón compatible con AGV Pista GP R Soleluna 2022",
    "categoria": "Repuestos",
    "precio": 105.0,
    "final": 105.0,
@@ -2193,7 +2174,7 @@
   },
   {
    "slug": "aleron-de-casco-agv-pista-gp-r-winter-test",
-   "nombre": "Alerón de Casco AGV Pista GP R Winter Test",
+   "nombre": "Alerón compatible con AGV Pista GP R Winter Test",
    "categoria": "Repuestos",
    "precio": 105.0,
    "final": 105.0,
@@ -2206,7 +2187,7 @@
   },
   {
    "slug": "aleron-de-casco-agv-pista-gp-r-yamaha-r1m",
-   "nombre": "Alerón de Casco AGV Pista GP R Yamaha R1M",
+   "nombre": "Alerón compatible con AGV Pista GP R Yamaha R1M",
    "categoria": "Repuestos",
    "precio": 105.0,
    "final": 105.0,
@@ -2219,7 +2200,7 @@
   },
   {
    "slug": "aleron-de-casco-alpinestars-supertech-r10",
-   "nombre": "Alerón de Casco Alpinestars Supertech R10",
+   "nombre": "Alerón compatible con Alpinestars Supertech R10",
    "categoria": "Repuestos",
    "precio": 129.0,
    "final": 129.0,
@@ -2228,6 +2209,52 @@
     "L",
     "XXL"
    ],
+   "stock": true
+  },
+  {
+   "slug": "alas-led-decorativo-iluminado",
+   "nombre": "ALAS LED DECORATIVO ILUMINADO",
+   "categoria": "Alas LED",
+   "precio": 59.99,
+   "final": 59.99,
+   "tallas": [
+    "Alas de dragón largas - Azul",
+    "Alas de dragón largas - Blanco",
+    "Alas de dragón largas - Dorado",
+    "Alas de dragón largas - Rojo",
+    "Alas de dragón largas - Rosado",
+    "Alas de dragón largas - Verde",
+    "Alas de ángel - Amarillo",
+    "Alas de ángel - Azul",
+    "Alas de ángel - Blanco",
+    "Alas de ángel - Rojo",
+    "Alas de ángel - Verde"
+   ],
+   "stock": true
+  },
+  {
+   "slug": "alas-led-dragon-con-cadena",
+   "nombre": "Alas LED de dragón con cadena",
+   "categoria": "Alas LED",
+   "precio": 75.99,
+   "final": 75.99,
+   "tallas": [
+    "Amarillo",
+    "Azul",
+    "Blanco",
+    "Celeste",
+    "Rojo",
+    "Verde"
+   ],
+   "stock": true
+  },
+  {
+   "slug": "alas-led-american",
+   "nombre": "Alas LED American",
+   "categoria": "Alas LED",
+   "precio": 99.99,
+   "final": 99.99,
+   "tallas": [],
    "stock": true
   }
  ]
