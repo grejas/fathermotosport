@@ -102,6 +102,22 @@ const LISTA: TestimonioWhatsapp[] = [
     texto: "Llego gracias",
     permiso: "2026-12-07, autorización confirmada por Gerson",
   },
+  {
+    id: "edwin-m-2026-07-26",
+    nombre: "Edwin M.",
+    ciudad: "Tupiza, Potosí, Bolivia",
+    fecha: "2026-07-26",
+    texto: "Muchas gracias por el servicio 👍",
+    permiso: "2026-12-07, autorización confirmada por Gerson",
+  },
+  {
+    id: "samuel-o-2026-06-25",
+    nombre: "Samuel O.",
+    ciudad: "Sucre, Bolivia",
+    fecha: "2026-06-25",
+    texto: "Ya lo recogí, todo bien, gracias",
+    permiso: "2026-12-07, autorización confirmada por Gerson",
+  },
 ];
 
 /** Más recientes primero. */
