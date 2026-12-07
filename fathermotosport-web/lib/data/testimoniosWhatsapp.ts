@@ -10,7 +10,8 @@
 export type TestimonioWhatsapp = {
   id: string;
   nombre: string;
-  ciudad: string;
+  /** Ciudad y país; se omite si no la conocemos. */
+  ciudad?: string;
   /** Fecha del mensaje del cliente (AAAA-MM-DD). */
   fecha: string;
   /** Texto literal del cliente. */
@@ -92,6 +93,13 @@ const LISTA: TestimonioWhatsapp[] = [
     ciudad: "Santa Cruz, Bolivia",
     fecha: "2026-11-26",
     texto: "Recibido",
+    permiso: "2026-12-07, autorización confirmada por Gerson",
+  },
+  {
+    id: "edw-2026-12-06",
+    nombre: "Edw.",
+    fecha: "2026-12-06",
+    texto: "Llego gracias",
     permiso: "2026-12-07, autorización confirmada por Gerson",
   },
 ];

@@ -43,7 +43,7 @@ export function TestimoniosWhatsapp() {
                 </span>
                 <span className="min-w-0">
                   <span className="block text-sm font-semibold text-brand-white">{item.nombre}</span>
-                  <span className="block text-xs text-brand-muted">{item.ciudad}</span>
+                  {item.ciudad && <span className="block text-xs text-brand-muted">{item.ciudad}</span>}
                 </span>
               </figcaption>
 
