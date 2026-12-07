@@ -19,11 +19,14 @@ export function ProductGallery({
   images,
   name,
   focusImageId,
+  onImageSelect,
 }: {
   images: ProductImage[];
   name: string;
   /** Si cambia (el cliente elige otra opción), la galería salta a esa foto. */
   focusImageId?: string | null;
+  /** El cliente eligió una foto (miniatura, flechas o deslizando): la ficha puede elegir su opción. */
+  onImageSelect?: (imageId: string) => void;
 }) {
   const t = useTranslations("gallery");
   const etiquetaDeMiniatura = useEtiquetaDeMiniatura();
@@ -53,7 +56,12 @@ export function ProductGallery({
     setLupa({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 });
   };
 
-  const goTo = (delta: number) => setActive((i) => (i + delta + images.length) % images.length);
+  const elegir = (i: number) => {
+    setActive(i);
+    const id = images[i]?.id;
+    if (id) onImageSelect?.(id);
+  };
+  const goTo = (delta: number) => elegir((active + delta + images.length) % images.length);
 
   const onTouchStart = (e: React.TouchEvent) => {
     // Sobre los controles del video (barra de tiempo, botones) el deslizamiento es de
@@ -144,7 +152,7 @@ export function ProductGallery({
           {images.map((img, i) => (
             <button
               key={img.id}
-              onClick={() => setActive(i)}
+              onClick={() => elegir(i)}
               aria-label={etiquetaDeMiniatura(img, i, images.length)}
               aria-current={i === active || undefined}
               className={cn(
