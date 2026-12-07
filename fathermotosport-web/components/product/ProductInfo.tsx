@@ -46,11 +46,14 @@ export function ProductInfo({
   product,
   shippingReturns,
   onOptionChange,
+  requestedOption,
 }: {
   product: Product;
   shippingReturns: ShippingReturnsSummary;
   /** Avisa a la galería qué opción (talla/color/modelo) está elegida para mostrar su foto. */
   onOptionChange?: (option: string | null) => void;
+  /** Opción elegida desde la galería (al tocar una foto): se selecciona modelo y color. */
+  requestedOption?: { value: string; n: number } | null;
 }) {
   const t = useTranslations("product");
   const locale = useLocale();
@@ -122,6 +125,32 @@ export function ProductInfo({
     setSize(s);
     setQty(1);
     setSizeTouched(true);
+  };
+
+  // La foto elegida en la galería elige su opción (modelo y color).
+  useEffect(() => {
+    if (requestedOption && sizes.includes(requestedOption.value)) selectSize(requestedOption.value);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [requestedOption?.n]);
+
+  // Opciones "Modelo - Color" (p. ej. «Alas de dragón con cadena - Verde»): dos selectores,
+  // primero el modelo y luego su color. Solo si todas las opciones tienen ese formato.
+  const SEP = " - ";
+  const grouped = sizes.length > 1 && sizes.every((s) => s.includes(SEP));
+  const splitOption = (s: string) => {
+    const i = s.lastIndexOf(SEP);
+    return { model: s.slice(0, i), color: s.slice(i + SEP.length) };
+  };
+  const models = grouped ? [...new Set(sizes.map((s) => splitOption(s).model))] : [];
+  const current = size && grouped ? splitOption(size) : null;
+  const colorsOfModel = (m: string) => sizes.filter((s) => splitOption(s).model === m);
+  const hasStock = (s: string) => variants.some((x) => x.size === s && x.stock > 0);
+  const selectModel = (m: string) => {
+    const opts = colorsOfModel(m);
+    // Conserva el color si el nuevo modelo lo tiene; si no, el primero disponible.
+    const mismo = current ? opts.find((s) => splitOption(s).color === current.color && hasStock(s)) : undefined;
+    const destino = mismo ?? opts.find(hasStock) ?? opts[0];
+    if (destino) selectSize(destino);
   };
 
   // Barra fija de compra (solo celular): aparece cuando el botón principal sale de pantalla.
@@ -248,7 +277,68 @@ export function ProductInfo({
         />
       )}
 
-      {sizes.length > 0 && (
+      {grouped && (
+        <div ref={sizesRef} className="scroll-mt-24 space-y-4">
+          <div>
+            <p className="mb-2 text-sm font-semibold text-brand-white">
+              {t("model")}
+              {current && <span className="font-normal text-brand-muted">: {current.model}</span>}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {models.map((m) => {
+                const disabled = !colorsOfModel(m).some(hasStock);
+                return (
+                  <button
+                    key={m}
+                    type="button"
+                    onClick={() => selectModel(m)}
+                    disabled={disabled}
+                    className={cn(
+                      "rounded-lg border px-3 py-2 text-sm font-medium transition",
+                      current?.model === m
+                        ? "border-brand-red bg-brand-red/10 text-brand-white"
+                        : "border-white/10 text-brand-muted hover:border-white/30",
+                      disabled && "cursor-not-allowed opacity-40 line-through"
+                    )}
+                  >
+                    {m}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+          <div>
+            <p className="mb-2 text-sm font-semibold text-brand-white">
+              {t("color")}
+              {current && <span className="font-normal text-brand-muted">: {current.color}</span>}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {(current ? colorsOfModel(current.model) : []).map((s) => {
+                const disabled = !hasStock(s);
+                return (
+                  <button
+                    key={s}
+                    type="button"
+                    onClick={() => selectSize(s)}
+                    disabled={disabled}
+                    className={cn(
+                      "min-w-[44px] rounded-lg border px-3 py-2 text-sm font-medium transition",
+                      size === s
+                        ? "border-brand-red bg-brand-red/10 text-brand-white"
+                        : "border-white/10 text-brand-muted hover:border-white/30",
+                      disabled && "cursor-not-allowed opacity-40 line-through"
+                    )}
+                  >
+                    {splitOption(s).color}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {sizes.length > 0 && !grouped && (
         <div ref={sizesRef} className="scroll-mt-24">
           <p className="mb-2 text-sm font-semibold text-brand-white">{optionLabel}</p>
           <div className="flex flex-wrap gap-2">

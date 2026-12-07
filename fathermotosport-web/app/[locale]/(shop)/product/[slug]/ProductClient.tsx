@@ -36,6 +36,16 @@ export function ProductClient({
   const [showVisorModal, setShowVisorModal] = useState(false);
   const [option, setOption] = useState<string | null>(null);
   const handleOptionChange = useCallback((o: string | null) => setOption(o), []);
+  // Foto elegida en la galería → la opción (modelo y color) que le corresponde.
+  const [requested, setRequested] = useState<{ value: string; n: number } | null>(null);
+  const handleImageSelect = useCallback(
+    (imageId: string) => {
+      const opciones = [...new Set((product?.variants ?? []).filter((v) => v.is_active).map((v) => v.size))];
+      const o = opciones.find((s) => s && variantImage(product?.images, s)?.id === imageId);
+      if (o) setRequested((r) => ({ value: o, n: (r?.n ?? 0) + 1 }));
+    },
+    [product]
+  );
 
   // Si el usuario llegó navegando desde el catálogo, router.back() lo devuelve
   // exactamente a esa página conservando filtros/orden/página (estado local
@@ -106,6 +116,7 @@ export function ProductClient({
               images={product.images ?? []}
               name={displayProduct.name}
               focusImageId={variantImage(product.images, option)?.id}
+              onImageSelect={handleImageSelect}
             />
           )}
           {helmet && (
@@ -120,7 +131,7 @@ export function ProductClient({
             </Button>
           )}
         </div>
-        <ProductInfo product={displayProduct} shippingReturns={shippingReturns} onOptionChange={handleOptionChange} />
+        <ProductInfo product={displayProduct} shippingReturns={shippingReturns} onOptionChange={handleOptionChange} requestedOption={requested} />
       </div>
 
       <ProductTabs product={displayProduct} />
