@@ -1,49 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useLocale } from "next-intl";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { ArrowLeft } from "lucide-react";
 import type { Post } from "@/lib/types";
 import { getImageUrl } from "@/lib/utils";
 import { Link } from "@/lib/i18n/navigation";
 import { ProductDescription } from "@/components/product/ProductDescription";
-import { translateText } from "@/lib/utils/translate";
 
 export function BlogPostClient({ post }: { post: Post }) {
-  const locale = useLocale();
-  const [translated, setTranslated] = useState<{
-    title: string;
-    excerpt: string | null;
-    content: string;
-  } | null>(null);
-
-  // Traduce silenciosamente title/excerpt/content al idioma activo (pt/en)
-  // usando la API pública de Google Translate. El contenido en la base de
-  // datos vive en español; en 'es' no se traduce nada. Mismo patrón que
-  // ProductClient.tsx para name/description.
-  useEffect(() => {
-    if (locale === "es") {
-      setTranslated(null);
-      return;
-    }
-    let cancelled = false;
-    (async () => {
-      const [title, excerpt, content] = await Promise.all([
-        translateText(post.title, locale),
-        post.excerpt ? translateText(post.excerpt, locale) : Promise.resolve(post.excerpt),
-        translateText(post.content, locale),
-      ]);
-      if (!cancelled) setTranslated({ title, excerpt, content });
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [post, locale]);
-
-  const displayPost = translated
-    ? { ...post, title: translated.title, excerpt: translated.excerpt, content: translated.content }
-    : post;
+  const t = useTranslations("seo");
+  // El artículo ya llega traducido desde el servidor (page.tsx), en el idioma de la URL.
+  const displayPost = post;
 
   return (
     <div className="mx-auto max-w-3xl px-4 pb-16 pt-16 sm:px-6 sm:pt-20 lg:pt-24">
@@ -51,7 +19,7 @@ export function BlogPostClient({ post }: { post: Post }) {
         href="/blog"
         className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-muted transition hover:text-brand-red"
       >
-        <ArrowLeft size={16} /> Volver al blog
+        <ArrowLeft size={16} /> {t("blog_back")}
       </Link>
 
       <div className="space-y-6">
@@ -83,7 +51,7 @@ export function BlogPostClient({ post }: { post: Post }) {
 
       <div className="mt-8">
         <Link href="/blog" className="btn-glass">
-          <ArrowLeft size={16} /> Volver al blog
+          <ArrowLeft size={16} /> {t("blog_back")}
         </Link>
       </div>
     </div>

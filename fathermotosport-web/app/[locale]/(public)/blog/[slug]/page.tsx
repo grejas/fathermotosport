@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import { getPostBySlug } from "@/lib/api/posts";
 import { getImageUrl } from "@/lib/utils";
 import { BlogPostClient } from "./BlogPostClient";
-import { alternatesFor } from "@/lib/seo";
+import { alternatesFor, ogLocale } from "@/lib/seo";
+import { translateText } from "@/lib/utils/translate";
+import type { Post } from "@/lib/types";
 
 const getPost = cache(async (slug: string) => {
   try {
@@ -14,8 +16,24 @@ const getPost = cache(async (slug: string) => {
   }
 });
 
+/**
+ * El artículo en el idioma de la URL, traducido en el servidor (caché de 7 días): así el
+ * HTML que lee Google ya viene en inglés o portugués. Si la traducción falla, queda el
+ * original en español, como antes.
+ */
+const getPostTraducido = cache(async (slug: string, locale: string): Promise<Post | null> => {
+  const post = await getPost(slug);
+  if (!post || locale === "es") return post;
+  const [title, excerpt, content] = await Promise.all([
+    translateText(post.title, locale),
+    post.excerpt ? translateText(post.excerpt, locale) : Promise.resolve(post.excerpt),
+    translateText(post.content, locale),
+  ]);
+  return { ...post, title, excerpt, content };
+});
+
 export async function generateMetadata({ params }: { params: { slug: string; locale: string } }): Promise<Metadata> {
-  const post = await getPost(params.slug);
+  const post = await getPostTraducido(params.slug, params.locale);
   if (!post) return {};
 
   const description = post.excerpt ?? undefined;
@@ -28,13 +46,14 @@ export async function generateMetadata({ params }: { params: { slug: string; loc
       title: post.title,
       description,
       type: "article",
+      locale: ogLocale(params.locale),
       images: post.cover_image ? [{ url: getImageUrl(post.cover_image) }] : undefined,
     },
   };
 }
 
-export default async function BlogPostPage({ params }: { params: { slug: string } }) {
-  const post = await getPost(params.slug);
+export default async function BlogPostPage({ params }: { params: { slug: string; locale: string } }) {
+  const post = await getPostTraducido(params.slug, params.locale);
   if (!post) notFound();
 
   return <BlogPostClient post={post} />;

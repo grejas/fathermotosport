@@ -74,11 +74,33 @@ const marcador = (i: number) =>
   `Zqxv${String.fromCharCode(97 + Math.floor(i / 26))}${String.fromCharCode(97 + (i % 26))}`;
 const PATRON_MARCADOR = /zqxv[a-z]{2}/gi;
 
-async function traducirConGoogle(texto: string, targetLang: string): Promise<string> {
+/** Idiomas a los que se traduce (el contenido del panel está en español). */
+export const IDIOMAS_TRADUCIBLES = ["pt", "en"] as const;
+
+/**
+ * Llamada directa a Google. Solo desde el servidor: el navegador la bloquea por CORS,
+ * así que el cliente pasa por /api/translate. En el servidor queda en la caché de
+ * datos de Next 7 días (mismo texto e idioma = misma URL), así Google la llama poco.
+ */
+export async function traducirConGoogleServidor(texto: string, targetLang: string): Promise<string> {
   const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=es&tl=${targetLang}&dt=t&q=${encodeURIComponent(texto)}`;
-  const res = await fetch(url);
+  const res = await fetch(url, { next: { revalidate: 60 * 60 * 24 * 7 } } as RequestInit);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const data = await res.json();
   return (data[0] as [string, string][]).map((item) => item[0]).join("");
+}
+
+async function traducirConGoogle(texto: string, targetLang: string): Promise<string> {
+  if (typeof window === "undefined") return traducirConGoogleServidor(texto, targetLang);
+  const res = await fetch("/api/translate", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ q: texto, tl: targetLang }),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const data = (await res.json()) as { text?: string };
+  if (typeof data.text !== "string") throw new Error("respuesta sin texto");
+  return data.text;
 }
 
 /**

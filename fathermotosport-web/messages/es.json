@@ -1040,5 +1040,18 @@
     "count_days": "Días",
     "count_hours": "Horas",
     "count_minutes": "Min"
+  },
+  "seo": {
+    "home_title": "FatherMotoSport | Cascos AGV, Shoei y Ruroc con envío gratis",
+    "home_description": "Cascos, guantes, botas y chaquetas de moto de AGV, Shoei, Ruroc y Alpinestars. Envío gratis a América y Europa y pago seguro.",
+    "catalog_description": "Catálogo completo de cascos, guantes, botas, chaquetas y accesorios para moto: AGV, Shoei, Shark, Alpinestars y más, con envío gratis.",
+    "catalog_category_description": "{name} con envío a toda América y Europa. AGV, Shoei, Shark, Alpinestars y más en FatherMotoSport.",
+    "blog_title": "Blog",
+    "blog_description": "Guías, comparativas y novedades de cascos y equipo de moto: tallas, certificaciones y consejos de FatherMotoSport.",
+    "terms_title": "Términos y Condiciones",
+    "terms_description": "Términos y condiciones de compra y uso de fathermotosport.com, operado por FATHERSON IMP LLC.",
+    "privacy_title": "Política de Privacidad y Cookies",
+    "privacy_description": "Cómo FATHERSON IMP LLC trata tus datos en fathermotosport.com: finalidades, proveedores, cookies y tus derechos (RGPD, LGPD y CCPA).",
+    "blog_back": "Volver al blog"
   }
 }

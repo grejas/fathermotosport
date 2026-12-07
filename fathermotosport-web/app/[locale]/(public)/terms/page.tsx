@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import { alternatesFor } from "@/lib/seo";
 import { LegalPage, type LegalSection } from "@/components/legal/LegalPage";
 import { LEGAL } from "@/components/legal/entity";
 
-export const metadata: Metadata = {
-  title: "Términos y Condiciones",
-  description: "Términos y condiciones de compra y uso de fathermotosport.com, operado por FATHERSON IMP LLC.",
-};
+export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
+  const t = await getTranslations({ locale, namespace: "seo" });
+  return {
+    title: t("terms_title"),
+    description: t("terms_description"),
+    alternates: alternatesFor("/terms", locale),
+  };
+}
 
 const sections: LegalSection[] = [
   {

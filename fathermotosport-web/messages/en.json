@@ -1040,5 +1040,18 @@
     "count_days": "Days",
     "count_hours": "Hours",
     "count_minutes": "Min"
+  },
+  "seo": {
+    "home_title": "FatherMotoSport | AGV, Shoei & Ruroc Helmets – Free Shipping",
+    "home_description": "Motorcycle helmets, gloves, boots and jackets from AGV, Shoei, Ruroc and Alpinestars. Free shipping to the Americas and Europe, secure checkout.",
+    "catalog_description": "Shop motorcycle helmets, gloves, boots, jackets and accessories from AGV, Shoei, Shark, Alpinestars and more, with free shipping.",
+    "catalog_category_description": "{name} shipped across the Americas and Europe. AGV, Shoei, Shark, Alpinestars and more at FatherMotoSport.",
+    "blog_title": "Blog",
+    "blog_description": "Motorcycle helmet and gear guides, comparisons and news: sizing, safety certifications and riding tips from FatherMotoSport.",
+    "terms_title": "Terms and Conditions",
+    "terms_description": "Terms and conditions of purchase and use of fathermotosport.com, operated by FATHERSON IMP LLC.",
+    "privacy_title": "Privacy and Cookie Policy",
+    "privacy_description": "How FATHERSON IMP LLC handles your data on fathermotosport.com: purposes, providers, cookies and your rights (GDPR, LGPD and CCPA).",
+    "blog_back": "Back to blog"
   }
 }

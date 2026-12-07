@@ -5,6 +5,7 @@ import { ContactEmail } from "@/components/shared/ContactEmail";
 import { TrackedWhatsappLink } from "@/components/analytics/TrackedWhatsappLink";
 import { getShippingReturnsContent } from "@/lib/shippingReturns";
 import { whatsappUrl } from "@/lib/api/storeSettings";
+import { alternatesFor } from "@/lib/seo";
 
 export async function generateMetadata({
   params: { locale },
@@ -13,7 +14,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { page } = await getShippingReturnsContent(locale);
 
-  return { title: page.title, description: page.description };
+  return { title: page.title, description: page.description, alternates: alternatesFor("/returns-policy", locale) };
 }
 
 export default async function ReturnsPolicyPage({
