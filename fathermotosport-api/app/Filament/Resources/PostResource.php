@@ -71,6 +71,21 @@ class PostResource extends Resource
                         ->columnSpanFull(),
                 ]),
 
+            // Traducciones escritas a mano. Si título o contenido de un idioma quedan vacíos,
+            // la web lo traduce automáticamente con Google, como antes.
+            Forms\Components\Section::make('Traducciones (inglés y portugués)')
+                ->description('Lo que ve la web en /en y /pt. Si dejas vacío el título o el contenido de un idioma, la web lo traduce automáticamente. Si cambias el texto en español, actualiza también estas.')
+                ->collapsed()
+                ->schema([
+                    Forms\Components\Tabs::make('Idiomas')->tabs(
+                        collect(['en' => 'Inglés', 'pt' => 'Portugués'])->map(fn (string $nombre, string $idioma) => Forms\Components\Tabs\Tab::make($nombre)->schema([
+                            Forms\Components\TextInput::make("translations.{$idioma}.title")->label('Título')->maxLength(200),
+                            Forms\Components\Textarea::make("translations.{$idioma}.excerpt")->label('Extracto')->maxLength(500)->rows(2),
+                            Forms\Components\RichEditor::make("translations.{$idioma}.content")->label('Contenido')->columnSpanFull(),
+                        ]))->values()->all()
+                    ),
+                ]),
+
             Forms\Components\Section::make('Publicación')
                 ->columns(2)
                 ->schema([
