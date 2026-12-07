@@ -4,7 +4,7 @@ import { Layers, MessageCircle, Ruler, Truck } from "lucide-react";
 import { ProductGrid } from "@/components/product/ProductGrid";
 import { TrackedWhatsappLink } from "@/components/analytics/TrackedWhatsappLink";
 import { getStoreSettings, whatsappUrl } from "@/lib/api/storeSettings";
-import { alternatesFor, jsonLdHtml, localeUrl, ogLocale, PRODUCTS_TAG, SITE_NAME } from "@/lib/seo";
+import { alternatesFor, jsonLdHtml, localeUrl, ogImageDefault, ogLocale, PRODUCTS_TAG, SITE_NAME } from "@/lib/seo";
 import type { PaginatedResponse, Product } from "@/lib/types";
 
 /**
@@ -57,7 +57,8 @@ export async function generateMetadata({ params: { locale } }: { params: { local
     title: { absolute: title },
     description,
     alternates: alternatesFor(PATH, locale),
-    openGraph: { title, description, locale: ogLocale(locale), url: localeUrl(PATH, locale) },
+    openGraph: { title, description, locale: ogLocale(locale), url: localeUrl(PATH, locale), images: [ogImageDefault(locale)] },
+    twitter: { card: "summary_large_image", title, description, images: [ogImageDefault(locale).url] },
   };
 }
 

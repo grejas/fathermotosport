@@ -15,7 +15,7 @@ import { getBannersServidor } from "@/lib/api/banners";
 import { getMenuCategories } from "@/lib/api/categories";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { alternatesFor, jsonLdHtml, ogLocale, organizationJsonLd } from "@/lib/seo";
+import { alternatesFor, jsonLdHtml, ogImageDefault, ogLocale, organizationJsonLd } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
   const t = await getTranslations({ locale: params.locale, namespace: "seo" });
@@ -31,6 +31,7 @@ export async function generateMetadata({ params }: { params: { locale: string } 
       description,
       locale: ogLocale(params.locale),
       url: alternatesFor("/", params.locale)?.canonical as string,
+      images: [ogImageDefault(params.locale)],
     },
   };
 }

@@ -38,6 +38,44 @@ export function ogLocale(locale: string): string {
   return OG_LOCALE[locale] ?? OG_LOCALE.es;
 }
 
+const OG_ALT: Record<string, string> = {
+  es: "FatherMotoSport: repuestos compatibles con AGV Pista GP R",
+  pt: "FatherMotoSport: peças compatíveis com AGV Pista GP R",
+  en: "FatherMotoSport: parts compatible with AGV Pista GP R",
+};
+
+/** Imagen para compartir por defecto (1200×630, una por idioma) en páginas sin foto propia. */
+export function ogImageDefault(locale: string) {
+  const l = OG_ALT[locale] ? locale : DEFAULT_LOCALE;
+  return { url: `/og/og-${l}.jpg`, width: 1200, height: 630, alt: OG_ALT[l] };
+}
+
+const SUFIJO_MARCA = " | FatherMotoSport";
+const TITULO_MAX = 60;
+const TITULO_TOLERANCIA = 66;
+
+/**
+ * Título para Google sin pasar de ~60 caracteres (lo que muestra sin cortar).
+ * - Si el nombre cabe con " | FatherMotoSport", se deja a la plantilla del layout.
+ * - Si no, va sin la marca (title.absolute).
+ * - Si el nombre solo ya es largo, se quitan modelos del final de la lista "A / B / C"
+ *   (se conserva el primero, p. ej. "compatible con AGV Pista GP R"); si no hay lista, va
+ *   completo, sin la marca.
+ */
+export function tituloSeo(nombre: string): string | { absolute: string } {
+  const limpio = nombre.replace(/\s+/g, " ").trim();
+  if (limpio.length + SUFIJO_MARCA.length <= TITULO_MAX) return limpio;
+  if (limpio.length <= TITULO_MAX) return { absolute: limpio };
+  const partes = limpio.split(" / ");
+  while (partes.length > 1) {
+    partes.pop();
+    const candidato = partes.join(" / ");
+    if (candidato.length <= TITULO_TOLERANCIA) return { absolute: candidato };
+  }
+  // Sin lista que acortar: el nombre completo sin la marca (mejor que una frase cortada).
+  return { absolute: limpio };
+}
+
 /** Las URLs de storage traen espacios y acentos: se codifican para que WhatsApp y Google las lean. */
 export function absoluteImage(url: string | null | undefined): string | undefined {
   if (!url) return undefined;

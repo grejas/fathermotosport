@@ -11,6 +11,7 @@ import {
   getProductServidor,
   jsonLdHtml,
   ogLocale,
+  tituloSeo,
   plainText,
   productJsonLd,
   breadcrumbJsonLd,
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const path = `/product/${product.slug}`;
 
   return {
-    title: titulo,
+    title: tituloSeo(titulo),
     description: descripcion,
     alternates: alternatesFor(path, params.locale),
     openGraph: {

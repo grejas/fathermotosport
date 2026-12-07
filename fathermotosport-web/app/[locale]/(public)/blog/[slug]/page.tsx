@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getPostBySlug } from "@/lib/api/posts";
 import { getImageUrl } from "@/lib/utils";
 import { BlogPostClient } from "./BlogPostClient";
-import { alternatesFor, ogLocale } from "@/lib/seo";
+import { alternatesFor, ogLocale, ogImageDefault, tituloSeo } from "@/lib/seo";
 import { translateText } from "@/lib/utils/translate";
 import type { Post } from "@/lib/types";
 
@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: { params: { slug: string; loc
   const description = post.excerpt ?? undefined;
 
   return {
-    title: post.title,
+    title: tituloSeo(post.title),
     description,
     alternates: alternatesFor(`/blog/${post.slug}`, params.locale),
     openGraph: {
@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: { params: { slug: string; loc
       description,
       type: "article",
       locale: ogLocale(params.locale),
-      images: post.cover_image ? [{ url: getImageUrl(post.cover_image) }] : undefined,
+      images: post.cover_image ? [{ url: getImageUrl(post.cover_image) }] : [ogImageDefault(params.locale)],
     },
   };
 }
