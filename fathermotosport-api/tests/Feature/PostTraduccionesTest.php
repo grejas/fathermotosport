@@ -2,10 +2,13 @@
 
 namespace Tests\Feature;
 
+use App\Filament\Resources\PostResource\Pages\CreatePost;
+use App\Filament\Resources\PostResource\Pages\EditPost;
 use App\Models\Post;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Livewire\Livewire;
 use Tests\TestCase;
 
 /** Artículos del blog con traducción escrita a mano (translations) y sin ella. */
@@ -69,5 +72,39 @@ class PostTraduccionesTest extends TestCase
         $this->getJson('/api/v1/posts?locale=en')
             ->assertOk()
             ->assertJsonPath('data.0.title', 'X');
+    }
+
+    public function test_el_panel_guarda_y_muestra_las_traducciones(): void
+    {
+        $this->actingAs(User::where('email', 'admin@fathermotosport.com')->firstOrFail());
+
+        Livewire::test(CreatePost::class)
+            ->fillForm([
+                'title' => 'Guía de tallas',
+                'slug' => 'guia-de-tallas',
+                'content' => '<p>Contenido</p>',
+                'status' => 'published',
+                'translations.en.title' => 'Size guide',
+                'translations.en.content' => '<p>Content</p>',
+                'translations.pt.title' => 'Guia de tamanhos',
+            ])
+            ->call('create')
+            ->assertHasNoFormErrors();
+
+        $post = Post::where('slug', 'guia-de-tallas')->firstOrFail();
+        $this->assertSame('Size guide', $post->translations['en']['title']);
+        $this->assertSame('<p>Content</p>', $post->translations['en']['content']);
+        $this->assertTrue($post->tieneTraduccion('en'));
+        // Portugués sin contenido: la web lo seguirá traduciendo automáticamente.
+        $this->assertFalse($post->tieneTraduccion('pt'));
+
+        Livewire::test(EditPost::class, ['record' => $post->getRouteKey()])
+            ->assertFormSet(['translations.en.title' => 'Size guide'])
+            ->fillForm(['translations.en.title' => 'Helmet size guide'])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->assertSame('Helmet size guide', $post->fresh()->translations['en']['title']);
+        $this->getJson('/api/v1/posts/guia-de-tallas?locale=en')->assertJsonPath('data.title', 'Helmet size guide');
     }
 }
