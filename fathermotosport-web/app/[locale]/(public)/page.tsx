@@ -14,12 +14,24 @@ import { esTemporadaNavidad } from "@/lib/temporada";
 import { getBannersServidor } from "@/lib/api/banners";
 import { getMenuCategories } from "@/lib/api/categories";
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { alternatesFor, jsonLdHtml, ogLocale, organizationJsonLd } from "@/lib/seo";
 
-export function generateMetadata({ params }: { params: { locale: string } }): Metadata {
+export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
+  const t = await getTranslations({ locale: params.locale, namespace: "seo" });
+  const title = t("home_title");
+  const description = t("home_description");
   return {
+    // El título de la home ya lleva la marca: sin la plantilla "| FatherMotoSport".
+    title: { absolute: title },
+    description,
     alternates: alternatesFor("/", params.locale),
-    openGraph: { locale: ogLocale(params.locale), url: alternatesFor("/", params.locale)?.canonical as string },
+    openGraph: {
+      title,
+      description,
+      locale: ogLocale(params.locale),
+      url: alternatesFor("/", params.locale)?.canonical as string,
+    },
   };
 }
 
