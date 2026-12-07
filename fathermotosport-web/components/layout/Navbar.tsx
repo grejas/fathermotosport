@@ -91,14 +91,6 @@ export function Navbar({ categories }: { categories: MenuCategory[] }) {
         </Link>
 
         <ul className="ml-4 hidden shrink-0 items-center gap-4 lg:flex xl:gap-3.5">
-          <li>
-            <Link
-              href="/catalog"
-              className="whitespace-nowrap text-sm font-medium text-brand-white/80 transition hover:text-brand-red"
-            >
-              {t("brands")}
-            </Link>
-          </li>
           <CategoriesDropdown categories={categories} />
         </ul>
 
@@ -206,15 +198,6 @@ export function Navbar({ categories }: { categories: MenuCategory[] }) {
             <LanguageSelector />
           </div>
           <ul className="flex flex-col gap-1">
-            <li>
-              <Link
-                href="/catalog"
-                onClick={() => setMobileOpen(false)}
-                className="block rounded-lg px-3 py-2 text-sm font-medium text-brand-white/90 hover:bg-white/10"
-              >
-                {t("brands")}
-              </Link>
-            </li>
             <CategoriesAccordion categories={categories} onNavigate={() => setMobileOpen(false)} />
             {featured.map((c) => (
               <li key={c.id}>

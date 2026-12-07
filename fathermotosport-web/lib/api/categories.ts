@@ -14,7 +14,7 @@ export interface MenuCategory {
 }
 
 /** Enlaces directos del navbar, por slug y en este orden. Si un slug no está activo, no se muestra. */
-export const FEATURED_SLUGS = ["chaquetas", "cascos", "guantes", "accesorios", "botas", "repuestos"] as const;
+export const FEATURED_SLUGS = ["alas-led", "cascos", "chaquetas", "guantes", "accesorios", "repuestos", "botas"] as const;
 
 /**
  * Slug → clave de traducción en messages/{locale}.json (namespace "nav").
