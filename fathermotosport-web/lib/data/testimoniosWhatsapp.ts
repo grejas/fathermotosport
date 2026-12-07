@@ -37,4 +37,13 @@ export const TESTIMONIOS_WHATSAPP: TestimonioWhatsapp[] = [
       "Cómo está buenas noches hoy día acabo de recoger el pedido y ya lo calzamos y todo y está todo de 10 así que cualquier cosa le aviso",
     permiso: "2026-12-06, por llamada telefónica",
   },
+  {
+    id: "antonio-a-2026-12-02",
+    nombre: "Antonio A.",
+    ciudad: "Mallorca, España",
+    fecha: "2026-12-02",
+    texto:
+      "Buenos días...el casco ha llegado pero no es original creo yo..no viene empaquetado como agv... gracias de todas formas",
+    permiso: "2026-12-07, autorización confirmada por Gerson",
+  },
 ];
