@@ -202,6 +202,8 @@ export interface Post {
   content: string;
   cover_image: string | null;
   author?: PostAuthor;
+  /** true: título, resumen y contenido ya vienen escritos en el idioma pedido (no pasar por Google). */
+  translated?: boolean;
   published_at: string | null;
   created_at?: string;
 }
