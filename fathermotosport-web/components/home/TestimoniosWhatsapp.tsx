@@ -1,4 +1,4 @@
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { MessageCircle, ShieldCheck } from "lucide-react";
 import { TESTIMONIOS_WHATSAPP } from "@/lib/data/testimoniosWhatsapp";
 
@@ -10,7 +10,6 @@ import { TESTIMONIOS_WHATSAPP } from "@/lib/data/testimoniosWhatsapp";
  */
 export function TestimoniosWhatsapp() {
   const t = useTranslations("reviews");
-  const format = useFormatter();
 
   if (TESTIMONIOS_WHATSAPP.length === 0) return null;
 
@@ -29,9 +28,6 @@ export function TestimoniosWhatsapp() {
                 <blockquote lang="es" className="text-[15px] leading-relaxed text-[#e9edef]">
                   {item.texto}
                 </blockquote>
-                <p className="mt-1 text-right text-[11px] text-[#8696a0]">
-                  {format.dateTime(new Date(`${item.fecha}T12:00:00`), { day: "numeric", month: "short", year: "numeric" })}
-                </p>
               </div>
 
               <figcaption className="mt-4 flex items-center gap-3">
@@ -43,7 +39,6 @@ export function TestimoniosWhatsapp() {
                 </span>
                 <span className="min-w-0">
                   <span className="block text-sm font-semibold text-brand-white">{item.nombre}</span>
-                  {item.ciudad && <span className="block text-xs text-brand-muted">{item.ciudad}</span>}
                 </span>
               </figcaption>
 
