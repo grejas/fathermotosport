@@ -91,7 +91,6 @@ export function Navbar({ categories }: { categories: MenuCategory[] }) {
         </Link>
 
         <ul className="ml-4 hidden shrink-0 items-center gap-4 lg:flex xl:gap-3.5">
-          <CategoriesDropdown categories={categories} />
           <li>
             <Link
               href="/catalog"
@@ -100,10 +99,11 @@ export function Navbar({ categories }: { categories: MenuCategory[] }) {
               {t("brands")}
             </Link>
           </li>
+          <CategoriesDropdown categories={categories} />
         </ul>
 
         {/*
-          Enlaces directos a la derecha de Marcas. Van en su propia lista (fuera de la del
+          Enlaces directos a la derecha de «Todas las categorías». Van en su propia lista (fuera de la del
           desplegable, para no recortar su panel): si no entran, se deslizan en horizontal
           con la rueda o el trackpad y se desvanecen en el borde derecho.
         */}
@@ -206,7 +206,6 @@ export function Navbar({ categories }: { categories: MenuCategory[] }) {
             <LanguageSelector />
           </div>
           <ul className="flex flex-col gap-1">
-            <CategoriesAccordion categories={categories} onNavigate={() => setMobileOpen(false)} />
             <li>
               <Link
                 href="/catalog"
@@ -216,6 +215,7 @@ export function Navbar({ categories }: { categories: MenuCategory[] }) {
                 {t("brands")}
               </Link>
             </li>
+            <CategoriesAccordion categories={categories} onNavigate={() => setMobileOpen(false)} />
             {featured.map((c) => (
               <li key={c.id}>
                 <Link
