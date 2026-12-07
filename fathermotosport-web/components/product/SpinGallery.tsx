@@ -72,7 +72,7 @@ export function SpinGallery({ spinUrl, images, name }: SpinGalleryProps) {
               activeImage === i ? "border-brand-red" : "border-white/10 hover:border-white/30"
             )}
           >
-            <MiniaturaDeMedio medio={img} />
+            <MiniaturaDeMedio medio={img} alt={`${name} ${i + 1}`} />
           </button>
         ))}
       </div>

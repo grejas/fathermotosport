@@ -165,6 +165,18 @@ export function productJsonLd(product: Product, locale: string) {
             ratingValue: Number(product.rating_avg).toFixed(1),
             reviewCount: product.reviews_count,
           },
+          // Hasta 5 reseñas aprobadas (las de la API ya vienen solo aprobadas y con texto real).
+          review: (product.reviews ?? [])
+            .filter((r) => r.is_approved !== false && (r.comment || r.title))
+            .slice(0, 5)
+            .map((r) => ({
+              "@type": "Review",
+              reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5 },
+              author: { "@type": "Person", name: r.user?.name || "Cliente" },
+              ...(r.created_at ? { datePublished: r.created_at.slice(0, 10) } : {}),
+              ...(r.title ? { name: r.title } : {}),
+              ...(r.comment ? { reviewBody: plainText(r.comment, 500) } : {}),
+            })),
         }
       : {}),
   };
