@@ -39,6 +39,7 @@ export function Footer({ categories, settings }: { categories: MenuCategory[]; s
   const t = useTranslations("footer");
   const tW = useTranslations("withdrawal");
   const tNav = useTranslations("nav");
+  const tParts = useTranslations("parts_pista");
   const tWhatsapp = useTranslations("whatsapp");
 
   const whatsappDigits = (settings.whatsappDigits ?? "").replace(/\D/g, "");
@@ -73,6 +74,11 @@ export function Footer({ categories, settings }: { categories: MenuCategory[]; s
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link href="/agv-pista-gp-r-parts" className="text-sm text-brand-muted transition hover:text-brand-red">
+                  {tParts("breadcrumb")}
+                </Link>
+              </li>
             </ul>
           </div>
         )}

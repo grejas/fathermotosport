@@ -9,6 +9,7 @@ import { LayoutGrid, List, Filter, ChevronLeft } from "lucide-react";
 import { getProducts } from "@/lib/api/products";
 import { getBrands } from "@/lib/api/catalog";
 import { ProductGrid } from "@/components/product/ProductGrid";
+import { PistaPartsLink } from "@/components/marketing/PistaPartsLink";
 import { CatalogFilters, type CatalogFilterState } from "@/components/product/CatalogFilters";
 import { Drawer } from "@/components/ui/Drawer";
 import { Button } from "@/components/ui/Button";
@@ -180,6 +181,7 @@ export function CatalogClient() {
           </div>
         </div>
 
+        {category === "10" && <PistaPartsLink className="mb-6" />}
         <ProductGrid products={products} loading={isLoading} />
 
         {meta && meta.last_page > 1 && (
