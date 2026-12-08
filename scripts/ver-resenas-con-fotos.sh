@@ -1,14 +1,15 @@
 #!/bin/bash
-# SOLO LECTURA: inventario de reseñas (origen, fotos, aprobación). Sin nombres ni textos completos.
+# SOLO LECTURA: origen de las reseñas (dominios de correo de sus usuarios, fechas, compras). Sin nombres ni correos.
 set -u
 APP="/home/u206357267/domains/fathermotosport.com/api"
 PHP="/opt/alt/php82/usr/bin/php"
 cd "$APP" || exit 1
 $PHP artisan tinker --execute='
-$q = App\Models\Review::query();
-echo "R| total ".(clone $q)->count()." · aprobadas ".(clone $q)->where("is_approved",true)->count()." · con fotos ".(clone $q)->has("images")->count()." · aprobadas con fotos ".(clone $q)->where("is_approved",true)->has("images")->count().PHP_EOL;
-echo "R| con pedido ".(clone $q)->whereNotNull("order_id")->count()." · con invitación ".(clone $q)->whereNotNull("review_invitation_id")->count()." · con usuario ".(clone $q)->whereNotNull("user_id")->count()." · incentivadas ".(clone $q)->where("incentivized",true)->count().PHP_EOL;
-foreach (App\Models\Review::with(["images","product"])->where("is_approved",true)->has("images")->latest()->limit(40)->get() as $r) {
-  $pagado = $r->order_id ? (App\Models\Order::whereKey($r->order_id)->value("payment_status")) : "-";
-  echo "R| #".$r->id." ".$r->created_at->format("Y-m-d")." ★".$r->rating." fotos:".$r->images->count()." pedido:".($r->order_id ? "si(".$pagado.")" : "no")." inv:".($r->review_invitation_id?"si":"no")." user:".($r->user_id?"si":"no")." inc:".($r->incentivized?"si":"no")." · ".mb_substr((string)$r->product?->name,0,40)." · ".($r->author_country ?? "-").PHP_EOL;
-}'
+$rs = App\Models\Review::with(["user","images"])->get();
+echo "R| fechas ".$rs->min("created_at")." → ".$rs->max("created_at").PHP_EOL;
+echo "R| por día de creación: ".$rs->groupBy(fn($r)=>$r->created_at->format("Y-m-d"))->map->count()->map(fn($n,$d)=>"$d=$n")->implode(" ").PHP_EOL;
+echo "R| dominios: ".$rs->groupBy(fn($r)=>strtolower(substr(strrchr((string)$r->user?->email,"@"),1)))->map->count()->sortDesc()->take(8)->map(fn($n,$d)=>"$d=$n")->implode(" ").PHP_EOL;
+$uids = $rs->pluck("user_id")->unique();
+echo "R| usuarios distintos ".$uids->count()." · con algún pedido pagado ".App\Models\Order::whereIn("user_id",$uids)->where("payment_status","paid")->distinct("user_id")->count("user_id").PHP_EOL;
+echo "R| fotos: rutas ejemplo ".$rs->flatMap->images->take(3)->map(fn($i)=>collect($i->getAttributes())->only(["path","url","image","file_path"])->filter()->map(fn($v)=>basename((string)$v))->implode(","))->implode(" | ").PHP_EOL;
+echo "R| ratings ".$rs->groupBy("rating")->map->count()->map(fn($n,$k)=>"★$k=$n")->implode(" ").PHP_EOL;'
