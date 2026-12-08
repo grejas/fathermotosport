@@ -4,7 +4,7 @@ import { Spinner } from "@/components/ui/Spinner";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { categoryLabel, getMenuCategories } from "@/lib/api/categories";
-import { alternatesFor, ogLocale } from "@/lib/seo";
+import { alternatesFor, ogLocale, ogImageDefault } from "@/lib/seo";
 
 /**
  * Título propio por categoría (?category=1 → "Cascos | FatherMotoSport") en vez del
@@ -32,7 +32,7 @@ export async function generateMetadata({
     title: nombre,
     description,
     alternates: alternatesFor(path, params.locale),
-    openGraph: { title: nombre, description, locale: ogLocale(params.locale) },
+    openGraph: { title: nombre, description, locale: ogLocale(params.locale), images: [ogImageDefault(params.locale)] },
   };
 }
 

@@ -17,7 +17,7 @@ import { CookieBanner } from "@/components/legal/CookieBanner";
 import { PromoPopup } from "@/components/marketing/PromoPopup";
 import { getMenuCategories } from "@/lib/api/categories";
 import { getStoreSettings } from "@/lib/api/storeSettings";
-import { SITE_NAME, SITE_URL } from "@/lib/seo";
+import { SITE_NAME, SITE_URL, ogImageDefault } from "@/lib/seo";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
@@ -33,7 +33,8 @@ export async function generateMetadata({ params }: { params: { locale: string } 
   return {
     // Base para que canonical, hreflang y og:image salgan como URLs absolutas.
     metadataBase: new URL(SITE_URL),
-    openGraph: { siteName: SITE_NAME, type: "website" },
+    openGraph: { siteName: SITE_NAME, type: "website", images: [ogImageDefault(params.locale)] },
+    twitter: { card: "summary_large_image" },
     title: {
       default: t("home_title"),
       template: "%s | FatherMotoSport",
