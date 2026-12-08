@@ -949,7 +949,7 @@
     "cta_size": "Me ajude com o tamanho",
     "wa_size": "Olá! Quero o *{name}* e tenho dúvidas sobre o tamanho. A medida da minha cabeça é: ___ cm",
     "q_original": "É original?",
-    "a_original": "Em cada página dizemos apenas o que está comprovado: os modelos com o selo «Produto original garantido» chegam com nota de originalidade, e a certificação de cada capacete aparece na página quando está confirmada. Se tiver dúvidas sobre um modelo, fale com a gente antes de comprar e explicamos exatamente o que você vai receber. Os capacetes que no nome dizem «compatível com» uma marca (por exemplo, «compatível com AGV») não são fabricados por essa marca.",
+    "a_original": "Se o nome do capacete diz «compatível», ele não é original da marca: é um capacete compatível com o design do modelo indicado na página. Só os que têm o selo «Produto original garantido» são originais e chegam com nota de originalidade. A certificação de cada capacete aparece na página quando está confirmada. Se tiver dúvidas sobre um modelo, fale com a gente antes de comprar e explicamos exatamente o que você vai receber.",
     "cta_original": "Perguntar sobre este modelo",
     "wa_original": "Olá! Antes de comprar o *{name}* quero saber exatamente o que recebo: marca, origem e certificação.",
     "q_returns": "E se eu me arrepender?",

@@ -949,7 +949,7 @@
     "cta_size": "Ayúdame con la talla",
     "wa_size": "¡Hola! Quiero el *{name}* y tengo dudas con la talla. Mi medida de cabeza es: ___ cm",
     "q_original": "¿Es original?",
-    "a_original": "En cada ficha te decimos solo lo que está comprobado: los modelos con el sello «Producto original garantizado» llegan con factura de originalidad, y la certificación de cada casco figura en su ficha cuando está confirmada. Si tienes dudas sobre un modelo, escríbenos antes de comprar y te contamos exactamente qué vas a recibir. Los cascos que en el nombre dicen «compatible con» una marca (por ejemplo, «compatible con AGV») no son fabricados por esa marca.",
+    "a_original": "Si el nombre del casco dice «compatible», no es original de la marca: es un casco compatible con el diseño del modelo que indica la ficha. Solo los que tienen el sello «Producto original garantizado» son originales y llegan con factura de originalidad. La certificación de cada casco figura en su ficha cuando está confirmada. Si tienes dudas sobre un modelo, escríbenos antes de comprar y te contamos exactamente qué vas a recibir.",
     "cta_original": "Preguntar por este modelo",
     "wa_original": "¡Hola! Antes de comprar el *{name}* quiero saber exactamente qué recibo: marca, origen y certificación.",
     "q_returns": "¿Y si me arrepiento?",
