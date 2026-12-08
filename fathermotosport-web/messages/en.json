@@ -677,7 +677,7 @@
     "photo_alt": "Photo {n} of {total} from {name}'s review",
     "verified": "Verified purchase",
     "incentivized": "Received a $5 coupon for this review",
-    "source_tiktok_live": "Bought on our TikTok Live"
+    "source_tiktok_live": "Bought through our other sales channels"
   },
   "shipping_returns": {
     "free_shipping": "Free shipping",
@@ -978,7 +978,7 @@
     "photos_link": "Ask on WhatsApp",
     "photos_wa_message": "Hi! Before paying I'd like to see real photos (or a video call) of my order.",
     "reviews_title": "{average} ★ · {total} customer reviews",
-    "reviews_caption": "Photos from customers who bought on our TikTok Live",
+    "reviews_caption": "Photos from customers who bought through our other sales channels",
     "reviews_photo_alt": "Customer photo: {product}",
     "reviews_caption_generic": "Real photos from our customers"
   },
