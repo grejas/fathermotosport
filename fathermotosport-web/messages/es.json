@@ -676,7 +676,8 @@
     "photo_counter": "{n} / {total}",
     "photo_alt": "Foto {n} de {total} de la reseña de {name}",
     "verified": "Compra verificada",
-    "incentivized": "Recibió un cupón de $5 por opinar"
+    "incentivized": "Recibió un cupón de $5 por opinar",
+    "source_tiktok_live": "Compró en nuestro TikTok Live"
   },
   "shipping_returns": {
     "free_shipping": "Envío gratuito",
@@ -975,7 +976,11 @@
     "photos_title": "Fotos reales antes de pagar.",
     "photos_body": "Te enviamos fotos sin edición de tu pedido desde el ángulo que quieras, o lo vemos por videollamada.",
     "photos_link": "Pedirlas por WhatsApp",
-    "photos_wa_message": "¡Hola! Antes de pagar quiero ver fotos reales (o una videollamada) de mi pedido."
+    "photos_wa_message": "¡Hola! Antes de pagar quiero ver fotos reales (o una videollamada) de mi pedido.",
+    "reviews_title": "{average} ★ · {total} opiniones de clientes",
+    "reviews_caption": "Fotos de clientes que nos compraron en TikTok Live",
+    "reviews_photo_alt": "Foto de cliente: {product}",
+    "reviews_caption_generic": "Fotos reales de nuestros clientes"
   },
   "about": {
     "meta_title": "Quiénes somos",

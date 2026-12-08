@@ -25,6 +25,8 @@ class ReviewController extends Controller
 
         $reviews = Review::query()
             ->approved()
+            // ?with_images=1: solo las que tienen fotos aprobadas (franja de fotos del checkout).
+            ->when($request->boolean('with_images'), fn ($q) => $q->has('approvedImages'))
             ->with(['user:id,first_name,last_name,country', 'product:id,name,slug', 'approvedImages'])
             ->latest()
             ->paginate($perPage)

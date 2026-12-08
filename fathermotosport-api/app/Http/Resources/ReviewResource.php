@@ -19,6 +19,8 @@ class ReviewResource extends JsonResource
             'is_approved' => $this->is_approved,
             // Recibió un beneficio (cupón) por opinar: la web lo dice en la reseña.
             'incentivized' => (bool) $this->incentivized,
+            // Canal de la compra cuando no fue en la web (p. ej. tiktok_live): la web lo muestra.
+            'source' => $this->source,
             // Compra verificada: escrita desde el enlace de un pedido pagado de la web o desde
             // una invitación que el equipo creó para quien lo compró por WhatsApp/TikTok.
             'verified' => $this->order_id !== null || $this->review_invitation_id !== null,

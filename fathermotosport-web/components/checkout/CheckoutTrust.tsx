@@ -6,6 +6,7 @@ import { Link } from "@/lib/i18n/navigation";
 import { whatsappUrl } from "@/lib/api/storeSettings";
 import { useStoreSettings } from "@/components/layout/StoreSettingsProvider";
 import { trackWhatsappClick } from "@/lib/analytics/events";
+import { CheckoutReviews } from "@/components/checkout/CheckoutReviews";
 
 /**
  * Confianza junto al botón de pago: responde «¿es confiable?» en el último paso, con
@@ -60,6 +61,7 @@ export function CheckoutTrust({ className = "mt-4" }: { className?: string } = {
           </Link>
         </span>
       </p>
+      <CheckoutReviews />
       <Link href="/about" target="_blank" className="block text-center font-semibold text-brand-white underline-offset-2 hover:underline">
         {t("about_link")}
       </Link>
