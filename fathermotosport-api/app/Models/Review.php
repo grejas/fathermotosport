@@ -27,6 +27,8 @@ class Review extends Model
         'comment',
         'is_approved',
         'incentivized',
+        // Canal de la compra cuando no fue en la web (tiktok_live, whatsapp…).
+        'source',
     ];
 
     protected $casts = [

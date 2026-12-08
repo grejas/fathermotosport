@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { BadgeCheck, Gift, Globe, Star } from "lucide-react";
+import { BadgeCheck, Gift, Globe, Radio, Star } from "lucide-react";
 import type { Review } from "@/lib/types";
 import { formatDate } from "@/lib/utils";
 
@@ -76,6 +76,11 @@ export function ReviewAuthor({ review, nameId }: { review: Review; nameId?: stri
           {review.verified && (
             <span className="inline-flex items-center gap-1 font-semibold text-[#00C897]">
               <BadgeCheck size={13} aria-hidden /> {t("verified")}
+            </span>
+          )}
+          {!review.verified && review.source === "tiktok_live" && (
+            <span className="inline-flex items-center gap-1 font-semibold text-brand-white/80">
+              <Radio size={13} aria-hidden /> {t("source_tiktok_live")}
             </span>
           )}
           {review.incentivized && (

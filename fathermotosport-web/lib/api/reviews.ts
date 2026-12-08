@@ -16,6 +16,14 @@ export async function getReviews(page = 1, perPage = 60): Promise<PaginatedRespo
   return data;
 }
 
+/** Reseñas aprobadas que tienen fotos (franja de fotos de clientes del checkout). */
+export async function getReviewsWithPhotos(perPage = 12): Promise<Review[]> {
+  const { data } = await apiClient.get<PaginatedResponse<Review>>("/reviews", {
+    params: { page: 1, per_page: perPage, with_images: 1 },
+  });
+  return data.data;
+}
+
 export async function getReviewsSummary(): Promise<ReviewsSummary> {
   const { data } = await apiClient.get<ReviewsSummary>("/reviews/summary");
   return data;
