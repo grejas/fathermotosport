@@ -949,7 +949,7 @@
     "cta_size": "Help me with my size",
     "wa_size": "Hi! I want the *{name}* and I'm not sure about the size. My head measurement is: ___ cm",
     "q_original": "Is it original?",
-    "a_original": "No. Helmets with \"compatible\" in their name are not made by the original brand: they are compatible helmets with the design of the model shown on the page. Only those with the \"Original product guaranteed\" badge are original and come with a proof-of-originality invoice. Each helmet's certification is shown on its page when confirmed. If you have questions about a model, message us before buying and we'll tell you exactly what you'll receive.",
+    "a_original": "If the helmet's name says \"compatible\", it is not made by the original brand: it is a compatible helmet with the design of the model shown on the page. Only those with the \"Original product guaranteed\" badge are original and come with a proof-of-originality invoice. Each helmet's certification is shown on its page when confirmed. If you have questions about a model, message us before buying and we'll tell you exactly what you'll receive.",
     "cta_original": "Ask about this model",
     "wa_original": "Hi! Before buying the *{name}* I’d like to know exactly what I get: brand, origin and certification.",
     "q_returns": "What if I change my mind?",
