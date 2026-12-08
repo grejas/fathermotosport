@@ -116,4 +116,17 @@ class WhatsappRecuperarTest extends TestCase
         $falso = $this->get('/r/'.$order->id.'-000000000000');
         $this->assertSame('https://www.fathermotosport.com', $falso->headers->get('Location'));
     }
+
+    public function test_portugues_usa_pt_br_en_meta(): void
+    {
+        Http::fake([
+            '*/message_templates*' => Http::response(['data' => [['name' => 'fms_pedido_pendiente', 'language' => 'pt_BR', 'status' => 'APPROVED', 'category' => 'UTILITY']]]),
+            '*/messages' => Http::response(['messages' => [['id' => 'wamid.1']]]),
+        ]);
+        $this->abandonado(['locale' => 'pt']);
+
+        $this->artisan('whatsapp:recuperar')->assertSuccessful();
+
+        Http::assertSent(fn ($req) => str_ends_with($req->url(), '/messages') && $req['template']['language']['code'] === 'pt_BR');
+    }
 }
