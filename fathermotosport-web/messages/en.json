@@ -971,7 +971,11 @@
     "returns_link": "See policy",
     "wa_cta": "Questions before paying? Talk to a person",
     "wa_message": "Hi! I'm at the FatherMotoSport checkout and have a question before paying.",
-    "about_link": "Learn who we are →"
+    "about_link": "Learn who we are →",
+    "photos_title": "Real photos before you pay.",
+    "photos_body": "We send you unedited photos of your order from any angle you like, or show it to you on a video call.",
+    "photos_link": "Ask on WhatsApp",
+    "photos_wa_message": "Hi! Before paying I'd like to see real photos (or a video call) of my order."
   },
   "about": {
     "meta_title": "About us",

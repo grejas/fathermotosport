@@ -971,7 +971,11 @@
     "returns_link": "Ver política",
     "wa_cta": "Dúvidas antes de pagar? Fale com uma pessoa",
     "wa_message": "Olá! Estou no checkout da FatherMotoSport e tenho uma dúvida antes de pagar.",
-    "about_link": "Conheça quem somos →"
+    "about_link": "Conheça quem somos →",
+    "photos_title": "Fotos reais antes de pagar.",
+    "photos_body": "Enviamos fotos sem edição do seu pedido do ângulo que quiser, ou mostramos por videochamada.",
+    "photos_link": "Pedir pelo WhatsApp",
+    "photos_wa_message": "Olá! Antes de pagar quero ver fotos reais (ou uma videochamada) do meu pedido."
   },
   "about": {
     "meta_title": "Quem somos",
