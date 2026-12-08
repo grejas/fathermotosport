@@ -225,19 +225,69 @@ export function breadcrumbJsonLd(product: Product, locale: string) {
   };
 }
 
+/**
+ * La tienda para Google y los asistentes de IA: quién la opera, dónde está la tienda física,
+ * cómo se la contacta y en qué horario. Solo datos reales y comprobables (E-E-A-T).
+ */
 export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "OnlineStore",
+    "@type": ["OnlineStore", "Store"],
+    "@id": `${SITE_URL}/#organization`,
     name: SITE_NAME,
+    legalName: "FATHERSON IMP LLC",
     url: SITE_URL,
     logo: `${SITE_URL}/icon.png`,
+    image: `${SITE_URL}/icon.png`,
+    description:
+      "Tienda de cascos y equipamiento para motociclistas (AGV, Alpinestars, Shoei, Ruroc y más) con envío gratis a América y Europa y tienda física en Cochabamba, Bolivia.",
+    email: "contacto@fathermotosport.com",
+    telephone: "+591 68736384",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Calle Juan Huallparimachi 1828, Edificio Eminence I, piso 2, Cala Cala",
+      addressLocality: "Cochabamba",
+      addressCountry: "BO",
+    },
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        opens: "07:00",
+        closes: "19:00",
+      },
+    ],
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        contactType: "customer service",
+        telephone: "+591 68736384",
+        email: "ventas@fathermotosport.com",
+        availableLanguage: ["es", "pt", "en"],
+        url: "https://wa.me/59168736384",
+      },
+    ],
+    areaServed: WEB_SHIPPING_COUNTRIES.map((c) => c.code),
+    knowsAbout: ["cascos de moto", "equipamiento para motociclistas", "AGV", "Alpinestars", "Shoei", "Ruroc"],
     sameAs: [
       "https://instagram.com/fathermotosport",
       "https://www.facebook.com/share/19AeLpZAUo/",
       "https://www.youtube.com/@FatherMotoSports",
       "https://www.tiktok.com/@fathersonmotosport",
     ],
+  };
+}
+
+/** Preguntas frecuentes de la ficha como FAQPage: son las mismas que se ven en el acordeón. */
+export function faqJsonLd(items: { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map(({ q, a }) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
+    })),
   };
 }
 

@@ -47,7 +47,8 @@
     "tab_specs": "Especificaciones",
     "size_help": "¿Dudas de talla? Escríbenos",
     "related_title": "También te puede interesar",
-    "not_found": "Producto no encontrado."
+    "not_found": "Producto no encontrado.",
+    "secure_payment": "Pago seguro"
   },
   "catalog": {
     "title": "Catálogo",
@@ -947,11 +948,15 @@
     "a_size": "Mide el contorno de tu cabeza justo por encima de las cejas y compáralo con la guía de tallas. Si quedas entre dos tallas o no estás seguro, escríbenos con tu medida y te ayudamos a elegir. Y si al recibirlo no te queda, te lo cambiamos por otra talla: tú pagas el envío de vuelta y el nuevo envío va gratis.",
     "cta_size": "Ayúdame con la talla",
     "wa_size": "¡Hola! Quiero el *{name}* y tengo dudas con la talla. Mi medida de cabeza es: ___ cm",
+    "q_original": "¿Es original?",
+    "a_original": "En cada ficha te decimos solo lo que está comprobado: los modelos con el sello «Producto original garantizado» llegan con factura de originalidad, y la certificación de cada casco figura en su ficha cuando está confirmada. Si tienes dudas sobre un modelo, escríbenos antes de comprar y te contamos exactamente qué vas a recibir. Los cascos que en el nombre dicen «compatible con» una marca (por ejemplo, «compatible con AGV») no son fabricados por esa marca.",
+    "cta_original": "Preguntar por este modelo",
+    "wa_original": "¡Hola! Antes de comprar el *{name}* quiero saber exactamente qué recibo: marca, origen y certificación.",
     "q_returns": "¿Y si me arrepiento?",
     "a_returns": "Puedes desistir de tu compra sin dar motivo dentro del plazo que fija la ley de tu país, contado desde la entrega, y te devolvemos todo lo pagado, incluido el envío original. Si llega dañado o incorrecto, te enviamos el correcto sin costo o te devolvemos el dinero.",
     "returns_link": "Ver política de devoluciones",
     "q_trust": "¿Es una tienda confiable?",
-    "a_trust": "FatherMotoSport es la tienda online de FATHERSON IMP LLC, empresa registrada en Wyoming (EE. UU.), con más de 6 años importando equipamiento para motociclistas y más de 15.000 pedidos entregados. El pago lo procesa Stripe, la misma plataforma que usan Amazon y Shopify, y recibes el rastreo de tu envío por correo. ¿Prefieres hablar con alguien antes de comprar? Escríbenos por WhatsApp.",
+    "a_trust": "FatherMotoSport es la tienda online de FATHERSON IMP LLC, empresa registrada en Wyoming (EE. UU.), con más de 6 años importando equipamiento para motociclistas y más de 15.000 pedidos entregados. El pago lo procesa Stripe, la misma plataforma que usan Amazon y Shopify, y recibes el rastreo de tu envío por correo. Además, tenemos tienda física en Cochabamba (Bolivia), donde nuestros clientes pueden ver y probarse los cascos. ¿Prefieres hablar con alguien antes de comprar? Escríbenos por WhatsApp.",
     "cta_trust": "Hablar con una persona",
     "wa_trust": "¡Hola! Estoy viendo el *{name}* en la web y quiero hacer unas preguntas antes de comprar.",
     "about_link": "Conoce quiénes somos"
@@ -996,7 +1001,7 @@
     "cta_whatsapp": "Hablar con el equipo",
     "wa_message": "¡Hola! Vi la página de FatherMotoSport y quiero hacer unas preguntas.",
     "legal_title": "Empresa responsable",
-    "legal_body": "FatherMotoSport es operada por una empresa registrada en Estados Unidos.",
+    "legal_body": "FatherMotoSport es operada por FATHERSON IMP LLC, empresa registrada en Estados Unidos. Nuestra tienda física está en Cochabamba, Bolivia (Edificio Eminence, Cala Cala), donde atendemos de lunes a sábado de 7:00 a 19:00.",
     "link_returns": "Política de envío y devoluciones",
     "link_terms": "Términos y condiciones"
   },

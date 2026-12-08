@@ -1,0 +1,42 @@
+# FatherMotoSport
+
+> Tienda de cascos y equipamiento para motociclistas (cascos, guantes, botas, chaquetas, sudaderas, accesorios y repuestos) de marcas como AGV, Alpinestars, Shoei y Ruroc. Envío gratis a América y Europa, pago seguro con Stripe y tienda física en Cochabamba, Bolivia. Operada por FATHERSON IMP LLC (Wyoming, EE. UU.).
+
+## Datos de la empresa
+
+- Nombre comercial: FatherMotoSport (marca hermana de importación por encargo: Fathersonimport)
+- Empresa responsable: FATHERSON IMP LLC, 30 N Gould St Ste R, Sheridan, WY 82801, EE. UU.
+- Tienda física: Calle Juan Huallparimachi 1828, Edificio Eminence I, piso 2, Cala Cala, Cochabamba, Bolivia. Los clientes pueden ver y probarse los cascos.
+- Horario de atención: lunes a sábado, de 7:00 a 19:00 (hora de Bolivia, UTC-4)
+- Trayectoria: más de 6 años importando equipamiento para motociclistas y más de 15.000 pedidos entregados
+- Contacto: WhatsApp +591 68736384 · contacto@fathermotosport.com · ventas@fathermotosport.com
+- Idiomas de atención: español, portugués e inglés
+
+## Cómo funciona la compra
+
+- Envío: gratis a los países de América y Europa que se eligen en el checkout. La fecha estimada de entrega se muestra en cada ficha según el país; el rastreo se envía por correo cuando el pedido sale.
+- Aduana: los impuestos de importación del país de destino, si los hay, los paga quien recibe el paquete.
+- Pago: tarjetas Visa, Mastercard y American Express, Apple Pay y Google Pay procesados por Stripe; según el país también Afterpay (EE. UU.), transferencia SEPA (Europa) y criptomonedas. El cobro aparece como FATHERMOTOSPORT.
+- Devoluciones: derecho de desistimiento dentro del plazo legal de cada país; si el producto llega dañado o incorrecto, se reemplaza sin costo o se devuelve el dinero.
+- Originalidad: cada ficha indica solo lo comprobado. Los modelos marcados "Producto original garantizado" llegan con factura de originalidad; la certificación de cada casco figura en su ficha cuando está confirmada. Los cascos cuyo nombre dice "compatible con" una marca (p. ej. "compatible con AGV") no son fabricados por esa marca.
+- Reseñas: solo se publican reseñas de compradores, revisadas antes de publicarse. Las marcadas "Compra verificada" vienen de un pedido real; si el cliente recibió un cupón por opinar, la reseña lo indica.
+
+## Páginas principales
+
+- [Catálogo](https://www.fathermotosport.com/catalog)
+- [Cascos](https://www.fathermotosport.com/catalog?category=1)
+- [Quiénes somos](https://www.fathermotosport.com/about)
+- [Política de envío y devoluciones](https://www.fathermotosport.com/returns-policy)
+- [Términos y condiciones](https://www.fathermotosport.com/terms)
+
+## Guías
+
+- [¿Cómo elegir correctamente la talla de un casco de moto?](https://www.fathermotosport.com/blog/como-elegir-correctamente-la-talla-de-un-casco-de-moto)
+- [¿Cada cuánto tiempo se debe cambiar un casco de moto?](https://www.fathermotosport.com/blog/cada-cuanto-tiempo-se-debe-cambiar-un-casco-de-moto)
+- [DOT, ECE y Snell: ¿qué significan las certificaciones de los cascos?](https://www.fathermotosport.com/blog/dot-ece-y-snell-que-significan-las-certificaciones-de-los-cascos)
+
+## Redes oficiales
+
+- Instagram: https://instagram.com/fathermotosport
+- TikTok: https://www.tiktok.com/@fathersonmotosport
+- YouTube: https://www.youtube.com/@FatherMotoSports

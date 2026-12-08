@@ -47,7 +47,8 @@
     "tab_specs": "Especificações",
     "size_help": "Dúvidas sobre o tamanho? Fale conosco",
     "related_title": "Você também pode gostar",
-    "not_found": "Produto não encontrado."
+    "not_found": "Produto não encontrado.",
+    "secure_payment": "Pagamento seguro"
   },
   "catalog": {
     "title": "Catálogo",
@@ -947,11 +948,15 @@
     "a_size": "Meça a circunferência da cabeça logo acima das sobrancelhas e compare com a tabela de tamanhos. Se ficar entre dois tamanhos ou tiver dúvida, mande sua medida e ajudamos a escolher. E se ao receber não servir, trocamos por outro tamanho: você paga o frete de volta e o novo envio é grátis.",
     "cta_size": "Me ajude com o tamanho",
     "wa_size": "Olá! Quero o *{name}* e tenho dúvidas sobre o tamanho. A medida da minha cabeça é: ___ cm",
+    "q_original": "É original?",
+    "a_original": "Em cada página dizemos apenas o que está comprovado: os modelos com o selo «Produto original garantido» chegam com nota de originalidade, e a certificação de cada capacete aparece na página quando está confirmada. Se tiver dúvidas sobre um modelo, fale com a gente antes de comprar e explicamos exatamente o que você vai receber. Os capacetes que no nome dizem «compatível com» uma marca (por exemplo, «compatível com AGV») não são fabricados por essa marca.",
+    "cta_original": "Perguntar sobre este modelo",
+    "wa_original": "Olá! Antes de comprar o *{name}* quero saber exatamente o que recebo: marca, origem e certificação.",
     "q_returns": "E se eu me arrepender?",
     "a_returns": "Você pode desistir da compra sem dar motivo dentro do prazo da lei do seu país, contado a partir da entrega, e devolvemos tudo o que pagou, incluindo o frete original. Se chegar danificado ou errado, enviamos o correto sem custo ou devolvemos o dinheiro.",
     "returns_link": "Ver política de devoluções",
     "q_trust": "A loja é confiável?",
-    "a_trust": "A FatherMotoSport é a loja online da FATHERSON IMP LLC, empresa registrada em Wyoming (EUA), com mais de 6 anos importando equipamentos para motociclistas e mais de 15.000 pedidos entregues. O pagamento é processado pela Stripe, a mesma plataforma usada pela Amazon e pela Shopify, e você recebe o rastreio do envio por e-mail. Prefere falar com alguém antes de comprar? Fale conosco pelo WhatsApp.",
+    "a_trust": "A FatherMotoSport é a loja online da FATHERSON IMP LLC, empresa registrada em Wyoming (EUA), com mais de 6 anos importando equipamentos para motociclistas e mais de 15.000 pedidos entregues. O pagamento é processado pela Stripe, a mesma plataforma usada pela Amazon e pela Shopify, e você recebe o rastreio do envio por e-mail. Também temos loja física em Cochabamba (Bolívia), onde nossos clientes podem ver e provar os capacetes. Prefere falar com alguém antes de comprar? Fale conosco pelo WhatsApp.",
     "cta_trust": "Falar com uma pessoa",
     "wa_trust": "Olá! Estou vendo o *{name}* no site e quero tirar algumas dúvidas antes de comprar.",
     "about_link": "Conheça quem somos"
@@ -996,7 +1001,7 @@
     "cta_whatsapp": "Falar com a equipe",
     "wa_message": "Olá! Vi o site da FatherMotoSport e quero tirar algumas dúvidas.",
     "legal_title": "Empresa responsável",
-    "legal_body": "A FatherMotoSport é operada por uma empresa registrada nos Estados Unidos.",
+    "legal_body": "A FatherMotoSport é operada pela FATHERSON IMP LLC, empresa registrada nos Estados Unidos. Nossa loja física fica em Cochabamba, Bolívia (Edificio Eminence, Cala Cala), aberta de segunda a sábado, das 7h às 19h.",
     "link_returns": "Política de envio e devoluções",
     "link_terms": "Termos e condições"
   },

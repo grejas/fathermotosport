@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { PistaPartsLink } from "@/components/marketing/PistaPartsLink";
 import { esFamiliaPista } from "@/lib/pista";
 import { getShippingReturnsContent } from "@/lib/shippingReturns";
@@ -13,6 +14,7 @@ import {
   plainText,
   productJsonLd,
   breadcrumbJsonLd,
+  faqJsonLd,
   SITE_NAME,
 } from "@/lib/seo";
 
@@ -59,10 +61,16 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function ProductPage({ params }: Params) {
   // Se resuelve en el servidor para que el acordeón no dependa de un fetch del navegador.
   // El producto sale de la caché de datos (misma lectura que generateMetadata).
-  const [{ summary }, product] = await Promise.all([
+  const [{ summary }, product, tFaq] = await Promise.all([
     getShippingReturnsContent(params.locale),
     getProductServidor(params.slug, params.locale),
+    getTranslations({ locale: params.locale, namespace: "quick_faq" }),
   ]);
+  // Mismas preguntas que el acordeón de la ficha (la de talla depende del producto: se omite).
+  const faq = (["delivery", "customs", "payment", "original", "returns", "trust"] as const).map((k) => ({
+    q: tFaq(`q_${k}`),
+    a: tFaq(`a_${k}`),
+  }));
 
   return (
     <>
@@ -70,6 +78,7 @@ export default async function ProductPage({ params }: Params) {
         <>
           <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(productJsonLd(product, params.locale))} />
           <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(breadcrumbJsonLd(product, params.locale))} />
+          <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(faqJsonLd(faq))} />
         </>
       )}
       <ProductClient slug={params.slug} shippingReturns={summary} inicial={product} />
