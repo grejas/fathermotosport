@@ -31,6 +31,14 @@ class RecuperacionWhatsapp
         'Panamá' => '507', 'Honduras' => '504', 'Nicaragua' => '505', 'República Dominicana' => '1', 'Puerto Rico' => '1', 'Venezuela' => '58',
     ];
 
+    /** Código de idioma de Meta para cada idioma de la tienda (Meta no tiene "pt" a secas). */
+    public const IDIOMA_META = ['es' => 'es', 'en' => 'en', 'pt' => 'pt_BR'];
+
+    public static function idiomaMeta(string $idioma): string
+    {
+        return self::IDIOMA_META[$idioma] ?? $idioma;
+    }
+
     public function config(): array
     {
         return (array) config('whatsapp.recuperacion');
@@ -111,8 +119,9 @@ class RecuperacionWhatsapp
         }
         $estado = array_fill_keys(array_keys($c['idiomas']), null);
         foreach ((array) $r->json('data') as $t) {
-            if (($t['name'] ?? null) === $c['plantilla'] && array_key_exists($t['language'] ?? '', $estado)) {
-                $estado[$t['language']] = $t['status'].' · '.($t['category'] ?? '?')
+            $idioma = array_search($t['language'] ?? '', self::IDIOMA_META, true) ?: ($t['language'] ?? '');
+            if (($t['name'] ?? null) === $c['plantilla'] && array_key_exists($idioma, $estado)) {
+                $estado[$idioma] = $t['status'].' · '.($t['category'] ?? '?')
                     .(! empty($t['rejected_reason']) && $t['rejected_reason'] !== 'NONE' ? ' ('.$t['rejected_reason'].')' : '');
             }
         }
@@ -134,7 +143,7 @@ class RecuperacionWhatsapp
             $t = $c['idiomas'][$idioma];
             $r = $this->http()->post($this->graph(config('whatsapp.waba_id').'/message_templates'), [
                 'name' => $c['plantilla'],
-                'language' => $idioma,
+                'language' => self::idiomaMeta($idioma),
                 'category' => 'UTILITY',
                 'components' => [
                     ['type' => 'BODY', 'text' => $t['body'], 'example' => ['body_text' => [['Ana', 'FMS-0141']]]],
@@ -215,7 +224,7 @@ class RecuperacionWhatsapp
             'type' => 'template',
             'template' => [
                 'name' => $c['plantilla'],
-                'language' => ['code' => $idioma],
+                'language' => ['code' => self::idiomaMeta($idioma)],
                 'components' => [
                     ['type' => 'body', 'parameters' => [
                         ['type' => 'text', 'text' => mb_substr($nombre, 0, 40)],
