@@ -103,6 +103,8 @@ export interface VisorColor {
   hex_color: string;
   image_url: string | null;
   sort_order: number;
+  /** Precio propio de este color en el producto (null/ausente: el del producto). */
+  price?: string | null;
 }
 
 export interface Review {
@@ -200,6 +202,8 @@ export interface Post {
   content: string;
   cover_image: string | null;
   author?: PostAuthor;
+  /** true: título, resumen y contenido ya vienen escritos en el idioma pedido (no pasar por Google). */
+  translated?: boolean;
   published_at: string | null;
   created_at?: string;
 }

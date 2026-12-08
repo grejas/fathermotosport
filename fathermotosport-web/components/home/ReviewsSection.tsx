@@ -8,6 +8,8 @@ import { RatingSummary } from "@/components/product/RatingSummary";
 import { ReviewCard } from "@/components/product/ReviewCard";
 import { ReviewForm } from "@/components/product/ReviewForm";
 import { Button } from "@/components/ui/Button";
+import { TestimoniosWhatsapp } from "@/components/home/TestimoniosWhatsapp";
+import { TESTIMONIOS_WHATSAPP } from "@/lib/data/testimoniosWhatsapp";
 
 const bebasNeue = Bebas_Neue({ weight: "400", subsets: ["latin"] });
 const INITIAL_VISIBLE_REVIEWS = 9;
@@ -76,11 +78,13 @@ export function ReviewsSection() {
             </div>
           )}
         </>
-      ) : (
+      ) : TESTIMONIOS_WHATSAPP.length === 0 ? (
         <div className="rounded-2xl border border-white/[0.06] bg-brand-card p-8 text-center">
           <p className="text-brand-muted">{t("empty_state")}</p>
         </div>
-      )}
+      ) : null}
+
+      <TestimoniosWhatsapp />
 
       <div className="mx-auto mt-10 max-w-xl border-t border-white/10 pt-8">
         {showForm ? (

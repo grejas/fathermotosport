@@ -16,7 +16,7 @@ export function PostCard({ post }: { post: Post }) {
   // Mismo patrón que ProductClient.tsx: traduce silenciosamente title/excerpt
   // al idioma activo (pt/en); en 'es' no se traduce nada.
   useEffect(() => {
-    if (locale === "es") {
+    if (locale === "es" || post.translated) {
       setTranslated(null);
       return;
     }

@@ -122,4 +122,38 @@ class OrderVisorColorTest extends TestCase
             ['variant_id' => $variant->id, 'quantity' => 1, 'visor_color_id' => $b->id],
         ]))->assertUnprocessable()->assertJsonValidationErrors('items');
     }
+
+    public function test_un_color_con_precio_propio_se_cobra_a_ese_precio(): void
+    {
+        $variant = $this->casco();
+        $claro = $this->visor('Clear');
+        $humo = $this->visor('Dark Smoke');
+        $variant->product->visorColors()->attach($claro->id, ['price' => 55]);
+        $variant->product->visorColors()->attach($humo->id);
+
+        $order = $this->postJson('/api/v1/orders', $this->payload([
+            ['variant_id' => $variant->id, 'quantity' => 2, 'visor_color_id' => $claro->id],
+            ['variant_id' => $variant->id, 'quantity' => 1, 'visor_color_id' => $humo->id],
+        ]) + ['expected_subtotal' => 210])->assertCreated()->json('order');
+
+        $items = collect($order['items'])->keyBy('visor_color');
+        $this->assertEquals(55, (float) $items['Clear']['unit_price']);
+        $this->assertEquals(100, (float) $items['Dark Smoke']['unit_price']);
+        $this->assertEquals(210, (float) $order['subtotal']);
+    }
+
+    public function test_el_endpoint_de_precios_y_el_producto_exponen_el_precio_del_color(): void
+    {
+        $variant = $this->casco();
+        $claro = $this->visor('Clear');
+        $variant->product->visorColors()->attach($claro->id, ['price' => 55]);
+
+        $this->postJson('/api/v1/cart/prices', ['variant_ids' => [$variant->id]])
+            ->assertOk()
+            ->assertJsonPath('data.0.visor_prices.'.$claro->id, '55.00');
+
+        $this->getJson('/api/v1/products/'.$variant->product->slug)
+            ->assertOk()
+            ->assertJsonPath('data.visor_colors.0.price', '55.00');
+    }
 }

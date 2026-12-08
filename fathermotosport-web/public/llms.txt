@@ -18,7 +18,7 @@
 - Aduana: los impuestos de importación del país de destino, si los hay, los paga quien recibe el paquete.
 - Pago: tarjetas Visa, Mastercard y American Express, Apple Pay y Google Pay procesados por Stripe; según el país también Afterpay (EE. UU.), transferencia SEPA (Europa) y criptomonedas. El cobro aparece como FATHERMOTOSPORT.
 - Devoluciones: derecho de desistimiento dentro del plazo legal de cada país; si el producto llega dañado o incorrecto, se reemplaza sin costo o se devuelve el dinero.
-- Originalidad: cada ficha indica solo lo comprobado. Los modelos marcados "Producto original garantizado" llegan con factura de originalidad; la certificación de cada casco figura en su ficha cuando está confirmada.
+- Originalidad: cada ficha indica solo lo comprobado. Los modelos marcados "Producto original garantizado" llegan con factura de originalidad; la certificación de cada casco figura en su ficha cuando está confirmada. Los cascos cuyo nombre dice "compatible con" una marca (p. ej. "compatible con AGV") no son fabricados por esa marca.
 - Reseñas: solo se publican reseñas de compradores, revisadas antes de publicarse. Las marcadas "Compra verificada" vienen de un pedido real; si el cliente recibió un cupón por opinar, la reseña lo indica.
 
 ## Páginas principales

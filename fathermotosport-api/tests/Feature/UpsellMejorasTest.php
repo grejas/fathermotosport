@@ -591,7 +591,8 @@ class UpsellMejorasTest extends TestCase
     {
         $this->getJson('/api/v1/payments/stripe/config')
             ->assertOk()
-            ->assertExactJson(['card_configuration' => 'pmc_solo_tarjeta']);
+            ->assertJsonPath('card_configuration', 'pmc_solo_tarjeta')
+            ->assertJsonStructure(['card_configuration', 'modos']);
 
         // Se recuerda: la segunda vez no se le pregunta a Stripe.
         $this->getJson('/api/v1/payments/stripe/config')->assertOk();

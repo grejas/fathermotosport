@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { PistaPartsLink } from "@/components/marketing/PistaPartsLink";
+import { esFamiliaPista } from "@/lib/pista";
 import { getShippingReturnsContent } from "@/lib/shippingReturns";
 import { ProductClient } from "./ProductClient";
 import { formatPrice, finalPrice } from "@/lib/utils";
@@ -80,6 +82,11 @@ export default async function ProductPage({ params }: Params) {
         </>
       )}
       <ProductClient slug={params.slug} shippingReturns={summary} inicial={product} />
+      {product && (esFamiliaPista(product.name) || esFamiliaPista(product.slug)) && (
+        <div className="mx-auto max-w-7xl px-4 pb-12 sm:px-6">
+          <PistaPartsLink />
+        </div>
+      )}
     </>
   );
 }

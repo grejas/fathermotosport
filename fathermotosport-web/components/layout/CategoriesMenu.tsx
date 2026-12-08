@@ -85,6 +85,15 @@ export function CategoriesDropdown({ categories }: { categories: MenuCategory[] 
         {/* Borde fino en el rojo de marca, parejo en los cuatro lados. */}
         <div className="mx-auto max-h-[min(70vh,32rem)] max-w-5xl overflow-y-auto overscroll-contain rounded-2xl border border-brand-red/40 bg-brand-carbon/95 p-4 shadow-2xl backdrop-blur-md">
           <ul className="grid grid-cols-[repeat(auto-fill,minmax(11rem,1fr))] gap-1">
+            <li>
+              <Link
+                href="/catalog"
+                onClick={() => setOpen(false)}
+                className="block truncate rounded-lg px-3 py-2 text-sm font-medium text-brand-white/90 outline-none transition hover:bg-brand-red/[0.07] hover:text-white hover:shadow-[inset_2px_0_0_#E8001D] focus-visible:bg-brand-red/[0.07] focus-visible:text-white focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-brand-red"
+              >
+                {t("brands")}
+              </Link>
+            </li>
             {categories.map((c) => (
               <li key={c.id}>
                 <Link
@@ -140,6 +149,15 @@ export function CategoriesAccordion({
       {/* Sin el atributo hidden: la clase grid le ganaría a [hidden] del preflight. */}
       {open && (
         <ul id={panelId} className="mt-1 grid grid-cols-2 gap-1 border-l border-white/10 pl-2 sm:grid-cols-3">
+          <li>
+            <Link
+              href="/catalog"
+              onClick={onNavigate}
+              className="block truncate rounded-lg px-3 py-2 text-sm font-medium text-brand-white/90 hover:bg-white/10"
+            >
+              {t("brands")}
+            </Link>
+          </li>
           {categories.map((c) => (
             <li key={c.id}>
               <Link

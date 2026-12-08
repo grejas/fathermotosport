@@ -12,10 +12,12 @@ class PostResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'title' => $this->title,
+            'title' => $this->resource->traducido('title'),
             'slug' => $this->slug,
-            'excerpt' => $this->excerpt,
-            'content' => $this->content,
+            'excerpt' => $this->resource->traducido('excerpt'),
+            'content' => $this->resource->traducido('content'),
+            // true: el texto ya viene escrito en el idioma pedido; la web no lo pasa por Google.
+            'translated' => $this->resource->tieneTraduccion(),
             'cover_image' => Post::publicUrl($this->cover_image),
             'author' => $this->whenLoaded('author', fn () => [
                 'id' => $this->author->id,

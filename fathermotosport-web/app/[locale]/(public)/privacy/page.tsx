@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import { alternatesFor } from "@/lib/seo";
 import { LegalPage, type LegalSection } from "@/components/legal/LegalPage";
 import { LEGAL } from "@/components/legal/entity";
 
-export const metadata: Metadata = {
-  title: "Política de Privacidad y Cookies",
-  description:
-    "Cómo FATHERSON IMP LLC trata tus datos personales en fathermotosport.com: finalidades, bases legales, proveedores, transferencias, cookies y tus derechos (RGPD, LGPD y CCPA).",
-};
+export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
+  const t = await getTranslations({ locale, namespace: "seo" });
+  return {
+    title: t("privacy_title"),
+    description: t("privacy_description"),
+    alternates: alternatesFor("/privacy", locale),
+  };
+}
 
 /**
  * Política de privacidad y cookies (auditoría legal, 27-nov-2026). Cubre RGPD (UE/EEE y

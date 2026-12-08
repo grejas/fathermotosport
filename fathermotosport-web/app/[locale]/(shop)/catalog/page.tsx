@@ -17,18 +17,17 @@ export async function generateMetadata({
   params: { locale: string };
   searchParams: { category?: string };
 }): Promise<Metadata> {
-  const [t, tNav, categories] = await Promise.all([
+  const [t, tNav, tSeo, categories] = await Promise.all([
     getTranslations({ locale: params.locale, namespace: "catalog" }),
     getTranslations({ locale: params.locale, namespace: "nav" }),
+    getTranslations({ locale: params.locale, namespace: "seo" }),
     getMenuCategories(),
   ]);
   const id = Number(searchParams.category);
   const cat = Number.isFinite(id) ? categories.find((c) => Number(c.id) === id) : undefined;
   const nombre = cat ? categoryLabel(tNav, cat) : t("title");
   const path = cat ? `/catalog?category=${cat.id}` : "/catalog";
-  const description = cat
-    ? `${nombre} originales con envío a toda América y Europa. AGV, Shoei, Shark, Alpinestars y más en FatherMotoSport.`
-    : "Catálogo completo: cascos, guantes, botas, chaquetas y accesorios para moto. AGV, Shoei, Shark, Alpinestars y más.";
+  const description = cat ? tSeo("catalog_category_description", { name: nombre }) : tSeo("catalog_description");
   return {
     title: nombre,
     description,
