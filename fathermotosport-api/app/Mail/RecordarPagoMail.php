@@ -21,7 +21,8 @@ class RecordarPagoMail extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public function __construct(public Order $order, public ?string $nota = null) {}
+    /** `ficha`: ficha de OXXO vigente (url del voucher y vencimiento), si la hay. */
+    public function __construct(public Order $order, public ?string $nota = null, public ?array $ficha = null) {}
 
     public function envelope(): Envelope
     {
@@ -55,8 +56,9 @@ class RecordarPagoMail extends Mailable
                 // Monto en la moneda del cobro (MXN para Mercado Pago) o el total en USD.
                 'monto' => $pago ? $pago['amount'].' '.$pago['currency'] : 'USD '.number_format((float) $order->total, 2),
                 'metodo' => $order->payment_method,
-                'vence' => $order->payment_expires_at?->timezone($order->address?->country === 'México' ? 'America/Mexico_City' : 'America/La_Paz')->format('d/m/Y H:i'),
-                'url' => $order->urlParaPagar(),
+                'vence' => ($this->ficha['vence'] ?? $order->payment_expires_at)?->timezone($order->address?->country === 'México' ? 'America/Mexico_City' : 'America/La_Paz')->format('d/m/Y H:i'),
+                'url' => $this->ficha['url'] ?? $order->urlParaPagar(),
+                'oxxo' => $this->ficha !== null,
                 'l' => $order->idioma(),
                 'web' => rtrim(config('app.frontend_url', 'https://fathermotosport.com'), '/'),
                 'ventas' => config('mail.ventas.address'),

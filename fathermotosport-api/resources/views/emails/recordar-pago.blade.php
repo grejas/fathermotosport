@@ -15,12 +15,14 @@
 
 {!! $t('total') !!}: {!! $monto !!}{!! $metodo === 'mercadopago_mx' ? ' · '.$t('via_mp') : '' !!}
 
-{!! $metodo === 'mercadopago_mx' ? $t('pay_mp') : $t('pay') !!}
+{!! $oxxo ? $t('pay_oxxo') : ($metodo === 'mercadopago_mx' ? $t('pay_mp') : $t('pay')) !!}
 {!! $url !!}
 @if($vence)
 
-{!! $t('reserved_until', ['date' => $vence]) !!}
+{!! $oxxo ? $t('oxxo_until', ['date' => $vence]) : $t('reserved_until', ['date' => $vence]) !!}
 @endif
+
+{!! $t('trust') !!}
 
 {!! $t('help') !!}
 

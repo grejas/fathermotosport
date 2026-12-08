@@ -73,6 +73,10 @@ class RecordarPago extends Command
 
             try {
                 Mail::to($order->emailDelCliente())->send(new RecordarPagoMail($order->fresh(['items.variant.product', 'address', 'user']), $this->option('nota')));
+                // Marca el primer recordatorio: el automático (pagos:recordar-pendientes) no lo repite.
+                if ((int) $order->cart_recovery_step < 1) {
+                    $order->forceFill(['cart_recovery_step' => 1])->saveQuietly();
+                }
                 $this->info("{$numero}: recordatorio enviado desde ".config('mail.ventas.address')
                     .($order->payment_expires_at ? ' · reservado hasta '.$order->fresh()->payment_expires_at->timezone('America/La_Paz')->format('d/m H:i').' (La Paz)' : ''));
             } catch (Throwable $e) {
