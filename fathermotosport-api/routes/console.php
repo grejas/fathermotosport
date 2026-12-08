@@ -71,6 +71,11 @@ Schedule::command('pagos:recordar-pendientes')
     ->everyFifteenMinutes()
     ->withoutOverlapping();
 
+// WhatsApp de recuperación (plantilla aprobada por Meta): entre 1 h y 24 h del abandono.
+Schedule::command('whatsapp:recuperar')
+    ->everyFifteenMinutes()
+    ->withoutOverlapping();
+
 Schedule::command('carritos:recuperar')
     ->everyFifteenMinutes()
     ->withoutOverlapping();

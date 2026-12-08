@@ -16,6 +16,31 @@ return [
     'waba_id' => env('WHATSAPP_WABA_ID'),
     'version' => env('WHATSAPP_GRAPH_VERSION', 'v21.0'),
 
+    // Recuperación de pedidos sin pagar (whatsapp:recuperar): un mensaje por pedido, entre
+    // 1 h y 24 h después de creado. {{1}} = nombre, {{2}} = número de pedido; el botón
+    // lleva a /r/{código} (API), que reconstruye el carrito. Sin plantilla APPROVED no sale nada.
+    'recuperacion' => [
+        'plantilla' => 'fms_pedido_pendiente',
+        'url_base' => 'https://api.fathermotosport.com/r/',
+        'idiomas' => [
+            'es' => [
+                'body' => "Hola {{1}} 👋 Somos FatherMotoSport. Tu pedido {{2}} quedó pendiente de pago y lo tenemos guardado para ti.\n\n¿Tuviste algún problema al pagar? Puedes retomarlo en un toque con el botón de abajo.\n\nSi quieres, antes de pagar te enviamos fotos reales de tu pedido, sin edición, o hacemos una videollamada. Solo responde este mensaje.",
+                'boton_url' => 'Retomar mi pedido',
+                'boton_baja' => 'No recibir más',
+            ],
+            'en' => [
+                'body' => "Hi {{1}} 👋 This is FatherMotoSport. Your order {{2}} is still awaiting payment and we are holding it for you.\n\nHad any trouble paying? You can pick it up in one tap with the button below.\n\nIf you like, before paying we can send you real, unedited photos of your order or set up a video call. Just reply to this message.",
+                'boton_url' => 'Resume my order',
+                'boton_baja' => 'Stop messages',
+            ],
+            'pt' => [
+                'body' => "Olá {{1}} 👋 Aqui é a FatherMotoSport. Seu pedido {{2}} ficou pendente de pagamento e está guardado para você.\n\nTeve algum problema para pagar? Você pode retomá-lo com um toque no botão abaixo.\n\nSe quiser, antes de pagar enviamos fotos reais do seu pedido, sem edição, ou fazemos uma videochamada. É só responder esta mensagem.",
+                'boton_url' => 'Retomar meu pedido',
+                'boton_baja' => 'Não receber mais',
+            ],
+        ],
+    ],
+
     // Campañas: plantilla de marketing por idioma (es/en/pt). Sin variables: el cupón es el mismo para todos.
     'campanas' => [
         'navidad20' => [
