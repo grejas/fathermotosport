@@ -107,5 +107,20 @@ class WhatsappCampanaTest extends TestCase
 
         Http::assertSent(fn ($r) => $r->method() === 'POST' && $r['language'] === 'en' && $r['category'] === 'MARKETING');
         Http::assertNotSent(fn ($r) => $r->method() === 'POST' && $r['language'] === 'es');
+        // Meta no acepta "pt": el portugués se crea como pt_BR.
+        Http::assertSent(fn ($r) => $r->method() === 'POST' && $r['language'] === 'pt_BR');
+        Http::assertNotSent(fn ($r) => $r->method() === 'POST' && $r['language'] === 'pt');
+    }
+
+    public function test_portugues_aprobado_como_pt_br_se_envia_con_ese_codigo(): void
+    {
+        $this->fakeMeta(['es', 'pt_BR']);
+        $this->lead(['locale' => 'pt']);
+
+        $this->artisan('whatsapp:campana navidad20')->assertSuccessful();
+
+        $this->assertSame(['pt'], WhatsappEnvio::where('estado', 'enviado')->pluck('idioma')->all());
+        Http::assertSent(fn ($r) => str_ends_with($r->url(), '/111/messages')
+            && $r['template']['language']['code'] === 'pt_BR');
     }
 }
