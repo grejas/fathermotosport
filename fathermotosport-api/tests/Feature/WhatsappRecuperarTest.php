@@ -143,4 +143,30 @@ class WhatsappRecuperarTest extends TestCase
         $this->assertNull($order->fresh()->whatsapp_recovery_sent_at);
         $this->assertStringContainsString('permission', $order->fresh()->whatsapp_recovery_error);
     }
+
+    public function test_con_manychat_carga_los_datos_y_dispara_el_flujo(): void
+    {
+        config(['whatsapp.manychat.api_key' => 'mc']);
+        Http::fake([
+            '*/message_templates*' => Http::response(['data' => [['name' => 'fms_pedido_pendiente', 'language' => 'es', 'status' => 'APPROVED', 'category' => 'UTILITY']]]),
+            'api.manychat.com/fb/page/getFlows' => Http::response(['status' => 'success', 'data' => ['flows' => [['ns' => 'content123', 'name' => 'FMS Recuperar checkout']]]]),
+            'api.manychat.com/fb/page/getCustomFields' => Http::response(['status' => 'success', 'data' => [
+                ['id' => 1, 'name' => 'fms_telefono'], ['id' => 2, 'name' => 'fms_nombre'], ['id' => 3, 'name' => 'fms_pedido'], ['id' => 4, 'name' => 'fms_codigo'],
+            ]]),
+            'api.manychat.com/fb/subscriber/findByCustomField*' => Http::response(['status' => 'success', 'data' => []]),
+            'api.manychat.com/fb/subscriber/createSubscriber' => Http::response(['status' => 'success', 'data' => ['id' => '999']]),
+            'api.manychat.com/fb/subscriber/setCustomFields' => Http::response(['status' => 'success', 'data' => []]),
+            'api.manychat.com/fb/sending/sendFlow' => Http::response(['status' => 'success', 'data' => []]),
+        ]);
+        $order = $this->abandonado();
+
+        $this->artisan('whatsapp:recuperar')->assertSuccessful();
+
+        Http::assertSent(fn ($r) => str_contains($r->url(), 'createSubscriber') && $r['whatsapp_phone'] === '+525588109111' && $r['first_name'] === 'José');
+        Http::assertSent(fn ($r) => str_contains($r->url(), 'setCustomFields') && collect($r['fields'])->contains(fn ($f) => $f['field_id'] === 4 && $f['field_value'] === RecuperacionWhatsapp::codigo($order)));
+        Http::assertSent(fn ($r) => str_contains($r->url(), 'sendFlow') && $r['subscriber_id'] === '999' && $r['flow_ns'] === 'content123');
+        Http::assertNotSent(fn ($r) => str_ends_with($r->url(), '/messages'));
+        $this->assertNotNull($order->fresh()->whatsapp_recovery_sent_at);
+        $this->assertNull($order->fresh()->whatsapp_recovery_error);
+    }
 }
