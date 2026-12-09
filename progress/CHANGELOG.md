@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-09 — Lista de productos para Meta (rama `meta-catalogo-feed`, sin publicar)
+- `GET /api/v1/feeds/meta.csv`: CSV para Meta Commerce Manager (catálogo de Facebook, Instagram y WhatsApp Business). Una fila por producto activo con foto: id = UUID (el mismo content_id del Pixel y la API de Conversiones), precio de lista y `sale_price` con el precio final de PrecioFinal, stock de variantes activas, foto principal + hasta 9 más (sin videos ni GIF), enlace a la ficha con `utm_source=meta&utm_medium=catalogo`. Caché de 10 min, throttle 30/min.
+- Marca «Compatible» sale como «Genérico» (no como AGV/Shoei). `META_CATALOGO_EXCLUIR_MARCAS` deja fuera marcas enteras (vacío por defecto).
+- Pendiente de Gerson: decidir si los 62 productos «Compatible» van al catálogo de Meta (riesgo de rechazo por políticas de propiedad intelectual), publicar la API y conectar el feed en Commerce Manager → WhatsApp.
+
 ## 2026-12-02 — Vercel en plan Pro
 - Gerson pasó Vercel a Pro (17:15 La Paz); se publica la web pendiente de #104 y #105.
 

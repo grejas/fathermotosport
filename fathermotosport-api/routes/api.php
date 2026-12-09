@@ -12,6 +12,8 @@ use App\Http\Controllers\Api\CartController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\CouponController;
 use App\Http\Controllers\Api\FlashPromoController;
+use App\Http\Controllers\Api\InvitacionResenaController;
+use App\Http\Controllers\Api\MetaCatalogoController;
 use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\PaymentController;
 use App\Http\Controllers\Api\PerfilPendienteController;
@@ -26,7 +28,6 @@ use App\Http\Controllers\Api\StoreSettingsController;
 use App\Http\Controllers\Api\TaxController;
 use App\Http\Controllers\Api\UpsellController;
 use App\Http\Controllers\Api\UserController;
-use App\Http\Controllers\Api\InvitacionResenaController;
 use App\Http\Controllers\Api\VentasController;
 use App\Http\Controllers\Api\VisorColorController;
 use App\Http\Controllers\Api\WithdrawalController;
@@ -50,6 +51,9 @@ Route::prefix('v1')->group(function () {
     Route::get('/categories/{slug}', [CategoryController::class, 'show']);
 
     Route::get('/brands', [BrandController::class, 'index']);
+
+    // Lista de productos para Meta Commerce Manager (catálogo de Facebook, Instagram y WhatsApp).
+    Route::get('/feeds/meta.csv', [MetaCatalogoController::class, 'csv'])->middleware('throttle:30,1');
 
     // Costo de envío según país y peso del pedido
     Route::get('/shipping/calculate', [ShippingController::class, 'calculate']);

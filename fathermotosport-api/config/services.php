@@ -99,4 +99,13 @@ return [
         'path' => env('FFMPEG_PATH', env('HOME') ? env('HOME').'/bin/ffmpeg' : ''),
     ],
 
+    // Lista de productos para Meta Commerce Manager (GET /api/v1/feeds/meta.csv).
+    'meta_catalogo' => [
+        // Marcas que no se publican en el catálogo de Meta, separadas por coma (ej. "Compatible").
+        'excluir_marcas' => array_filter(array_map('trim', explode(',', (string) env('META_CATALOGO_EXCLUIR_MARCAS', '')))),
+        // Marcas que no son una marca real: esos productos salen con marca_generica.
+        'marcas_genericas' => ['Compatible'],
+        'marca_generica' => env('META_CATALOGO_MARCA_GENERICA', 'Genérico'),
+    ],
+
 ];
