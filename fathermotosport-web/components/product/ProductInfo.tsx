@@ -1,5 +1,6 @@
 "use client";
 
+import { PrecioEnPesos } from "@/components/ui/PrecioEnPesos";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Heart, Minus, Plus, Ruler, ShieldCheck, Star, Truck, MessageCircle, Award, Lock } from "lucide-react";
@@ -262,6 +263,7 @@ export function ProductInfo({
             )}
           </>
         )}
+        <PrecioEnPesos usd={unitPrice} className="text-sm" />
       </div>
 
       {/* Originalidad solo donde está comprobada (ver esOriginalComprobado). */}

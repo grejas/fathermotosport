@@ -125,6 +125,51 @@ class StripeMetodosLocalesTest extends TestCase
         $this->assertSame('paid', $order->fresh()->payment_status);
     }
 
+    public function test_tarjeta_y_billetera_con_envio_a_mexico_se_cobran_en_pesos(): void
+    {
+        foreach (['card', 'wallet'] as $modo) {
+            $order = $this->pedido('México');
+            $mxn = round((float) $order->total * 20.0, 2);
+
+            $r = $this->intent($order, $modo)->assertOk()->assertJsonPath('currency', 'MXN');
+            $this->assertEqualsWithDelta($mxn, (float) $r->json('amount'), 0.001);
+
+            $pago = Payment::where('order_id', $order->id)->latest()->firstOrFail();
+            $this->assertSame('MXN', $pago->currency);
+            $this->assertEqualsWithDelta($mxn, (float) $pago->amount, 0.001);
+        }
+        Http::assertSent(fn (ClientRequest $r) => str_ends_with($r->url(), '/v1/payment_intents')
+            && $r['currency'] === 'mxn' && filled($r['metadata']['total_usd'] ?? null));
+    }
+
+    public function test_tarjeta_fuera_de_mexico_sigue_en_dolares_y_se_puede_apagar(): void
+    {
+        $this->intent($this->pedido('España'), 'card')->assertOk()->assertJsonPath('currency', 'USD');
+
+        config(['services.stripe.mxn_mexico' => false]);
+        $this->intent($this->pedido('México'), 'card')->assertOk()->assertJsonPath('currency', 'USD');
+    }
+
+    public function test_el_webhook_confirma_la_tarjeta_de_mexico_solo_en_pesos(): void
+    {
+        $order = $this->pedido('México');
+        $this->intent($order, 'card')->assertOk();
+        $pago = Payment::where('order_id', $order->id)->latest()->firstOrFail();
+        $centavos = (int) round((float) $pago->amount * 100);
+
+        $usd = (int) round((float) $order->total * 100);
+        $this->webhook(['id' => $pago->transaction_id, 'amount' => $usd, 'amount_received' => $usd, 'currency' => 'usd'])->assertOk();
+        $this->assertSame('pending', $order->fresh()->payment_status);
+
+        $this->webhook(['id' => $pago->transaction_id, 'amount' => $centavos, 'amount_received' => $centavos, 'currency' => 'mxn'])->assertOk();
+        $this->assertSame('paid', $order->fresh()->payment_status);
+    }
+
+    public function test_tipo_de_cambio_publico_para_mostrar_pesos(): void
+    {
+        $this->assertEqualsWithDelta(20.0, (float) $this->getJson('/api/v1/fx/mxn')->assertOk()->json('mxn_por_usd'), 0.0001);
+    }
+
     public function test_klarna_europa_cobra_en_euros_y_klarna_us_sigue_solo_en_eeuu(): void
     {
         foreach (['España', 'Alemania'] as $pais) {

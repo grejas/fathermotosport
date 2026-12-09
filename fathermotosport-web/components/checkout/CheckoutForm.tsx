@@ -1225,7 +1225,9 @@ export function CheckoutForm() {
         open={stripeAbierto}
         clientSecret={stripeSecret}
         modo={stripeModo}
-        monto={stripeModo === "card" ? montoCobro : null}
+        // Envío a México: la tarjeta se cobra en pesos, cuyo monto exacto da el servidor.
+        // El formulario espera ese cobro en vez de precargarse en USD (Stripe exige la misma moneda).
+        monto={stripeModo === "card" && form.country !== "MX" ? montoCobro : null}
         setupFutureUsage={setupCobro}
         configuracionTarjeta={configTarjeta}
         cobro={cobroCuotas}

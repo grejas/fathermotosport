@@ -180,6 +180,14 @@ export function StripePaymentModal({
         <p className="text-sm text-brand-muted">{t("stripe_preparing")}</p>
       ) : (
         <Elements stripe={stripePromise} options={{ clientSecret, appearance }}>
+          {/* Tarjeta o billetera con envío a México: se cobra en pesos al tipo de cambio de hoy. */}
+          {!esCuotas(modo) && cobro && cobro.currency === "MXN" && (
+            <p className="mb-3 rounded-xl border border-brand-gold/30 bg-brand-gold/5 p-3 text-xs leading-snug text-brand-white">
+              {t("pesos_note", {
+                amount: `${new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", currencyDisplay: "narrowSymbol" }).format(cobro.amount)} MXN`,
+              })}
+            </p>
+          )}
           {modo === "wallet" ? (
             <WalletForm accessToken={accessToken} returnUrl={returnUrl} onPaid={onPaid} guardaTarjeta={guardaTarjeta} />
           ) : esCuotas(modo) ? (

@@ -517,6 +517,19 @@ class PaymentController extends Controller
             }
         }
 
+        // Moneda del cobro cuando no es USD (la del plan de cuotas, o pesos para la
+        // tarjeta con envío a México). Sin cotización en pesos, la tarjeta se cobra en USD.
+        $monedaLocal = $montoLocal !== null ? $plan['moneda'] : null;
+        if (! $plan && StripeService::cobraEnPesos($order->loadMissing('address'), $modo)) {
+            $usdPorPeso = app(ManualPaymentService::class)->usdPorPesoMexicano();
+            if ($usdPorPeso) {
+                $montoLocal = round((float) $order->total / $usdPorPeso, 2);
+                $monedaLocal = StripeService::MONEDA_MEXICO;
+            } else {
+                Log::warning('Stripe: sin tipo de cambio MXN, la tarjeta de México se cobra en USD.', ['order' => $order->id]);
+            }
+        }
+
         // Reutiliza el intent creado hace menos de 30 minutos si Stripe lo sigue
         // aceptando: evita cobrar dos veces al cliente que recarga o vuelve atrás.
         // En otra moneda no se reutiliza: el tipo de cambio pudo moverse desde el intento anterior.
@@ -548,7 +561,7 @@ class PaymentController extends Controller
 
         // En otra moneda se guarda lo que se cobra (EUR/MXN): el webhook lo compara contra eso.
         $montoLocal !== null
-            ? $this->recordPayment($order, 'stripe', $intent['id'], strtoupper($plan['moneda']), $montoLocal)
+            ? $this->recordPayment($order, 'stripe', $intent['id'], strtoupper((string) $monedaLocal), $montoLocal)
             : $this->recordPayment($order, 'stripe', $intent['id'], strtoupper((string) config('services.stripe.currency', 'usd')));
 
         return response()->json([
@@ -754,6 +767,20 @@ class PaymentController extends Controller
      * Configuración pública para la web: el id de "solo tarjeta", para precargar el
      * formulario de tarjeta antes de crear el cobro. Null si no hay (se carga después).
      */
+    /**
+     * Tipo de cambio público para mostrar precios en pesos a visitantes de México: el
+     * mismo con el que se cobra la tarjeta y OXXO. Sin cotización, null (la web solo
+     * muestra USD).
+     */
+    public function tipoDeCambio(): JsonResponse
+    {
+        $usdPorPeso = app(ManualPaymentService::class)->usdPorPesoMexicano();
+
+        return response()->json([
+            'mxn_por_usd' => $usdPorPeso ? round(1 / $usdPorPeso, 4) : null,
+        ])->header('Cache-Control', 'public, max-age=300');
+    }
+
     public function stripeConfig(): JsonResponse
     {
         return response()->json([

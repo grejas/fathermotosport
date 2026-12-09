@@ -31,7 +31,7 @@ class OfrecerDescuentoTest extends TestCase
     {
         $cat = Category::firstOrFail();
         $product = Product::factory()->create(['category_id' => $cat->id, 'name' => 'Casco Prueba Pink', 'slug' => 'casco-prueba-pink']);
-        ProductImage::withoutEvents(fn () => ProductImage::create(['product_id' => $product->id, 'url' => 'products/videos/pink.mp4',
+        ProductImage::withoutEvents(fn () => ProductImage::forceCreate(['id' => (string) \Illuminate\Support\Str::uuid(), 'product_id' => $product->id, 'url' => 'products/videos/pink.mp4',
             'media_type' => ProductImage::VIDEO, 'sort_order' => 1]));
         $variant = ProductVariant::factory()->for($product)->create(['size' => 'L', 'stock' => 3]);
         $address = Address::create(['full_name' => 'John Doe', 'phone' => '5550100', 'country' => 'Estados Unidos',
