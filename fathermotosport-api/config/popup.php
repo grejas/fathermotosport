@@ -28,7 +28,7 @@ return [
     // Texto del botón «WhatsApp» del panel (Contactos del popup): se abre el chat con este
     // mensaje ya escrito y la persona del equipo lo envía a mano desde el WhatsApp de ventas.
     // {nombre} no existe en el popup: el texto va sin nombre. Vacío = sin texto.
-    'whatsapp_texto' => (string) env('POPUP_WHATSAPP_TEXTO', "¡Hola! 👋 Te escribimos de FatherMotoSport. Por haberte suscrito en nuestra web tienes un cupón de USD 20 para tu compra de Navidad 🎄: NAVIDAD20 (compras desde USD 150, válido hasta el 10 de diciembre). Envío gratis a toda América y Europa. Elige aquí 👉 https://www.fathermotosport.com/catalog?cupon=NAVIDAD20 ¿Te ayudo con la talla?"),
+    'whatsapp_texto' => (string) env('POPUP_WHATSAPP_TEXTO', "¡Hola! 👋 Te escribimos de FatherMotoSport. Por haberte suscrito en nuestra web tienes un cupón de USD 20 para tu compra de Navidad 🎄: NAVIDAD20 (compras desde USD 150, válido hasta el 12 de diciembre). Envío gratis a toda América y Europa. Elige aquí 👉 https://www.fathermotosport.com/catalog?cupon=NAVIDAD20 ¿Te ayudo con la talla?"),
 
     // porcentaje => peso relativo
     'weights' => $pesos ?: [5 => 90, 10 => 10],

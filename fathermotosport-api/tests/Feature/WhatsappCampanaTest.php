@@ -31,7 +31,7 @@ class WhatsappCampanaTest extends TestCase
 
     private function fakeMeta(array $aprobadas = ['es', 'en', 'pt']): void
     {
-        $data = array_map(fn ($i) => ['name' => 'fms_navidad20_cupon', 'language' => $i, 'status' => 'APPROVED'], $aprobadas);
+        $data = array_map(fn ($i) => ['name' => 'fms_navidad20_12dic', 'language' => $i, 'status' => 'APPROVED'], $aprobadas);
         Http::fake([
             'graph.facebook.com/*/222/message_templates*' => Http::response(['data' => $data]),
             'graph.facebook.com/*/111/messages' => Http::sequence()->whenEmpty(Http::response(['messages' => [['id' => 'wamid.X']]])),
@@ -54,7 +54,7 @@ class WhatsappCampanaTest extends TestCase
         Http::assertSentCount(1 + 2); // 1 mensaje + 2 consultas de plantilla
         Http::assertSent(fn ($r) => str_ends_with($r->url(), '/111/messages')
             && $r['to'] === preg_replace('/\D/', '', $ok->whatsapp)
-            && $r['template']['name'] === 'fms_navidad20_cupon'
+            && $r['template']['name'] === 'fms_navidad20_12dic'
             && $r['template']['language']['code'] === 'es');
     }
 
@@ -98,7 +98,7 @@ class WhatsappCampanaTest extends TestCase
     {
         Http::fake([
             'graph.facebook.com/*/222/message_templates*' => Http::sequence()
-                ->push(['data' => [['name' => 'fms_navidad20_cupon', 'language' => 'es', 'status' => 'PENDING']]])
+                ->push(['data' => [['name' => 'fms_navidad20_12dic', 'language' => 'es', 'status' => 'PENDING']]])
                 ->push(['id' => '1'])->push(['id' => '2'])
                 ->push(['data' => []]),
         ]);
