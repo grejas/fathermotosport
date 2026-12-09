@@ -422,21 +422,27 @@ class StripeService
      * @param  array{customer: string, payment_method: string}  $tarjeta
      * @return array{id: string, client_secret: string, status: string, raw: array}
      */
-    public function cobrarConTarjetaGuardada(Order $order, array $tarjeta): array
+    public function cobrarConTarjetaGuardada(Order $order, array $tarjeta, ?float $montoPesos = null): array
     {
-        // Clave de idempotencia por pedido y monto: un doble toque o un reintento por
-        // red no cobran dos veces; si el cliente cambia lo elegido, el monto cambia y
+        // México: la venta cruzada se cobra en pesos, como el pedido original.
+        $moneda = $montoPesos !== null ? self::MONEDA_MEXICO : (string) config('services.stripe.currency', 'usd');
+        $centavos = $montoPesos !== null ? (int) round($montoPesos * 100) : $this->montoEnCentavos($order);
+
+        // Clave de idempotencia por pedido, moneda y monto: un doble toque o un reintento
+        // por red no cobran dos veces; si el cliente cambia lo elegido, el monto cambia y
         // es un cobro nuevo.
-        $clave = "upsell-{$order->id}-{$this->montoEnCentavos($order)}";
+        $clave = $montoPesos !== null ? "upsell-{$order->id}-{$moneda}-{$centavos}" : "upsell-{$order->id}-{$centavos}";
+
+        $metadata = ['order_id' => $order->id, 'order_number' => $order->order_number];
+        if ($montoPesos !== null) {
+            $metadata['total_usd'] = number_format((float) $order->total, 2, '.', '');
+        }
 
         $response = $this->client()->withHeaders(['Idempotency-Key' => $clave])->post('/v1/payment_intents', [
-            'amount' => $this->montoEnCentavos($order),
-            'currency' => config('services.stripe.currency', 'usd'),
+            'amount' => $centavos,
+            'currency' => $moneda,
             'description' => "Pedido {$order->order_number} - FatherMotoSport",
-            'metadata' => [
-                'order_id' => $order->id,
-                'order_number' => $order->order_number,
-            ],
+            'metadata' => $metadata,
             'customer' => $tarjeta['customer'],
             'payment_method' => $tarjeta['payment_method'],
             // Sin redirecciones: así confirmar en el servidor no exige una return_url (y esta

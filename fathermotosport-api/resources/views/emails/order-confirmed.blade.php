@@ -46,6 +46,9 @@
       <div class="row"><span class="row-k">Sales tax ({{ $order->address?->state }})</span><span class="row-v">${{ number_format($order->tax, 2) }}</span></div>
     @endif
     <div class="total-row"><span class="total-k">Total</span><span class="total-v">${{ number_format($order->total, 2) }}</span></div>
+    @if(! empty($cobrado))
+      <div class="row"><span class="row-k">Cobrado</span><span class="row-v">{{ $cobrado }}</span></div>
+    @endif
   </div>
 
   @if($order->address)
