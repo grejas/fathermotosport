@@ -677,7 +677,7 @@
     "photo_alt": "Foto {n} de {total} de la reseña de {name}",
     "verified": "Compra verificada",
     "incentivized": "Recibió un cupón de $5 por opinar",
-    "source_tiktok_live": "Compró por nuestros otros canales de venta"
+    "source_tiktok_live": "Compró en nuestros canales de venta"
   },
   "shipping_returns": {
     "free_shipping": "Envío gratuito",
@@ -978,7 +978,7 @@
     "photos_link": "Pedirlas por WhatsApp",
     "photos_wa_message": "¡Hola! Antes de pagar quiero ver fotos reales (o una videollamada) de mi pedido.",
     "reviews_title": "{average} ★ · {total} opiniones de clientes",
-    "reviews_caption": "Fotos de clientes que nos compraron por nuestros otros canales de venta",
+    "reviews_caption": "Fotos de clientes que compraron en nuestros canales de venta",
     "reviews_photo_alt": "Foto de cliente: {product}",
     "reviews_caption_generic": "Fotos reales de nuestros clientes"
   },
