@@ -94,6 +94,16 @@ class WhatsappRecuperar extends Command
             }
 
             $error = $wa->enviar($order, $idioma);
+            if ($error && str_contains(mb_strtolower($error), 'permission')) {
+                // Falta de permiso de la app en Meta: no es culpa del pedido. Se desmarca
+                // para reintentarlo cuando se arregle y se corta la corrida.
+                $order->newQuery()->whereKey($order->getKey())
+                    ->update(['whatsapp_recovery_sent_at' => null, 'whatsapp_recovery_error' => mb_substr($error, 0, 250)]);
+                Log::warning('WhatsApp recuperación: la app no tiene permiso para enviar.', ['error' => $error]);
+                $this->error("Meta rechazó el envío por permisos ({$error}). Se reintenta en la próxima corrida.");
+
+                break;
+            }
             if ($error) {
                 $order->forceFill(['whatsapp_recovery_error' => $error])->saveQuietly();
                 $this->warn("  {$order->order_number}: falló ({$error}).");
