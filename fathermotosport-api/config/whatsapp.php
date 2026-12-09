@@ -51,23 +51,23 @@ return [
     // Campañas: plantilla de marketing por idioma (es/en/pt). Sin variables: el cupón es el mismo para todos.
     'campanas' => [
         'navidad20' => [
-            'plantilla' => 'fms_navidad20_cupon',
-            'vence' => '2026-12-10 23:59:00',
+            'plantilla' => 'fms_navidad20_12dic', // texto con la fecha nueva (antes fms_navidad20_cupon, hasta el 10-dic)
+            'vence' => '2026-12-12 23:59:00',
             'idiomas' => [
                 'es' => [
-                    'body' => "¡Hola! 👋 Somos FatherMotoSport. Por suscribirte en nuestra web tienes USD 20 de regalo para tu compra de Navidad 🎄\n\nCupón: *NAVIDAD20*\n• Compras desde USD 150\n• Válido hasta el 10 de diciembre\n• Envío gratis a toda América y Europa\n\n¿Te ayudamos a elegir tu casco o tu talla? Responde a este mensaje.",
+                    'body' => "¡Hola! 👋 Somos FatherMotoSport. Por suscribirte en nuestra web tienes USD 20 de regalo para tu compra de Navidad 🎄\n\nCupón: *NAVIDAD20*\n• Compras desde USD 150\n• Válido hasta el 12 de diciembre\n• Envío gratis a toda América y Europa\n\n¿Te ayudamos a elegir tu casco o tu talla? Responde a este mensaje.",
                     'boton_url' => 'Ver cascos',
                     'boton_baja' => 'No recibir más',
                     'url' => $url,
                 ],
                 'en' => [
-                    'body' => "Hi! 👋 This is FatherMotoSport. Thanks for subscribing on our website: here are USD 20 off your Christmas purchase 🎄\n\nCoupon: *NAVIDAD20*\n• Orders from USD 150\n• Valid until December 10\n• Free shipping to the Americas and Europe\n\nNeed help choosing your helmet or size? Just reply to this message.",
+                    'body' => "Hi! 👋 This is FatherMotoSport. Thanks for subscribing on our website: here are USD 20 off your Christmas purchase 🎄\n\nCoupon: *NAVIDAD20*\n• Orders from USD 150\n• Valid until December 12\n• Free shipping to the Americas and Europe\n\nNeed help choosing your helmet or size? Just reply to this message.",
                     'boton_url' => 'Shop helmets',
                     'boton_baja' => 'Stop promotions',
                     'url' => str_replace('/catalog', '/en/catalog', $url),
                 ],
                 'pt' => [
-                    'body' => "Olá! 👋 Aqui é a FatherMotoSport. Por se inscrever no nosso site, você ganhou USD 20 de presente para a sua compra de Natal 🎄\n\nCupom: *NAVIDAD20*\n• Compras a partir de USD 150\n• Válido até 10 de dezembro\n• Frete grátis para toda a América e a Europa\n\nQuer ajuda para escolher o seu capacete ou tamanho? Responda esta mensagem.",
+                    'body' => "Olá! 👋 Aqui é a FatherMotoSport. Por se inscrever no nosso site, você ganhou USD 20 de presente para a sua compra de Natal 🎄\n\nCupom: *NAVIDAD20*\n• Compras a partir de USD 150\n• Válido até 12 de dezembro\n• Frete grátis para toda a América e a Europa\n\nQuer ajuda para escolher o seu capacete ou tamanho? Responda esta mensagem.",
                     'boton_url' => 'Ver capacetes',
                     'boton_baja' => 'Não receber mais',
                     'url' => str_replace('/catalog', '/pt/catalog', $url),
