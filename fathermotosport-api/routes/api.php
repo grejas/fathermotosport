@@ -148,6 +148,10 @@ Route::prefix('v1')->group(function () {
         Route::get('/payments/stripe/config', [PaymentController::class, 'stripeConfig']);
     });
 
+    // Tipo de cambio USD→MXN (el mismo del cobro con tarjeta y OXXO): la web muestra los
+    // precios en pesos a los visitantes de México. Público y cacheado 5 minutos.
+    Route::get('/fx/mxn', [PaymentController::class, 'tipoDeCambio'])->middleware('throttle:60,1');
+
     // Mercado Pago México: cobra en MXN con el tipo de cambio del día. Sin Access Token
     // en el .env responde 503 y la web no muestra el botón.
     Route::post('/payments/mercadopago/create', [PaymentController::class, 'mercadopagoCreate'])

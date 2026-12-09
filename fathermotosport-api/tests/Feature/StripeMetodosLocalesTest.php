@@ -31,6 +31,10 @@ class StripeMetodosLocalesTest extends TestCase
         Cache::flush();
 
         Http::fake(function (ClientRequest $request) {
+            // Relectura de un intent ya creado (para reutilizarlo): lo último que se creó.
+            if ($request->method() === 'GET' && str_contains($request->url(), '/v1/payment_intents/') && $this->ultimoIntent) {
+                return Http::response($this->ultimoIntent);
+            }
             if (str_contains($request->url(), 'frankfurter.app')) {
                 return Http::response(['rates' => ['EUR' => 0.9, 'MXN' => 20.0]]); // 1 USD = 0,90 EUR = 20 MXN
             }
@@ -49,15 +53,28 @@ class StripeMetodosLocalesTest extends TestCase
                     : Http::response(['id' => 'pmc_solo_'.str_replace(' ', '_', strtolower(str_replace('FMS solo ', '', (string) $request['name'])))]);
             }
 
-            return Http::response([
+            if (! str_ends_with($request->url(), '/v1/payment_intents')) {
+                return Http::response(['id' => 'cus_1']); // Customer de la tarjeta guardada
+            }
+            $this->creados++;
+            $this->ultimoIntent = [
                 'id' => 'pi_cuotas_1',
                 'client_secret' => 'pi_cuotas_1_secret',
                 'status' => 'requires_payment_method',
                 'amount' => (int) ($request['amount'] ?? 0),
                 'currency' => (string) ($request['currency'] ?? 'usd'),
-            ]);
+                'metadata' => (array) ($request['metadata'] ?? []),
+                'payment_method_configuration_details' => ['id' => (string) ($request['payment_method_configuration'] ?? 'pmc_default')],
+            ];
+
+            return Http::response($this->ultimoIntent);
         });
     }
+
+    /** Último PaymentIntent creado en el fake de Stripe (se relee al reutilizarlo). */
+    private ?array $ultimoIntent = null;
+
+    private int $creados = 0;
 
     private function pedido(string $pais, int $precio = 430): Order
     {
@@ -123,6 +140,66 @@ class StripeMetodosLocalesTest extends TestCase
 
         $this->webhook(['id' => 'pi_cuotas_1', 'amount' => $centavos, 'amount_received' => $centavos, 'currency' => 'mxn'])->assertOk();
         $this->assertSame('paid', $order->fresh()->payment_status);
+    }
+
+    public function test_tarjeta_y_billetera_con_envio_a_mexico_se_cobran_en_pesos(): void
+    {
+        foreach (['card', 'wallet'] as $modo) {
+            $order = $this->pedido('México');
+            $mxn = round((float) $order->total * 20.0, 2);
+
+            $r = $this->intent($order, $modo)->assertOk()->assertJsonPath('currency', 'MXN');
+            $this->assertEqualsWithDelta($mxn, (float) $r->json('amount'), 0.001);
+
+            $pago = Payment::where('order_id', $order->id)->latest()->firstOrFail();
+            $this->assertSame('MXN', $pago->currency);
+            $this->assertEqualsWithDelta($mxn, (float) $pago->amount, 0.001);
+        }
+        Http::assertSent(fn (ClientRequest $r) => str_ends_with($r->url(), '/v1/payment_intents')
+            && $r['currency'] === 'mxn' && filled($r['metadata']['total_usd'] ?? null));
+    }
+
+    public function test_tarjeta_fuera_de_mexico_sigue_en_dolares_y_se_puede_apagar(): void
+    {
+        $this->intent($this->pedido('España'), 'card')->assertOk()->assertJsonPath('currency', 'USD');
+
+        config(['services.stripe.mxn_mexico' => false]);
+        $this->intent($this->pedido('México'), 'card')->assertOk()->assertJsonPath('currency', 'USD');
+    }
+
+    public function test_el_webhook_confirma_la_tarjeta_de_mexico_solo_en_pesos(): void
+    {
+        $order = $this->pedido('México');
+        $this->intent($order, 'card')->assertOk();
+        $pago = Payment::where('order_id', $order->id)->latest()->firstOrFail();
+        $centavos = (int) round((float) $pago->amount * 100);
+
+        $usd = (int) round((float) $order->total * 100);
+        $this->webhook(['id' => $pago->transaction_id, 'amount' => $usd, 'amount_received' => $usd, 'currency' => 'usd'])->assertOk();
+        $this->assertSame('pending', $order->fresh()->payment_status);
+
+        $this->webhook(['id' => $pago->transaction_id, 'amount' => $centavos, 'amount_received' => $centavos, 'currency' => 'mxn'])->assertOk();
+        $this->assertSame('paid', $order->fresh()->payment_status);
+    }
+
+    public function test_la_tarjeta_de_mexico_reutiliza_el_cobro_en_pesos_en_vez_de_crear_otro(): void
+    {
+        $order = $this->pedido('México');
+        $primero = $this->intent($order, 'card')->assertOk()->json();
+        $this->assertSame(1, $this->creados);
+
+        // Recarga o reintento: mismo intent, mismo monto en pesos, sin crear otro cobro.
+        $this->intent($order, 'card')->assertOk()
+            ->assertJsonPath('reused', true)
+            ->assertJsonPath('payment_intent_id', $primero['payment_intent_id'])
+            ->assertJsonPath('currency', 'MXN');
+        $this->assertSame(1, $this->creados);
+        $this->assertSame(1, Payment::where('order_id', $order->id)->count());
+    }
+
+    public function test_tipo_de_cambio_publico_para_mostrar_pesos(): void
+    {
+        $this->assertEqualsWithDelta(20.0, (float) $this->getJson('/api/v1/fx/mxn')->assertOk()->json('mxn_por_usd'), 0.0001);
     }
 
     public function test_klarna_europa_cobra_en_euros_y_klarna_us_sigue_solo_en_eeuu(): void

@@ -55,6 +55,8 @@ return [
         'secret' => env('STRIPE_SECRET'),
         'webhook_secret' => env('STRIPE_WEBHOOK_SECRET'),
         'currency' => env('STRIPE_CURRENCY', 'usd'),
+        // Tarjeta y billeteras con envío a México se cobran en MXN al tipo de cambio del día.
+        'mxn_mexico' => env('STRIPE_MXN_MEXICO', true),
         // Sales tax de EE. UU. con Stripe Tax (solo cobra donde la LLC está registrada).
         'tax_enabled' => env('STRIPE_TAX_ENABLED', true),
         // Métodos que Stripe debe aprobar antes: se encienden cuando llega la aprobación.

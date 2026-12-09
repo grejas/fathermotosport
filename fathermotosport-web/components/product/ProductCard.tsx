@@ -1,5 +1,6 @@
 "use client";
 
+import { PrecioEnPesos } from "@/components/ui/PrecioEnPesos";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/lib/i18n/navigation";
@@ -123,6 +124,7 @@ export function ProductCard({ product }: { product: Product }) {
                   {formatPrice(product.price)}
                 </span>
               )}
+              <PrecioEnPesos usd={finalPrice(product)} className="hidden text-xs sm:inline" />
             </div>
 
             <button

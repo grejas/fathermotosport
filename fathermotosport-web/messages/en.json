@@ -162,6 +162,8 @@
   },
   "common": {
     "explore_products": "Explore products",
+    "pesos_aprox": "≈ {amount}",
+    "pesos_title": "Approximate price in Mexican pesos at today’s exchange rate. Card and OXXO payments are charged in pesos at this same rate.",
     "or": "or"
   },
   "cart": {
@@ -354,6 +356,7 @@
     "cuotas_continue": "Continue with {name}",
     "cuotas_note": "We will take you to {name} to approve your installment plan, and you will come back here when you finish.",
     "cuotas_eur_note": "{name} charges in the local currency: your order total is {amount}, at today’s exchange rate. You will see it again before confirming.",
+    "pesos_note": "Charged in Mexican pesos: your order total is {amount}, at today’s exchange rate. That is the amount you will see on your bank statement, with no currency conversion.",
     "cuotas_legal": "The lender reviews your request in seconds, extends the credit and collects the installments. Terms and any interest are set by the lender before you accept.",
     "cuotas_affirm_name": "Affirm",
     "cuotas_affirm_title": "Pay with Affirm",

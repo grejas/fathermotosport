@@ -1,5 +1,6 @@
 "use client";
 
+import { PrecioEnPesos } from "@/components/ui/PrecioEnPesos";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/lib/i18n/navigation";
@@ -207,7 +208,10 @@ export default function CartPage() {
               </div>
               <div className="flex justify-between border-t border-white/10 pt-2 text-base font-bold text-brand-white">
                 <span>{t("total")}</span>
-                <span>{formatPrice(total)}</span>
+                <span className="text-right">
+                  <span className="block">{formatPrice(total)}</span>
+                  <PrecioEnPesos usd={total} className="block text-xs font-medium" />
+                </span>
               </div>
             </div>
 

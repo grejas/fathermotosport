@@ -162,6 +162,8 @@
   },
   "common": {
     "explore_products": "Explorar produtos",
+    "pesos_aprox": "≈ {amount}",
+    "pesos_title": "Preço aproximado em pesos mexicanos ao câmbio de hoje. Cartão e OXXO são cobrados em pesos a este mesmo câmbio.",
     "or": "ou"
   },
   "cart": {
@@ -354,6 +356,7 @@
     "cuotas_continue": "Continuar com {name}",
     "cuotas_note": "Vamos levar você até a {name} para aprovar seu parcelamento, e você volta para cá ao terminar.",
     "cuotas_eur_note": "{name} cobra na moeda local: o total do seu pedido é {amount}, ao câmbio de hoje. Você verá de novo antes de confirmar.",
+    "pesos_note": "Cobrado em pesos mexicanos: o total do seu pedido é {amount}, ao câmbio de hoje. É o valor que você verá no seu banco, sem conversão de moeda.",
     "cuotas_legal": "A financeira analisa seu pedido em segundos, concede o crédito e cobra as parcelas. Prazos e juros, se houver, são definidos por ela antes de você aceitar.",
     "cuotas_affirm_name": "Affirm",
     "cuotas_affirm_title": "Pague com Affirm",

@@ -92,6 +92,15 @@ class StripeService
             $guardarTarjeta = false;
         }
 
+        // Tarjeta y billeteras con envío a México: se cobran en pesos (cotizados por el
+        // controlador con el tipo de cambio del día), para que el cliente vea en su banco
+        // el mismo monto que en la web y no pague la conversión de su banco.
+        if (! isset(self::CUOTAS[$modo]) && $montoLocal !== null) {
+            $datos['currency'] = self::MONEDA_MEXICO;
+            $datos['amount'] = (int) round($montoLocal * 100);
+            $datos['metadata']['total_usd'] = number_format((float) $order->total, 2, '.', '');
+        }
+
         // Pedido normal, y solo si la web lo pide (es la que muestra el aviso al cliente):
         // la tarjeta queda guardada en un Customer de Stripe para que la venta cruzada se
         // cobre en un toque, sin volver a escribirla. Solo la tarjeta (incluye Apple Pay
@@ -115,6 +124,23 @@ class StripeService
             'client_secret' => $response['client_secret'],
             'raw' => $response,
         ];
+    }
+
+    /** Moneda del cobro con tarjeta y billeteras para envíos a México. */
+    public const MONEDA_MEXICO = 'mxn';
+
+    /**
+     * ¿Este cobro (tarjeta, billetera o el formulario general; no las cuotas ni OXXO,
+     * que tienen su propia moneda) va en pesos? Solo para envíos a México y si no se
+     * apagó con STRIPE_MXN_MEXICO=false.
+     */
+    public static function cobraEnPesos(Order $order, ?string $modo): bool
+    {
+        if (isset(self::CUOTAS[$modo]) || ! config('services.stripe.mxn_mexico', true)) {
+            return false;
+        }
+
+        return Paises::iso($order->address?->country ?? $order->country) === 'MX';
     }
 
     /** Nombre de la configuración de métodos de pago "solo tarjeta" que crea la tienda. */

@@ -517,10 +517,28 @@ class PaymentController extends Controller
             }
         }
 
+        // Moneda del cobro cuando no es USD (la del plan de cuotas, o pesos para la
+        // tarjeta con envío a México). Sin cotización en pesos, la tarjeta se cobra en USD.
+        $monedaLocal = $montoLocal !== null ? $plan['moneda'] : null;
+        if (! $plan && StripeService::cobraEnPesos($order->loadMissing('address'), $modo)) {
+            $usdPorPeso = app(ManualPaymentService::class)->usdPorPesoMexicano();
+            if ($usdPorPeso) {
+                $montoLocal = round((float) $order->total / $usdPorPeso, 2);
+                $monedaLocal = StripeService::MONEDA_MEXICO;
+            } else {
+                Log::warning('Stripe: sin tipo de cambio MXN, la tarjeta de México se cobra en USD.', ['order' => $order->id]);
+            }
+        }
+
         // Reutiliza el intent creado hace menos de 30 minutos si Stripe lo sigue
         // aceptando: evita cobrar dos veces al cliente que recarga o vuelve atrás.
         // En otra moneda no se reutiliza: el tipo de cambio pudo moverse desde el intento anterior.
-        if ($montoLocal === null && ($reusado = $this->intentReutilizable($order, $modo))) {
+        // La tarjeta de México en pesos también se reutiliza (con el monto en pesos ya
+        // cotizado): crear otro intent en cada reintento podía terminar en dos cobros.
+        // Las cuotas en EUR/MXN no: se cotizan de nuevo.
+        $pesosTarjeta = ! $plan && $monedaLocal === StripeService::MONEDA_MEXICO;
+        if (($montoLocal === null || $pesosTarjeta)
+            && ($reusado = $this->intentReutilizable($order, $modo, $pesosTarjeta ? StripeService::MONEDA_MEXICO : null))) {
             return response()->json($reusado + ['reused' => true]);
         }
 
@@ -548,7 +566,7 @@ class PaymentController extends Controller
 
         // En otra moneda se guarda lo que se cobra (EUR/MXN): el webhook lo compara contra eso.
         $montoLocal !== null
-            ? $this->recordPayment($order, 'stripe', $intent['id'], strtoupper($plan['moneda']), $montoLocal)
+            ? $this->recordPayment($order, 'stripe', $intent['id'], strtoupper((string) $monedaLocal), $montoLocal)
             : $this->recordPayment($order, 'stripe', $intent['id'], strtoupper((string) config('services.stripe.currency', 'usd')));
 
         return response()->json([
@@ -571,7 +589,7 @@ class PaymentController extends Controller
      *
      * @return array{client_secret: string, payment_intent_id: string}|null
      */
-    private function intentReutilizable(Order $order, ?string $modo = null): ?array
+    private function intentReutilizable(Order $order, ?string $modo = null, ?string $moneda = null): ?array
     {
         $pendiente = Payment::where('order_id', $order->id)
             ->where('provider', 'stripe')
@@ -600,7 +618,13 @@ class PaymentController extends Controller
         $pagable = in_array($intent['status'] ?? '', self::STRIPE_INTENT_REUSABLE, true);
         // El monto del intent tiene que seguir coincidiendo con el del pedido: si el
         // total cambió, reutilizarlo cobraría el importe viejo.
-        $montoCoincide = (int) ($intent['amount'] ?? 0) === $this->stripe->montoEnCentavos($order);
+        // En pesos (tarjeta de México) el monto del intent es el cotizado en ese momento: se
+        // compara contra lo guardado en el pago y contra el total en USD que lleva el intent.
+        $montoCoincide = $moneda === null
+            ? (int) ($intent['amount'] ?? 0) === $this->stripe->montoEnCentavos($order)
+            : strtoupper((string) $pendiente->currency) === strtoupper($moneda)
+                && (int) ($intent['amount'] ?? 0) === (int) round((float) $pendiente->amount * 100)
+                && (string) ($intent['metadata']['total_usd'] ?? '') === number_format((float) $order->total, 2, '.', '');
 
         // Tiene que ser del mismo tipo: un intent de solo tarjeta no sirve para la
         // billetera ni para las cuotas, ni al revés (ni uno de Affirm para Klarna).
@@ -614,8 +638,8 @@ class PaymentController extends Controller
                 $mismoModo = $mismoModo && ! (filled($config) && $config === $this->stripe->configuracionDeCuotas($cuotas));
             }
         }
-        // Los intents en otra moneda nunca se reutilizan.
-        $mismoModo = $mismoModo && strtolower((string) ($intent['currency'] ?? 'usd')) === 'usd';
+        // La moneda del intent tiene que ser la pedida (USD, o MXN para la tarjeta de México).
+        $mismoModo = $mismoModo && strtolower((string) ($intent['currency'] ?? 'usd')) === strtolower($moneda ?? 'usd');
 
         if (! $pagable || ! $montoCoincide || ! $mismoModo || blank($intent['client_secret'] ?? null)) {
             return null;
@@ -625,6 +649,9 @@ class PaymentController extends Controller
             'client_secret' => $intent['client_secret'],
             'payment_intent_id' => $intent['id'],
             'setup_future_usage' => $intent['setup_future_usage'] ?? null,
+            // Monto y moneda del cobro, para que la web muestre el total en pesos también al reutilizarlo.
+            'amount' => round(((int) ($intent['amount'] ?? 0)) / 100, 2),
+            'currency' => strtoupper((string) ($intent['currency'] ?? 'usd')),
         ];
     }
 
@@ -754,6 +781,20 @@ class PaymentController extends Controller
      * Configuración pública para la web: el id de "solo tarjeta", para precargar el
      * formulario de tarjeta antes de crear el cobro. Null si no hay (se carga después).
      */
+    /**
+     * Tipo de cambio público para mostrar precios en pesos a visitantes de México: el
+     * mismo con el que se cobra la tarjeta y OXXO. Sin cotización, null (la web solo
+     * muestra USD).
+     */
+    public function tipoDeCambio(): JsonResponse
+    {
+        $usdPorPeso = app(ManualPaymentService::class)->usdPorPesoMexicano();
+
+        return response()->json([
+            'mxn_por_usd' => $usdPorPeso ? round(1 / $usdPorPeso, 4) : null,
+        ])->header('Cache-Control', 'public, max-age=300');
+    }
+
     public function stripeConfig(): JsonResponse
     {
         return response()->json([

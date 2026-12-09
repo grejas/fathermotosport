@@ -162,6 +162,8 @@
   },
   "common": {
     "explore_products": "Explorar productos",
+    "pesos_aprox": "≈ {amount}",
+    "pesos_title": "Precio aproximado en pesos al tipo de cambio de hoy. Con tarjeta u OXXO se cobra en pesos a este mismo tipo de cambio.",
     "or": "o"
   },
   "cart": {
@@ -354,6 +356,7 @@
     "cuotas_continue": "Continuar con {name}",
     "cuotas_note": "Te llevaremos a {name} para aprobar tu plan de cuotas y volverás aquí al terminar.",
     "cuotas_eur_note": "{name} cobra en la moneda local: el total de tu pedido es {amount}, al tipo de cambio de hoy. Lo verás también antes de confirmar.",
+    "pesos_note": "Se cobra en pesos mexicanos: el total de tu pedido es {amount}, al tipo de cambio de hoy. Es el monto que verás en tu banco, sin conversión de moneda.",
     "cuotas_legal": "La financiera revisa tu solicitud en segundos, te da el crédito y te cobra las cuotas. Los plazos y los intereses, si los hay, los define ella antes de que aceptes.",
     "cuotas_affirm_name": "Affirm",
     "cuotas_affirm_title": "Paga con Affirm",
