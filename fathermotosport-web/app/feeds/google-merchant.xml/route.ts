@@ -13,6 +13,10 @@ import { finalPrice, hasDiscount } from "@/lib/utils";
  * entrar a EE. UU., Reino Unido y Europa, y no arriesgan la cuenta de Merchant por
  * reclamos de marca como los cascos réplica. La marca sale del panel ("Compatible" en las
  * piezas compatibles con AGV/Shoei). El envío y los países se configuran en Merchant Center.
+ *
+ * 9-dic-2026: Google aprobó la cuenta. Para México y España se usa este mismo feed en USD con
+ * ?lang=es (Merchant Center convierte la moneda; el país exige el idioma). No se cambia la
+ * moneda según el país del visitante: Google lo prohíbe en la página de destino.
  */
 
 
@@ -52,6 +56,23 @@ function x(texto: string | number | null | undefined): string {
     .replace(/"/g, "&quot;");
 }
 
+/**
+ * Título para Google: en las piezas y cascos compatibles, la marca del modelo va primero y
+ * "compatible" al final (decisión de Gerson 9-dic-2026), en los tres idiomas:
+ *   "Casco compatible con AGV Pista GP RR"  → "Casco AGV Pista GP RR compatible"
+ *   "Tornillos compatibles con AGV …"        → "Tornillos AGV … compatibles"
+ *   "Capacete compatível com AGV …"          → "Capacete AGV … compatível"
+ * Los que ya terminan en "compatible" no cambian. Solo el feed: el nombre en la tienda sigue igual.
+ */
+function tituloParaGoogle(nombre: string): string {
+  const limpio = nombre.trim().replace(/\s+/g, " ");
+  if (/\b(compatibles?|compatível|compatíveis)$/i.test(limpio)) return limpio;
+  const m = limpio.match(/^(.*?)\s+(compatibles?|compatível|compatíveis)\s+(con|with|com)\s+(.+)$/i);
+  if (!m) return limpio;
+  const [, antes, palabra, , modelo] = m;
+  return `${antes} ${modelo} ${palabra.toLowerCase()}`.replace(/\s+/g, " ").trim();
+}
+
 function imagenes(p: Product): string[] {
   const fotos = (p.images ?? [])
     .filter((i) => i.type !== "video" && i.type !== "gif" && !/\.(mp4|webm|mov|gif)(\?|$)/i.test(i.url))
@@ -73,7 +94,7 @@ function item(p: Product, locale: string): string | null {
 
   const campos = [
     `<g:id>${x(p.sku || p.id)}</g:id>`,
-    `<g:title>${x(p.name.slice(0, 150))}</g:title>`,
+    `<g:title>${x(tituloParaGoogle(p.name).slice(0, 150))}</g:title>`,
     `<g:description>${x(descripcion)}</g:description>`,
     `<g:link>${x(localeUrl(`/product/${p.slug}`, locale))}</g:link>`,
     `<g:image_link>${x(fotos[0])}</g:image_link>`,
