@@ -218,6 +218,15 @@ class RecuperacionWhatsapp
     {
         $c = $this->config();
         $nombre = CorreosDeVentas::nombre($order) ?: ($idioma === 'en' ? 'there' : ($idioma === 'pt' ? 'tudo bem' : 'qué tal'));
+
+        // Con ManyChat configurado se envía por su flujo (el número está en coexistencia y
+        // Meta solo deja enviar a la app que lo conectó). El flujo usa la misma plantilla.
+        $manychat = app(ManyChat::class);
+        if ($manychat->configurado()) {
+            return $manychat->enviarRecuperacion(
+                (string) self::numero($order->address?->phone, $order->address?->country ?? $order->country),
+                mb_substr($nombre, 0, 40), $order->order_number, self::codigo($order), $idioma);
+        }
         $r = $this->http()->post($this->graph(config('whatsapp.phone_id').'/messages'), [
             'messaging_product' => 'whatsapp',
             'to' => self::numero($order->address?->phone, $order->address?->country ?? $order->country),

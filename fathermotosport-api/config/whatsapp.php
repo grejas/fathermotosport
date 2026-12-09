@@ -19,6 +19,13 @@ return [
     // Recuperación de pedidos sin pagar (whatsapp:recuperar): un mensaje por pedido, entre
     // 1 h y 24 h después de creado. {{1}} = nombre, {{2}} = número de pedido; el botón
     // lleva a /r/{código} (API), que reconstruye el carrito. Sin plantilla APPROVED no sale nada.
+    // ManyChat: el número trabaja en coexistencia y Meta solo deja enviar a la app que lo
+    // conectó (ManyChat). La recuperación dispara un flujo de ManyChat con la plantilla.
+    'manychat' => [
+        'api_key' => env('MANYCHAT_API_KEY'),
+        'flujo_recuperacion' => env('MANYCHAT_FLOW_RECUPERACION_NOMBRE', 'FMS Recuperar checkout'),
+    ],
+
     'recuperacion' => [
         'plantilla' => 'fms_pedido_pendiente',
         'url_base' => 'https://api.fathermotosport.com/r/',
