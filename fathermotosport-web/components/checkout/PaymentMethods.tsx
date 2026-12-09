@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Bitcoin, CreditCard, Landmark, Smartphone, Wallet } from "lucide-react";
+import { ArrowDown, Bitcoin, CreditCard, Landmark, Smartphone, Wallet } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { CRYPTO_PAYMENT_METHODS, isManualPaymentMethod } from "@/lib/data/paymentMethods";
 import type { ManualPaymentMethod, PaymentMethod } from "@/lib/types";
@@ -42,6 +42,13 @@ export function PaymentMethods({ value, onChange, enabled, manual = [], comingSo
   const conSepa = manual.includes("sepa");
   const conUsBank = manual.includes("us_bank");
   const conMpMx = manual.includes("mercadopago_mx");
+
+  // Lleva al paso que confirma el pedido (aceptar términos y "Comprar y pagar").
+  const irAConfirmar = () => {
+    const terminos = document.getElementById("checkout-terms");
+    terminos?.scrollIntoView({ behavior: "smooth", block: "center" });
+    window.setTimeout(() => terminos?.focus({ preventScroll: true }), 400);
+  };
   const conPpManual = manual.includes("paypal_manual");
   const cripto = CRYPTO_PAYMENT_METHODS.filter((m) => manual.includes(m));
   const criptoActiva = cripto.includes(value as ManualPaymentMethod);
@@ -107,7 +114,8 @@ export function PaymentMethods({ value, onChange, enabled, manual = [], comingSo
           active={value === "mercadopago_mx"}
           iconClass="bg-[#00B1EA] text-white"
           extra={<MercadoPagoLogo className="mt-1.5" />}
-          onClick={() => onChange("mercadopago_mx")}
+          // Ya elegido: tocarlo otra vez (o su logo, que parece un botón) lleva al paso siguiente.
+          onClick={() => (value === "mercadopago_mx" ? irAConfirmar() : onChange("mercadopago_mx"))}
         />
       )}
 
@@ -200,7 +208,8 @@ export function PaymentMethods({ value, onChange, enabled, manual = [], comingSo
       )}
 
       {isManualPaymentMethod(value) && (
-        <p className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-xs leading-relaxed text-brand-muted">
+        <div className="space-y-2">
+          <p className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-xs leading-relaxed text-brand-muted">
           {value === "paypal_manual"
             ? t("pm_paypal_manual_note")
             : value === "mercadopago_mx"
@@ -212,7 +221,18 @@ export function PaymentMethods({ value, onChange, enabled, manual = [], comingSo
               : value === "binance_pay"
               ? t("pm_binance_note")
               : t("pm_crypto_note")}
-        </p>
+          </p>
+          {/* El botón de pago real aparece después de confirmar el pedido: este lleva a
+              "acepto los términos" + "Comprar y pagar", que en el celular quedan fuera de vista. */}
+          <button
+            type="button"
+            onClick={irAConfirmar}
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-red px-4 py-3 text-sm font-bold text-white transition hover:bg-brand-red/90"
+          >
+            {value === "mercadopago_mx" ? t("pm_next_step_mp") : t("pm_next_step")}
+            <ArrowDown size={16} aria-hidden />
+          </button>
+        </div>
       )}
     </div>
   );

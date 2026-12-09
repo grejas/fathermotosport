@@ -387,7 +387,9 @@
     "local_oxxo_note": "You will get a payment voucher with a barcode. Pay at an OXXO store before it expires and we will confirm your order as soon as OXXO notifies us.",
     "local_bizum_note": "We will take you to your bank to approve the Bizum payment and bring you back here afterwards.",
     "local_crypto_note": "Choose the network and wallet to pay; your order is confirmed once the network validates your payment.",
-    "local_oxxo_voucher_ok": "OXXO voucher created. Your order will be confirmed once you pay in store."
+    "local_oxxo_voucher_ok": "OXXO voucher created. Your order will be confirmed once you pay in store.",
+    "pm_next_step": "Continue to payment",
+    "pm_next_step_mp": "Continue with Mercado Pago"
   },
   "pay_pending": {
     "title": "Complete your order payment",
