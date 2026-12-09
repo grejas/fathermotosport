@@ -738,8 +738,15 @@ class PaymentController extends Controller
             return response()->json(['message' => 'No hay una tarjeta guardada para este pedido.', 'sin_tarjeta' => true], 409);
         }
 
+        // Envío a México: en pesos, al tipo de cambio del día (sin cotización, en USD).
+        $montoPesos = null;
+        if (StripeService::cobraEnPesos($order->loadMissing('address'), 'card')
+            && ($usdPorPeso = app(ManualPaymentService::class)->usdPorPesoMexicano())) {
+            $montoPesos = round((float) $order->total / $usdPorPeso, 2);
+        }
+
         try {
-            $intent = $this->stripe->cobrarConTarjetaGuardada($order, $tarjeta);
+            $intent = $this->stripe->cobrarConTarjetaGuardada($order, $tarjeta, $montoPesos);
         } catch (RequestException $e) {
             // 402: el banco rechazó la tarjeta. El cliente puede pagar con otro medio.
             $rechazada = $e->response->status() === 402;
@@ -762,7 +769,9 @@ class PaymentController extends Controller
             ], $rechazada ? 402 : 502);
         }
 
-        $payment = $this->recordPayment($order, 'stripe', $intent['id'], strtoupper((string) config('services.stripe.currency', 'usd')));
+        $payment = $montoPesos !== null
+            ? $this->recordPayment($order, 'stripe', $intent['id'], strtoupper(StripeService::MONEDA_MEXICO), $montoPesos)
+            : $this->recordPayment($order, 'stripe', $intent['id'], strtoupper((string) config('services.stripe.currency', 'usd')));
 
         if ($intent['status'] === 'succeeded') {
             $this->markPaid($payment, $intent['raw']);

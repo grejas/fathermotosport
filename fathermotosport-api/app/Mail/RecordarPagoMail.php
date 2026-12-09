@@ -35,6 +35,18 @@ class RecordarPagoMail extends Mailable
         );
     }
 
+    /** Total en USD y, con envío a México, su equivalente en pesos (la tarjeta se cobra en MXN). */
+    private function totalConPesos(Order $order): string
+    {
+        $usd = 'USD '.number_format((float) $order->total, 2);
+        if (! \App\Services\Payments\StripeService::cobraEnPesos($order, 'card')) {
+            return $usd;
+        }
+        $usdPorPeso = app(ManualPaymentService::class)->usdPorPesoMexicano();
+
+        return $usdPorPeso ? $usd.' (≈ '.number_format((float) $order->total / $usdPorPeso, 2).' MXN)' : $usd;
+    }
+
     public function content(): Content
     {
         $order = $this->order->loadMissing(['items.variant.product', 'address', 'user']);
@@ -54,7 +66,7 @@ class RecordarPagoMail extends Mailable
                     'quantity' => $item->quantity,
                 ])->all(),
                 // Monto en la moneda del cobro (MXN para Mercado Pago) o el total en USD.
-                'monto' => $pago ? $pago['amount'].' '.$pago['currency'] : 'USD '.number_format((float) $order->total, 2),
+                'monto' => $pago ? $pago['amount'].' '.$pago['currency'] : $this->totalConPesos($order),
                 'metodo' => $order->payment_method,
                 'vence' => ($this->ficha['vence'] ?? $order->payment_expires_at)?->timezone($order->address?->country === 'México' ? 'America/Mexico_City' : 'America/La_Paz')->format('d/m/Y H:i'),
                 'url' => $this->ficha['url'] ?? $order->urlParaPagar(),

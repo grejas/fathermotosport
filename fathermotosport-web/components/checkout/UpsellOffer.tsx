@@ -1,5 +1,6 @@
 "use client";
 
+import { PrecioEnPesos } from "@/components/ui/PrecioEnPesos";
 import {
   forwardRef,
   useCallback,
@@ -913,6 +914,8 @@ function PantallaOferta({
             >
               {cantidad === 0 ? t("select_one") : t("buy_now", { total: formatPrice(total) })}
             </Button>
+            {/* Solo para envíos a México (si no, no ocupa lugar). */}
+            {cantidad > 0 && <PrecioEnPesos usd={total} exacto className="mt-1.5 block text-center text-xs" />}
             {cantidad === 0 ? (
               <p id={pistaId} className={cn("mt-2 text-center text-xs", TEXTO_SECUNDARIO)}>
                 {t("select_hint")}
@@ -1069,6 +1072,7 @@ const Diapositiva = forwardRef<HTMLDivElement, DiapositivaProps>(function Diapos
           <span className="text-2xl font-black leading-tight tabular-nums text-white">
             {formatPrice(parseFloat(oferta.discounted_price))}
           </span>
+          <PrecioEnPesos usd={oferta.discounted_price} className="text-xs" />
         </p>
 
         {/* Fila de tallas, solo si hay que elegir. Hasta 7 entran en 375px; si hubiera

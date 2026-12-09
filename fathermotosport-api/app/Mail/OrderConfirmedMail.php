@@ -27,12 +27,27 @@ class OrderConfirmedMail extends Mailable
         );
     }
 
+    private function cobradoEnOtraMoneda(): ?string
+    {
+        $pago = $this->order->payments()
+            ->where('status', 'approved')
+            ->whereNotNull('amount')
+            ->whereRaw('UPPER(currency) NOT IN (?, ?)', ['USD', 'USDT'])
+            ->latest()
+            ->first();
+
+        return $pago ? number_format((float) $pago->amount, 2).' '.strtoupper((string) $pago->currency) : null;
+    }
+
     public function content(): Content
     {
         return new Content(
             view: 'emails.order-confirmed',
             with: [
                 'order' => $this->order->loadMissing(['items.variant.product', 'address']),
+                // Cobro en otra moneda (tarjeta u OXXO de México en MXN, cuotas en EUR): lo que
+                // realmente pagó, para que coincida con su banco.
+                'cobrado' => $this->cobradoEnOtraMoneda(),
                 'user' => $this->user,
             ],
         );
