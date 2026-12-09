@@ -387,7 +387,9 @@
     "local_oxxo_note": "Você receberá um boleto de pagamento com código de barras. Pague em uma loja OXXO antes de vencer e confirmaremos seu pedido assim que o OXXO nos avisar.",
     "local_bizum_note": "Vamos levar você ao seu banco para aprovar o pagamento com Bizum e você volta aqui ao terminar.",
     "local_crypto_note": "Escolha a rede e a carteira para pagar; o pedido é confirmado quando a rede valida seu pagamento.",
-    "local_oxxo_voucher_ok": "Boleto OXXO gerado. Seu pedido será confirmado quando você pagar na loja."
+    "local_oxxo_voucher_ok": "Boleto OXXO gerado. Seu pedido será confirmado quando você pagar na loja.",
+    "pm_next_step": "Continuar para o pagamento",
+    "pm_next_step_mp": "Continuar com o Mercado Pago"
   },
   "pay_pending": {
     "title": "Conclua o pagamento do seu pedido",
