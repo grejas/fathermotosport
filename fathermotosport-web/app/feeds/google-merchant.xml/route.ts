@@ -62,15 +62,22 @@ function x(texto: string | number | null | undefined): string {
  *   "Casco compatible con AGV Pista GP RR"  → "Casco AGV Pista GP RR compatible"
  *   "Tornillos compatibles con AGV …"        → "Tornillos AGV … compatibles"
  *   "Capacete compatível com AGV …"          → "Capacete AGV … compatível"
- * Los que ya terminan en "compatible" no cambian. Solo el feed: el nombre en la tienda sigue igual.
+ * Los que ya terminan en "compatible" no cambian; si la marca es "Compatible" y el nombre no lo
+ * dice, se agrega al final. Solo el feed: el nombre en la tienda sigue igual.
  */
-function tituloParaGoogle(nombre: string): string {
+function tituloParaGoogle(nombre: string, locale: string, esCompatible: boolean): string {
   const limpio = nombre.trim().replace(/\s+/g, " ");
   if (/\b(compatibles?|compatível|compatíveis)$/i.test(limpio)) return limpio;
   const m = limpio.match(/^(.*?)\s+(compatibles?|compatível|compatíveis)\s+(con|with|com)\s+(.+)$/i);
-  if (!m) return limpio;
-  const [, antes, palabra, , modelo] = m;
-  return `${antes} ${modelo} ${palabra.toLowerCase()}`.replace(/\s+/g, " ").trim();
+  if (m) {
+    const [, antes, palabra, , modelo] = m;
+    return `${antes} ${modelo} ${palabra.toLowerCase()}`.replace(/\s+/g, " ").trim();
+  }
+  // Marca "Compatible" pero el nombre (en ese idioma) no lo dice: se agrega al final.
+  if (esCompatible && !/\bcompat(ible|ibles|ível|íveis)\b/i.test(limpio)) {
+    return `${limpio} ${locale === "pt" ? "compatível" : "compatible"}`;
+  }
+  return limpio;
 }
 
 function imagenes(p: Product): string[] {
@@ -94,7 +101,7 @@ function item(p: Product, locale: string): string | null {
 
   const campos = [
     `<g:id>${x(p.sku || p.id)}</g:id>`,
-    `<g:title>${x(tituloParaGoogle(p.name).slice(0, 150))}</g:title>`,
+    `<g:title>${x(tituloParaGoogle(p.name, locale, /^compatible$/i.test(p.brand?.name ?? "")).slice(0, 150))}</g:title>`,
     `<g:description>${x(descripcion)}</g:description>`,
     `<g:link>${x(localeUrl(`/product/${p.slug}`, locale))}</g:link>`,
     `<g:image_link>${x(fotos[0])}</g:image_link>`,
