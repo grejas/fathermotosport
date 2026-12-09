@@ -129,4 +129,18 @@ class WhatsappRecuperarTest extends TestCase
 
         Http::assertSent(fn ($req) => str_ends_with($req->url(), '/messages') && $req['template']['language']['code'] === 'pt_BR');
     }
+
+    public function test_sin_permiso_de_meta_no_gasta_el_pedido(): void
+    {
+        Http::fake([
+            '*/message_templates*' => Http::response(['data' => [['name' => 'fms_pedido_pendiente', 'language' => 'es', 'status' => 'APPROVED', 'category' => 'UTILITY']]]),
+            '*/messages' => Http::response(['error' => ['message' => 'Application does not have permission for this action', 'code' => 10]], 403),
+        ]);
+        $order = $this->abandonado();
+
+        $this->artisan('whatsapp:recuperar')->assertSuccessful();
+
+        $this->assertNull($order->fresh()->whatsapp_recovery_sent_at);
+        $this->assertStringContainsString('permission', $order->fresh()->whatsapp_recovery_error);
+    }
 }
