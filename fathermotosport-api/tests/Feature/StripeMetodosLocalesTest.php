@@ -31,6 +31,10 @@ class StripeMetodosLocalesTest extends TestCase
         Cache::flush();
 
         Http::fake(function (ClientRequest $request) {
+            // Relectura de un intent ya creado (para reutilizarlo): lo último que se creó.
+            if ($request->method() === 'GET' && str_contains($request->url(), '/v1/payment_intents/') && $this->ultimoIntent) {
+                return Http::response($this->ultimoIntent);
+            }
             if (str_contains($request->url(), 'frankfurter.app')) {
                 return Http::response(['rates' => ['EUR' => 0.9, 'MXN' => 20.0]]); // 1 USD = 0,90 EUR = 20 MXN
             }
@@ -49,15 +53,28 @@ class StripeMetodosLocalesTest extends TestCase
                     : Http::response(['id' => 'pmc_solo_'.str_replace(' ', '_', strtolower(str_replace('FMS solo ', '', (string) $request['name'])))]);
             }
 
-            return Http::response([
+            if (! str_ends_with($request->url(), '/v1/payment_intents')) {
+                return Http::response(['id' => 'cus_1']); // Customer de la tarjeta guardada
+            }
+            $this->creados++;
+            $this->ultimoIntent = [
                 'id' => 'pi_cuotas_1',
                 'client_secret' => 'pi_cuotas_1_secret',
                 'status' => 'requires_payment_method',
                 'amount' => (int) ($request['amount'] ?? 0),
                 'currency' => (string) ($request['currency'] ?? 'usd'),
-            ]);
+                'metadata' => (array) ($request['metadata'] ?? []),
+                'payment_method_configuration_details' => ['id' => (string) ($request['payment_method_configuration'] ?? 'pmc_default')],
+            ];
+
+            return Http::response($this->ultimoIntent);
         });
     }
+
+    /** Último PaymentIntent creado en el fake de Stripe (se relee al reutilizarlo). */
+    private ?array $ultimoIntent = null;
+
+    private int $creados = 0;
 
     private function pedido(string $pais, int $precio = 430): Order
     {
@@ -163,6 +180,21 @@ class StripeMetodosLocalesTest extends TestCase
 
         $this->webhook(['id' => $pago->transaction_id, 'amount' => $centavos, 'amount_received' => $centavos, 'currency' => 'mxn'])->assertOk();
         $this->assertSame('paid', $order->fresh()->payment_status);
+    }
+
+    public function test_la_tarjeta_de_mexico_reutiliza_el_cobro_en_pesos_en_vez_de_crear_otro(): void
+    {
+        $order = $this->pedido('México');
+        $primero = $this->intent($order, 'card')->assertOk()->json();
+        $this->assertSame(1, $this->creados);
+
+        // Recarga o reintento: mismo intent, mismo monto en pesos, sin crear otro cobro.
+        $this->intent($order, 'card')->assertOk()
+            ->assertJsonPath('reused', true)
+            ->assertJsonPath('payment_intent_id', $primero['payment_intent_id'])
+            ->assertJsonPath('currency', 'MXN');
+        $this->assertSame(1, $this->creados);
+        $this->assertSame(1, Payment::where('order_id', $order->id)->count());
     }
 
     public function test_tipo_de_cambio_publico_para_mostrar_pesos(): void

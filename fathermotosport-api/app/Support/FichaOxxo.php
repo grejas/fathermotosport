@@ -11,8 +11,8 @@ use Illuminate\Support\Carbon;
  * en tienda (vence a los 3 días). Mientras esté vigente el pedido no es un abandono:
  * no se cancela y, en lugar de "¿tuviste algún problema?", se le recuerda la ficha.
  *
- * OXXO es el único cobro de Stripe en MXN, así que solo se consulta a Stripe por los
- * pedidos con un pago pendiente en pesos.
+ * Solo se consulta a Stripe por los pedidos con un pago pendiente en pesos (OXXO, o la
+ * tarjeta con envío a México).
  */
 class FichaOxxo
 {
@@ -23,26 +23,32 @@ class FichaOxxo
      */
     public static function vigente(Order $order, StripeService $stripe): ?array
     {
-        $pago = $order->payments()
+        // Desde que la tarjeta de México también se cobra en pesos, un pago pendiente en
+        // MXN puede ser de tarjeta: se revisan los últimos y vale el que tenga ficha.
+        $pagos = $order->payments()
             ->where('provider', 'stripe')
             ->where('status', 'pending')
             ->whereRaw('LOWER(currency) = ?', ['mxn'])
+            ->whereNotNull('transaction_id')
             ->latest()
-            ->first();
+            ->limit(3)
+            ->get();
 
-        if (! $pago || blank($pago->transaction_id)) {
-            return null;
+        foreach ($pagos as $pago) {
+            $intent = $stripe->confirmPayment($pago->transaction_id);
+            $ficha = $intent['next_action']['oxxo_display_details'] ?? null;
+
+            if (($intent['status'] ?? null) !== 'requires_action' || ! is_array($ficha) || empty($ficha['expires_after'])) {
+                continue;
+            }
+
+            $vence = Carbon::createFromTimestamp((int) $ficha['expires_after']);
+
+            if ($vence->isFuture()) {
+                return ['url' => $ficha['hosted_voucher_url'] ?? null, 'vence' => $vence];
+            }
         }
 
-        $intent = $stripe->confirmPayment($pago->transaction_id);
-        $ficha = $intent['next_action']['oxxo_display_details'] ?? null;
-
-        if (($intent['status'] ?? null) !== 'requires_action' || ! is_array($ficha) || empty($ficha['expires_after'])) {
-            return null;
-        }
-
-        $vence = Carbon::createFromTimestamp((int) $ficha['expires_after']);
-
-        return $vence->isFuture() ? ['url' => $ficha['hosted_voucher_url'] ?? null, 'vence' => $vence] : null;
+        return null;
     }
 }
