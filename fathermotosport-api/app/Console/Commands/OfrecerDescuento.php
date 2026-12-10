@@ -19,6 +19,7 @@ use Throwable;
  *
  *   php artisan pedidos:ofrecer-descuento FMS-0140 --pct=5 --ver   (solo muestra el correo)
  *   php artisan pedidos:ofrecer-descuento FMS-0140 --pct=5 --dias=7
+ *   php artisan pedidos:ofrecer-descuento FMS-0140 FMS-0141 --cupon=NAVIDAD15   (cupón general existente)
  *
  * No imprime correos ni datos del cliente.
  */
@@ -28,7 +29,8 @@ class OfrecerDescuento extends Command
                             {--pct=5 : Porcentaje de descuento (1 a 20)}
                             {--dias=7 : Días de validez del cupón (1 a 14)}
                             {--ver : Solo muestra el correo, no crea el cupón ni lo envía}
-                            {--nota= : Línea opcional al inicio del correo}';
+                            {--nota= : Línea opcional al inicio del correo}
+                            {--cupon= : Usa un cupón general ya creado y vigente (p. ej. NAVIDAD15) en vez de crear uno}';
 
     protected $description = 'Envía desde ventas@ una oferta de recuperación (video + cupón de un uso) a pedidos sin pagar.';
 
@@ -37,6 +39,16 @@ class OfrecerDescuento extends Command
         $pct = max(1, min(20, (int) $this->option('pct')));
         $dias = max(1, min(14, (int) $this->option('dias')));
         $fallos = 0;
+
+        $general = null;
+        if (filled($codigo = $this->option('cupon'))) {
+            $general = Coupon::valid()->whereNull('user_id')->where('code', strtoupper(trim($codigo)))->first();
+            if (! $general) {
+                $this->error("El cupón {$codigo} no existe, no es general o ya no está vigente.");
+
+                return self::FAILURE;
+            }
+        }
 
         foreach ($this->argument('pedido') as $numero) {
             $order = Order::with(['items.variant.product.images', 'address', 'user'])->where('order_number', $numero)->first();
@@ -60,7 +72,7 @@ class OfrecerDescuento extends Command
                 continue;
             }
 
-            $coupon = new Coupon([
+            $coupon = $general ?? new Coupon([
                 'code' => 'VUELVE'.$pct.'-'.strtoupper(Str::random(5)),
                 'type' => 'percentage', 'value' => $pct, 'minimum_amount' => 0,
                 'max_uses' => 1, 'used_count' => 0,
@@ -78,9 +90,11 @@ class OfrecerDescuento extends Command
             }
 
             try {
-                $coupon->save();
+                if (! $coupon->exists) {
+                    $coupon->save();
+                }
                 Mail::to($email)->send(new OfertaRecuperacionMail($order, $coupon, $this->option('nota')));
-                $this->info("{$numero}: oferta enviada desde ".config('mail.ventas.address')." · cupón {$coupon->code} ({$pct} %, vence ".$coupon->end_date->timezone('America/La_Paz')->format('d/m').')');
+                $this->info("{$numero}: oferta enviada desde ".config('mail.ventas.address')." · cupón {$coupon->code} (".($coupon->type === 'fixed' ? 'USD '.$coupon->value : "{$pct} %").', vence '.$coupon->end_date->timezone('America/La_Paz')->format('d/m H:i').' La Paz)');
             } catch (Throwable $e) {
                 Log::error('Oferta de recuperación: falló el envío.', ['pedido' => $numero, 'error' => $e->getMessage()]);
                 $this->error("{$numero}: no se pudo enviar (ver log).");

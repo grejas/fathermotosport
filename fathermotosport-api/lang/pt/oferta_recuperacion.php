@@ -2,6 +2,12 @@
 
 return [
     'subject' => 'Seu :product ainda está te esperando, com :pct % de desconto',
+    'subject_fixed' => 'Seu :product com USD :amount de desconto, só hoje',
+    'offer_fixed' => 'Para garantir seu presente de Natal, você tem USD :amount de desconto com o cupom :code. Vence hoje, :date às :hour (:zone).',
+    'zone_mx' => 'horário da Cidade do México',
+    'zone_es' => 'horário da Espanha',
+    'zone_us' => 'horário central dos EUA',
+    'zone_bo' => 'horário da Bolívia',
     'hello' => 'Olá :name,',
     'hello_anon' => 'Olá,',
     'intro' => 'Vimos que seu pedido :order não foi concluído. Guardamos o mesmo produto para você:',
