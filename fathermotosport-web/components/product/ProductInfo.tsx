@@ -204,7 +204,7 @@ export function ProductInfo({
   };
 
   return (
-    <div className="space-y-5">
+    <div id="product-buy" className="space-y-5 scroll-mt-24">
       <div>
         <p translate="no" className="text-sm font-semibold uppercase tracking-wide" style={{ color: accent }}>
           {product.brand?.name}

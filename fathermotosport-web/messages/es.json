@@ -130,6 +130,14 @@
     "seconds": "seg",
     "card_badge": "Promo activa"
   },
+  "sale_promo": {
+      "badge": "Oferta por tiempo limitado",
+      "was": "Antes",
+      "now": "Ahora",
+      "ends_on": "La promoción termina el {date} (hora de Bolivia)",
+      "cta": "Aprovechar la oferta",
+      "ends_in": "Termina en:"
+  },
   "benefits": {
     "free_shipping": "Envío gratis",
     "international_shipping": "Envíos a toda América y Europa",

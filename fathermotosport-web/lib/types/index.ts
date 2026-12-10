@@ -154,6 +154,8 @@ export interface Product {
   description: string | null;
   price: string;
   sale_price: string | null;
+  /** Fin de la oferta de sale_price (ISO). Solo viene mientras la oferta está vigente. */
+  sale_ends_at?: string | null;
   cost?: string | null;
   weight: string | null;
   minimum_stock: number;

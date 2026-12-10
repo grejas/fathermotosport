@@ -130,6 +130,14 @@
     "seconds": "seg",
     "card_badge": "Promo ativa"
   },
+  "sale_promo": {
+      "badge": "Oferta por tempo limitado",
+      "was": "De",
+      "now": "Por",
+      "ends_on": "A promoção termina em {date} (horário da Bolívia)",
+      "cta": "Aproveitar a oferta",
+      "ends_in": "Termina em:"
+  },
   "benefits": {
     "free_shipping": "Frete grátis",
     "international_shipping": "Envios para toda a América e Europa",
