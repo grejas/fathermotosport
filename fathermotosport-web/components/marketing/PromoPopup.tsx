@@ -461,6 +461,15 @@ export function PromoPopup() {
           <p className="flex items-center justify-center gap-1.5 text-center text-xs text-brand-muted">
             <Truck size={14} /> {t("footer")}
           </p>
+
+          {/* Salida explícita sin participar: además de la X, el fondo y Esc. */}
+          <button
+            type="button"
+            onClick={cerrar}
+            className="mx-auto block text-xs text-brand-muted underline underline-offset-4 transition hover:text-brand-white"
+          >
+            {t("no_thanks")}
+          </button>
         </form>
       ) : (
         <div className="relative z-[2] space-y-5 text-center">

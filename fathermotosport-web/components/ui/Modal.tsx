@@ -57,14 +57,16 @@ export function Modal({ open, onClose, title, children, className = "" }: ModalP
             exit={{ opacity: 0, scale: 0.94 }}
             transition={{ duration: 0.2 }}
           >
-            <div className="mb-4 flex items-center justify-between">
+            {/* La X queda fija arriba aunque el contenido sea más alto que la pantalla
+                (en el celular, la ruleta + el formulario no entran): siempre se puede cerrar. */}
+            <div className="pointer-events-none sticky -top-6 z-20 -mx-6 -mt-6 mb-4 flex items-center justify-between px-6 pb-2 pt-4">
               {title && <h3 className="text-lg font-bold text-brand-white">{title}</h3>}
               {/* type="button" explícito: un <button> sin type es submit, y si este
                   modal volviera a quedar dentro de un formulario, la X lo enviaría. */}
               <button
                 type="button"
                 onClick={onClose}
-                className="ml-auto rounded-lg p-1 text-brand-muted transition hover:bg-white/10 hover:text-brand-white"
+                className="pointer-events-auto ml-auto rounded-full bg-black/60 p-1.5 text-brand-white shadow-lg backdrop-blur-sm transition hover:bg-black/80"
                 aria-label="Cerrar"
               >
                 <X size={20} />
