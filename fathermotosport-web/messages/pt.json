@@ -828,6 +828,7 @@
     "applied_note": "Guardamos no seu carrinho: aplica-se no pagamento.",
     "error_email": "Digite um e-mail válido.",
     "error_whatsapp": "Digite o WhatsApp com o código do país, ex.: +55 11 91234 5678.",
+    "error_country": "Escolha seu país: precisamos dele para resgatar seu prêmio.",
     "error_consent": "Marque a caixa para receber o cupom.",
     "error_already_used": "Este e-mail já usou o cupom de boas-vindas.",
     "error_limited": "Muitas tentativas desta conexão. Tente mais tarde.",

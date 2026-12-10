@@ -41,6 +41,13 @@ class PopupLeadTest extends TestCase
         ], $datos));
     }
 
+    public function test_sin_pais_no_se_canjea_el_premio(): void
+    {
+        $this->enviar(['country' => null])->assertStatus(422)->assertJsonValidationErrors('country');
+        $this->enviar(['country' => ''], '10.0.0.2')->assertStatus(422)->assertJsonValidationErrors('country');
+        $this->assertSame(0, \App\Models\PopupLead::count());
+    }
+
     public function test_entrega_un_cupon_valido_de_5_o_10(): void
     {
         $res = $this->enviar()->assertCreated()->assertJsonPath('status', 'new');
