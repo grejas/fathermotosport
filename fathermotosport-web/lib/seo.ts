@@ -234,7 +234,15 @@ const DIAS_DE_DESISTIMIENTO: Record<string, number> = {
 
 function politicasDeDevolucion() {
   const vendidos = new Set(WEB_SHIPPING_COUNTRIES.map((c) => c.code));
-  return Object.entries(DIAS_DE_DESISTIMIENTO)
+  // EE. UU.: sin devoluciones por arrepentimiento (solo defectuosos avisados en 72 h).
+  const sinDevoluciones = ["US"]
+    .filter((pais) => vendidos.has(pais))
+    .map((pais) => ({
+      "@type": "MerchantReturnPolicy",
+      applicableCountry: pais,
+      returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+    }));
+  return [...sinDevoluciones, ...Object.entries(DIAS_DE_DESISTIMIENTO)
     .filter(([pais]) => vendidos.has(pais))
     .map(([pais, dias]) => ({
       "@type": "MerchantReturnPolicy",
@@ -244,7 +252,7 @@ function politicasDeDevolucion() {
       returnMethod: "https://schema.org/ReturnByMail",
       // El envío de vuelta lo paga el cliente (política de devoluciones).
       returnFees: "https://schema.org/ReturnFeesCustomerResponsibility",
-    }));
+    }))];
 }
 
 /** Migas de pan: Inicio › Categoría › Producto. */

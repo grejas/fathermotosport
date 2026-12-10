@@ -732,7 +732,9 @@
     "copy_email": "Copiar endereço",
     "copied": "Copiado",
     "size_exchange_title": "Troca de tamanho",
-    "size_exchange_body": "Se o tamanho não servir, trocamos o produto por outro tamanho do mesmo modelo. Você paga o frete de volta e o envio do novo tamanho é grátis. O produto precisa voltar sem uso e na caixa original. Fale conosco antes de enviar e explicamos como fazer."
+    "size_exchange_body": "Se o tamanho não servir, trocamos o produto por outro tamanho do mesmo modelo. Você paga o frete de volta e o envio do novo tamanho é grátis. O produto precisa voltar sem uso e na caixa original. Fale conosco antes de enviar e explicamos como fazer.",
+    "us_title": "Pedidos com entrega nos Estados Unidos",
+    "us_body": "Para envios aos Estados Unidos não aceitamos devoluções por arrependimento. Se o tamanho não servir, aceitamos a troca por outro tamanho do mesmo modelo, conforme a seção «Troca de tamanho». Se o produto chegar com defeito, danificado ou errado, avise-nos em até 72 horas após a entrega, com fotos e o número do pedido, e enviamos o item correto ou devolvemos o seu dinheiro. O custo do frete de devolução é pago pelo comprador."
   },
   "profile_completion": {
     "title": "Complete seus dados",

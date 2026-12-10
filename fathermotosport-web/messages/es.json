@@ -732,7 +732,9 @@
     "copy_email": "Copiar dirección",
     "copied": "Copiado",
     "size_exchange_title": "Cambio de talla",
-    "size_exchange_body": "Si la talla no te queda, te cambiamos el producto por otra talla del mismo modelo. Tú pagas el envío de vuelta y el envío de la nueva talla va gratis. El producto tiene que volver sin uso y en su caja original. Escríbenos antes de enviarlo y te indicamos cómo hacerlo."
+    "size_exchange_body": "Si la talla no te queda, te cambiamos el producto por otra talla del mismo modelo. Tú pagas el envío de vuelta y el envío de la nueva talla va gratis. El producto tiene que volver sin uso y en su caja original. Escríbenos antes de enviarlo y te indicamos cómo hacerlo.",
+    "us_title": "Pedidos con entrega en Estados Unidos",
+    "us_body": "En los envíos a Estados Unidos no aceptamos devoluciones por arrepentimiento. Si la talla no te queda, sí aceptamos el cambio por otra talla del mismo modelo, según la sección «Cambio de talla». Si el producto llega defectuoso, dañado o incorrecto, avísanos dentro de las 72 horas siguientes a la entrega, con fotos y tu número de pedido, y te enviamos el artículo correcto o te devolvemos tu dinero. El costo del envío de la devolución corre por cuenta del comprador."
   },
   "profile_completion": {
     "title": "Completa tus datos",

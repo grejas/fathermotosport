@@ -38,6 +38,12 @@ export default async function ReturnsPolicyPage({
         dangerouslySetInnerHTML={{ __html: page.bodyHtml }}
       />
 
+      {/* Estados Unidos (decisión de Gerson, 9-dic-2026): sin devoluciones salvo defecto avisado en 72 h. */}
+      <section className="mt-8">
+        <h2 className="text-lg font-bold text-brand-white">{t("us_title")}</h2>
+        <p className="mt-3 text-sm leading-relaxed text-brand-muted">{t("us_body")}</p>
+      </section>
+
       {/* Cambio de talla (decisión de Gerson, 2-dic-2026): fijo, no depende del panel. */}
       <section className="mt-8">
         <h2 className="text-lg font-bold text-brand-white">{t("size_exchange_title")}</h2>
