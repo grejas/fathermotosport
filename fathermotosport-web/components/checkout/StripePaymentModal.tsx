@@ -80,6 +80,12 @@ interface Props {
   facturacion?: Facturacion | null;
   /** Monto y moneda del cobro en cuotas: con Scalapay se avisa el total en euros. */
   cobro?: { amount: number; currency: string } | null;
+  /**
+   * Otras formas de pago que sirven en el país (ej. OXXO y Mercado Pago en México). Si el
+   * banco rechaza la tarjeta, se ofrecen ahí mismo en un toque en vez de perder la venta.
+   */
+  alternativas?: readonly { id: string; nombre: string }[];
+  onAlternativa?: (id: string) => void;
 }
 
 export interface Facturacion {
@@ -127,6 +133,8 @@ export function StripePaymentModal({
   configuracionTarjeta = null,
   facturacion = null,
   cobro = null,
+  alternativas = [],
+  onAlternativa,
 }: Props) {
   const t = useTranslations("checkout");
   const precargado = modo === "card" && monto !== null && monto > 0 && Boolean(configuracionTarjeta);
@@ -204,7 +212,14 @@ export function StripePaymentModal({
               facturacion={facturacionCompleta(facturacion) ? facturacion : null}
             />
           ) : (
-            <StripeForm accessToken={accessToken} returnUrl={returnUrl} onPaid={onPaid} guardaTarjeta={guardaTarjeta} />
+            <StripeForm
+              accessToken={accessToken}
+              returnUrl={returnUrl}
+              onPaid={onPaid}
+              guardaTarjeta={guardaTarjeta}
+              alternativas={onAlternativa ? alternativas : []}
+              onAlternativa={onAlternativa}
+            />
           )}
         </Elements>
       )}
@@ -223,7 +238,9 @@ function StripeForm({
   cuotas = null,
   cobro = null,
   facturacion = null,
-}: Pick<Props, "accessToken" | "returnUrl" | "onPaid" | "onPending" | "guardaTarjeta" | "cobro"> & {
+  alternativas = [],
+  onAlternativa,
+}: Pick<Props, "accessToken" | "returnUrl" | "onPaid" | "onPending" | "guardaTarjeta" | "cobro" | "alternativas" | "onAlternativa"> & {
   /** Facturación completa: el formulario no la pide y va en la confirmación. */
   facturacion?: Facturacion | null;
   /** Solo con el formulario precargado: el cobro, que puede llegar después. */
@@ -236,6 +253,8 @@ function StripeForm({
   const t = useTranslations("checkout");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // El banco rechazó la tarjeta (fondos, CVC, bloqueo): se ofrecen las alternativas.
+  const [rechazada, setRechazada] = useState(false);
   const precargado = clientSecret !== undefined;
 
   // Si el cliente toca "Pagar" antes de que el cobro esté creado, se espera a que llegue.
@@ -296,6 +315,7 @@ function StripeForm({
 
     if (stripeError) {
       setError(stripeError.message ?? t("stripe_error"));
+      setRechazada(!cuotas && stripeError.type === "card_error");
       setLoading(false);
       return;
     }
@@ -372,6 +392,21 @@ function StripeForm({
         <p className="rounded-xl border border-brand-red/40 bg-brand-red/10 p-3 text-sm text-brand-white">
           {error}
         </p>
+      )}
+
+      {/* Tarjeta rechazada: el mismo pedido se paga con otro método del país, en un toque. */}
+      {rechazada && onAlternativa && alternativas.length > 0 && (
+        <div className="space-y-2 rounded-xl border border-brand-gold/40 bg-brand-gold/5 p-3">
+          <p className="text-sm font-semibold text-brand-white">{t("decline_alt_title")}</p>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {alternativas.map((a) => (
+              <Button key={a.id} type="button" variant="gold" className="w-full" onClick={() => onAlternativa(a.id)}>
+                {t("decline_alt_pay_with", { name: a.nombre })}
+              </Button>
+            ))}
+          </div>
+          <p className="text-xs leading-snug text-brand-muted">{t("decline_alt_note")}</p>
+        </div>
       )}
 
       <Button type="button" variant="primary" className="w-full" loading={loading} onClick={pagar}>
