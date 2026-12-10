@@ -105,6 +105,27 @@
     "xmas_cta": "Descobrir a coleção",
     "xmas_ribbon": "Natal"
   },
+  "promo_1212": {
+    "aria": "Promoção 12.12",
+    "eyebrow": "Dia de ofertas · 12.12",
+    "title": "Ofertas",
+    "off": "Até 15% OFF",
+    "subtitle": "em hoodies, luvas e peças AGV Pista GP R, e capacetes selecionados por USD 399. Só no 12.12.",
+    "ends_in": "A oferta termina em",
+    "shop": "Ver ofertas",
+    "see_all": "Ver todas as ofertas 12.12",
+    "fine_print": "Preços em USD · Termina em 13/12 às 00:00 (horário da Bolívia).",
+    "strip": "Ofertas 12.12 · termina em 13/12 às 00:00 (horário da Bolívia)",
+    "tiles": {
+      "helmets": "Capacetes selecionados",
+      "hoodies": "Hoodies",
+      "gloves": "Luvas",
+      "parts": "Peças Pista GP R"
+    },
+    "tags": {
+      "helmets": "USD 399"
+    }
+  },
   "promo_1111": {
     "aria": "Promoção 11.11 Liquidação",
     "eyebrow": "Dia das ofertas · 11.11",
@@ -131,7 +152,7 @@
     "card_badge": "Promo ativa"
   },
   "sale_promo": {
-      "badge": "Oferta por tempo limitado",
+      "badge": "Oferta 12.12",
       "was": "De",
       "now": "Por",
       "ends_on": "A promoção termina em {date} (horário da Bolívia)",
