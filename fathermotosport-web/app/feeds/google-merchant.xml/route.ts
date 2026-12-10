@@ -1,4 +1,4 @@
-import { WEB_SHIPPING_COUNTRIES } from "@/lib/data/shippingCountries";
+import { EUROPE_COUNTRIES, WEB_SHIPPING_COUNTRIES } from "@/lib/data/shippingCountries";
 import { absoluteImage, localeUrl, plainText, PRODUCTS_TAG, SITE_NAME, SITE_URL } from "@/lib/seo";
 import type { PaginatedResponse, Product } from "@/lib/types";
 import { finalPrice, hasDiscount } from "@/lib/utils";
@@ -25,17 +25,19 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "https://api.fathermotosport.
 const IDIOMAS = new Set(["es", "pt", "en"]);
 const CATEGORIA_POR_DEFECTO = "10";
 /**
- * Envío gratis a los 40 países de la tienda. Plazo total 15–30 días hábiles:
- * 1–3 de preparación + 14–27 de tránsito.
+ * Envío gratis a los países de la tienda, con 1–3 días de preparación.
+ * Plazo total: EE. UU. y Europa 7–14 días hábiles; el resto 15–30.
  */
+const PAISES_RAPIDOS = new Set(["US", ...EUROPE_COUNTRIES.map((c) => c.code)]);
 const ENVIO_XML = [
   "<g:min_handling_time>1</g:min_handling_time>",
   "<g:max_handling_time>3</g:max_handling_time>",
-  ...WEB_SHIPPING_COUNTRIES.map(
-    (c) =>
-      `<g:shipping><g:country>${c.code}</g:country><g:price>0.00 USD</g:price><g:min_transit_time>14</g:min_transit_time><g:max_transit_time>27</g:max_transit_time></g:shipping>`,
-  ),
+  ...WEB_SHIPPING_COUNTRIES.map((c) => {
+    const [min, max] = PAISES_RAPIDOS.has(c.code) ? [6, 11] : [14, 27];
+    return `<g:shipping><g:country>${c.code}</g:country><g:price>0.00 USD</g:price><g:min_transit_time>${min}</g:min_transit_time><g:max_transit_time>${max}</g:max_transit_time></g:shipping>`;
+  }),
 ];
+
 const CATEGORIA_GOOGLE = "Vehicles & Parts > Vehicle Safety & Protective Gear > Motorcycle Protective Gear";
 
 async function getProductos(locale: string, categoria: string | null): Promise<Product[]> {
