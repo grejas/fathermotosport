@@ -19,7 +19,11 @@
 @endif
 @endforeach
 
+@if($fijo)
+{!! $t('offer_fixed', ['amount' => $pct, 'code' => $codigo, 'date' => $hora['date'], 'hour' => $hora['hour'], 'zone' => $hora['zone']]) !!}
+@else
 {!! $t('offer', ['pct' => $pct, 'code' => $codigo, 'date' => $vence]) !!}
+@endif
 
 {!! $t('cta') !!}
 {!! $urlCarrito !!}

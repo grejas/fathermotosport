@@ -37,9 +37,10 @@ class OfertaRecuperacionMail extends Mailable
         return new Envelope(
             from: $ventas,
             replyTo: [$ventas],
-            subject: __('oferta_recuperacion.subject', [
+            subject: __($this->esFijo() ? 'oferta_recuperacion.subject_fixed' : 'oferta_recuperacion.subject', [
                 'product' => $order->items->first()?->variant?->product?->name ?? 'FatherMotoSport',
                 'pct' => $this->porcentaje(),
+                'amount' => $this->porcentaje(),
             ], $order->idioma()),
         );
     }
@@ -79,6 +80,8 @@ class OfertaRecuperacionMail extends Mailable
                     ];
                 })->all(),
                 'pct' => $this->porcentaje(),
+                'fijo' => $this->esFijo(),
+                'hora' => $this->horaLocal($order),
                 'codigo' => $this->coupon->code,
                 'vence' => $this->coupon->end_date?->locale($l)->translatedFormat($l === 'en' ? 'F j' : 'j \d\e F'),
                 'urlCarrito' => CorreosDeVentas::urlRetomar($order, 'oferta-recuperacion', ['cupon' => $this->coupon->code]),
@@ -87,6 +90,30 @@ class OfertaRecuperacionMail extends Mailable
                 'nota' => $this->nota,
             ],
         );
+    }
+
+    private function esFijo(): bool
+    {
+        return $this->coupon->type === 'fixed';
+    }
+
+    /** Hora de vencimiento en la zona del cliente (cupones generales de pocas horas). */
+    private function horaLocal(Order $order): array
+    {
+        [$zona, $etiqueta] = match (mb_strtolower((string) $order->address?->country)) {
+            'méxico', 'mexico', 'mx' => ['America/Mexico_City', 'mx'],
+            'españa', 'espana', 'spain', 'es' => ['Europe/Madrid', 'es'],
+            'estados unidos', 'united states', 'usa', 'us' => ['America/Chicago', 'us'],
+            default => ['America/La_Paz', 'bo'],
+        };
+        $l = $order->idioma();
+        $fin = $this->coupon->expires_at ?? $this->coupon->end_date;
+
+        return [
+            'date' => $fin?->copy()->timezone($zona)->locale($l)->translatedFormat($l === 'en' ? 'F j' : 'j \d\e F'),
+            'hour' => $fin?->copy()->timezone($zona)->format($l === 'en' ? 'g:i A' : 'H:i'),
+            'zone' => __("oferta_recuperacion.zone_{$etiqueta}", [], $l),
+        ];
     }
 
     private function porcentaje(): string

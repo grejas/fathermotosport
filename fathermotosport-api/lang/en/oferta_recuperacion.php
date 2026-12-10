@@ -2,6 +2,12 @@
 
 return [
     'subject' => 'Your :product is still waiting, now :pct% off',
+    'subject_fixed' => 'Your :product with USD :amount off, today only',
+    'offer_fixed' => 'Get it in time for Christmas with USD :amount off using coupon :code. It expires today, :date at :hour (:zone).',
+    'zone_mx' => 'Mexico City time',
+    'zone_es' => 'Spain time',
+    'zone_us' => 'US Central time',
+    'zone_bo' => 'Bolivia time',
     'hello' => 'Hi :name,',
     'hello_anon' => 'Hi,',
     'intro' => 'We noticed your order :order was not completed. We saved the same item for you:',

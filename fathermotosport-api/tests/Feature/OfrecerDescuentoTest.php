@@ -83,4 +83,36 @@ class OfrecerDescuentoTest extends TestCase
         Mail::assertNothingSent();
         $this->assertSame(0, Coupon::where('code', 'like', 'VUELVE%')->count());
     }
+    public function test_cupon_general_existente_se_envia_sin_crear_otro(): void
+    {
+        Mail::fake();
+        $order = $this->pedido(['locale' => 'es']);
+        $order->address->update(['country' => 'México']);
+        Coupon::create(['code' => 'NAVIDAD15', 'type' => 'fixed', 'value' => 15, 'minimum_amount' => 0, 'used_count' => 0,
+            'start_date' => now()->subHour(), 'end_date' => now()->addHours(3), 'expires_at' => now()->addHours(3), 'is_active' => true]);
+
+        $this->artisan('pedidos:ofrecer-descuento', ['pedido' => [$order->order_number], '--cupon' => 'navidad15'])->assertSuccessful();
+
+        $this->assertSame(1, Coupon::count());
+        Mail::assertSent(OfertaRecuperacionMail::class, function (OfertaRecuperacionMail $mail) {
+            $texto = $mail->render();
+
+            return $mail->hasFrom('ventas@fathermotosport.com')
+                && str_contains($mail->envelope()->subject, 'USD 15')
+                && str_contains($texto, 'USD 15 de descuento con el cupón NAVIDAD15')
+                && str_contains($texto, 'hora del centro de México')
+                && str_contains($texto, 'cupon=NAVIDAD15');
+        });
+    }
+
+    public function test_cupon_general_vencido_no_envia_nada(): void
+    {
+        Mail::fake();
+        $order = $this->pedido();
+        Coupon::create(['code' => 'VIEJO15', 'type' => 'fixed', 'value' => 15, 'minimum_amount' => 0, 'used_count' => 0,
+            'start_date' => now()->subDays(2), 'end_date' => now()->subHour(), 'expires_at' => now()->subHour(), 'is_active' => true]);
+
+        $this->artisan('pedidos:ofrecer-descuento', ['pedido' => [$order->order_number], '--cupon' => 'VIEJO15'])->assertFailed();
+        Mail::assertNothingSent();
+    }
 }
