@@ -36,6 +36,9 @@ class PopupLeadService
             if (! $existente->whatsapp && ! empty($datos['whatsapp'])) {
                 $existente->update(['whatsapp' => $datos['whatsapp']]);
             }
+            if (! $existente->country && ! empty($datos['country'])) {
+                $existente->update(['country' => strtoupper($datos['country'])]);
+            }
             $cupon = $existente->coupon;
             if ($cupon && $cupon->isValid()) {
                 return ['status' => 'existing', 'lead' => $existente];

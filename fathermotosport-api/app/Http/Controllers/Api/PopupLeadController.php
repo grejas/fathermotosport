@@ -15,7 +15,7 @@ class PopupLeadController extends Controller
     public function __construct(private PopupLeadService $leads) {}
 
     /**
-     * Canjea el premio de la ruleta: registra email + WhatsApp y devuelve el cupón del cliente.
+     * Canjea el premio de la ruleta: registra email + WhatsApp + país y devuelve el cupón del cliente.
      *
      * 201 nuevo · 200 ya registrado con cupón vigente · 409 ya usó o venció su cupón ·
      * 422 sin giro válido (spin_required) o giro sin premio (no_prize) ·
@@ -34,10 +34,10 @@ class PopupLeadController extends Controller
     {
         $datos = $request->validate([
             'email' => ['required', 'email:rfc', 'max:190'],
-            // Para canjear el premio, el correo y el WhatsApp son obligatorios.
+            // Para canjear el premio, el correo, el WhatsApp y el país son obligatorios.
             'whatsapp' => ['required', 'string', 'max:32', 'regex:/^\+?[0-9 ()\-]{7,20}$/'],
             'spin_token' => ['required', 'string', 'max:600'],
-            'country' => ['nullable', 'string', 'size:2'],
+            'country' => ['required', 'string', 'size:2', 'alpha'],
             'locale' => ['nullable', 'string', 'in:es,en,pt'],
             'consent' => ['accepted'],
             'source' => ['nullable', 'array'],

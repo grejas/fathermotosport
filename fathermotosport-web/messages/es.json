@@ -828,6 +828,7 @@
     "applied_note": "Lo guardamos en tu carrito: se aplica al pagar.",
     "error_email": "Escribe un correo válido.",
     "error_whatsapp": "Escribe el WhatsApp con el código de país, por ejemplo +52 55 1234 5678.",
+    "error_country": "Elige tu país: lo necesitamos para canjear tu premio.",
     "error_consent": "Marca la casilla para recibir tu cupón.",
     "error_already_used": "Este correo ya usó su cupón de bienvenida.",
     "error_limited": "Demasiados intentos desde esta conexión. Prueba más tarde.",

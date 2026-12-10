@@ -256,6 +256,7 @@ export function PromoPopup() {
     setError(null);
     const mail = email.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) return setError(t("error_email"));
+    if (!/^[A-Za-z]{2}$/.test(country)) return setError(t("error_country"));
     const wa = whatsapp.trim();
     if (!/^\+[0-9 ()-]{7,20}$/.test(wa)) return setError(t("error_whatsapp"));
     if (!spin) return setError(t("error_spin"));
@@ -266,7 +267,7 @@ export function PromoPopup() {
       email: mail,
       whatsapp: wa,
       spin_token: spin.token,
-      country: country || undefined,
+      country,
       locale,
       consent: true,
       source: { ...readUtm(), page: pathname },
@@ -402,6 +403,7 @@ export function PromoPopup() {
               value={country}
               onChange={(e) => setCountry(e.target.value)}
               aria-label={t("country")}
+              required
               className="w-full rounded-xl border border-white/10 bg-brand-card px-3 py-3 text-sm text-brand-white focus:border-brand-red focus:outline-none"
             >
               <option value="">{t("country")}</option>
