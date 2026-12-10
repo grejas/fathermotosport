@@ -18,6 +18,7 @@ class PopupLeadController extends Controller
      * Canjea el premio de la ruleta: registra email + WhatsApp y devuelve el cupón del cliente.
      *
      * 201 nuevo · 200 ya registrado con cupón vigente · 409 ya usó o venció su cupón ·
+     * 422 sin giro válido (spin_required) o giro sin premio (no_prize) ·
      * 429 demasiados registros desde la misma conexión.
      */
     /** Gira la ruleta: devuelve el premio decidido por el servidor y un token para canjearlo. */
@@ -48,6 +49,11 @@ class PopupLeadController extends Controller
         $porcentaje = $this->leads->porcentajeDelToken($datos['spin_token']);
         if ($porcentaje === null) {
             return response()->json(['status' => 'spin_required'], 422);
+        }
+
+        // «Gracias por tu participación»: ese giro no trae cupón que canjear.
+        if ($porcentaje === 0) {
+            return response()->json(['status' => 'no_prize'], 422);
         }
 
         $resultado = $this->leads->register($datos, $request->ip(), $porcentaje);

@@ -132,6 +132,8 @@ export function PromoPopup() {
   const tx = (clave: string) => (navidad && t.has(`${clave}_xmas`) ? t(`${clave}_xmas`) : t(clave));
 
   const excluida = RUTAS_EXCLUIDAS.test(pathname);
+  /** El giro cayó en «Gracias por tu participación» (0 %). false mientras no haya giro. */
+  const sinPremio = landed && spin ? spin.percent === 0 : false;
   // No se superpone al banner de cookies: espera a que el visitante elija.
   const cookieConsent = useConsent();
 
@@ -343,7 +345,14 @@ export function PromoPopup() {
             {!landed && <p className="mt-2 text-sm text-brand-muted">{t("subtitle")}</p>}
           </div>
 
-          <PrizeWheel rotation={rotation} spinning={spinning} label={t("wheel_label")} navidad={navidad} compacta={landed} />
+          <PrizeWheel
+            rotation={rotation}
+            spinning={spinning}
+            label={t("wheel_label")}
+            navidad={navidad}
+            compacta={landed && !sinPremio}
+            sinPremio={[t("no_prize_slice_1"), t("no_prize_slice_2")]}
+          />
 
           {!landed ? (
             <>
@@ -356,8 +365,18 @@ export function PromoPopup() {
                 {navidad ? <Gift size={18} className="mr-2" /> : <Sparkles size={18} className="mr-2" />}
                 {spinning ? t("spinning") : tx("spin")}
               </Button>
-              <p className="text-center text-xs text-brand-muted">{t("odds")}</p>
             </>
+          ) : spin?.percent === 0 ? (
+            // «Gracias por tu participación»: no hay cupón que canjear.
+            <div className="space-y-4">
+              <div className="rounded-xl border border-white/15 bg-white/5 px-4 py-4 text-center">
+                <p className="text-xl font-black uppercase leading-tight text-brand-white">{t("no_prize_title")}</p>
+                <p className="mt-1.5 text-sm text-brand-muted">{t("no_prize_text")}</p>
+              </div>
+              <Button type="button" className="w-full" size="lg" onClick={cerrar}>
+                {t("no_prize_cta")}
+              </Button>
+            </div>
           ) : (
             <>
               <div className="rounded-xl border border-brand-gold/40 bg-brand-gold/10 px-4 py-3 text-center">

@@ -840,7 +840,12 @@
     "title_highlight_xmas": "presente de Natal",
     "spin_xmas": "Girar e abrir meu presente!",
     "landed_xmas": "Feliz Natal! Você ganhou",
-    "won_title_xmas": "Seu presente de Natal é!"
+    "won_title_xmas": "Seu presente de Natal é!",
+    "no_prize_slice_1": "OBRIGADO PELA",
+    "no_prize_slice_2": "PARTICIPAÇÃO",
+    "no_prize_title": "Obrigado pela participação!",
+    "no_prize_text": "Desta vez a roleta não deu desconto. Mesmo assim, confira as ofertas da loja.",
+    "no_prize_cta": "Ver a loja"
   },
   "manual_payment": {
     "eyebrow": "Último passo",

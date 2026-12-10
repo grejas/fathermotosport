@@ -5,26 +5,18 @@ import { useId } from "react";
 /**
  * Ruleta del popup. El premio YA lo decidió el servidor; aquí solo se anima.
  *
- * Las porciones son proporcionales a la probabilidad real: el 10 % ocupa el 10 % del círculo
- * (36°) y el 5 % el 90 % restante (repartido en 6 gajos solo por estética). Así la ruleta
- * no promete más de lo que da.
+ * 8 gajos iguales (pedido de Gerson, 10-dic-2026): 2 de 10 %, 4 de 5 % y 2 de «Gracias por tu
+ * participación» (0 = sin premio). El tamaño de los gajos NO refleja la probabilidad: la
+ * decide el servidor (config/popup.php) y no se muestra en la web.
  *
- * `navidad`: misma ruleta y mismas porciones, vestida de temporada (gajos rojo satinado y
- * verde pino, aro dorado con luces que titilan, estrella al centro). Solo cambia el aspecto.
+ * `navidad`: misma ruleta, vestida de temporada (gajos rojo satinado y verde pino, aro
+ * dorado con luces que titilan, estrella al centro). Solo cambia el aspecto.
  */
-const PRIZE_HIGH = { percent: 10, from: 0, to: 36 };
-const LOW_COUNT = 6;
-const LOW_SIZE = (360 - PRIZE_HIGH.to) / LOW_COUNT;
+const ORDEN = [10, 5, 0, 5, 10, 5, 0, 5];
+const PASO = 360 / ORDEN.length;
 
 type Slice = { percent: number; from: number; to: number };
-const SLICES: Slice[] = [
-  PRIZE_HIGH,
-  ...Array.from({ length: LOW_COUNT }, (_, i) => ({
-    percent: 5,
-    from: PRIZE_HIGH.to + i * LOW_SIZE,
-    to: PRIZE_HIGH.to + (i + 1) * LOW_SIZE,
-  })),
-];
+const SLICES: Slice[] = ORDEN.map((percent, i) => ({ percent, from: i * PASO, to: (i + 1) * PASO }));
 
 const C = 150; // centro del SVG (300×300)
 const R = 140;
@@ -68,9 +60,11 @@ interface PrizeWheelProps {
   navidad?: boolean;
   /** Más chica una vez que salió el premio, para que el formulario entre en pantalla. */
   compacta?: boolean;
+  /** Texto de los gajos sin premio, en dos líneas (p. ej. «GRACIAS POR TU» / «PARTICIPACIÓN»). */
+  sinPremio: [string, string];
 }
 
-export function PrizeWheel({ rotation, spinning, label, navidad = false, compacta = false }: PrizeWheelProps) {
+export function PrizeWheel({ rotation, spinning, label, navidad = false, compacta = false, sinPremio }: PrizeWheelProps) {
   const uid = useId().replace(/:/g, "");
   const tamaño = compacta ? "max-w-[8.5rem]" : "max-w-[15rem] sm:max-w-[17rem]";
   const giro = {
@@ -172,40 +166,67 @@ export function PrizeWheel({ rotation, spinning, label, navidad = false, compact
         )}
 
         {SLICES.map((s, i) => {
-          const alto = s.percent === 10;
           const r = navidad ? R_NAV : R;
+          const alto = s.percent === 10;
+          const nada = s.percent === 0;
+          // Los gajos de 5 % alternan color entre sí (rojo / verde o rojo / rojo oscuro).
+          const par = SLICES.slice(0, i).filter((x) => x.percent === 5).length % 2 === 0;
           const fill = navidad
             ? alto
               ? `url(#${uid}-oro)`
-              : i % 2
-                ? `url(#${uid}-rojo)`
-                : `url(#${uid}-verde)`
+              : nada
+                ? "#F3EEE4"
+                : par
+                  ? `url(#${uid}-rojo)`
+                  : `url(#${uid}-verde)`
             : alto
               ? "#F5C242"
-              : i % 2
-                ? "#E8001D"
-                : "#B80017";
+              : nada
+                ? "#1d1d20"
+                : par
+                  ? "#E8001D"
+                  : "#B80017";
           const mid = (s.from + s.to) / 2;
-          const [tx, ty] = punto(mid, alto ? r - 32 : r * 0.66);
-          const [sx, sy] = punto(mid, r * 0.36);
+          const [tx, ty] = punto(mid, r * 0.66);
+          const [sx, sy] = punto(mid, r * 0.34);
+          const [nx, ny] = punto(mid, r * 0.6);
           return (
             <g key={i}>
               <path d={gajo(s.from, s.to, r)} fill={fill} stroke={navidad ? "#E8C766" : "#0b0b0c"} strokeWidth={navidad ? 1.5 : 2} />
-              <text
-                x={tx}
-                y={ty}
-                transform={`rotate(${mid} ${tx} ${ty})`}
-                textAnchor="middle"
-                dominantBaseline="middle"
-                fontWeight={900}
-                fontSize={alto ? 18 : 26}
-                fill={alto ? (navidad ? "#3A0008" : "#0b0b0c") : "#fff"}
-                style={navidad && !alto ? { paintOrder: "stroke", stroke: "rgba(0,0,0,.35)", strokeWidth: 3 } : undefined}
-              >
-                {s.percent}%
-              </text>
+              {nada ? (
+                // Texto a lo largo del radio: así entra «PARTICIPACIÓN» en un gajo de 45°.
+                <text
+                  transform={`translate(${nx} ${ny}) rotate(${mid - 90})`}
+                  textAnchor="middle"
+                  fontWeight={900}
+                  fontSize={9.5}
+                  letterSpacing=".02em"
+                  fill={navidad ? "#7A0A1A" : "#F5C242"}
+                >
+                  <tspan x="0" dy="-0.35em">
+                    {sinPremio[0]}
+                  </tspan>
+                  <tspan x="0" dy="1.15em">
+                    {sinPremio[1]}
+                  </tspan>
+                </text>
+              ) : (
+                <text
+                  x={tx}
+                  y={ty}
+                  transform={`rotate(${mid} ${tx} ${ty})`}
+                  textAnchor="middle"
+                  dominantBaseline="middle"
+                  fontWeight={900}
+                  fontSize={alto ? 25 : 26}
+                  fill={alto ? (navidad ? "#3A0008" : "#0b0b0c") : "#fff"}
+                  style={navidad && !alto ? { paintOrder: "stroke", stroke: "rgba(0,0,0,.35)", strokeWidth: 3 } : undefined}
+                >
+                  {s.percent}%
+                </text>
+              )}
               {/* Copo pequeño en los gajos de 5 % (solo Navidad) */}
-              {navidad && !alto && (
+              {navidad && s.percent === 5 && (
                 <g transform={`translate(${sx} ${sy}) rotate(${mid})`} stroke="#FFF4D6" strokeOpacity=".7" strokeWidth="1.4" strokeLinecap="round">
                   <line x1="0" y1="-6" x2="0" y2="6" />
                   <line x1="-5.2" y1="-3" x2="5.2" y2="3" />
