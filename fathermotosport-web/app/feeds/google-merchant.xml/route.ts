@@ -26,14 +26,19 @@ const IDIOMAS = new Set(["es", "pt", "en"]);
 const CATEGORIA_POR_DEFECTO = "10";
 /**
  * Envío gratis a los países de la tienda, con 1–3 días de preparación.
- * Plazo total: EE. UU. y Europa 7–14 días hábiles; el resto 15–30.
+ * Plazo total en días hábiles: EE. UU. 7–14, Europa 7–12, el resto 15–30.
  */
-const PAISES_RAPIDOS = new Set(["US", ...EUROPE_COUNTRIES.map((c) => c.code)]);
+const EUROPA = new Set(EUROPE_COUNTRIES.map((c) => c.code));
+function transito(pais: string): [number, number] {
+  if (pais === "US") return [6, 11];
+  if (EUROPA.has(pais)) return [6, 9];
+  return [14, 27];
+}
 const ENVIO_XML = [
   "<g:min_handling_time>1</g:min_handling_time>",
   "<g:max_handling_time>3</g:max_handling_time>",
   ...WEB_SHIPPING_COUNTRIES.map((c) => {
-    const [min, max] = PAISES_RAPIDOS.has(c.code) ? [6, 11] : [14, 27];
+    const [min, max] = transito(c.code);
     return `<g:shipping><g:country>${c.code}</g:country><g:price>0.00 USD</g:price><g:min_transit_time>${min}</g:min_transit_time><g:max_transit_time>${max}</g:max_transit_time></g:shipping>`;
   }),
 ];
