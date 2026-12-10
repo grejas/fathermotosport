@@ -130,6 +130,14 @@
     "seconds": "sec",
     "card_badge": "Active promo"
   },
+  "sale_promo": {
+      "badge": "Limited-time offer",
+      "was": "Was",
+      "now": "Now",
+      "ends_on": "The offer ends {date} (Bolivia time)",
+      "cta": "Get this deal",
+      "ends_in": "Ends in:"
+  },
   "benefits": {
     "free_shipping": "Free shipping",
     "international_shipping": "Shipping across the Americas and Europe",

@@ -12,6 +12,7 @@ import { ProductInfo } from "@/components/product/ProductInfo";
 import { ProductTabs } from "@/components/product/ProductTabs";
 import { RelatedProducts } from "@/components/product/RelatedProducts";
 import { ProductFlashPromo } from "@/components/product/ProductFlashPromo";
+import { ProductSalePromo } from "@/components/product/ProductSalePromo";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { Button } from "@/components/ui/Button";
 import { VisorColorsModal } from "@/components/3d/VisorColorsModal";
@@ -101,6 +102,8 @@ export function ProductClient({
       >
         {t("back_to_catalog")}
       </button>
+
+      <ProductSalePromo product={product} />
 
       <ProductFlashPromo categoryId={product.category?.id} categorySlug={product.category?.slug} />
 

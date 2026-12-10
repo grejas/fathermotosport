@@ -20,6 +20,8 @@ class ProductResource extends JsonResource
             'description' => $this->resource->traducido('description'),
             'price' => $this->price,
             'sale_price' => $this->sale_price,
+            // Fin de la oferta (solo mientras sale_price siga vigente).
+            'sale_ends_at' => $this->sale_price !== null ? $this->sale_ends_at?->toIso8601String() : null,
             'cost' => $this->when($this->isAdminRequest($request), $this->cost),
             'weight' => $this->weight,
             'minimum_stock' => $this->minimum_stock,

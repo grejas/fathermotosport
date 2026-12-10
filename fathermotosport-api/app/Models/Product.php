@@ -29,6 +29,7 @@ class Product extends Model
         'description',
         'price',
         'sale_price',
+        'sale_ends_at',
         'cost',
         'weight',
         'minimum_stock',
@@ -47,6 +48,7 @@ class Product extends Model
     protected $casts = [
         'price' => 'decimal:2',
         'sale_price' => 'decimal:2',
+        'sale_ends_at' => 'datetime',
         'cost' => 'decimal:2',
         'weight' => 'decimal:2',
         'minimum_stock' => 'integer',
@@ -186,6 +188,23 @@ class Product extends Model
      * El "-X %" del precio final: el del precio propio (entero) o el de la categoría
      * (puede tener decimales, ej. 7,5). Ver PrecioFinal.
      */
+    /**
+     * Oferta con fecha de fin: pasada sale_ends_at, sale_price deja de existir para todo el
+     * sistema (precio final, carrito, pedidos). Sin sale_ends_at, funciona como siempre.
+     */
+    public function getSalePriceAttribute($value)
+    {
+        if ($value === null) {
+            return null;
+        }
+        $fin = $this->attributes['sale_ends_at'] ?? null;
+        if ($fin !== null && \Illuminate\Support\Carbon::parse($fin, 'UTC')->isPast()) {
+            return null;
+        }
+
+        return number_format((float) $value, 2, '.', '');
+    }
+
     public function getDiscountPercentAttribute(): int|float
     {
         return $this->precioFinal()['discount_percent'];
