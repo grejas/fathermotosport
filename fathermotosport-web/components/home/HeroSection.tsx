@@ -1,12 +1,11 @@
 "use client";
 
 import imageLoader from "@/lib/imageLoader";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/lib/i18n/navigation";
 import { Box, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { initHeroScroll } from "@/animations/scroll";
 import type { Banner } from "@/lib/api/banners";
 import { useTextoTraducido } from "@/lib/hooks/useTextoTraducido";
 import { BannerVideo } from "@/components/media/BannerVideo";
@@ -51,8 +50,8 @@ export function HeroSection({ banner, navidad = false }: { banner: Banner | null
     { value: tAbout("stat_shipping_value"), label: tAbout("stat_shipping_label") },
   ];
 
-  // Animación de entrada del hero (texto + botones + stats).
-  useEffect(() => initHeroScroll(root.current), []);
+  // La animación de entrada (data-hero-*) es CSS pura (styles/globals.css): corre
+  // desde el primer pintado, sin esperar la hidratación ni cargar GSAP.
 
   // El poster es opcional: sin él, BannerVideo muestra fondo oscuro y el primer fotograma.
   const video = banner?.media_type === "video" && banner.video_url ? banner : null;
@@ -262,9 +261,8 @@ export function HeroSection({ banner, navidad = false }: { banner: Banner | null
             {/* Botón configurado en el admin (button_text), con el mismo estilo
                 glass/pill que "Ver en 3D". Si no hay link_url, cae a /catalog.
 
-                La animación de entrada (GSAP, data-hero-cta) va en un envoltorio sin
-                transición CSS: con transition-all en el mismo elemento, GSAP lo dejaba en
-                opacity 0. Ahora que el banner llega con la página, la animación lo alcanza. */}
+                La animación de entrada (CSS, data-hero-cta) va en un envoltorio sin
+                transición propia, para no mezclar las dos. */}
             {banner?.button_text && (
               <span data-hero-cta className="inline-flex">
                 <a

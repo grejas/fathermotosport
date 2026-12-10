@@ -25,7 +25,13 @@ export function ProductSalePromo({ product }: { product: Product }) {
   const vigente = !!endsAt && product.sale_price !== null && Number(product.sale_price) < Number(product.price);
   const { remaining, segments } = useCountdown(endsAt, vigente);
 
-  if (!mounted || !vigente || remaining <= 0) return null;
+  // Se pinta ya en el HTML del servidor (antes aparecía al hidratar y empujaba la
+  // galería: CLS en móvil). Antes de montar, la cuenta va como "--".
+  if (!vigente) return null;
+  if (mounted ? remaining <= 0 : Date.now() >= new Date(endsAt!).getTime()) return null;
+  const casillas = mounted
+    ? segments.map((seg) => ({ unitKey: seg.unitKey, texto: String(seg.value).padStart(2, "0") }))
+    : (["days", "hours", "minutes", "seconds"] as const).map((unitKey) => ({ unitKey, texto: "--" }));
 
   const fecha = new Intl.DateTimeFormat(locale, {
     day: "numeric",
@@ -79,12 +85,12 @@ export function ProductSalePromo({ product }: { product: Product }) {
 
           <div className="relative flex shrink-0 flex-col items-stretch gap-2 sm:items-end">
             <div className="flex items-end gap-1">
-              {segments.map((seg, i) => (
+              {casillas.map((seg, i) => (
                 <div key={`${seg.unitKey}-${i}`} className="flex flex-col items-center">
                   <span
                     className={`${bebasNeue.className} min-w-[2.25rem] rounded border border-brand-red/30 bg-black/50 px-1.5 py-0.5 text-center text-xl leading-none tabular-nums text-white`}
                   >
-                    {String(seg.value).padStart(2, "0")}
+                    {seg.texto}
                   </span>
                   <span className="mt-0.5 text-[8px] font-bold uppercase tracking-wide text-white/70">{tf(seg.unitKey)}</span>
                 </div>

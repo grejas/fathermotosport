@@ -157,14 +157,21 @@ export function BannerVideo({
   useEffect(() => {
     if (autoPermitido === null || montado) return;
     if (!autoPermitido && posterUrl) return;
-    if (modo === "hero") {
+    // Hero sin poster: se monta ya, para mostrar el primer fotograma.
+    if (modo === "hero" && !posterUrl) {
       setMontado(true);
       return;
     }
-    // Sección arriba de todo (la galería de la ficha): el poster es el LCP. El video
-    // se pide recién cuando terminó de cargar la página, para no competir con él.
-    if (prioridad) {
-      const montar = () => setMontado(true);
+    // Hero con poster o sección arriba de todo (la galería de la ficha): el poster es
+    // el LCP. El video (varios MB en móvil) se pide recién cuando terminó de cargar la
+    // página y el navegador quedó libre, para no competir con el poster ni con el JS.
+    if (modo === "hero" || prioridad) {
+      const montar = () => {
+        const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number })
+          .requestIdleCallback;
+        if (ric) ric(() => setMontado(true), { timeout: 2500 });
+        else window.setTimeout(() => setMontado(true), 1000);
+      };
       if (document.readyState === "complete") {
         montar();
         return;

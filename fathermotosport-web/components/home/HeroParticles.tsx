@@ -2,7 +2,14 @@
 
 import { useEffect, useRef } from "react";
 
-/** Fondo animado: grid de puntos que ondula + partículas rojas orbitando. */
+/**
+ * Fondo animado: grid de puntos que ondula + partículas rojas orbitando.
+ *
+ * Rendimiento (LCP/TBT en móvil): se pinta un cuadro fijo al montar y la animación
+ * arranca recién después del evento load y con el navegador libre. En móvil, con
+ * "reducir movimiento" o ahorro de datos se queda en ese cuadro fijo. Se pausa cuando
+ * el hero sale de pantalla o la pestaña se oculta, y va a ~30 cuadros por segundo.
+ */
 export function HeroParticles() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -17,12 +24,18 @@ export function HeroParticles() {
     let h = 0;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
+    // Declarados antes de resize(): el cuadro fijo se vuelve a pintar al cambiar el tamaño.
+    let listo = false;
+    let animando = false;
+    let ultimo = 0;
+
     const resize = () => {
       w = canvas.offsetWidth;
       h = canvas.offsetHeight;
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (listo && !animando) pintar(ultimo);
     };
     resize();
     window.addEventListener("resize", resize);
@@ -36,6 +49,17 @@ export function HeroParticles() {
     }));
 
     const draw = (t: number) => {
+      // ~30 cuadros por segundo: la mitad de trabajo y no se nota en un fondo.
+      if (t - ultimo < 33) {
+        raf = requestAnimationFrame(draw);
+        return;
+      }
+      ultimo = t;
+      pintar(t);
+      raf = requestAnimationFrame(draw);
+    };
+
+    const pintar = (t: number) => {
       ctx.clearRect(0, 0, w, h);
 
       // Grid de puntos con ondulación
@@ -65,13 +89,54 @@ export function HeroParticles() {
         ctx.arc(px, py, o.size * 4, 0, Math.PI * 2);
         ctx.fill();
       });
+    };
 
+    let visible = true;
+    pintar(0);
+    listo = true;
+
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    const animar =
+      window.matchMedia("(min-width: 1024px)").matches &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+      !conn?.saveData;
+
+    const arrancar = () => {
+      if (animando || !visible || document.hidden) return;
+      animando = true;
       raf = requestAnimationFrame(draw);
     };
-    raf = requestAnimationFrame(draw);
+    const parar = () => {
+      animando = false;
+      cancelAnimationFrame(raf);
+    };
+
+    const enPantalla = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible) arrancar();
+      else parar();
+    });
+    const alCambiarPestana = () => (document.hidden ? parar() : arrancar());
+
+    let idle = 0;
+    const trasCarga = () => {
+      const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+      idle = ric ? ric(arrancar, { timeout: 2000 }) : window.setTimeout(arrancar, 1500);
+    };
+
+    if (animar) {
+      enPantalla.observe(canvas);
+      document.addEventListener("visibilitychange", alCambiarPestana);
+      if (document.readyState === "complete") trasCarga();
+      else window.addEventListener("load", trasCarga, { once: true });
+    }
 
     return () => {
-      cancelAnimationFrame(raf);
+      parar();
+      enPantalla.disconnect();
+      document.removeEventListener("visibilitychange", alCambiarPestana);
+      window.removeEventListener("load", trasCarga);
+      window.clearTimeout(idle);
       window.removeEventListener("resize", resize);
     };
   }, []);

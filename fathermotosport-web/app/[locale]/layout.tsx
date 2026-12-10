@@ -68,6 +68,12 @@ export default async function RootLayout({
 
   return (
     <html lang={locale} className={inter.variable}>
+      <head>
+        {/* Las fotos (incluida la del hero, que es el LCP) vienen de la API: abrir la
+            conexión con ese dominio desde el primer byte ahorra el DNS + TLS en móvil. */}
+        <link rel="preconnect" href="https://api.fathermotosport.com" />
+        <link rel="dns-prefetch" href="https://api.fathermotosport.com" />
+      </head>
       <body suppressHydrationWarning className="min-h-screen bg-brand-carbon font-sans text-brand-white antialiased">
         <NextIntlClientProvider messages={messages}>
           <Providers>
