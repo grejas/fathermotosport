@@ -164,8 +164,18 @@
   background: linear-gradient(90deg, #A8842F, #E8C766 30%, #FFF4D6 50%, #E8C766 70%, #A8842F);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
 }
+/* Luces del aro de la ruleta navideña: dos grupos que se alternan, como una guirnalda. */
+.ruleta-luz {
+  animation: ruleta-luz 1.4s ease-in-out infinite;
+  filter: drop-shadow(0 0 3px rgba(255, 244, 214, 0.9));
+}
+.ruleta-luz--b { animation-delay: -0.7s; }
+@keyframes ruleta-luz {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .oro-metal, .esfera-balanceo { animation: none; }
+  .oro-metal, .esfera-balanceo, .ruleta-luz { animation: none; }
   .nieve-copo { animation: none; top: auto; }
   .nieve-copo:nth-child(n + 15) { display: none; }
   .nieve-copo:nth-child(3n) { top: 20%; }

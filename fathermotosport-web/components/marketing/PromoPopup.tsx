@@ -15,6 +15,10 @@ import { trackLead } from "@/lib/analytics/events";
 import { SHIPPING_COUNTRIES } from "@/lib/data/shippingCountries";
 import { captureUtm, readUtm } from "@/lib/utm";
 import { useCartStore } from "@/store/cartStore";
+import { esTemporadaNavidad } from "@/lib/temporada";
+import { getPreferredShipCountry } from "@/lib/utils/shipCountry";
+import { Nieve } from "@/components/home/navidad/Nieve";
+import { Esferas } from "@/components/home/navidad/Esferas";
 
 /**
  * Cuándo se abre: al bajar el 40 % de la página, al intentar salir (escritorio) o, si no
@@ -35,6 +39,16 @@ const SPIN_KEY = "fms-popup-spin";
 const DEVICE_KEY = "fms-device";
 const SPIN_TTL_MS = 24 * 3_600_000;
 const SPIN_MS = 5_300;
+
+/** Prefijo de WhatsApp de cada país de envío: el campo arranca con él y el cliente solo escribe su número. */
+const PREFIJOS: Record<string, string> = {
+  BO: "591", AR: "54", BR: "55", CL: "56", PE: "51", PY: "595", UY: "598", EC: "593", CO: "57", VE: "58",
+  MX: "52", US: "1", CA: "1", CR: "506", PA: "507", GT: "502", SV: "503", HN: "504", NI: "505", DO: "1",
+  ES: "34", PT: "351", FR: "33", IT: "39", DE: "49", GB: "44", BE: "32", NL: "31", CH: "41", AT: "43",
+  SE: "46", NO: "47", DK: "45", FI: "358", IE: "353", PL: "48", CZ: "420", HU: "36", RO: "40", GR: "30",
+};
+/** Lo que hay en el campo es solo un prefijo (nada escrito por el cliente todavía). */
+const soloPrefijo = (v: string) => /^\+?\d{0,3}\s*$/.test(v.trim());
 
 type SpinGuardado = PopupSpin & { at: number };
 
@@ -112,6 +126,10 @@ export function PromoPopup() {
   const [rotation, setRotation] = useState(0);
   const [spinning, setSpinning] = useState(false);
   const [landed, setLanded] = useState(false);
+  // Del 1-dic al 6-ene (hora de Bolivia) la ruleta se viste de Navidad; entra y sale sola.
+  const [navidad] = useState(() => esTemporadaNavidad());
+  /** Texto de temporada si existe (clave_xmas); si no, el de siempre. */
+  const tx = (clave: string) => (navidad && t.has(`${clave}_xmas`) ? t(`${clave}_xmas`) : t(clave));
 
   const excluida = RUTAS_EXCLUIDAS.test(pathname);
   // No se superpone al banner de cookies: espera a que el visitante elija.
@@ -177,6 +195,21 @@ export function PromoPopup() {
       ),
     [tCountries, locale]
   );
+
+  // País precargado (el que eligió en la tienda, el de su IP o el de su idioma): un campo menos.
+  useEffect(() => {
+    if (open && !country) {
+      const pref = getPreferredShipCountry();
+      if (pref && SHIPPING_COUNTRIES.some((c) => c.code === pref)) setCountry(pref);
+    }
+  }, [open, country]);
+
+  // Al elegir (o precargar) el país, el WhatsApp arranca con su prefijo si aún no escribió nada.
+  useEffect(() => {
+    const pre = PREFIJOS[country];
+    if (pre && soloPrefijo(whatsapp)) setWhatsapp(`+${pre} `);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [country]);
 
   // Si ya giró y no canjeó (cerró el popup), conserva su premio: al volver, va directo al formulario.
   useEffect(() => {
@@ -277,20 +310,40 @@ export function PromoPopup() {
     : null;
 
   return (
-    <Modal open={open} onClose={cerrar}>
+    <Modal
+      open={open}
+      onClose={cerrar}
+      className={`max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain ${
+        navidad ? "border-brand-gold/30 bg-[radial-gradient(120%_70%_at_50%_0%,#3A0810_0%,#111111_60%)]" : ""
+      }`}
+    >
+      {navidad && (
+        <>
+          <Nieve />
+          <Esferas
+            className="left-0 top-0 z-[1] h-20 w-full"
+            esferas={[
+              { x: "2%", hilo: 8, escala: 0.42, ritmo: 6 },
+              { x: "10%", hilo: 30, escala: 0.32, ritmo: 7.5 },
+            ]}
+          />
+        </>
+      )}
       {!premio ? (
-        <form onSubmit={enviar} noValidate className="space-y-4">
+        <form onSubmit={enviar} noValidate className="relative z-[2] space-y-4">
           <div className="text-center">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-gold/40 bg-brand-gold/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand-gold">
-              <Gift size={14} /> {t("badge")}
+              <Gift size={14} /> {tx("badge")}
             </span>
             <h2 className="mt-3 text-3xl font-black uppercase leading-none tracking-tight text-brand-white sm:text-4xl">
-              {t("title_before")} <span className="text-brand-red">{t("title_highlight")}</span>
+              {tx("title_before")}{" "}
+              <span className={navidad ? "oro-metal" : "text-brand-red"}>{tx("title_highlight")}</span>
             </h2>
-            <p className="mt-2 text-sm text-brand-muted">{t("subtitle")}</p>
+            {/* Ya salió el premio: el subtítulo sobra y así el formulario sube en el móvil. */}
+            {!landed && <p className="mt-2 text-sm text-brand-muted">{t("subtitle")}</p>}
           </div>
 
-          <PrizeWheel rotation={rotation} spinning={spinning} label={t("wheel_label")} />
+          <PrizeWheel rotation={rotation} spinning={spinning} label={t("wheel_label")} navidad={navidad} compacta={landed} />
 
           {!landed ? (
             <>
@@ -300,14 +353,15 @@ export function PromoPopup() {
                 </p>
               )}
               <Button type="button" className="w-full" size="lg" loading={spinning} onClick={girar}>
-                <Sparkles size={18} className="mr-2" /> {spinning ? t("spinning") : t("spin")}
+                {navidad ? <Gift size={18} className="mr-2" /> : <Sparkles size={18} className="mr-2" />}
+                {spinning ? t("spinning") : tx("spin")}
               </Button>
               <p className="text-center text-xs text-brand-muted">{t("odds")}</p>
             </>
           ) : (
             <>
               <div className="rounded-xl border border-brand-gold/40 bg-brand-gold/10 px-4 py-3 text-center">
-                <p className="text-xs font-semibold uppercase tracking-wider text-brand-gold">{t("landed")}</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-brand-gold">{tx("landed")}</p>
                 <p className="text-4xl font-black leading-none text-brand-white">
                   {spin?.percent}% <span className="text-brand-red">OFF</span>
                 </p>
@@ -390,9 +444,9 @@ export function PromoPopup() {
           </p>
         </form>
       ) : (
-        <div className="space-y-5 text-center">
+        <div className="relative z-[2] space-y-5 text-center">
           <p className="text-sm font-semibold uppercase tracking-wider text-brand-gold">
-            {premio.status === "existing" ? t("existing_title") : t("won_title")}
+            {premio.status === "existing" ? t("existing_title") : tx("won_title")}
           </p>
           <p className="text-6xl font-black leading-none text-brand-red sm:text-7xl">
             {premio.percent}% <span className="text-brand-white">OFF</span>

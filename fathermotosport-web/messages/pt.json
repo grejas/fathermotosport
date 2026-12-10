@@ -813,7 +813,13 @@
     "odds": "Prêmios: 5% (90% de chance) ou 10% (10% de chance). Um giro por pessoa.",
     "landed": "Você ganhou!",
     "claim_hint": "Deixe seu e-mail e WhatsApp para resgatar.",
-    "error_spin": "Gire a roleta primeiro."
+    "error_spin": "Gire a roleta primeiro.",
+    "badge_xmas": "Especial de Natal 🎄",
+    "title_before_xmas": "Gire e abra seu",
+    "title_highlight_xmas": "presente de Natal",
+    "spin_xmas": "Girar e abrir meu presente!",
+    "landed_xmas": "Feliz Natal! Você ganhou",
+    "won_title_xmas": "Seu presente de Natal é!"
   },
   "manual_payment": {
     "eyebrow": "Último passo",

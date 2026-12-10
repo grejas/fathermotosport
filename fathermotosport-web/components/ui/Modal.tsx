@@ -10,6 +10,8 @@ interface ModalProps {
   onClose: () => void;
   title?: string;
   children: ReactNode;
+  /** Clases extra del panel (p. ej. alto máximo con scroll en móvil). */
+  className?: string;
 }
 
 /**
@@ -20,7 +22,7 @@ interface ModalProps {
  * inválido) y su submit burbujeaba al formulario de afuera, que se volvía a ejecutar.
  * Desde el body eso no puede pasar con ningún modal del sitio.
  */
-export function Modal({ open, onClose, title, children }: ModalProps) {
+export function Modal({ open, onClose, title, children, className = "" }: ModalProps) {
   // En el servidor no existe document.body: el portal solo se crea ya en el navegador.
   const [montado, setMontado] = useState(false);
 
@@ -49,7 +51,7 @@ export function Modal({ open, onClose, title, children }: ModalProps) {
             aria-hidden
           />
           <motion.div
-            className="relative z-10 w-full max-w-lg rounded-2xl border border-white/10 bg-brand-dark p-6 shadow-card-hover"
+            className={`relative z-10 w-full max-w-lg rounded-2xl border border-white/10 bg-brand-dark p-6 shadow-card-hover ${className}`}
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.94 }}
