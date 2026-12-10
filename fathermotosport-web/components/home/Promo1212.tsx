@@ -43,7 +43,13 @@ export function Promo1212() {
   const mounted = useMounted();
   const { remaining, segments } = useCountdown(ENDS_AT, true);
 
-  if (!mounted || remaining <= 0) return null;
+  // Se pinta ya en el HTML del servidor (antes aparecía recién al hidratar y empujaba
+  // el hero hacia abajo: CLS de 0,97 en móvil). Antes de montar, los dígitos van como
+  // "--" para no depender del reloj del servidor; después, la cuenta real.
+  if (mounted ? remaining <= 0 : Date.now() >= Date.parse(ENDS_AT)) return null;
+  const casillas = mounted
+    ? segments.map((seg) => ({ unitKey: seg.unitKey, texto: String(seg.value).padStart(2, "0") }))
+    : (["days", "hours", "minutes", "seconds"] as const).map((unitKey) => ({ unitKey, texto: "--" }));
 
   return (
     <section aria-label={t("aria")} className="mx-auto max-w-7xl px-4 pt-6 sm:px-6">
@@ -102,13 +108,13 @@ export function Promo1212() {
                 <div className="mt-5">
                   <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-white/70">{t("ends_in")}</p>
                   <div className="flex items-end gap-2">
-                    {segments.map((seg, i) => (
+                    {casillas.map((seg, i) => (
                       <div key={`${seg.unitKey}-${i}`} className="flex flex-col items-center">
                         <span
                           className={`${bebas.className} min-w-[3.25rem] rounded-md border border-brand-gold/30 bg-black/55 px-2 py-1 text-center text-3xl leading-none tabular-nums text-brand-gold sm:min-w-[4rem] sm:text-4xl`}
                           style={{ textShadow: "0 0 12px rgba(201,168,76,0.6)" }}
                         >
-                          {String(seg.value).padStart(2, "0")}
+                          {seg.texto}
                         </span>
                         <span className="mt-1 text-[9px] font-bold uppercase tracking-wide text-white/70">
                           {tFlash(seg.unitKey)}
