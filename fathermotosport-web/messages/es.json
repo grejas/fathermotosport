@@ -105,6 +105,27 @@
     "xmas_cta": "Descubrir la colección",
     "xmas_ribbon": "Navidad"
   },
+  "promo_1212": {
+    "aria": "Promoción 12.12",
+    "eyebrow": "Día de las ofertas · 12.12",
+    "title": "Ofertas",
+    "off": "Hasta 15% OFF",
+    "subtitle": "en hoodies, guantes y repuestos AGV Pista GP R, y cascos seleccionados a USD 399. Solo por el 12.12.",
+    "ends_in": "La oferta termina en",
+    "shop": "Ver ofertas",
+    "see_all": "Ver todas las ofertas 12.12",
+    "fine_print": "Precios en USD · Termina el 13/12 a las 00:00 (hora de Bolivia).",
+    "strip": "Productos en oferta 12.12 · termina el 13/12 a las 00:00 (hora de Bolivia)",
+    "tiles": {
+      "helmets": "Cascos seleccionados",
+      "hoodies": "Hoodies",
+      "gloves": "Guantes",
+      "parts": "Repuestos Pista GP R"
+    },
+    "tags": {
+      "helmets": "USD 399"
+    }
+  },
   "promo_1111": {
     "aria": "Promoción 11.11 Liquidación",
     "eyebrow": "Día de las ofertas · 11.11",
@@ -131,7 +152,7 @@
     "card_badge": "Promo activa"
   },
   "sale_promo": {
-      "badge": "Oferta por tiempo limitado",
+      "badge": "Oferta 12.12",
       "was": "Antes",
       "now": "Ahora",
       "ends_on": "La promoción termina el {date} (hora de Bolivia)",

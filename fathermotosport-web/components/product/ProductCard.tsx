@@ -83,6 +83,9 @@ export function ProductCard({ product }: { product: Product }) {
             {conDescuento && product.discount_percent > 0 && (
               <span className="badge-red">{formatDiscount(product.discount_percent, locale)}</span>
             )}
+            {conDescuento && product.sale_ends_at && product.discount_percent > 0 && (
+              <span className="badge-gold">12.12</span>
+            )}
             {product.is_new && <span className="badge-gold">{t("new")}</span>}
             {!product.is_new && product.is_popular && <span className="badge-gold">{t("popular")}</span>}
           </div>

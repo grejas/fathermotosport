@@ -105,6 +105,27 @@
     "xmas_cta": "Discover the collection",
     "xmas_ribbon": "Christmas"
   },
+  "promo_1212": {
+    "aria": "12.12 Sale",
+    "eyebrow": "Deal day · 12.12",
+    "title": "Sale",
+    "off": "Up to 15% OFF",
+    "subtitle": "on hoodies, gloves and AGV Pista GP R parts, plus selected helmets at USD 399. 12.12 only.",
+    "ends_in": "Sale ends in",
+    "shop": "Shop deals",
+    "see_all": "See all 12.12 deals",
+    "fine_print": "Prices in USD · Ends Dec 13 at 00:00 (Bolivia time).",
+    "strip": "12.12 deals · ends Dec 13 at 00:00 (Bolivia time)",
+    "tiles": {
+      "helmets": "Selected helmets",
+      "hoodies": "Hoodies",
+      "gloves": "Gloves",
+      "parts": "Pista GP R parts"
+    },
+    "tags": {
+      "helmets": "USD 399"
+    }
+  },
   "promo_1111": {
     "aria": "11.11 Clearance promotion",
     "eyebrow": "Singles' Day deals · 11.11",
@@ -131,7 +152,7 @@
     "card_badge": "Active promo"
   },
   "sale_promo": {
-      "badge": "Limited-time offer",
+      "badge": "12.12 Sale",
       "was": "Was",
       "now": "Now",
       "ends_on": "The offer ends {date} (Bolivia time)",

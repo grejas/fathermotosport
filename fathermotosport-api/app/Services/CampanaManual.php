@@ -27,7 +27,8 @@ use RuntimeException;
  *  - imagen: ruta en el disco public (ImagenDeCampana) o null.
  *  - segmento: filtros avanzados opcionales. Vacío = todos los destinatarios fiables.
  *    paises (users.country), idiomas (users.locale; "es" incluye a quien no tiene idioma)
- *    y solo_compradores (con un pedido pagado).
+ *    y solo_compradores (con un pedido pagado), excluir_compradores (fuera quien ya pagó o
+ *    tiene un pedido en curso).
  *
  * Estados: borrador → programada → enviando ⇄ pausada → completada; cancelable antes de
  * terminar. Los destinatarios se fijan al empezar el envío (no al crearla): quien se da de
@@ -156,7 +157,36 @@ class CampanaManual
     /** @return Collection<int, User> */
     public function destinatarios(MailCampaign $campana): Collection
     {
-        return User::destinatariosDePromociones(self::consulta($campana->payload['segmento'] ?? []));
+        $lista = User::destinatariosDePromociones(self::consulta($campana->payload['segmento'] ?? []));
+
+        if (empty($campana->payload['segmento']['excluir_compradores'])) {
+            return $lista;
+        }
+
+        [$ids, $correos] = self::compradores();
+
+        return $lista->reject(fn (User $u) => in_array($u->id, $ids, true) || in_array(mb_strtolower(trim($u->email)), $correos, true))->values();
+    }
+
+    /**
+     * Quien ya pagó o tiene un pedido en curso (reservado, por coordinar, enviado): no se le
+     * mandan promociones de venta. Solo quedan fuera de esta lista los pedidos cancelados
+     * sin pago (los checkouts perdidos). Devuelve [ids de usuario, correos en minúscula].
+     *
+     * @return array{0: array<int, string>, 1: array<int, string>}
+     */
+    public static function compradores(): array
+    {
+        $pedidos = \App\Models\Order::query()
+            ->where(fn (Builder $q) => $q->where('payment_status', 'paid')->orWhere('status', '!=', 'cancelled'))
+            ->with('user:id,email')
+            ->get(['id', 'user_id', 'guest_email', 'notification_email']);
+
+        $ids = $pedidos->pluck('user_id')->filter()->map(fn ($i) => (string) $i)->unique()->values()->all();
+        $correos = $pedidos->flatMap(fn ($o) => [$o->guest_email, $o->notification_email, $o->user?->email])
+            ->filter()->map(fn ($e) => mb_strtolower(trim($e)))->unique()->values()->all();
+
+        return [$ids, $correos];
     }
 
     /**
@@ -167,9 +197,10 @@ class CampanaManual
      *
      * @return Collection<int, PopupLead>
      */
-    public function destinatariosPopup(): Collection
+    public function destinatariosPopup(bool $excluirCompradores = false): Collection
     {
         $bloqueo = app(CorreosDelPopup::class);
+        $compradores = $excluirCompradores ? self::compradores()[1] : [];
 
         return PopupLead::query()
             ->where('consent', true)
@@ -178,7 +209,8 @@ class CampanaManual
             ->whereNotExists(fn ($q) => $q->from('users')->whereRaw('LOWER(users.email) = LOWER(popup_leads.email)'))
             ->orderBy('id')
             ->get()
-            ->filter(fn (PopupLead $l) => User::correoConFormatoValido($l->email) && ! $bloqueo->bloqueado($l->email))
+            ->filter(fn (PopupLead $l) => User::correoConFormatoValido($l->email) && ! $bloqueo->bloqueado($l->email)
+                && ! in_array(mb_strtolower(trim($l->email)), $compradores, true))
             ->unique(fn (PopupLead $l) => mb_strtolower(trim($l->email)))
             ->values();
     }
@@ -200,7 +232,7 @@ class CampanaManual
             'baja' => $base()->whereNotNull('promo_unsubscribed_at')->count(),
             'caben_hoy' => min($recibirian, $libresHoy),
             'por_dia' => (int) config('marketing.limits.per_day', 100),
-            'popup' => ! empty($campana->payload['incluir_popup']) ? $this->destinatariosPopup()->count() : 0,
+            'popup' => ! empty($campana->payload['incluir_popup']) ? $this->destinatariosPopup(! empty($segmento['excluir_compradores']))->count() : 0,
             'idiomas_con_espanol' => self::idiomasConEspanol($campana->payload ?? []),
         ];
     }
@@ -238,7 +270,7 @@ class CampanaManual
             $campana->refresh();
             $campana->agregarDestinatarios($this->destinatarios($campana));
             if (! empty($campana->payload['incluir_popup'])) {
-                $campana->agregarDestinatariosPopup($this->destinatariosPopup());
+                $campana->agregarDestinatariosPopup($this->destinatariosPopup(! empty($campana->payload['segmento']['excluir_compradores'])));
             }
             $campana->recontar();
 

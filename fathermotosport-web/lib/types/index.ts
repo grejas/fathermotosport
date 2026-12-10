@@ -426,6 +426,7 @@ export interface ProductFilters {
   is_new?: boolean;
   is_featured?: boolean;
   is_popular?: boolean;
+  on_sale?: boolean;
   per_page?: number;
   page?: number;
 }
