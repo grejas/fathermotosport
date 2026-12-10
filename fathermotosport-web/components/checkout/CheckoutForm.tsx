@@ -278,6 +278,23 @@ export function CheckoutForm() {
   const isManual = isManualPaymentMethod(method);
   const methodEnabled = pasarelasPais.includes(method) || (isManual && manualDisponibles.includes(method));
   const isMercadoPago = method === "mercadopago";
+
+  // Si el banco rechaza la tarjeta, el modal ofrece los otros métodos del país (en México:
+  // OXXO en efectivo y Mercado Pago). Al elegir uno se cambia el método y se confirma solo.
+  const alternativasTarjeta = useMemo(() => {
+    const lista: { id: PaymentMethod; nombre: string }[] = [];
+    if (pasarelasPais.includes("stripe_oxxo" as PaymentMethod)) lista.push({ id: "stripe_oxxo" as PaymentMethod, nombre: t("decline_alt_oxxo") });
+    if (pasarelasPais.includes("mercadopago")) lista.push({ id: "mercadopago", nombre: "Mercado Pago" });
+    else if (manualDisponibles.includes("mercadopago_mx")) lista.push({ id: "mercadopago_mx" as PaymentMethod, nombre: "Mercado Pago" });
+    return lista;
+  }, [pasarelasPais, manualDisponibles, t]);
+  const formRef = useRef<HTMLFormElement>(null);
+  const [reintentarCon, setReintentarCon] = useState<PaymentMethod | null>(null);
+  useEffect(() => {
+    if (!reintentarCon || method !== reintentarCon || stripeAbierto) return;
+    setReintentarCon(null);
+    formRef.current?.requestSubmit();
+  }, [reintentarCon, method, stripeAbierto]);
   // PayPal no usa el formulario de datos: la dirección la elige el cliente en PayPal.
   const isPaypal = method === "paypal";
   // Billetera y tarjeta son las dos Stripe; cambia solo qué se muestra para pagar.
@@ -708,7 +725,7 @@ export function CheckoutForm() {
     );
 
   return (
-    <form onSubmit={submit} className="grid gap-8 lg:grid-cols-[1fr_320px]">
+    <form ref={formRef} onSubmit={submit} className="grid gap-8 lg:grid-cols-[1fr_320px]">
       <div className="space-y-6">
         {/* Sin sesión: se ofrece entrar o registrarse antes de pagar, así el pedido
             queda asociado a la cuenta. Con sesión iniciada no aparece nada. */}
@@ -1255,6 +1272,13 @@ export function CheckoutForm() {
         }
         accessToken={pedidoEnCurso?.access_token ?? undefined}
         returnUrl={returnUrlStripe}
+        alternativas={stripeModo === "card" ? alternativasTarjeta : []}
+        onAlternativa={(id) => {
+          setStripeAbierto(false);
+          setStripeSecret(null);
+          setMethod(id as PaymentMethod);
+          setReintentarCon(id as PaymentMethod);
+        }}
         onClose={() => {
           setStripeAbierto(false);
           setStripeSecret(null);
