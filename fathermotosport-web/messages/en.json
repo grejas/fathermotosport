@@ -834,7 +834,18 @@
     "odds": "Prizes: 5% (90% chance) or 10% (10% chance). One spin per person.",
     "landed": "You got it!",
     "claim_hint": "Leave your email and WhatsApp to claim it.",
-    "error_spin": "Spin the wheel first."
+    "error_spin": "Spin the wheel first.",
+    "badge_xmas": "Christmas special 🎄",
+    "title_before_xmas": "Spin to unwrap your",
+    "title_highlight_xmas": "Christmas gift",
+    "spin_xmas": "Spin & unwrap my gift!",
+    "landed_xmas": "Merry Christmas! You got",
+    "won_title_xmas": "Your Christmas gift is!",
+    "no_prize_slice_1": "THANKS FOR",
+    "no_prize_slice_2": "PLAYING",
+    "no_prize_title": "Thanks for playing!",
+    "no_prize_text": "No discount this time. You can still check out the deals in our store.",
+    "no_prize_cta": "Keep shopping"
   },
   "manual_payment": {
     "eyebrow": "Last step",

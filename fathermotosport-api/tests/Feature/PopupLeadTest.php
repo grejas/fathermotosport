@@ -16,6 +16,13 @@ class PopupLeadTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+        // Las pruebas de canje necesitan un giro con premio: sin el 0 («gracias por participar»).
+        config(['popup.weights' => [5 => 90, 10 => 10]]);
+    }
+
     private function tokenRuleta(string $clave = 'test'): string
     {
         return $this->postJson('/api/v1/popup/spin', ['device' => $clave])->assertOk()->json('token');
@@ -122,18 +129,33 @@ class PopupLeadTest extends TestCase
         $this->assertEquals(15, $cupon->value);
     }
 
-    public function test_default_odds_are_90_10(): void
+    public function test_default_odds_are_45_sin_premio_50_y_5(): void
     {
-        $this->assertSame([5 => 90, 10 => 10], config('popup.weights'));
+        // Lo que trae config/popup.php sin POPUP_WEIGHTS en el entorno.
+        $pesos = (require base_path('config/popup.php'))['weights'];
+        $this->assertSame([0 => 45, 5 => 50, 10 => 5], $pesos);
+        config(['popup.weights' => $pesos]);
 
         // 20.000 sorteos: cada premio cae cerca de su probabilidad.
-        $conteo = array_fill_keys([5, 10], 0);
+        $conteo = array_fill_keys([0, 5, 10], 0);
         $servicio = app(PopupLeadService::class);
         for ($i = 0; $i < 20000; $i++) {
             $conteo[$servicio->sortearPorcentaje()]++;
         }
-        $this->assertEqualsWithDelta(0.90, $conteo[5] / 20000, 0.01);
-        $this->assertEqualsWithDelta(0.10, $conteo[10] / 20000, 0.01);
+        $this->assertEqualsWithDelta(0.45, $conteo[0] / 20000, 0.015);
+        $this->assertEqualsWithDelta(0.50, $conteo[5] / 20000, 0.015);
+        $this->assertEqualsWithDelta(0.05, $conteo[10] / 20000, 0.01);
+    }
+
+    public function test_el_giro_sin_premio_no_entrega_cupon(): void
+    {
+        config(['popup.weights' => [0 => 1]]);
+        $giro = $this->postJson('/api/v1/popup/spin', ['device' => 'sin-premio'])->assertOk()->json();
+        $this->assertSame(0, $giro['percent']);
+
+        $this->enviar(['spin_token' => $giro['token']])->assertStatus(422)->assertJsonPath('status', 'no_prize');
+        $this->assertSame(0, PopupLead::count());
+        $this->assertSame(0, Coupon::count());
     }
 
     public function test_la_ruleta_repite_el_resultado_y_el_canje_exige_token_y_whatsapp(): void
