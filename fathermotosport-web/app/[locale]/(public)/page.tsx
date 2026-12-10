@@ -1,5 +1,5 @@
 import { HeroSection } from "@/components/home/HeroSection";
-import { Promo1111 } from "@/components/home/Promo1111";
+import { Promo1212 } from "@/components/home/Promo1212";
 import { FlashPromoBanner } from "@/components/home/FlashPromoBanner";
 import { MarqueeBar } from "@/components/home/MarqueeBar";
 import { CategoryGrid } from "@/components/home/CategoryGrid";
@@ -81,7 +81,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <Promo1111 />
+      <Promo1212 />
       <FlashPromoBanner />
       <HeroSection banner={hero[0] ?? null} navidad={navidad} />
       <MarqueeBar navidad={navidad} />

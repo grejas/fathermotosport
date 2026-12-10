@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'subject' => '12.12 · Seu carrinho em oferta: até 12 de dezembro',
+    'preheader' => 'Capacetes por USD 399, hoodies 15% OFF, luvas e peças 10% OFF. Termina hoje, 12.12.',
+    'badge' => 'Oferta 12.12',
+    'greeting' => 'Olá',
+    'title' => 'Você deixou seu carrinho. Agora tem oferta 12.12.',
+    'body' => 'No 12.12 baixamos os preços por poucos dias. Seu carrinho continua salvo: volte com um clique e finalize a compra pelo preço da oferta.',
+    'list_title' => 'O que está em oferta',
+    'l_cascos' => 'Capacetes selecionados: USD 399 (antes USD 430)',
+    'l_hoodies' => 'Hoodies: 15% OFF',
+    'l_guantes' => 'Luvas: 10% OFF',
+    'l_repuestos' => 'Peças AGV Pista GP R: 10% OFF',
+    'ends' => 'Termina em 12 de dezembro à meia-noite (13/12 às 00:00, horário da Bolívia). Depois voltam ao preço normal.',
+    'summary' => 'O que você deixou no carrinho',
+    'size' => 'Tamanho',
+    'quantity' => 'Qtd.',
+    'product' => 'Produto',
+    'button' => 'Voltar ao meu carrinho',
+    'button_all' => 'Ver todas as ofertas 12.12',
+    'help' => 'Se tiver dúvida de tamanho, envio ou pagamento, responda este e-mail ou fale conosco pelo WhatsApp: quem atende é uma pessoa da equipe.',
+    'unsubscribe' => 'Não quero mais e-mails como este',
+    'wa_text' => 'Olá, vi a oferta 12.12 e tenho uma dúvida sobre meu carrinho',
+];

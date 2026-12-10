@@ -174,6 +174,9 @@ class Product extends Model
             ->when($filters['is_new'] ?? null, fn (Builder $q) => $q->where('is_new', true))
             ->when($filters['is_popular'] ?? null, fn (Builder $q) => $q->where('is_popular', true))
             ->when($filters['is_featured'] ?? null, fn (Builder $q) => $q->where('is_featured', true))
+            // En oferta ahora: con precio de oferta que no venció (sale_ends_at vacío o futuro).
+            ->when($filters['on_sale'] ?? null, fn (Builder $q) => $q->whereNotNull('sale_price')
+                ->where(fn (Builder $f) => $f->whereNull('sale_ends_at')->orWhere('sale_ends_at', '>', now())))
             ->when($filters['search'] ?? null, function (Builder $q, $v) {
                 $q->where(function (Builder $sub) use ($v) {
                     $sub->where('name', 'like', "%{$v}%")

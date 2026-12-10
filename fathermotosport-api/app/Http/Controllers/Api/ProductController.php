@@ -22,7 +22,7 @@ class ProductController extends Controller
             ->active()
             ->with(['brand', 'category', 'images', 'variants'])
             ->withCount(['reviews' => fn ($q) => $q->approved()])
-            ->filter($request->only(['category', 'brand', 'min_price', 'max_price', 'search', 'is_new', 'is_popular', 'is_featured']))
+            ->filter($request->only(['category', 'brand', 'min_price', 'max_price', 'search', 'is_new', 'is_popular', 'is_featured', 'on_sale']))
             ->tap(fn ($q) => $this->applySort($q, $request->input('sort')))
             ->paginate($perPage)
             ->withQueryString();

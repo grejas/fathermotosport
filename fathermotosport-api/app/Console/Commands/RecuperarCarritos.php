@@ -89,7 +89,7 @@ class RecuperarCarritos extends Command
                 ->orWhereNotIn('payment_method', Order::METODOS_CON_COORDINACION_MANUAL));
     }
 
-    private function motivoParaNoEscribir(Order $order): ?string
+    public function motivoParaNoEscribir(Order $order): ?string
     {
         $email = $order->emailDelCliente();
         if (blank($email)) {

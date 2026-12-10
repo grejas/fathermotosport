@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'subject' => '12.12 · Your cart is on sale: ends December 12',
+    'preheader' => 'Helmets at USD 399, hoodies 15% off, gloves and parts 10% off. Ends tonight, 12.12.',
+    'badge' => '12.12 Sale',
+    'greeting' => 'Hi',
+    'title' => 'You left your cart. Now there is a 12.12 sale.',
+    'body' => 'For 12.12 we lowered prices for a few days. Your cart is still saved: come back in one click and finish your order at the sale price.',
+    'list_title' => 'What is on sale',
+    'l_cascos' => 'Selected helmets: USD 399 (was USD 430)',
+    'l_hoodies' => 'Hoodies: 15% OFF',
+    'l_guantes' => 'Gloves: 10% OFF',
+    'l_repuestos' => 'AGV Pista GP R parts: 10% OFF',
+    'ends' => 'Ends December 12 at midnight (Dec 13, 00:00 Bolivia time). After that, prices go back to normal.',
+    'summary' => 'What you left in your cart',
+    'size' => 'Size',
+    'quantity' => 'Qty',
+    'product' => 'Product',
+    'button' => 'Back to my cart',
+    'button_all' => 'See all 12.12 deals',
+    'help' => 'If you have a question about size, shipping or payment, reply to this email or message us on WhatsApp: a real person from the team will answer.',
+    'unsubscribe' => 'I do not want emails like this',
+    'wa_text' => 'Hi, I saw the 12.12 sale and I have a question about my cart',
+];
