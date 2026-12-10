@@ -38,6 +38,44 @@ export function ogLocale(locale: string): string {
   return OG_LOCALE[locale] ?? OG_LOCALE.es;
 }
 
+const OG_ALT: Record<string, string> = {
+  es: "FatherMotoSport: repuestos compatibles con AGV Pista GP R",
+  pt: "FatherMotoSport: peças compatíveis com AGV Pista GP R",
+  en: "FatherMotoSport: parts compatible with AGV Pista GP R",
+};
+
+/** Imagen para compartir por defecto (1200×630, una por idioma) en páginas sin foto propia. */
+export function ogImageDefault(locale: string) {
+  const l = OG_ALT[locale] ? locale : DEFAULT_LOCALE;
+  return { url: `/og/og-${l}.jpg`, width: 1200, height: 630, alt: OG_ALT[l] };
+}
+
+const SUFIJO_MARCA = " | FatherMotoSport";
+const TITULO_MAX = 60;
+const TITULO_TOLERANCIA = 66;
+
+/**
+ * Título para Google sin pasar de ~60 caracteres (lo que muestra sin cortar).
+ * - Si el nombre cabe con " | FatherMotoSport", se deja a la plantilla del layout.
+ * - Si no, va sin la marca (title.absolute).
+ * - Si el nombre solo ya es largo, se quitan modelos del final de la lista "A / B / C"
+ *   (se conserva el primero, p. ej. "compatible con AGV Pista GP R"); si no hay lista, va
+ *   completo, sin la marca.
+ */
+export function tituloSeo(nombre: string): string | { absolute: string } {
+  const limpio = nombre.replace(/\s+/g, " ").trim();
+  if (limpio.length + SUFIJO_MARCA.length <= TITULO_MAX) return limpio;
+  if (limpio.length <= TITULO_MAX) return { absolute: limpio };
+  const partes = limpio.split(" / ");
+  while (partes.length > 1) {
+    partes.pop();
+    const candidato = partes.join(" / ");
+    if (candidato.length <= TITULO_TOLERANCIA) return { absolute: candidato };
+  }
+  // Sin lista que acortar: el nombre completo sin la marca (mejor que una frase cortada).
+  return { absolute: limpio };
+}
+
 /** Las URLs de storage traen espacios y acentos: se codifican para que WhatsApp y Google las lean. */
 export function absoluteImage(url: string | null | undefined): string | undefined {
   if (!url) return undefined;
@@ -165,6 +203,18 @@ export function productJsonLd(product: Product, locale: string) {
             ratingValue: Number(product.rating_avg).toFixed(1),
             reviewCount: product.reviews_count,
           },
+          // Hasta 5 reseñas aprobadas (las de la API ya vienen solo aprobadas y con texto real).
+          review: (product.reviews ?? [])
+            .filter((r) => r.is_approved !== false && (r.comment || r.title))
+            .slice(0, 5)
+            .map((r) => ({
+              "@type": "Review",
+              reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5 },
+              author: { "@type": "Person", name: r.user?.name || "Cliente" },
+              ...(r.created_at ? { datePublished: r.created_at.slice(0, 10) } : {}),
+              ...(r.title ? { name: r.title } : {}),
+              ...(r.comment ? { reviewBody: plainText(r.comment, 500) } : {}),
+            })),
         }
       : {}),
   };
@@ -184,7 +234,15 @@ const DIAS_DE_DESISTIMIENTO: Record<string, number> = {
 
 function politicasDeDevolucion() {
   const vendidos = new Set(WEB_SHIPPING_COUNTRIES.map((c) => c.code));
-  return Object.entries(DIAS_DE_DESISTIMIENTO)
+  // EE. UU.: sin devoluciones por arrepentimiento (solo defectuosos avisados en 72 h).
+  const sinDevoluciones = ["US"]
+    .filter((pais) => vendidos.has(pais))
+    .map((pais) => ({
+      "@type": "MerchantReturnPolicy",
+      applicableCountry: pais,
+      returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+    }));
+  return [...sinDevoluciones, ...Object.entries(DIAS_DE_DESISTIMIENTO)
     .filter(([pais]) => vendidos.has(pais))
     .map(([pais, dias]) => ({
       "@type": "MerchantReturnPolicy",
@@ -194,7 +252,7 @@ function politicasDeDevolucion() {
       returnMethod: "https://schema.org/ReturnByMail",
       // El envío de vuelta lo paga el cliente (política de devoluciones).
       returnFees: "https://schema.org/ReturnFeesCustomerResponsibility",
-    }));
+    }))];
 }
 
 /** Migas de pan: Inicio › Categoría › Producto. */
@@ -213,19 +271,69 @@ export function breadcrumbJsonLd(product: Product, locale: string) {
   };
 }
 
+/**
+ * La tienda para Google y los asistentes de IA: quién la opera, dónde está la tienda física,
+ * cómo se la contacta y en qué horario. Solo datos reales y comprobables (E-E-A-T).
+ */
 export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "OnlineStore",
+    "@type": ["OnlineStore", "Store"],
+    "@id": `${SITE_URL}/#organization`,
     name: SITE_NAME,
+    legalName: "FATHERSON IMP LLC",
     url: SITE_URL,
     logo: `${SITE_URL}/icon.png`,
+    image: `${SITE_URL}/icon.png`,
+    description:
+      "Tienda de cascos y equipamiento para motociclistas (AGV, Alpinestars, Shoei, Ruroc y más) con envío gratis a América y Europa y tienda física en Cochabamba, Bolivia.",
+    email: "contacto@fathermotosport.com",
+    telephone: "+591 68736384",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Calle Juan Huallparimachi 1828, Edificio Eminence I, piso 2, Cala Cala",
+      addressLocality: "Cochabamba",
+      addressCountry: "BO",
+    },
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        opens: "07:00",
+        closes: "19:00",
+      },
+    ],
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        contactType: "customer service",
+        telephone: "+591 68736384",
+        email: "ventas@fathermotosport.com",
+        availableLanguage: ["es", "pt", "en"],
+        url: "https://wa.me/59168736384",
+      },
+    ],
+    areaServed: WEB_SHIPPING_COUNTRIES.map((c) => c.code),
+    knowsAbout: ["cascos de moto", "equipamiento para motociclistas", "AGV", "Alpinestars", "Shoei", "Ruroc"],
     sameAs: [
       "https://instagram.com/fathermotosport",
       "https://www.facebook.com/share/19AeLpZAUo/",
       "https://www.youtube.com/@FatherMotoSports",
       "https://www.tiktok.com/@fathersonmotosport",
     ],
+  };
+}
+
+/** Preguntas frecuentes de la ficha como FAQPage: son las mismas que se ven en el acordeón. */
+export function faqJsonLd(items: { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map(({ q, a }) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
+    })),
   };
 }
 

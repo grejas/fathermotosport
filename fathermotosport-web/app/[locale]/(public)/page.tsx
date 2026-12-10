@@ -1,5 +1,5 @@
 import { HeroSection } from "@/components/home/HeroSection";
-import { Promo1111 } from "@/components/home/Promo1111";
+import { Promo1212 } from "@/components/home/Promo1212";
 import { FlashPromoBanner } from "@/components/home/FlashPromoBanner";
 import { MarqueeBar } from "@/components/home/MarqueeBar";
 import { CategoryGrid } from "@/components/home/CategoryGrid";
@@ -14,12 +14,25 @@ import { esTemporadaNavidad } from "@/lib/temporada";
 import { getBannersServidor } from "@/lib/api/banners";
 import { getMenuCategories } from "@/lib/api/categories";
 import type { Metadata } from "next";
-import { alternatesFor, jsonLdHtml, ogLocale, organizationJsonLd } from "@/lib/seo";
+import { getTranslations } from "next-intl/server";
+import { alternatesFor, jsonLdHtml, ogImageDefault, ogLocale, organizationJsonLd } from "@/lib/seo";
 
-export function generateMetadata({ params }: { params: { locale: string } }): Metadata {
+export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
+  const t = await getTranslations({ locale: params.locale, namespace: "seo" });
+  const title = t("home_title");
+  const description = t("home_description");
   return {
+    // El título de la home ya lleva la marca: sin la plantilla "| FatherMotoSport".
+    title: { absolute: title },
+    description,
     alternates: alternatesFor("/", params.locale),
-    openGraph: { locale: ogLocale(params.locale), url: alternatesFor("/", params.locale)?.canonical as string },
+    openGraph: {
+      title,
+      description,
+      locale: ogLocale(params.locale),
+      url: alternatesFor("/", params.locale)?.canonical as string,
+      images: [ogImageDefault(params.locale)],
+    },
   };
 }
 
@@ -68,7 +81,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <Promo1111 />
+      <Promo1212 />
       <FlashPromoBanner />
       <HeroSection banner={hero[0] ?? null} navidad={navidad} />
       <MarqueeBar navidad={navidad} />

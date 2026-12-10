@@ -9,6 +9,8 @@ import { LayoutGrid, List, Filter, ChevronLeft } from "lucide-react";
 import { getProducts } from "@/lib/api/products";
 import { getBrands } from "@/lib/api/catalog";
 import { ProductGrid } from "@/components/product/ProductGrid";
+import { Promo1212Strip } from "@/components/marketing/Promo1212Strip";
+import { PistaPartsLink } from "@/components/marketing/PistaPartsLink";
 import { CatalogFilters, type CatalogFilterState } from "@/components/product/CatalogFilters";
 import { Drawer } from "@/components/ui/Drawer";
 import { Button } from "@/components/ui/Button";
@@ -54,11 +56,13 @@ export function CatalogClient() {
 
   const category = params.get("category") ?? undefined;
   const search = params.get("search") ?? undefined;
+  const onSale = params.get("on_sale") === "1";
 
   const queryFilters: ProductFilters = useMemo(
     () => ({
       category,
       search,
+      on_sale: onSale || undefined,
       brand: filters.brands[0],
       min_price: filters.minPrice ? Number(filters.minPrice) : undefined,
       max_price: filters.maxPrice ? Number(filters.maxPrice) : undefined,
@@ -66,7 +70,7 @@ export function CatalogClient() {
       page,
       per_page: 12,
     }),
-    [category, search, filters, sort, page]
+    [category, search, onSale, filters, sort, page]
   );
 
   const { data, isLoading } = useQuery({
@@ -180,6 +184,8 @@ export function CatalogClient() {
           </div>
         </div>
 
+        {onSale && <Promo1212Strip />}
+        {category === "10" && <PistaPartsLink className="mb-6" />}
         <ProductGrid products={products} loading={isLoading} />
 
         {meta && meta.last_page > 1 && (

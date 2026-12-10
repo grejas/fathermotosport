@@ -5,6 +5,7 @@ import { ContactEmail } from "@/components/shared/ContactEmail";
 import { TrackedWhatsappLink } from "@/components/analytics/TrackedWhatsappLink";
 import { getShippingReturnsContent } from "@/lib/shippingReturns";
 import { whatsappUrl } from "@/lib/api/storeSettings";
+import { alternatesFor } from "@/lib/seo";
 
 export async function generateMetadata({
   params: { locale },
@@ -13,7 +14,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { page } = await getShippingReturnsContent(locale);
 
-  return { title: page.title, description: page.description };
+  return { title: page.title, description: page.description, alternates: alternatesFor("/returns-policy", locale) };
 }
 
 export default async function ReturnsPolicyPage({
@@ -36,6 +37,12 @@ export default async function ReturnsPolicyPage({
         className="prose prose-sm prose-invert mt-6 max-w-none text-brand-muted prose-headings:font-bold prose-headings:text-brand-white prose-h2:mb-3 prose-h2:mt-8 prose-h2:text-lg prose-p:text-brand-muted prose-a:text-brand-red prose-a:no-underline hover:prose-a:underline prose-strong:text-brand-white prose-li:text-brand-muted marker:font-bold marker:text-brand-red"
         dangerouslySetInnerHTML={{ __html: page.bodyHtml }}
       />
+
+      {/* Estados Unidos (decisión de Gerson, 9-dic-2026): sin devoluciones salvo defecto avisado en 72 h. */}
+      <section className="mt-8">
+        <h2 className="text-lg font-bold text-brand-white">{t("us_title")}</h2>
+        <p className="mt-3 text-sm leading-relaxed text-brand-muted">{t("us_body")}</p>
+      </section>
 
       {/* Cambio de talla (decisión de Gerson, 2-dic-2026): fijo, no depende del panel. */}
       <section className="mt-8">

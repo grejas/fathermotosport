@@ -50,6 +50,10 @@ class UpsellMejorasTest extends TestCase
         Http::fake(function ($request) {
             $url = $request->url();
 
+            if (str_contains($url, 'frankfurter.app')) {
+                return Http::response(['rates' => ['MXN' => 20.0]]); // 1 USD = 20 MXN
+            }
+
             if (str_contains($url, '/v1/customers')) {
                 return Http::response(['id' => 'cus_test_1']);
             }
@@ -121,13 +125,14 @@ class UpsellMejorasTest extends TestCase
         ], $extra));
     }
 
-    private function pedido(ProductVariant $variant, string $pago = 'paid'): Order
+    private function pedido(ProductVariant $variant, string $pago = 'paid', string $pais = 'Bolivia'): Order
     {
         $order = $this->postJson('/api/v1/orders', [
             'guest_email' => 'invitado@example.com',
             'items' => [['variant_id' => $variant->id, 'quantity' => 1]],
             'address' => [
-                'full_name' => 'Cliente Prueba', 'phone' => '76543210', 'country' => 'Bolivia',
+                'full_name' => 'Cliente Prueba', 'phone' => '76543210', 'country' => $pais,
+                'state' => 'CDMX', 'postal_code' => '06000',
                 'city' => 'Santa Cruz', 'address_line' => 'Av. Prueba 123',
             ],
             'payment_method' => 'stripe',
@@ -328,6 +333,29 @@ class UpsellMejorasTest extends TestCase
             && ($request->data()['automatic_payment_methods']['allow_redirects'] ?? null) === 'never'
             && ! isset($request->data()['payment_method_types'])
             && $request->hasHeader('Idempotency-Key', "upsell-{$upsell->id}-4000"));
+    }
+
+    public function test_the_one_tap_upsell_for_mexico_is_charged_in_pesos(): void
+    {
+        $casco = $this->producto();
+        $mangas = $this->producto(50, null);
+        $regla = $this->regla($casco, $mangas);
+        $original = $this->pedido($casco, 'paid', 'México');
+        $upsell = $this->upsell($original, $regla, $mangas);
+        $centavos = (int) round((float) $upsell->total * 20.0 * 100);
+
+        $this->postJson('/api/v1/payments/stripe/saved-card', ['order_id' => $upsell->id], $this->cabeceras($upsell))
+            ->assertOk()
+            ->assertJsonPath('order.payment_status', 'paid');
+
+        Http::assertSent(fn ($request) => $request->method() === 'POST'
+            && str_contains($request->url(), '/v1/payment_intents')
+            && $request['currency'] === 'mxn'
+            && $request['amount'] === $centavos
+            && $request->hasHeader('Idempotency-Key', "upsell-{$upsell->id}-mxn-{$centavos}"));
+        $pago = Payment::where('order_id', $upsell->id)->firstOrFail();
+        $this->assertSame('MXN', $pago->currency);
+        $this->assertEqualsWithDelta($centavos / 100, (float) $pago->amount, 0.001);
     }
 
     public function test_when_the_bank_asks_for_3ds_the_browser_gets_the_client_secret(): void
@@ -591,7 +619,8 @@ class UpsellMejorasTest extends TestCase
     {
         $this->getJson('/api/v1/payments/stripe/config')
             ->assertOk()
-            ->assertExactJson(['card_configuration' => 'pmc_solo_tarjeta']);
+            ->assertJsonPath('card_configuration', 'pmc_solo_tarjeta')
+            ->assertJsonStructure(['card_configuration', 'modos']);
 
         // Se recuerda: la segunda vez no se le pregunta a Stripe.
         $this->getJson('/api/v1/payments/stripe/config')->assertOk();

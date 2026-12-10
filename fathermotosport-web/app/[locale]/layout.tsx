@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { Inter } from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import "@/styles/globals.css";
 import "flag-icons/css/flag-icons.min.css";
 import { Providers } from "@/components/layout/Providers";
@@ -17,7 +17,7 @@ import { CookieBanner } from "@/components/legal/CookieBanner";
 import { PromoPopup } from "@/components/marketing/PromoPopup";
 import { getMenuCategories } from "@/lib/api/categories";
 import { getStoreSettings } from "@/lib/api/storeSettings";
-import { SITE_NAME, SITE_URL } from "@/lib/seo";
+import { SITE_NAME, SITE_URL, ogImageDefault } from "@/lib/seo";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
@@ -27,21 +27,25 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-export const metadata: Metadata = {
-  // Base para que canonical, hreflang y og:image salgan como URLs absolutas.
-  metadataBase: new URL(SITE_URL),
-  openGraph: { siteName: SITE_NAME, type: "website" },
-  title: {
-    default: "FatherMotoSport — Cascos y Accesorios Premium",
-    template: "%s | FatherMotoSport",
-  },
-  description:
-    "Cascos, guantes, botas, chamarras y repuestos premium. Envío gratis. AGV, Shoei, Shark, Alpinestars y más.",
-  icons: {
-    icon: "/icon.png",
-    shortcut: "/favicon.ico",
-  },
-};
+/** Título y descripción por defecto en el idioma de la URL (Google ve cada versión en su idioma). */
+export async function generateMetadata({ params }: { params: { locale: string } }): Promise<Metadata> {
+  const t = await getTranslations({ locale: locales.includes(params.locale) ? params.locale : "es", namespace: "seo" });
+  return {
+    // Base para que canonical, hreflang y og:image salgan como URLs absolutas.
+    metadataBase: new URL(SITE_URL),
+    openGraph: { siteName: SITE_NAME, type: "website", images: [ogImageDefault(params.locale)] },
+    twitter: { card: "summary_large_image" },
+    title: {
+      default: t("home_title"),
+      template: "%s | FatherMotoSport",
+    },
+    description: t("home_description"),
+    icons: {
+      icon: "/icon.png",
+      shortcut: "/favicon.ico",
+    },
+  };
+}
 
 export default async function RootLayout({
   children,

@@ -18,14 +18,19 @@ class Post extends Model
         'slug',
         'excerpt',
         'content',
+        'translations',
         'cover_image',
         'author_id',
         'status',
         'published_at',
     ];
 
+    /** Campos con traducción escrita a mano en `translations[idioma][campo]`. */
+    public const CAMPOS_TRADUCIBLES = ['title', 'excerpt', 'content'];
+
     protected $casts = [
         'published_at' => 'datetime',
+        'translations' => 'array',
     ];
 
     protected static function booted(): void
@@ -80,5 +85,30 @@ class Post extends Model
         }
 
         return asset('storage/'.ltrim($path, '/'));
+    }
+
+    /**
+     * Un campo en el idioma pedido: la traducción guardada si existe y no está vacía,
+     * si no el valor en español (igual que Product::traducido).
+     */
+    public function traducido(string $campo, ?string $idioma = null): mixed
+    {
+        $idioma ??= app()->getLocale();
+        $original = $this->getAttribute($campo);
+        if ($idioma === 'es' || ! in_array($campo, self::CAMPOS_TRADUCIBLES, true)) {
+            return $original;
+        }
+        $valor = $this->translations[$idioma][$campo] ?? null;
+
+        return ($valor === null || $valor === '') ? $original : $valor;
+    }
+
+    /** Si el artículo tiene título y contenido escritos en ese idioma (o es español). */
+    public function tieneTraduccion(?string $idioma = null): bool
+    {
+        $idioma ??= app()->getLocale();
+
+        return $idioma === 'es'
+            || (! empty($this->translations[$idioma]['title']) && ! empty($this->translations[$idioma]['content']));
     }
 }

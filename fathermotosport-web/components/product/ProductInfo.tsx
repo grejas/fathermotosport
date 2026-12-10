@@ -1,8 +1,9 @@
 "use client";
 
+import { PrecioEnPesos } from "@/components/ui/PrecioEnPesos";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Heart, Minus, Plus, Ruler, ShieldCheck, Star, Truck, MessageCircle, Award } from "lucide-react";
+import { Heart, Minus, Plus, Ruler, ShieldCheck, Star, Truck, MessageCircle, Award, Lock } from "lucide-react";
 
 /** Precio (USD) desde el que el producto se vende con factura de originalidad. */
 const ORIGINAL_CON_FACTURA_DESDE = 1000;
@@ -46,11 +47,14 @@ export function ProductInfo({
   product,
   shippingReturns,
   onOptionChange,
+  requestedOption,
 }: {
   product: Product;
   shippingReturns: ShippingReturnsSummary;
   /** Avisa a la galería qué opción (talla/color/modelo) está elegida para mostrar su foto. */
   onOptionChange?: (option: string | null) => void;
+  /** Opción elegida desde la galería (al tocar una foto): se selecciona modelo y color. */
+  requestedOption?: { value: string; n: number } | null;
 }) {
   const t = useTranslations("product");
   const locale = useLocale();
@@ -89,10 +93,17 @@ export function ProductInfo({
   const helmet = isHelmet(product);
   const ownVisors = product.visor_colors ?? [];
   const { data: globalVisors } = useVisorColors(helmet && ownVisors.length === 0);
-  const visors = helmet ? (ownVisors.length > 0 ? ownVisors : globalVisors ?? []) : [];
+  // Fuera de cascos solo se elige color cuando el producto le fijó precio propio a alguno
+  // (p. ej. la visera transparente); así no se pide color donde nunca se pidió.
+  const colorPricing = !helmet && ownVisors.some((v) => v.price != null);
+  const visors = helmet ? (ownVisors.length > 0 ? ownVisors : globalVisors ?? []) : colorPricing ? ownVisors : [];
   const [visorId, setVisorId] = useState<string | null>(null);
   const selectedVisor = visors.find((v) => v.id === visorId) ?? null;
   const needsVisor = visors.length > 0;
+  // Precio con el color elegido: el propio del color si lo tiene; si no, el del producto.
+  const colorPrice = selectedVisor?.price != null ? parseFloat(selectedVisor.price) : null;
+  const unitPrice = colorPrice ?? finalPrice(product);
+  const showDiscount = colorPrice == null && hasDiscount(product);
 
   // El color es del producto, así que la variante depende solo de la talla.
   // Productos sin talla (ej. viseras): la primera variante con stock.
@@ -115,6 +126,32 @@ export function ProductInfo({
     setSize(s);
     setQty(1);
     setSizeTouched(true);
+  };
+
+  // La foto elegida en la galería elige su opción (modelo y color).
+  useEffect(() => {
+    if (requestedOption && sizes.includes(requestedOption.value)) selectSize(requestedOption.value);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [requestedOption?.n]);
+
+  // Opciones "Modelo - Color" (p. ej. «Alas de dragón con cadena - Verde»): dos selectores,
+  // primero el modelo y luego su color. Solo si todas las opciones tienen ese formato.
+  const SEP = " - ";
+  const grouped = sizes.length > 1 && sizes.every((s) => s.includes(SEP));
+  const splitOption = (s: string) => {
+    const i = s.lastIndexOf(SEP);
+    return { model: s.slice(0, i), color: s.slice(i + SEP.length) };
+  };
+  const models = grouped ? [...new Set(sizes.map((s) => splitOption(s).model))] : [];
+  const current = size && grouped ? splitOption(size) : null;
+  const colorsOfModel = (m: string) => sizes.filter((s) => splitOption(s).model === m);
+  const hasStock = (s: string) => variants.some((x) => x.size === s && x.stock > 0);
+  const selectModel = (m: string) => {
+    const opts = colorsOfModel(m);
+    // Conserva el color si el nuevo modelo lo tiene; si no, el primero disponible.
+    const mismo = current ? opts.find((s) => splitOption(s).color === current.color && hasStock(s)) : undefined;
+    const destino = mismo ?? opts.find(hasStock) ?? opts[0];
+    if (destino) selectSize(destino);
   };
 
   // Barra fija de compra (solo celular): aparece cuando el botón principal sale de pantalla.
@@ -160,14 +197,14 @@ export function ProductInfo({
       selectedVariant,
       qty,
       variantImage(product.images, selectedVariant.size)?.url,
-      selectedVisor ? { id: selectedVisor.id, name: selectedVisor.name } : null
+      selectedVisor ? { id: selectedVisor.id, name: selectedVisor.name, price: selectedVisor.price } : null
     );
     trackAddToCart(product, qty);
     toast.success(`${product.name} agregado al carrito`);
   };
 
   return (
-    <div className="space-y-5">
+    <div id="product-buy" className="space-y-5 scroll-mt-24">
       <div>
         <p translate="no" className="text-sm font-semibold uppercase tracking-wide" style={{ color: accent }}>
           {product.brand?.name}
@@ -216,9 +253,9 @@ export function ProductInfo({
 
       <div className="flex items-baseline gap-3">
         <span className="text-3xl font-extrabold text-brand-white">
-          {formatPrice(finalPrice(product))}
+          {formatPrice(unitPrice)}
         </span>
-        {hasDiscount(product) && (
+        {showDiscount && (
           <>
             <span className="text-lg text-brand-muted line-through">{formatPrice(product.price)}</span>
             {product.discount_percent > 0 && (
@@ -226,6 +263,7 @@ export function ProductInfo({
             )}
           </>
         )}
+        <PrecioEnPesos usd={unitPrice} className="text-sm" />
       </div>
 
       {/* Originalidad solo donde está comprobada (ver esOriginalComprobado). */}
@@ -241,7 +279,68 @@ export function ProductInfo({
         />
       )}
 
-      {sizes.length > 0 && (
+      {grouped && (
+        <div ref={sizesRef} className="scroll-mt-24 space-y-4">
+          <div>
+            <p className="mb-2 text-sm font-semibold text-brand-white">
+              {t("model")}
+              {current && <span className="font-normal text-brand-muted">: {current.model}</span>}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {models.map((m) => {
+                const disabled = !colorsOfModel(m).some(hasStock);
+                return (
+                  <button
+                    key={m}
+                    type="button"
+                    onClick={() => selectModel(m)}
+                    disabled={disabled}
+                    className={cn(
+                      "rounded-lg border px-3 py-2 text-sm font-medium transition",
+                      current?.model === m
+                        ? "border-brand-red bg-brand-red/10 text-brand-white"
+                        : "border-white/10 text-brand-muted hover:border-white/30",
+                      disabled && "cursor-not-allowed opacity-40 line-through"
+                    )}
+                  >
+                    {m}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+          <div>
+            <p className="mb-2 text-sm font-semibold text-brand-white">
+              {t("color")}
+              {current && <span className="font-normal text-brand-muted">: {current.color}</span>}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {(current ? colorsOfModel(current.model) : []).map((s) => {
+                const disabled = !hasStock(s);
+                return (
+                  <button
+                    key={s}
+                    type="button"
+                    onClick={() => selectSize(s)}
+                    disabled={disabled}
+                    className={cn(
+                      "min-w-[44px] rounded-lg border px-3 py-2 text-sm font-medium transition",
+                      size === s
+                        ? "border-brand-red bg-brand-red/10 text-brand-white"
+                        : "border-white/10 text-brand-muted hover:border-white/30",
+                      disabled && "cursor-not-allowed opacity-40 line-through"
+                    )}
+                  >
+                    {splitOption(s).color}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {sizes.length > 0 && !grouped && (
         <div ref={sizesRef} className="scroll-mt-24">
           <p className="mb-2 text-sm font-semibold text-brand-white">{optionLabel}</p>
           <div className="flex flex-wrap gap-2">
@@ -398,8 +497,8 @@ export function ProductInfo({
             <div className="min-w-0 flex-1">
               <p className="truncate text-xs text-brand-muted">{product.name}</p>
               <p className="flex items-baseline gap-2">
-                <span className="text-lg font-extrabold text-brand-white">{formatPrice(finalPrice(product))}</span>
-                {hasDiscount(product) && (
+                <span className="text-lg font-extrabold text-brand-white">{formatPrice(unitPrice)}</span>
+                {showDiscount && (
                   <span className="text-xs text-brand-muted line-through">{formatPrice(product.price)}</span>
                 )}
               </p>
@@ -454,6 +553,7 @@ export function ProductInfo({
         {[
           { icon: Truck, label: t("free_shipping") },
           { icon: ShieldCheck, label: t("warranty") },
+          { icon: Lock, label: t("secure_payment") },
           // Solo la certificación cargada para ESTE modelo: sin dato no se afirma ninguna.
           ...(product.certification ? [{ icon: Award, label: product.certification }] : []),
           { icon: MessageCircle, label: t("support") },

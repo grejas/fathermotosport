@@ -1,5 +1,6 @@
 "use client";
 
+import { PrecioEnPesos } from "@/components/ui/PrecioEnPesos";
 import { useTranslations } from "next-intl";
 import { Link } from "@/lib/i18n/navigation";
 import { ShoppingBag } from "lucide-react";
@@ -39,7 +40,10 @@ export function CartDrawer() {
           <div className="space-y-3">
             <div className="flex items-center justify-between text-sm">
               <span className="text-brand-muted">{t("subtotal")}</span>
-              <span className="font-bold text-brand-white">{formatPrice(subtotal)}</span>
+              <span className="text-right">
+                <span className="block font-bold text-brand-white">{formatPrice(subtotal)}</span>
+                <PrecioEnPesos usd={subtotal} className="block text-xs" />
+              </span>
             </div>
             {helmetBundle && promo > 0 && (
               <div className="flex items-center justify-between text-sm text-cat-boots">

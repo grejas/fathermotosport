@@ -90,14 +90,15 @@ export function MedioPrincipal({
  * poster (o un recuadro oscuro) con un ícono de play; el GIF, su primer fotograma (o un
  * recuadro) con la marca "GIF".
  */
-export function MiniaturaDeMedio({ medio }: { medio: ProductImage }) {
+/** `alt`: nombre del producto y número de foto, para Google Imágenes (el botón lleva su propia etiqueta). */
+export function MiniaturaDeMedio({ medio, alt = "" }: { medio: ProductImage; alt?: string }) {
   const tipo = tipoDeMedio(medio);
   const estatica = tipo === "video" ? medio.poster_url : tipo === "gif" ? medio.thumbnail_url : medio.thumbnail_url ?? medio.url;
 
   return (
     <>
       {estatica ? (
-        <Image src={getImageUrl(estatica)} alt="" fill className="object-cover" sizes="64px" />
+        <Image src={getImageUrl(estatica)} alt={alt} fill className="object-cover" sizes="64px" />
       ) : (
         <span className="absolute inset-0 bg-gradient-to-br from-neutral-700 via-neutral-900 to-black" aria-hidden />
       )}

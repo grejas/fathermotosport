@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-10 — Promo 12.12 (PR #196)
+- Precios con fin el 13-dic 00:00 hora de Bolivia (`sale_ends_at` 04:00 UTC): cascos de 430 a 399; hoodies (cat. 9) -15%; guantes (cat. 2) -10%; repuestos AGV Pista GP R (15 productos de la cat. 10 y el pinlock) -10%. 107 productos en oferta; al vencer vuelven solos al precio de lista. Script `promo-1212-precios.sh`.
+- Web: bloque 12.12 en la home con cuenta regresiva (`Promo1212`, reemplaza al 11.11), catálogo `?on_sale=1` con franja, etiqueta «12.12» en las tarjetas y banner «Oferta 12.12» en la ficha.
+- API: filtro `on_sale` en `/products`; campañas manuales con `segmento.excluir_compradores` (fuera quien pagó o tiene pedido en curso); comando `carritos:promo-1212` y correo `CheckoutPerdido1212Mail` para checkouts perdidos (sale de ventas@, un correo por persona, paso 4 en `cart_recovery_step`).
+- Campaña #10 «12.12 · Ofertas» a clientes con correo comprobado + popup con consentimiento (250); 13 checkouts perdidos enviados y 10 pendientes por el tope diario (100/día de Resend).
+- Casco Soleluna 2022 nuevo: se quitó la 2.ª imagen.
+
 ## 2026-12-02 — Vercel en plan Pro
 - Gerson pasó Vercel a Pro (17:15 La Paz); se publica la web pendiente de #104 y #105.
 

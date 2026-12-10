@@ -2,11 +2,26 @@
 
 use App\Http\Controllers\Media\VarianteDeImagenController;
 use App\Http\Controllers\Panel\FotoDeResenaController;
+use App\Services\WhatsApp\RecuperacionWhatsapp;
+use App\Support\CorreosDeVentas;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 });
+
+// Botón «Retomar mi pedido» del WhatsApp de recuperación: el código lleva el id del
+// pedido y una huella de su token (ver RecuperacionWhatsapp). Lleva al carrito
+// reconstruido con la etiqueta de origen whatsapp; un código inválido va a la tienda.
+Route::get('/r/{codigo}', function (string $codigo) {
+    $order = RecuperacionWhatsapp::pedidoDelCodigo($codigo);
+    if (! $order) {
+        return redirect()->away(rtrim((string) config('app.frontend_url'), '/'));
+    }
+    $url = str_replace('utm_source=email', 'utm_source=whatsapp', CorreosDeVentas::urlRetomar($order, 'recuperacion-whatsapp'));
+
+    return redirect()->away($url);
+})->where('codigo', '[0-9a-f\\-]{49}')->name('whatsapp.retomar');
 
 // Fotos de reseñas para el panel (incluidas las pendientes, que no son públicas).
 Route::get('/panel/resenas/fotos/{foto}/{variante}', FotoDeResenaController::class)

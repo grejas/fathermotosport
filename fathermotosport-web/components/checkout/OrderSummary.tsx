@@ -1,5 +1,6 @@
 "use client";
 
+import { PrecioEnPesos } from "@/components/ui/PrecioEnPesos";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { cartLineId, useCartStore } from "@/store/cartStore";
@@ -105,7 +106,10 @@ export function OrderSummary({
         )}
         <div className="flex justify-between border-t border-white/10 pt-2 text-base font-bold text-brand-white">
           <span>{tCart("total")}</span>
-          <span>{formatPrice(total)}</span>
+          <span className="text-right">
+            <span className="block">{formatPrice(total)}</span>
+            <PrecioEnPesos usd={total} exacto className="block text-xs font-medium" />
+          </span>
         </div>
         {promoNote && (
           <p className="rounded-lg border border-brand-red/30 bg-brand-red/10 px-3 py-2 text-xs font-medium text-brand-white">

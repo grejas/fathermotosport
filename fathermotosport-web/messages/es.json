@@ -19,6 +19,7 @@
     "whatsapp": "Consultar por WhatsApp",
     "size": "Talla",
     "design": "Diseño",
+    "model": "Modelo",
     "color": "Color",
     "in_stock": "EN STOCK",
     "out_of_stock": "AGOTADO",
@@ -46,7 +47,8 @@
     "tab_specs": "Especificaciones",
     "size_help": "¿Dudas de talla? Escríbenos",
     "related_title": "También te puede interesar",
-    "not_found": "Producto no encontrado."
+    "not_found": "Producto no encontrado.",
+    "secure_payment": "Pago seguro"
   },
   "catalog": {
     "title": "Catálogo",
@@ -103,6 +105,27 @@
     "xmas_cta": "Descubrir la colección",
     "xmas_ribbon": "Navidad"
   },
+  "promo_1212": {
+    "aria": "Promoción 12.12",
+    "eyebrow": "Día de las ofertas · 12.12",
+    "title": "Ofertas",
+    "off": "Hasta 15% OFF",
+    "subtitle": "en hoodies, guantes y repuestos AGV Pista GP R, y cascos seleccionados a USD 399. Solo por el 12.12.",
+    "ends_in": "La oferta termina en",
+    "shop": "Ver ofertas",
+    "see_all": "Ver todas las ofertas 12.12",
+    "fine_print": "Precios en USD · Termina el 13/12 a las 00:00 (hora de Bolivia).",
+    "strip": "Productos en oferta 12.12 · termina el 13/12 a las 00:00 (hora de Bolivia)",
+    "tiles": {
+      "helmets": "Cascos seleccionados",
+      "hoodies": "Hoodies",
+      "gloves": "Guantes",
+      "parts": "Repuestos Pista GP R"
+    },
+    "tags": {
+      "helmets": "USD 399"
+    }
+  },
   "promo_1111": {
     "aria": "Promoción 11.11 Liquidación",
     "eyebrow": "Día de las ofertas · 11.11",
@@ -127,6 +150,14 @@
     "minutes": "min",
     "seconds": "seg",
     "card_badge": "Promo activa"
+  },
+  "sale_promo": {
+      "badge": "Oferta 12.12",
+      "was": "Antes",
+      "now": "Ahora",
+      "ends_on": "La promoción termina el {date} (hora de Bolivia)",
+      "cta": "Aprovechar la oferta",
+      "ends_in": "Termina en:"
   },
   "benefits": {
     "free_shipping": "Envío gratis",
@@ -160,6 +191,8 @@
   },
   "common": {
     "explore_products": "Explorar productos",
+    "pesos_aprox": "≈ {amount}",
+    "pesos_title": "Precio aproximado en pesos al tipo de cambio de hoy. Con tarjeta u OXXO se cobra en pesos a este mismo tipo de cambio.",
     "or": "o"
   },
   "cart": {
@@ -352,6 +385,7 @@
     "cuotas_continue": "Continuar con {name}",
     "cuotas_note": "Te llevaremos a {name} para aprobar tu plan de cuotas y volverás aquí al terminar.",
     "cuotas_eur_note": "{name} cobra en la moneda local: el total de tu pedido es {amount}, al tipo de cambio de hoy. Lo verás también antes de confirmar.",
+    "pesos_note": "Se cobra en pesos mexicanos: el total de tu pedido es {amount}, al tipo de cambio de hoy. Es el monto que verás en tu banco, sin conversión de moneda.",
     "cuotas_legal": "La financiera revisa tu solicitud en segundos, te da el crédito y te cobra las cuotas. Los plazos y los intereses, si los hay, los define ella antes de que aceptes.",
     "cuotas_affirm_name": "Affirm",
     "cuotas_affirm_title": "Paga con Affirm",
@@ -385,7 +419,9 @@
     "local_oxxo_note": "Al continuar verás tu ficha de pago con código de barras. Paga en una tienda OXXO antes de que venza y confirmaremos tu pedido en cuanto OXXO nos avise.",
     "local_bizum_note": "Te llevaremos a tu banco para aprobar el pago con Bizum y volverás aquí al terminar.",
     "local_crypto_note": "Elige la red y la billetera para pagar; el pedido se confirma cuando la red valida tu pago.",
-    "local_oxxo_voucher_ok": "Ficha OXXO generada. Tu pedido se confirmará cuando pagues en tienda."
+    "local_oxxo_voucher_ok": "Ficha OXXO generada. Tu pedido se confirmará cuando pagues en tienda.",
+    "pm_next_step": "Continuar al pago",
+    "pm_next_step_mp": "Continuar con Mercado Pago"
   },
   "pay_pending": {
     "title": "Completa el pago de tu pedido",
@@ -648,6 +684,10 @@
     "tab_label": "Reseñas",
     "show_more": "Ver más reseñas",
     "show_less": "Ver menos",
+    "wa_title": "Nos escribieron al recibir su pedido",
+    "wa_subtitle": "Mensajes reales de clientes, tal cual nos llegaron.",
+    "wa_source": "Enviado por WhatsApp",
+    "wa_consent": "Publicado con su permiso",
     "count": "{count, plural, one {# reseña} other {# reseñas}}",
     "success_message_photos": "¡Gracias! Tu reseña y tus fotos serán visibles después de ser aprobadas.",
     "add_photos": "Añadir fotos",
@@ -670,7 +710,8 @@
     "photo_counter": "{n} / {total}",
     "photo_alt": "Foto {n} de {total} de la reseña de {name}",
     "verified": "Compra verificada",
-    "incentivized": "Recibió un cupón de $5 por opinar"
+    "incentivized": "Recibió un cupón de $5 por opinar",
+    "source_tiktok_live": "Compró en nuestros canales de venta"
   },
   "shipping_returns": {
     "free_shipping": "Envío gratuito",
@@ -712,7 +753,9 @@
     "copy_email": "Copiar dirección",
     "copied": "Copiado",
     "size_exchange_title": "Cambio de talla",
-    "size_exchange_body": "Si la talla no te queda, te cambiamos el producto por otra talla del mismo modelo. Tú pagas el envío de vuelta y el envío de la nueva talla va gratis. El producto tiene que volver sin uso y en su caja original. Escríbenos antes de enviarlo y te indicamos cómo hacerlo."
+    "size_exchange_body": "Si la talla no te queda, te cambiamos el producto por otra talla del mismo modelo. Tú pagas el envío de vuelta y el envío de la nueva talla va gratis. El producto tiene que volver sin uso y en su caja original. Escríbenos antes de enviarlo y te indicamos cómo hacerlo.",
+    "us_title": "Pedidos con entrega en Estados Unidos",
+    "us_body": "En los envíos a Estados Unidos no aceptamos devoluciones por arrepentimiento. Si la talla no te queda, sí aceptamos el cambio por otra talla del mismo modelo, según la sección «Cambio de talla». Si el producto llega defectuoso, dañado o incorrecto, avísanos dentro de las 72 horas siguientes a la entrega, con fotos y tu número de pedido, y te enviamos el artículo correcto o te devolvemos tu dinero. El costo del envío de la devolución corre por cuenta del comprador."
   },
   "profile_completion": {
     "title": "Completa tus datos",
@@ -792,7 +835,18 @@
     "odds": "Premios: 5% (90% de probabilidad) o 10% (10% de probabilidad). Un giro por persona.",
     "landed": "¡Te tocó!",
     "claim_hint": "Déjanos tu correo y WhatsApp para canjearlo.",
-    "error_spin": "Gira la ruleta primero."
+    "error_spin": "Gira la ruleta primero.",
+    "badge_xmas": "Especial de Navidad 🎄",
+    "title_before_xmas": "Gira y abre tu",
+    "title_highlight_xmas": "regalo de Navidad",
+    "spin_xmas": "¡Girar y abrir mi regalo!",
+    "landed_xmas": "¡Feliz Navidad! Te tocó",
+    "won_title_xmas": "¡Tu regalo de Navidad es!",
+    "no_prize_slice_1": "GRACIAS POR TU",
+    "no_prize_slice_2": "PARTICIPACIÓN",
+    "no_prize_title": "¡Gracias por tu participación!",
+    "no_prize_text": "Esta vez la ruleta no dio descuento. Igual puedes ver las ofertas de la tienda.",
+    "no_prize_cta": "Ver la tienda"
   },
   "manual_payment": {
     "eyebrow": "Último paso",
@@ -943,11 +997,15 @@
     "a_size": "Mide el contorno de tu cabeza justo por encima de las cejas y compáralo con la guía de tallas. Si quedas entre dos tallas o no estás seguro, escríbenos con tu medida y te ayudamos a elegir. Y si al recibirlo no te queda, te lo cambiamos por otra talla: tú pagas el envío de vuelta y el nuevo envío va gratis.",
     "cta_size": "Ayúdame con la talla",
     "wa_size": "¡Hola! Quiero el *{name}* y tengo dudas con la talla. Mi medida de cabeza es: ___ cm",
+    "q_original": "¿Es original?",
+    "a_original": "Si el nombre del casco dice «compatible», no es original de la marca: es un casco compatible con el diseño del modelo que indica la ficha. Solo los que tienen el sello «Producto original garantizado» son originales y llegan con factura de originalidad. La certificación de cada casco figura en su ficha cuando está confirmada. Si tienes dudas sobre un modelo, escríbenos antes de comprar y te contamos exactamente qué vas a recibir.",
+    "cta_original": "Preguntar por este modelo",
+    "wa_original": "¡Hola! Antes de comprar el *{name}* quiero saber exactamente qué recibo: marca, origen y certificación.",
     "q_returns": "¿Y si me arrepiento?",
     "a_returns": "Puedes desistir de tu compra sin dar motivo dentro del plazo que fija la ley de tu país, contado desde la entrega, y te devolvemos todo lo pagado, incluido el envío original. Si llega dañado o incorrecto, te enviamos el correcto sin costo o te devolvemos el dinero.",
     "returns_link": "Ver política de devoluciones",
     "q_trust": "¿Es una tienda confiable?",
-    "a_trust": "FatherMotoSport es la tienda online de FATHERSON IMP LLC, empresa registrada en Wyoming (EE. UU.), con más de 6 años importando equipamiento para motociclistas y más de 15.000 pedidos entregados. El pago lo procesa Stripe, la misma plataforma que usan Amazon y Shopify, y recibes el rastreo de tu envío por correo. ¿Prefieres hablar con alguien antes de comprar? Escríbenos por WhatsApp.",
+    "a_trust": "FatherMotoSport es la tienda online de FATHERSON IMP LLC, empresa registrada en Wyoming (EE. UU.), con más de 6 años importando equipamiento para motociclistas y más de 15.000 pedidos entregados. El pago lo procesa Stripe, la misma plataforma que usan Amazon y Shopify, y recibes el rastreo de tu envío por correo. Además, tenemos tienda física en Cochabamba (Bolivia), donde nuestros clientes pueden ver y probarse los cascos. ¿Prefieres hablar con alguien antes de comprar? Escríbenos por WhatsApp.",
     "cta_trust": "Hablar con una persona",
     "wa_trust": "¡Hola! Estoy viendo el *{name}* en la web y quiero hacer unas preguntas antes de comprar.",
     "about_link": "Conoce quiénes somos"
@@ -962,7 +1020,15 @@
     "returns_link": "Ver política",
     "wa_cta": "¿Dudas antes de pagar? Habla con una persona",
     "wa_message": "¡Hola! Estoy en el checkout de FatherMotoSport y tengo una duda antes de pagar.",
-    "about_link": "Conoce quiénes somos →"
+    "about_link": "Conoce quiénes somos →",
+    "photos_title": "Fotos reales antes de pagar.",
+    "photos_body": "Te enviamos fotos sin edición de tu pedido desde el ángulo que quieras, o lo vemos por videollamada.",
+    "photos_link": "Pedirlas por WhatsApp",
+    "photos_wa_message": "¡Hola! Antes de pagar quiero ver fotos reales (o una videollamada) de mi pedido.",
+    "reviews_title": "{average} ★ · {total} opiniones de clientes",
+    "reviews_caption": "Fotos de clientes que compraron en nuestros canales de venta",
+    "reviews_photo_alt": "Foto de cliente: {product}",
+    "reviews_caption_generic": "Fotos reales de nuestros clientes"
   },
   "about": {
     "meta_title": "Quiénes somos",
@@ -992,7 +1058,7 @@
     "cta_whatsapp": "Hablar con el equipo",
     "wa_message": "¡Hola! Vi la página de FatherMotoSport y quiero hacer unas preguntas.",
     "legal_title": "Empresa responsable",
-    "legal_body": "FatherMotoSport es operada por una empresa registrada en Estados Unidos.",
+    "legal_body": "FatherMotoSport es operada por FATHERSON IMP LLC, empresa registrada en Estados Unidos. Nuestra tienda física está en Cochabamba, Bolivia (Edificio Eminence, Cala Cala), donde atendemos de lunes a sábado de 7:00 a 19:00.",
     "link_returns": "Política de envío y devoluciones",
     "link_terms": "Términos y condiciones"
   },
@@ -1040,5 +1106,59 @@
     "count_days": "Días",
     "count_hours": "Horas",
     "count_minutes": "Min"
+  },
+  "seo": {
+    "home_title": "FatherMotoSport | Cascos premium y repuestos compatibles AGV",
+    "home_description": "Cascos de moto premium, Ruroc originales y cascos y repuestos compatibles con AGV y Shoei: alerones, viseras y más. Envío gratis a América y Europa.",
+    "catalog_description": "Catálogo de cascos, guantes, botas, chaquetas y repuestos para moto: Ruroc, Alpinestars y piezas compatibles con AGV y Shoei, con envío gratis.",
+    "catalog_category_description": "{name} con envío a toda América y Europa: Ruroc, Alpinestars y piezas compatibles con AGV y Shoei en FatherMotoSport.",
+    "blog_title": "Blog",
+    "blog_description": "Guías, comparativas y novedades de cascos y equipo de moto: tallas, certificaciones y consejos de FatherMotoSport.",
+    "terms_title": "Términos y Condiciones",
+    "terms_description": "Términos y condiciones de compra y uso de fathermotosport.com, operado por FATHERSON IMP LLC.",
+    "privacy_title": "Política de Privacidad y Cookies",
+    "privacy_description": "Cómo FATHERSON IMP LLC trata tus datos en fathermotosport.com: finalidades, proveedores, cookies y tus derechos (RGPD, LGPD y CCPA).",
+    "blog_back": "Volver al blog"
+  },
+  "parts_pista": {
+    "meta_title": "Repuestos AGV Pista GP R: alerones, visera y mecanismos",
+    "meta_description": "Alerones decorados, visera, mecanismo, pivotes y almohadillas compatibles con AGV Pista GP R, GP RR y Corsa R. Envío a América y Europa.",
+    "breadcrumb": "Repuestos AGV Pista GP R",
+    "eyebrow": "Para tu casco original",
+    "h1": "Repuestos y alerones para AGV Pista GP R",
+    "intro": "Tu Pista GP R vale más de mil dólares: no lo jubiles por un alerón roto o una visera rayada. Aquí tienes las piezas que más se gastan y alerones con las decoraciones de Rossi, Mir y los equipos de MotoGP que no encuentras sueltos en otra tienda.",
+    "usp_1_title": "Alerones decorados",
+    "usp_1_body": "Soleluna, Joan Mir, Winter Test, Ducati y Yamaha: dale otro carácter a tu casco sin cambiarlo.",
+    "usp_2_title": "Compatibilidad clara",
+    "usp_2_body": "Cada pieza indica en su nombre si es para Pista GP R, GP RR o Corsa R.",
+    "usp_3_title": "Envío a tu país",
+    "usp_3_body": "Despachamos a toda América y Europa con número de seguimiento.",
+    "group_spoilers": "Alerones",
+    "group_visor": "Visera y mecanismos",
+    "group_interior": "Interior y tornillería",
+    "fit_title": "¿Qué pieza le queda a mi casco?",
+    "fit_intro": "Busca el modelo en la etiqueta interior del casco (bajo el acolchado de la nuca) y compáralo con el nombre de la pieza.",
+    "fit_col_part": "Pieza",
+    "fit_col_models": "Modelos indicados en la ficha",
+    "fit_spoiler": "Alerones decorados",
+    "fit_spoiler_models": "Pista GP R (algunos también GP RR y Corsa R)",
+    "fit_visor": "Visera, mecanismo de bloqueo, pivote, botón y deflector de nariz",
+    "fit_visor_models": "Pista GP R · Pista GP RR · Corsa R",
+    "fit_interior": "Almohadilla superior (crown pad) y tornillos",
+    "fit_interior_models": "Pista GP R · GP RR · Corsa R (tornillos también Corsa y GP RRS)",
+    "faq_title": "Preguntas frecuentes",
+    "faq_1_q": "¿Con qué cascos son compatibles?",
+    "faq_1_a": "Son repuestos compatibles con AGV Pista GP R, y la mayoría también con Pista GP RR y Corsa R: el nombre de cada pieza indica los modelos. Los alerones decorados son diseños que no se venden sueltos en otras tiendas.",
+    "faq_2_q": "¿Cómo se cambia el alerón?",
+    "faq_2_a": "Se fija con tornillos en la parte trasera de la calota. Quita los tornillos del alerón actual, presenta el nuevo y aprieta sin forzar para no dañar la calota.",
+    "faq_3_q": "¿Cuánto tarda el envío?",
+    "faq_3_a": "Europa recibe en 7 a 10 días hábiles y México en 7 a 12. Te enviamos el número de seguimiento al despachar.",
+    "faq_4_q": "¿Le queda a mi Pista GP RR?",
+    "faq_4_a": "Las piezas de visera, el mecanismo y el crown pad indican GP RR en su nombre. Los alerones decorados están hechos para el Pista GP R; revisa el nombre de cada uno antes de comprar.",
+    "disclaimer": "Repuestos compatibles con AGV Pista GP R, Pista GP RR y Corsa R.",
+    "empty": "No hay repuestos disponibles en este momento.",
+    "cta_whatsapp": "¿No sabes cuál es tu modelo? Escríbenos",
+    "link_title": "Repuestos para tu AGV Pista GP R",
+    "link_body": "Alerones decorados, visera, mecanismos y más para tu casco original"
   }
 }

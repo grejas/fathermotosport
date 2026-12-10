@@ -29,6 +29,7 @@ class Product extends Model
         'description',
         'price',
         'sale_price',
+        'sale_ends_at',
         'cost',
         'weight',
         'minimum_stock',
@@ -47,6 +48,7 @@ class Product extends Model
     protected $casts = [
         'price' => 'decimal:2',
         'sale_price' => 'decimal:2',
+        'sale_ends_at' => 'datetime',
         'cost' => 'decimal:2',
         'weight' => 'decimal:2',
         'minimum_stock' => 'integer',
@@ -139,7 +141,7 @@ class Product extends Model
 
     public function visorColors(): BelongsToMany
     {
-        return $this->belongsToMany(VisorColor::class, 'product_visor_colors');
+        return $this->belongsToMany(VisorColor::class, 'product_visor_colors')->withPivot('price');
     }
 
     // Scopes
@@ -172,6 +174,9 @@ class Product extends Model
             ->when($filters['is_new'] ?? null, fn (Builder $q) => $q->where('is_new', true))
             ->when($filters['is_popular'] ?? null, fn (Builder $q) => $q->where('is_popular', true))
             ->when($filters['is_featured'] ?? null, fn (Builder $q) => $q->where('is_featured', true))
+            // En oferta ahora: con precio de oferta que no venció (sale_ends_at vacío o futuro).
+            ->when($filters['on_sale'] ?? null, fn (Builder $q) => $q->whereNotNull('sale_price')
+                ->where(fn (Builder $f) => $f->whereNull('sale_ends_at')->orWhere('sale_ends_at', '>', now())))
             ->when($filters['search'] ?? null, function (Builder $q, $v) {
                 $q->where(function (Builder $sub) use ($v) {
                     $sub->where('name', 'like', "%{$v}%")
@@ -186,6 +191,23 @@ class Product extends Model
      * El "-X %" del precio final: el del precio propio (entero) o el de la categoría
      * (puede tener decimales, ej. 7,5). Ver PrecioFinal.
      */
+    /**
+     * Oferta con fecha de fin: pasada sale_ends_at, sale_price deja de existir para todo el
+     * sistema (precio final, carrito, pedidos). Sin sale_ends_at, funciona como siempre.
+     */
+    public function getSalePriceAttribute($value)
+    {
+        if ($value === null) {
+            return null;
+        }
+        $fin = $this->attributes['sale_ends_at'] ?? null;
+        if ($fin !== null && \Illuminate\Support\Carbon::parse($fin, 'UTC')->isPast()) {
+            return null;
+        }
+
+        return number_format((float) $value, 2, '.', '');
+    }
+
     public function getDiscountPercentAttribute(): int|float
     {
         return $this->precioFinal()['discount_percent'];

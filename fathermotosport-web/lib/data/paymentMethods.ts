@@ -84,8 +84,8 @@ export function cuotasDeMetodo(method: string): CuotasModo | null {
  * Transferencia SEPA, transferencia en EE.UU. (ACH / wire, cuenta Mercury) y cripto. Se ofrecen solo si el panel tiene sus datos completos
  * (StoreSettings.manualPaymentMethods); el pago lo confirma una persona.
  */
-// SEPA: desactivada en el checkout (4-dic-2026). Para volver a ofrecerla, agregar "sepa" acá (aplica solo a Europa).
-export const MANUAL_PAYMENT_METHODS: readonly ManualPaymentMethod[] = ["paypal_manual", "mercadopago_mx", "us_bank", "binance_pay", "usdt_trc20", "usdt_bep20", "btc", "btc_bep20"];
+// SEPA (transferencia con IBAN): activa de nuevo (6-dic-2026), solo para envíos a países de Europa.
+export const MANUAL_PAYMENT_METHODS: readonly ManualPaymentMethod[] = ["sepa", "paypal_manual", "mercadopago_mx", "us_bank", "binance_pay", "usdt_trc20", "usdt_bep20", "btc", "btc_bep20"];
 
 export const CRYPTO_PAYMENT_METHODS: readonly ManualPaymentMethod[] = ["binance_pay", "usdt_trc20", "usdt_bep20", "btc", "btc_bep20"];
 

@@ -103,6 +103,8 @@ export interface VisorColor {
   hex_color: string;
   image_url: string | null;
   sort_order: number;
+  /** Precio propio de este color en el producto (null/ausente: el del producto). */
+  price?: string | null;
 }
 
 export interface Review {
@@ -115,6 +117,8 @@ export interface Review {
   verified?: boolean;
   /** Recibió un cupón por opinar: se muestra en la reseña (FTC/DMCC). */
   incentivized?: boolean;
+  /** Canal de la compra cuando no fue en la web (p. ej. "tiktok_live"): se muestra en la reseña. */
+  source?: string | null;
   user?: { id: string; name: string; avatar: string | null; country?: string | null };
   product?: { id: string; name: string; slug: string };
   /** Solo las fotos aprobadas por el admin (las pendientes no llegan a la API pública). */
@@ -150,6 +154,8 @@ export interface Product {
   description: string | null;
   price: string;
   sale_price: string | null;
+  /** Fin de la oferta de sale_price (ISO). Solo viene mientras la oferta está vigente. */
+  sale_ends_at?: string | null;
   cost?: string | null;
   weight: string | null;
   minimum_stock: number;
@@ -200,6 +206,8 @@ export interface Post {
   content: string;
   cover_image: string | null;
   author?: PostAuthor;
+  /** true: título, resumen y contenido ya vienen escritos en el idioma pedido (no pasar por Google). */
+  translated?: boolean;
   published_at: string | null;
   created_at?: string;
 }
@@ -418,6 +426,7 @@ export interface ProductFilters {
   is_new?: boolean;
   is_featured?: boolean;
   is_popular?: boolean;
+  on_sale?: boolean;
   per_page?: number;
   page?: number;
 }

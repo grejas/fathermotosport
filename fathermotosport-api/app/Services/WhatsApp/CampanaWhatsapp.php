@@ -61,6 +61,19 @@ class CampanaWhatsapp
             ->values();
     }
 
+    /** Meta no acepta "pt" para plantillas: el portugués va como pt_BR. Los demás, tal cual. */
+    public const CODIGOS_META = ['pt' => 'pt_BR'];
+
+    public static function codigoMeta(string $idioma): string
+    {
+        return self::CODIGOS_META[$idioma] ?? $idioma;
+    }
+
+    private static function idiomaDeMeta(string $codigo): string
+    {
+        return array_search($codigo, self::CODIGOS_META, true) ?: $codigo;
+    }
+
     private function graph(string $ruta): string
     {
         return 'https://graph.facebook.com/'.config('whatsapp.version').'/'.ltrim($ruta, '/');
@@ -83,8 +96,9 @@ class CampanaWhatsapp
         }
         $estado = array_fill_keys(array_keys($c['idiomas']), null);
         foreach ((array) $r->json('data') as $t) {
-            if (($t['name'] ?? null) === $c['plantilla'] && array_key_exists($t['language'] ?? '', $estado)) {
-                $estado[$t['language']] = $t['status'].(! empty($t['rejected_reason']) && $t['rejected_reason'] !== 'NONE' ? ' ('.$t['rejected_reason'].')' : '');
+            $idioma = self::idiomaDeMeta((string) ($t['language'] ?? ''));
+            if (($t['name'] ?? null) === $c['plantilla'] && array_key_exists($idioma, $estado)) {
+                $estado[$idioma] = $t['status'].(! empty($t['rejected_reason']) && $t['rejected_reason'] !== 'NONE' ? ' ('.$t['rejected_reason'].')' : '');
             }
         }
 
@@ -103,7 +117,7 @@ class CampanaWhatsapp
             $t = $c['idiomas'][$idioma];
             $r = $this->http()->post($this->graph(config('whatsapp.waba_id').'/message_templates'), [
                 'name' => $c['plantilla'],
-                'language' => $idioma,
+                'language' => self::codigoMeta($idioma),
                 'category' => 'MARKETING',
                 'components' => [
                     ['type' => 'BODY', 'text' => $t['body']],
@@ -157,7 +171,7 @@ class CampanaWhatsapp
                 'messaging_product' => 'whatsapp',
                 'to' => self::numero($lead->whatsapp),
                 'type' => 'template',
-                'template' => ['name' => $c['plantilla'], 'language' => ['code' => $idioma]],
+                'template' => ['name' => $c['plantilla'], 'language' => ['code' => self::codigoMeta($idioma)]],
             ]);
             $ok = $r->successful() && $r->json('messages.0.id');
             WhatsappEnvio::updateOrCreate(

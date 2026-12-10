@@ -65,6 +65,17 @@ Schedule::command('media:optimizar-videos --limite=3')
 
 // Recuperación de carritos: 3 correos desde ventas@ (1 h, 24 h y 72 h después del
 // pedido no pagado). Cada paso tiene su ventana y no sale dos veces.
+// Recordatorios de pago de Mercado Pago MX / transferencias / fichas OXXO vigentes
+// (ver pagos:recordar-pendientes): los que la recuperación normal no cubre.
+Schedule::command('pagos:recordar-pendientes')
+    ->everyFifteenMinutes()
+    ->withoutOverlapping();
+
+// WhatsApp de recuperación (plantilla aprobada por Meta): entre 1 h y 24 h del abandono.
+Schedule::command('whatsapp:recuperar')
+    ->everyFifteenMinutes()
+    ->withoutOverlapping();
+
 Schedule::command('carritos:recuperar')
     ->everyFifteenMinutes()
     ->withoutOverlapping();

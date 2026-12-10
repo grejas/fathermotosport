@@ -3,10 +3,11 @@ import { getTranslations } from "next-intl/server";
 import { Building2, Lock, MessageCircle, PackageSearch, RotateCcw, Truck } from "lucide-react";
 import { Link } from "@/lib/i18n/navigation";
 import { AboutWhatsapp } from "@/components/legal/AboutWhatsapp";
+import { alternatesFor } from "@/lib/seo";
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: "about" });
-  return { title: t("meta_title"), description: t("meta_description") };
+  return { title: t("meta_title"), description: t("meta_description"), alternates: alternatesFor("/about", locale) };
 }
 
 /**

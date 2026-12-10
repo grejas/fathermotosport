@@ -97,13 +97,13 @@ class EnvioPromocional
         return (int) Cache::get($this->claveDia(), 0);
     }
 
-    private function quedaCupo(): bool
+    public function quedaCupo(): bool
     {
         return (int) Cache::get($this->claveMinuto(), 0) < (int) config('marketing.limits.per_minute', 60)
             && $this->enviadosHoy() < (int) config('marketing.limits.per_day', 100);
     }
 
-    private function contar(): void
+    public function contar(): void
     {
         foreach ([$this->claveMinuto() => 120, $this->claveDia() => 172800] as $clave => $segundos) {
             Cache::add($clave, 0, $segundos);

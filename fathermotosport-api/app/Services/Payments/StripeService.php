@@ -92,6 +92,15 @@ class StripeService
             $guardarTarjeta = false;
         }
 
+        // Tarjeta y billeteras con envío a México: se cobran en pesos (cotizados por el
+        // controlador con el tipo de cambio del día), para que el cliente vea en su banco
+        // el mismo monto que en la web y no pague la conversión de su banco.
+        if (! isset(self::CUOTAS[$modo]) && $montoLocal !== null) {
+            $datos['currency'] = self::MONEDA_MEXICO;
+            $datos['amount'] = (int) round($montoLocal * 100);
+            $datos['metadata']['total_usd'] = number_format((float) $order->total, 2, '.', '');
+        }
+
         // Pedido normal, y solo si la web lo pide (es la que muestra el aviso al cliente):
         // la tarjeta queda guardada en un Customer de Stripe para que la venta cruzada se
         // cobre en un toque, sin volver a escribirla. Solo la tarjeta (incluye Apple Pay
@@ -115,6 +124,23 @@ class StripeService
             'client_secret' => $response['client_secret'],
             'raw' => $response,
         ];
+    }
+
+    /** Moneda del cobro con tarjeta y billeteras para envíos a México. */
+    public const MONEDA_MEXICO = 'mxn';
+
+    /**
+     * ¿Este cobro (tarjeta, billetera o el formulario general; no las cuotas ni OXXO,
+     * que tienen su propia moneda) va en pesos? Solo para envíos a México y si no se
+     * apagó con STRIPE_MXN_MEXICO=false.
+     */
+    public static function cobraEnPesos(Order $order, ?string $modo): bool
+    {
+        if (isset(self::CUOTAS[$modo]) || ! config('services.stripe.mxn_mexico', true)) {
+            return false;
+        }
+
+        return Paises::iso($order->address?->country ?? $order->country) === 'MX';
     }
 
     /** Nombre de la configuración de métodos de pago "solo tarjeta" que crea la tienda. */
@@ -396,21 +422,27 @@ class StripeService
      * @param  array{customer: string, payment_method: string}  $tarjeta
      * @return array{id: string, client_secret: string, status: string, raw: array}
      */
-    public function cobrarConTarjetaGuardada(Order $order, array $tarjeta): array
+    public function cobrarConTarjetaGuardada(Order $order, array $tarjeta, ?float $montoPesos = null): array
     {
-        // Clave de idempotencia por pedido y monto: un doble toque o un reintento por
-        // red no cobran dos veces; si el cliente cambia lo elegido, el monto cambia y
+        // México: la venta cruzada se cobra en pesos, como el pedido original.
+        $moneda = $montoPesos !== null ? self::MONEDA_MEXICO : (string) config('services.stripe.currency', 'usd');
+        $centavos = $montoPesos !== null ? (int) round($montoPesos * 100) : $this->montoEnCentavos($order);
+
+        // Clave de idempotencia por pedido, moneda y monto: un doble toque o un reintento
+        // por red no cobran dos veces; si el cliente cambia lo elegido, el monto cambia y
         // es un cobro nuevo.
-        $clave = "upsell-{$order->id}-{$this->montoEnCentavos($order)}";
+        $clave = $montoPesos !== null ? "upsell-{$order->id}-{$moneda}-{$centavos}" : "upsell-{$order->id}-{$centavos}";
+
+        $metadata = ['order_id' => $order->id, 'order_number' => $order->order_number];
+        if ($montoPesos !== null) {
+            $metadata['total_usd'] = number_format((float) $order->total, 2, '.', '');
+        }
 
         $response = $this->client()->withHeaders(['Idempotency-Key' => $clave])->post('/v1/payment_intents', [
-            'amount' => $this->montoEnCentavos($order),
-            'currency' => config('services.stripe.currency', 'usd'),
+            'amount' => $centavos,
+            'currency' => $moneda,
             'description' => "Pedido {$order->order_number} - FatherMotoSport",
-            'metadata' => [
-                'order_id' => $order->id,
-                'order_number' => $order->order_number,
-            ],
+            'metadata' => $metadata,
             'customer' => $tarjeta['customer'],
             'payment_method' => $tarjeta['payment_method'],
             // Sin redirecciones: así confirmar en el servidor no exige una return_url (y esta

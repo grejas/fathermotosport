@@ -3,6 +3,8 @@
 namespace App\Console\Commands;
 
 use App\Models\Order;
+use App\Services\Payments\StripeService;
+use App\Support\FichaOxxo;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Log;
 
@@ -21,7 +23,7 @@ class CancelAbandonedOrders extends Command
 
     protected $description = 'Cancela los pedidos que quedaron pendientes de pago.';
 
-    public function handle(): int
+    public function handle(StripeService $stripe): int
     {
         $apply = (bool) $this->option('apply');
         $minutos = max(1, (int) $this->option('minutes'));
@@ -49,7 +51,10 @@ class CancelAbandonedOrders extends Command
                     ->whereIn('payment_method', Order::METODOS_CON_COORDINACION_MANUAL)
                     ->whereNotNull('payment_expires_at')
                     ->where('payment_expires_at', '<', now())))
-            ->get();
+            ->get()
+            // OXXO: con la ficha generada el cliente tiene 3 días para pagar en tienda.
+            // No es un abandono: se cancela recién cuando la ficha vence.
+            ->reject(fn (Order $order) => $this->conFichaOxxoVigente($order, $stripe));
 
         if ($pedidos->isEmpty()) {
             $this->info('No hay pedidos abandonados.');
@@ -80,5 +85,31 @@ class CancelAbandonedOrders extends Command
         }
 
         return self::SUCCESS;
+    }
+
+    private function conFichaOxxoVigente(Order $order, StripeService $stripe): bool
+    {
+        if ($order->payment_method !== 'stripe') {
+            return false;
+        }
+
+        try {
+            $ficha = FichaOxxo::vigente($order, $stripe);
+        } catch (\Throwable $e) {
+            // Sin saber si la ficha sigue vigente, mejor no cancelar todavía: se
+            // reintenta en la próxima ejecución.
+            Log::warning('Cancelar abandonados: no se pudo consultar la ficha OXXO.', [
+                'pedido' => $order->order_number,
+                'error' => $e->getMessage(),
+            ]);
+
+            return true;
+        }
+
+        if ($ficha) {
+            $this->line("  {$order->order_number}: ficha OXXO vigente hasta {$ficha['vence']}, no se cancela.");
+        }
+
+        return $ficha !== null;
     }
 }

@@ -19,6 +19,7 @@
     "whatsapp": "Ask on WhatsApp",
     "size": "Size",
     "design": "Design",
+    "model": "Model",
     "color": "Color",
     "in_stock": "IN STOCK",
     "out_of_stock": "OUT OF STOCK",
@@ -46,7 +47,8 @@
     "tab_specs": "Specifications",
     "size_help": "Not sure about your size? Message us",
     "related_title": "You may also like",
-    "not_found": "Product not found."
+    "not_found": "Product not found.",
+    "secure_payment": "Secure payment"
   },
   "catalog": {
     "title": "Catalog",
@@ -103,6 +105,27 @@
     "xmas_cta": "Discover the collection",
     "xmas_ribbon": "Christmas"
   },
+  "promo_1212": {
+    "aria": "12.12 Sale",
+    "eyebrow": "Deal day · 12.12",
+    "title": "Sale",
+    "off": "Up to 15% OFF",
+    "subtitle": "on hoodies, gloves and AGV Pista GP R parts, plus selected helmets at USD 399. 12.12 only.",
+    "ends_in": "Sale ends in",
+    "shop": "Shop deals",
+    "see_all": "See all 12.12 deals",
+    "fine_print": "Prices in USD · Ends Dec 13 at 00:00 (Bolivia time).",
+    "strip": "12.12 deals · ends Dec 13 at 00:00 (Bolivia time)",
+    "tiles": {
+      "helmets": "Selected helmets",
+      "hoodies": "Hoodies",
+      "gloves": "Gloves",
+      "parts": "Pista GP R parts"
+    },
+    "tags": {
+      "helmets": "USD 399"
+    }
+  },
   "promo_1111": {
     "aria": "11.11 Clearance promotion",
     "eyebrow": "Singles' Day deals · 11.11",
@@ -127,6 +150,14 @@
     "minutes": "min",
     "seconds": "sec",
     "card_badge": "Active promo"
+  },
+  "sale_promo": {
+      "badge": "12.12 Sale",
+      "was": "Was",
+      "now": "Now",
+      "ends_on": "The offer ends {date} (Bolivia time)",
+      "cta": "Get this deal",
+      "ends_in": "Ends in:"
   },
   "benefits": {
     "free_shipping": "Free shipping",
@@ -160,6 +191,8 @@
   },
   "common": {
     "explore_products": "Explore products",
+    "pesos_aprox": "≈ {amount}",
+    "pesos_title": "Approximate price in Mexican pesos at today’s exchange rate. Card and OXXO payments are charged in pesos at this same rate.",
     "or": "or"
   },
   "cart": {
@@ -352,6 +385,7 @@
     "cuotas_continue": "Continue with {name}",
     "cuotas_note": "We will take you to {name} to approve your installment plan, and you will come back here when you finish.",
     "cuotas_eur_note": "{name} charges in the local currency: your order total is {amount}, at today’s exchange rate. You will see it again before confirming.",
+    "pesos_note": "Charged in Mexican pesos: your order total is {amount}, at today’s exchange rate. That is the amount you will see on your bank statement, with no currency conversion.",
     "cuotas_legal": "The lender reviews your request in seconds, extends the credit and collects the installments. Terms and any interest are set by the lender before you accept.",
     "cuotas_affirm_name": "Affirm",
     "cuotas_affirm_title": "Pay with Affirm",
@@ -385,7 +419,9 @@
     "local_oxxo_note": "You will get a payment voucher with a barcode. Pay at an OXXO store before it expires and we will confirm your order as soon as OXXO notifies us.",
     "local_bizum_note": "We will take you to your bank to approve the Bizum payment and bring you back here afterwards.",
     "local_crypto_note": "Choose the network and wallet to pay; your order is confirmed once the network validates your payment.",
-    "local_oxxo_voucher_ok": "OXXO voucher created. Your order will be confirmed once you pay in store."
+    "local_oxxo_voucher_ok": "OXXO voucher created. Your order will be confirmed once you pay in store.",
+    "pm_next_step": "Continue to payment",
+    "pm_next_step_mp": "Continue with Mercado Pago"
   },
   "pay_pending": {
     "title": "Complete your order payment",
@@ -648,6 +684,10 @@
     "tab_label": "Reviews",
     "show_more": "Show more reviews",
     "show_less": "Show less",
+    "wa_title": "Messages from customers who got their order",
+    "wa_subtitle": "Real customer messages, exactly as we received them (in Spanish).",
+    "wa_source": "Sent via WhatsApp",
+    "wa_consent": "Published with their permission",
     "count": "{count, plural, one {# review} other {# reviews}}",
     "success_message_photos": "Thank you! Your review and photos will be visible once approved.",
     "add_photos": "Add photos",
@@ -670,7 +710,8 @@
     "photo_counter": "{n} / {total}",
     "photo_alt": "Photo {n} of {total} from {name}'s review",
     "verified": "Verified purchase",
-    "incentivized": "Received a $5 coupon for this review"
+    "incentivized": "Received a $5 coupon for this review",
+    "source_tiktok_live": "Bought through our sales channels"
   },
   "shipping_returns": {
     "free_shipping": "Free shipping",
@@ -712,7 +753,9 @@
     "copy_email": "Copy address",
     "copied": "Copied",
     "size_exchange_title": "Size exchange",
-    "size_exchange_body": "If the size doesn't fit, we'll exchange the product for another size of the same model. You pay the return shipping and shipping the new size is free. The product must come back unused and in its original box. Message us before sending it and we'll tell you how."
+    "size_exchange_body": "If the size doesn't fit, we'll exchange the product for another size of the same model. You pay the return shipping and shipping the new size is free. The product must come back unused and in its original box. Message us before sending it and we'll tell you how.",
+    "us_title": "Orders delivered to the United States",
+    "us_body": "For orders shipped to the United States we do not accept returns for change of mind. If the size doesn't fit, we do accept an exchange for another size of the same model, as described under “Size exchange”. If the item arrives defective, damaged or incorrect, contact us within 72 hours of delivery with photos and your order number, and we will send you the correct item or refund your money. Return shipping costs are paid by the buyer."
   },
   "profile_completion": {
     "title": "Complete your details",
@@ -792,7 +835,18 @@
     "odds": "Prizes: 5% (90% chance) or 10% (10% chance). One spin per person.",
     "landed": "You got it!",
     "claim_hint": "Leave your email and WhatsApp to claim it.",
-    "error_spin": "Spin the wheel first."
+    "error_spin": "Spin the wheel first.",
+    "badge_xmas": "Christmas special 🎄",
+    "title_before_xmas": "Spin to unwrap your",
+    "title_highlight_xmas": "Christmas gift",
+    "spin_xmas": "Spin & unwrap my gift!",
+    "landed_xmas": "Merry Christmas! You got",
+    "won_title_xmas": "Your Christmas gift is!",
+    "no_prize_slice_1": "THANKS FOR",
+    "no_prize_slice_2": "PLAYING",
+    "no_prize_title": "Thanks for playing!",
+    "no_prize_text": "No discount this time. You can still check out the deals in our store.",
+    "no_prize_cta": "Keep shopping"
   },
   "manual_payment": {
     "eyebrow": "Last step",
@@ -943,11 +997,15 @@
     "a_size": "Measure around your head just above your eyebrows and compare it with the size guide. If you're between two sizes or unsure, message us your measurement and we'll help you choose. And if it doesn't fit when it arrives, we'll exchange it for another size: you pay the return shipping and the new shipment is free.",
     "cta_size": "Help me with my size",
     "wa_size": "Hi! I want the *{name}* and I'm not sure about the size. My head measurement is: ___ cm",
+    "q_original": "Is it original?",
+    "a_original": "If the helmet's name says \"compatible\", it is not made by the original brand: it is a compatible helmet with the design of the model shown on the page. Only those with the \"Original product guaranteed\" badge are original and come with a proof-of-originality invoice. Each helmet's certification is shown on its page when confirmed. If you have questions about a model, message us before buying and we'll tell you exactly what you'll receive.",
+    "cta_original": "Ask about this model",
+    "wa_original": "Hi! Before buying the *{name}* I’d like to know exactly what I get: brand, origin and certification.",
     "q_returns": "What if I change my mind?",
     "a_returns": "You can withdraw from your purchase without giving a reason within the period set by your country's law, counted from delivery, and we refund everything you paid, including the original shipping. If it arrives damaged or wrong, we send the right one at no cost or refund your money.",
     "returns_link": "See return policy",
     "q_trust": "Is this store trustworthy?",
-    "a_trust": "FatherMotoSport is the online store of FATHERSON IMP LLC, a company registered in Wyoming (USA), with over 6 years importing motorcycle gear and more than 15,000 orders delivered. Payments are processed by Stripe, the same platform used by Amazon and Shopify, and you get your shipment's tracking by email. Prefer to talk to someone before buying? Message us on WhatsApp.",
+    "a_trust": "FatherMotoSport is the online store of FATHERSON IMP LLC, a company registered in Wyoming (USA), with over 6 years importing motorcycle gear and more than 15,000 orders delivered. Payments are processed by Stripe, the same platform used by Amazon and Shopify, and you get your shipment's tracking by email. We also have a physical store in Cochabamba (Bolivia), where customers can see and try on our helmets. Prefer to talk to someone before buying? Message us on WhatsApp.",
     "cta_trust": "Talk to a person",
     "wa_trust": "Hi! I'm looking at the *{name}* on your website and have a few questions before buying.",
     "about_link": "Learn who we are"
@@ -962,7 +1020,15 @@
     "returns_link": "See policy",
     "wa_cta": "Questions before paying? Talk to a person",
     "wa_message": "Hi! I'm at the FatherMotoSport checkout and have a question before paying.",
-    "about_link": "Learn who we are →"
+    "about_link": "Learn who we are →",
+    "photos_title": "Real photos before you pay.",
+    "photos_body": "We send you unedited photos of your order from any angle you like, or show it to you on a video call.",
+    "photos_link": "Ask on WhatsApp",
+    "photos_wa_message": "Hi! Before paying I'd like to see real photos (or a video call) of my order.",
+    "reviews_title": "{average} ★ · {total} customer reviews",
+    "reviews_caption": "Photos from customers who bought through our sales channels",
+    "reviews_photo_alt": "Customer photo: {product}",
+    "reviews_caption_generic": "Real photos from our customers"
   },
   "about": {
     "meta_title": "About us",
@@ -992,7 +1058,7 @@
     "cta_whatsapp": "Talk to the team",
     "wa_message": "Hi! I saw the FatherMotoSport website and have a few questions.",
     "legal_title": "Company",
-    "legal_body": "FatherMotoSport is operated by a company registered in the United States.",
+    "legal_body": "FatherMotoSport is operated by FATHERSON IMP LLC, a company registered in the United States. Our physical store is in Cochabamba, Bolivia (Edificio Eminence, Cala Cala), open Monday to Saturday from 7:00 to 19:00.",
     "link_returns": "Shipping & returns policy",
     "link_terms": "Terms & conditions"
   },
@@ -1040,5 +1106,59 @@
     "count_days": "Days",
     "count_hours": "Hours",
     "count_minutes": "Min"
+  },
+  "seo": {
+    "home_title": "FatherMotoSport | Premium Helmets & AGV-Compatible Parts",
+    "home_description": "Premium motorcycle helmets, original Ruroc, plus helmets and parts compatible with AGV and Shoei. Free shipping to the Americas and Europe.",
+    "catalog_description": "Shop motorcycle helmets, gloves, boots, jackets and parts: Ruroc, Alpinestars and parts compatible with AGV and Shoei, with free shipping.",
+    "catalog_category_description": "{name} shipped across the Americas and Europe: Ruroc, Alpinestars and parts compatible with AGV and Shoei at FatherMotoSport.",
+    "blog_title": "Blog",
+    "blog_description": "Motorcycle helmet and gear guides, comparisons and news: sizing, safety certifications and riding tips from FatherMotoSport.",
+    "terms_title": "Terms and Conditions",
+    "terms_description": "Terms and conditions of purchase and use of fathermotosport.com, operated by FATHERSON IMP LLC.",
+    "privacy_title": "Privacy and Cookie Policy",
+    "privacy_description": "How FATHERSON IMP LLC handles your data on fathermotosport.com: purposes, providers, cookies and your rights (GDPR, LGPD and CCPA).",
+    "blog_back": "Back to blog"
+  },
+  "parts_pista": {
+    "meta_title": "AGV Pista GP R Parts: Spoilers, Visor & Mechanisms",
+    "meta_description": "Replica livery spoilers, visor, ratchet, pivot kit and crown pad compatible with AGV Pista GP R, GP RR and Corsa R. Shipping to the Americas and Europe.",
+    "breadcrumb": "AGV Pista GP R parts",
+    "eyebrow": "For your original helmet",
+    "h1": "Parts and spoilers for the AGV Pista GP R",
+    "intro": "Your Pista GP R cost over a thousand dollars: don't retire it for a broken spoiler or a scratched visor. Here are the parts that wear out most, plus spoilers in Rossi, Mir and MotoGP team liveries that you won't find sold separately anywhere else.",
+    "usp_1_title": "Livery spoilers",
+    "usp_1_body": "Soleluna, Joan Mir, Winter Test, Ducati and Yamaha: give your helmet a new look without replacing it.",
+    "usp_2_title": "Clear fitment",
+    "usp_2_body": "Every part states in its name whether it fits the Pista GP R, GP RR or Corsa R.",
+    "usp_3_title": "Ships to your country",
+    "usp_3_body": "We ship across the Americas and Europe with tracking.",
+    "group_spoilers": "Spoilers",
+    "group_visor": "Visor and mechanisms",
+    "group_interior": "Interior and hardware",
+    "fit_title": "Which part fits my helmet?",
+    "fit_intro": "Check the model on the label inside your helmet (under the neck roll) and match it with the part name.",
+    "fit_col_part": "Part",
+    "fit_col_models": "Models listed on the product",
+    "fit_spoiler": "Livery spoilers",
+    "fit_spoiler_models": "Pista GP R (some also GP RR and Corsa R)",
+    "fit_visor": "Visor, locking mechanism, pivot kit, button and nose deflector",
+    "fit_visor_models": "Pista GP R · Pista GP RR · Corsa R",
+    "fit_interior": "Crown pad and bolts",
+    "fit_interior_models": "Pista GP R · GP RR · Corsa R (bolts also Corsa and GP RRS)",
+    "faq_title": "FAQ",
+    "faq_1_q": "Which helmets do these parts fit?",
+    "faq_1_a": "They are parts compatible with the AGV Pista GP R, and most also fit the Pista GP RR and Corsa R: each part name lists the models. The livery spoilers are designs you won't find sold separately elsewhere.",
+    "faq_2_q": "How do I replace the spoiler?",
+    "faq_2_a": "It is bolted to the back of the shell. Remove the screws of your current spoiler, fit the new one and tighten gently so you don't damage the shell.",
+    "faq_3_q": "How long does shipping take?",
+    "faq_3_a": "Europe receives in 7 to 10 business days and Mexico in 7 to 12. We send you the tracking number when it ships.",
+    "faq_4_q": "Does it fit my Pista GP RR?",
+    "faq_4_a": "The visor parts, ratchet and crown pad list GP RR in their names. The livery spoilers are made for the Pista GP R; check each name before you buy.",
+    "disclaimer": "Parts compatible with the AGV Pista GP R, Pista GP RR and Corsa R.",
+    "empty": "No parts available right now.",
+    "cta_whatsapp": "Not sure which model you have? Message us",
+    "link_title": "Parts for your AGV Pista GP R",
+    "link_body": "Livery spoilers, visor, mechanisms and more for your original helmet"
   }
 }

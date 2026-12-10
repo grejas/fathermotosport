@@ -19,6 +19,7 @@
     "whatsapp": "Consultar pelo WhatsApp",
     "size": "Tamanho",
     "design": "Modelo",
+    "model": "Modelo",
     "color": "Cor",
     "in_stock": "EM ESTOQUE",
     "out_of_stock": "ESGOTADO",
@@ -46,7 +47,8 @@
     "tab_specs": "Especificações",
     "size_help": "Dúvidas sobre o tamanho? Fale conosco",
     "related_title": "Você também pode gostar",
-    "not_found": "Produto não encontrado."
+    "not_found": "Produto não encontrado.",
+    "secure_payment": "Pagamento seguro"
   },
   "catalog": {
     "title": "Catálogo",
@@ -103,6 +105,27 @@
     "xmas_cta": "Descobrir a coleção",
     "xmas_ribbon": "Natal"
   },
+  "promo_1212": {
+    "aria": "Promoção 12.12",
+    "eyebrow": "Dia de ofertas · 12.12",
+    "title": "Ofertas",
+    "off": "Até 15% OFF",
+    "subtitle": "em hoodies, luvas e peças AGV Pista GP R, e capacetes selecionados por USD 399. Só no 12.12.",
+    "ends_in": "A oferta termina em",
+    "shop": "Ver ofertas",
+    "see_all": "Ver todas as ofertas 12.12",
+    "fine_print": "Preços em USD · Termina em 13/12 às 00:00 (horário da Bolívia).",
+    "strip": "Ofertas 12.12 · termina em 13/12 às 00:00 (horário da Bolívia)",
+    "tiles": {
+      "helmets": "Capacetes selecionados",
+      "hoodies": "Hoodies",
+      "gloves": "Luvas",
+      "parts": "Peças Pista GP R"
+    },
+    "tags": {
+      "helmets": "USD 399"
+    }
+  },
   "promo_1111": {
     "aria": "Promoção 11.11 Liquidação",
     "eyebrow": "Dia das ofertas · 11.11",
@@ -127,6 +150,14 @@
     "minutes": "min",
     "seconds": "seg",
     "card_badge": "Promo ativa"
+  },
+  "sale_promo": {
+      "badge": "Oferta 12.12",
+      "was": "De",
+      "now": "Por",
+      "ends_on": "A promoção termina em {date} (horário da Bolívia)",
+      "cta": "Aproveitar a oferta",
+      "ends_in": "Termina em:"
   },
   "benefits": {
     "free_shipping": "Frete grátis",
@@ -160,6 +191,8 @@
   },
   "common": {
     "explore_products": "Explorar produtos",
+    "pesos_aprox": "≈ {amount}",
+    "pesos_title": "Preço aproximado em pesos mexicanos ao câmbio de hoje. Cartão e OXXO são cobrados em pesos a este mesmo câmbio.",
     "or": "ou"
   },
   "cart": {
@@ -352,6 +385,7 @@
     "cuotas_continue": "Continuar com {name}",
     "cuotas_note": "Vamos levar você até a {name} para aprovar seu parcelamento, e você volta para cá ao terminar.",
     "cuotas_eur_note": "{name} cobra na moeda local: o total do seu pedido é {amount}, ao câmbio de hoje. Você verá de novo antes de confirmar.",
+    "pesos_note": "Cobrado em pesos mexicanos: o total do seu pedido é {amount}, ao câmbio de hoje. É o valor que você verá no seu banco, sem conversão de moeda.",
     "cuotas_legal": "A financeira analisa seu pedido em segundos, concede o crédito e cobra as parcelas. Prazos e juros, se houver, são definidos por ela antes de você aceitar.",
     "cuotas_affirm_name": "Affirm",
     "cuotas_affirm_title": "Pague com Affirm",
@@ -385,7 +419,9 @@
     "local_oxxo_note": "Você receberá um boleto de pagamento com código de barras. Pague em uma loja OXXO antes de vencer e confirmaremos seu pedido assim que o OXXO nos avisar.",
     "local_bizum_note": "Vamos levar você ao seu banco para aprovar o pagamento com Bizum e você volta aqui ao terminar.",
     "local_crypto_note": "Escolha a rede e a carteira para pagar; o pedido é confirmado quando a rede valida seu pagamento.",
-    "local_oxxo_voucher_ok": "Boleto OXXO gerado. Seu pedido será confirmado quando você pagar na loja."
+    "local_oxxo_voucher_ok": "Boleto OXXO gerado. Seu pedido será confirmado quando você pagar na loja.",
+    "pm_next_step": "Continuar para o pagamento",
+    "pm_next_step_mp": "Continuar com o Mercado Pago"
   },
   "pay_pending": {
     "title": "Conclua o pagamento do seu pedido",
@@ -648,6 +684,10 @@
     "tab_label": "Avaliações",
     "show_more": "Ver mais avaliações",
     "show_less": "Ver menos avaliações",
+    "wa_title": "Mensagens de clientes que receberam o pedido",
+    "wa_subtitle": "Mensagens reais de clientes, do jeito que chegaram (em espanhol).",
+    "wa_source": "Enviado pelo WhatsApp",
+    "wa_consent": "Publicado com a permissão do cliente",
     "count": "{count, plural, one {# avaliação} other {# avaliações}}",
     "success_message_photos": "Obrigado! Sua avaliação e suas fotos ficarão visíveis depois de aprovadas.",
     "add_photos": "Adicionar fotos",
@@ -670,7 +710,8 @@
     "photo_counter": "{n} / {total}",
     "photo_alt": "Foto {n} de {total} da avaliação de {name}",
     "verified": "Compra verificada",
-    "incentivized": "Recebeu um cupom de US$ 5 por avaliar"
+    "incentivized": "Recebeu um cupom de US$ 5 por avaliar",
+    "source_tiktok_live": "Comprou nos nossos canais de venda"
   },
   "shipping_returns": {
     "free_shipping": "Frete grátis",
@@ -712,7 +753,9 @@
     "copy_email": "Copiar endereço",
     "copied": "Copiado",
     "size_exchange_title": "Troca de tamanho",
-    "size_exchange_body": "Se o tamanho não servir, trocamos o produto por outro tamanho do mesmo modelo. Você paga o frete de volta e o envio do novo tamanho é grátis. O produto precisa voltar sem uso e na caixa original. Fale conosco antes de enviar e explicamos como fazer."
+    "size_exchange_body": "Se o tamanho não servir, trocamos o produto por outro tamanho do mesmo modelo. Você paga o frete de volta e o envio do novo tamanho é grátis. O produto precisa voltar sem uso e na caixa original. Fale conosco antes de enviar e explicamos como fazer.",
+    "us_title": "Pedidos com entrega nos Estados Unidos",
+    "us_body": "Para envios aos Estados Unidos não aceitamos devoluções por arrependimento. Se o tamanho não servir, aceitamos a troca por outro tamanho do mesmo modelo, conforme a seção «Troca de tamanho». Se o produto chegar com defeito, danificado ou errado, avise-nos em até 72 horas após a entrega, com fotos e o número do pedido, e enviamos o item correto ou devolvemos o seu dinheiro. O custo do frete de devolução é pago pelo comprador."
   },
   "profile_completion": {
     "title": "Complete seus dados",
@@ -792,7 +835,18 @@
     "odds": "Prêmios: 5% (90% de chance) ou 10% (10% de chance). Um giro por pessoa.",
     "landed": "Você ganhou!",
     "claim_hint": "Deixe seu e-mail e WhatsApp para resgatar.",
-    "error_spin": "Gire a roleta primeiro."
+    "error_spin": "Gire a roleta primeiro.",
+    "badge_xmas": "Especial de Natal 🎄",
+    "title_before_xmas": "Gire e abra seu",
+    "title_highlight_xmas": "presente de Natal",
+    "spin_xmas": "Girar e abrir meu presente!",
+    "landed_xmas": "Feliz Natal! Você ganhou",
+    "won_title_xmas": "Seu presente de Natal é!",
+    "no_prize_slice_1": "OBRIGADO PELA",
+    "no_prize_slice_2": "PARTICIPAÇÃO",
+    "no_prize_title": "Obrigado pela participação!",
+    "no_prize_text": "Desta vez a roleta não deu desconto. Mesmo assim, confira as ofertas da loja.",
+    "no_prize_cta": "Ver a loja"
   },
   "manual_payment": {
     "eyebrow": "Último passo",
@@ -943,11 +997,15 @@
     "a_size": "Meça a circunferência da cabeça logo acima das sobrancelhas e compare com a tabela de tamanhos. Se ficar entre dois tamanhos ou tiver dúvida, mande sua medida e ajudamos a escolher. E se ao receber não servir, trocamos por outro tamanho: você paga o frete de volta e o novo envio é grátis.",
     "cta_size": "Me ajude com o tamanho",
     "wa_size": "Olá! Quero o *{name}* e tenho dúvidas sobre o tamanho. A medida da minha cabeça é: ___ cm",
+    "q_original": "É original?",
+    "a_original": "Se o nome do capacete diz «compatível», ele não é original da marca: é um capacete compatível com o design do modelo indicado na página. Só os que têm o selo «Produto original garantido» são originais e chegam com nota de originalidade. A certificação de cada capacete aparece na página quando está confirmada. Se tiver dúvidas sobre um modelo, fale com a gente antes de comprar e explicamos exatamente o que você vai receber.",
+    "cta_original": "Perguntar sobre este modelo",
+    "wa_original": "Olá! Antes de comprar o *{name}* quero saber exatamente o que recebo: marca, origem e certificação.",
     "q_returns": "E se eu me arrepender?",
     "a_returns": "Você pode desistir da compra sem dar motivo dentro do prazo da lei do seu país, contado a partir da entrega, e devolvemos tudo o que pagou, incluindo o frete original. Se chegar danificado ou errado, enviamos o correto sem custo ou devolvemos o dinheiro.",
     "returns_link": "Ver política de devoluções",
     "q_trust": "A loja é confiável?",
-    "a_trust": "A FatherMotoSport é a loja online da FATHERSON IMP LLC, empresa registrada em Wyoming (EUA), com mais de 6 anos importando equipamentos para motociclistas e mais de 15.000 pedidos entregues. O pagamento é processado pela Stripe, a mesma plataforma usada pela Amazon e pela Shopify, e você recebe o rastreio do envio por e-mail. Prefere falar com alguém antes de comprar? Fale conosco pelo WhatsApp.",
+    "a_trust": "A FatherMotoSport é a loja online da FATHERSON IMP LLC, empresa registrada em Wyoming (EUA), com mais de 6 anos importando equipamentos para motociclistas e mais de 15.000 pedidos entregues. O pagamento é processado pela Stripe, a mesma plataforma usada pela Amazon e pela Shopify, e você recebe o rastreio do envio por e-mail. Também temos loja física em Cochabamba (Bolívia), onde nossos clientes podem ver e provar os capacetes. Prefere falar com alguém antes de comprar? Fale conosco pelo WhatsApp.",
     "cta_trust": "Falar com uma pessoa",
     "wa_trust": "Olá! Estou vendo o *{name}* no site e quero tirar algumas dúvidas antes de comprar.",
     "about_link": "Conheça quem somos"
@@ -962,7 +1020,15 @@
     "returns_link": "Ver política",
     "wa_cta": "Dúvidas antes de pagar? Fale com uma pessoa",
     "wa_message": "Olá! Estou no checkout da FatherMotoSport e tenho uma dúvida antes de pagar.",
-    "about_link": "Conheça quem somos →"
+    "about_link": "Conheça quem somos →",
+    "photos_title": "Fotos reais antes de pagar.",
+    "photos_body": "Enviamos fotos sem edição do seu pedido do ângulo que quiser, ou mostramos por videochamada.",
+    "photos_link": "Pedir pelo WhatsApp",
+    "photos_wa_message": "Olá! Antes de pagar quero ver fotos reais (ou uma videochamada) do meu pedido.",
+    "reviews_title": "{average} ★ · {total} avaliações de clientes",
+    "reviews_caption": "Fotos de clientes que compraram nos nossos canais de venda",
+    "reviews_photo_alt": "Foto de cliente: {product}",
+    "reviews_caption_generic": "Fotos reais dos nossos clientes"
   },
   "about": {
     "meta_title": "Quem somos",
@@ -992,7 +1058,7 @@
     "cta_whatsapp": "Falar com a equipe",
     "wa_message": "Olá! Vi o site da FatherMotoSport e quero tirar algumas dúvidas.",
     "legal_title": "Empresa responsável",
-    "legal_body": "A FatherMotoSport é operada por uma empresa registrada nos Estados Unidos.",
+    "legal_body": "A FatherMotoSport é operada pela FATHERSON IMP LLC, empresa registrada nos Estados Unidos. Nossa loja física fica em Cochabamba, Bolívia (Edificio Eminence, Cala Cala), aberta de segunda a sábado, das 7h às 19h.",
     "link_returns": "Política de envio e devoluções",
     "link_terms": "Termos e condições"
   },
@@ -1040,5 +1106,59 @@
     "count_days": "Dias",
     "count_hours": "Horas",
     "count_minutes": "Min"
+  },
+  "seo": {
+    "home_title": "FatherMotoSport | Capacetes premium e peças compatíveis AGV",
+    "home_description": "Capacetes de moto premium, Ruroc originais e capacetes e peças compatíveis com AGV e Shoei. Frete grátis para as Américas e a Europa.",
+    "catalog_description": "Catálogo de capacetes, luvas, botas, jaquetas e peças para moto: Ruroc, Alpinestars e peças compatíveis com AGV e Shoei, com frete grátis.",
+    "catalog_category_description": "{name} com envio para as Américas e a Europa: Ruroc, Alpinestars e peças compatíveis com AGV e Shoei na FatherMotoSport.",
+    "blog_title": "Blog",
+    "blog_description": "Guias, comparativos e novidades sobre capacetes e equipamentos de moto: tamanhos, certificações e dicas da FatherMotoSport.",
+    "terms_title": "Termos e Condições",
+    "terms_description": "Termos e condições de compra e uso do fathermotosport.com, operado pela FATHERSON IMP LLC.",
+    "privacy_title": "Política de Privacidade e Cookies",
+    "privacy_description": "Como a FATHERSON IMP LLC trata seus dados no fathermotosport.com: finalidades, fornecedores, cookies e seus direitos (GDPR, LGPD e CCPA).",
+    "blog_back": "Voltar ao blog"
+  },
+  "parts_pista": {
+    "meta_title": "Peças AGV Pista GP R: aerofólios, viseira e mecanismos",
+    "meta_description": "Aerofólios decorados, viseira, mecanismo, pivô e forro superior compatíveis com AGV Pista GP R, GP RR e Corsa R. Envio para as Américas e a Europa.",
+    "breadcrumb": "Peças AGV Pista GP R",
+    "eyebrow": "Para o seu capacete original",
+    "h1": "Peças e aerofólios para AGV Pista GP R",
+    "intro": "Seu Pista GP R custou mais de mil dólares: não aposente ele por um aerofólio quebrado ou uma viseira riscada. Aqui estão as peças que mais se desgastam e aerofólios com as pinturas de Rossi, Mir e das equipes da MotoGP que você não encontra avulsos em outra loja.",
+    "usp_1_title": "Aerofólios decorados",
+    "usp_1_body": "Soleluna, Joan Mir, Winter Test, Ducati e Yamaha: dê outro visual ao capacete sem trocá-lo.",
+    "usp_2_title": "Compatibilidade clara",
+    "usp_2_body": "Cada peça informa no nome se é para Pista GP R, GP RR ou Corsa R.",
+    "usp_3_title": "Envio para o seu país",
+    "usp_3_body": "Enviamos para as Américas e a Europa com código de rastreio.",
+    "group_spoilers": "Aerofólios",
+    "group_visor": "Viseira e mecanismos",
+    "group_interior": "Forro e parafusos",
+    "fit_title": "Qual peça serve no meu capacete?",
+    "fit_intro": "Veja o modelo na etiqueta interna do capacete (sob o forro da nuca) e compare com o nome da peça.",
+    "fit_col_part": "Peça",
+    "fit_col_models": "Modelos indicados no produto",
+    "fit_spoiler": "Aerofólios decorados",
+    "fit_spoiler_models": "Pista GP R (alguns também GP RR e Corsa R)",
+    "fit_visor": "Viseira, trava, kit pivô, botão e defletor de nariz",
+    "fit_visor_models": "Pista GP R · Pista GP RR · Corsa R",
+    "fit_interior": "Forro superior (crown pad) e parafusos",
+    "fit_interior_models": "Pista GP R · GP RR · Corsa R (parafusos também Corsa e GP RRS)",
+    "faq_title": "Perguntas frequentes",
+    "faq_1_q": "Com quais capacetes são compatíveis?",
+    "faq_1_a": "São peças compatíveis com AGV Pista GP R, e a maioria também com Pista GP RR e Corsa R: o nome de cada peça indica os modelos. Os aerofólios decorados são pinturas que você não encontra avulsas em outras lojas.",
+    "faq_2_q": "Como troco o aerofólio?",
+    "faq_2_a": "Ele é parafusado na parte traseira do casco. Tire os parafusos do aerofólio atual, encaixe o novo e aperte sem forçar para não danificar o casco.",
+    "faq_3_q": "Quanto tempo demora o envio?",
+    "faq_3_a": "A Europa recebe em 7 a 10 dias úteis e o México em 7 a 12. Enviamos o código de rastreio no despacho.",
+    "faq_4_q": "Serve no meu Pista GP RR?",
+    "faq_4_a": "As peças de viseira, a trava e o forro superior indicam GP RR no nome. Os aerofólios decorados são feitos para o Pista GP R; confira o nome de cada um antes de comprar.",
+    "disclaimer": "Peças compatíveis com AGV Pista GP R, Pista GP RR e Corsa R.",
+    "empty": "Nenhuma peça disponível no momento.",
+    "cta_whatsapp": "Não sabe qual é o seu modelo? Fale com a gente",
+    "link_title": "Peças para o seu AGV Pista GP R",
+    "link_body": "Aerofólios decorados, viseira, mecanismos e mais para o seu capacete original"
   }
 }

@@ -13,6 +13,7 @@ import { useStoreSettings } from "@/components/layout/StoreSettingsProvider";
 import { PaypalButton } from "@/components/checkout/PaypalButton";
 import { StripePaymentModal } from "@/components/checkout/StripePaymentModal";
 import { ManualPaymentInstructions } from "@/components/checkout/ManualPaymentInstructions";
+import { CheckoutTrust } from "@/components/checkout/CheckoutTrust";
 import { getOrder } from "@/lib/api/orders";
 import { createPaypalOrder, createStripeIntent } from "@/lib/api/payments";
 import { ENABLED_PAYMENT_METHODS } from "@/lib/data/paymentMethods";
@@ -177,6 +178,8 @@ export function PayPendingClient({ id }: { id: string }) {
           <ManualPaymentInstructions order={order} pago={order.manual_payment} />
         </div>
 
+        <CheckoutTrust className="mt-6" />
+
         <p className="mt-8 text-center text-xs text-brand-muted">
           {t.rich("contact", {
             email: () => (
@@ -263,6 +266,8 @@ export function PayPendingClient({ id }: { id: string }) {
           <ShieldCheck size={14} className="text-cat-boots" /> {tCheckout("ssl_secure")}
         </p>
       </div>
+
+      <CheckoutTrust className="mt-4" />
 
       <p className="mt-6 text-center text-xs text-brand-muted">
         {t.rich("contact", {

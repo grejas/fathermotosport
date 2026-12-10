@@ -159,6 +159,9 @@ export function CheckoutForm() {
   // Pedido creado y todavía sin pagar (solo tarjeta). Sobrevive al cierre del modal para
   // que reintentar no cree un segundo pedido por la misma compra.
   const [pedidoEnCurso, setPedidoEnCurso] = useState<PedidoCreado | null>(null);
+  // Se decide al tocar "Confirmar" y no cambia con el modal abierto (cambiarlo reiniciaría
+  // el formulario mientras el cliente escribe la tarjeta).
+  const [precargarTarjeta, setPrecargarTarjeta] = useState(true);
   // Mientras haya client_secret el modal está abierto. El carrito NO se vacía hasta que
   // el pago esté confirmado: cerrar el modal no debe obligar a rearmar la compra.
   const [stripeSecret, setStripeSecret] = useState<string | null>(null);
@@ -541,6 +544,7 @@ export function CheckoutForm() {
       // del pedido y del cobro: es lo que más tardaba. Con tarjeta se puede escribir
       // enseguida; el cobro se usa recién al tocar "Pagar".
       setSetupCobro(undefined);
+      setPrecargarTarjeta(form.country !== "MX" && !pedidoEnCurso);
       setMontoCobro(
         Math.max(0, useCartStore.getState().subtotal() - discount + (shippingCost ?? 0)) || null
       );
@@ -1225,7 +1229,10 @@ export function CheckoutForm() {
         open={stripeAbierto}
         clientSecret={stripeSecret}
         modo={stripeModo}
-        monto={stripeModo === "card" ? montoCobro : null}
+        // Envío a México: la tarjeta se cobra en pesos, cuyo monto exacto da el servidor.
+        // El formulario espera ese cobro en vez de precargarse en USD (Stripe exige la misma
+        // moneda). Tampoco se precarga al reusar un pedido en curso: pudo crearse con México.
+        monto={stripeModo === "card" && precargarTarjeta ? montoCobro : null}
         setupFutureUsage={setupCobro}
         configuracionTarjeta={configTarjeta}
         cobro={cobroCuotas}

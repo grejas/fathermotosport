@@ -1,5 +1,6 @@
 "use client";
 
+import { PrecioEnPesos } from "@/components/ui/PrecioEnPesos";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/lib/i18n/navigation";
@@ -82,6 +83,9 @@ export function ProductCard({ product }: { product: Product }) {
             {conDescuento && product.discount_percent > 0 && (
               <span className="badge-red">{formatDiscount(product.discount_percent, locale)}</span>
             )}
+            {conDescuento && product.sale_ends_at && product.discount_percent > 0 && (
+              <span className="badge-gold">12.12</span>
+            )}
             {product.is_new && <span className="badge-gold">{t("new")}</span>}
             {!product.is_new && product.is_popular && <span className="badge-gold">{t("popular")}</span>}
           </div>
@@ -123,6 +127,7 @@ export function ProductCard({ product }: { product: Product }) {
                   {formatPrice(product.price)}
                 </span>
               )}
+              <PrecioEnPesos usd={finalPrice(product)} className="hidden text-xs sm:inline" />
             </div>
 
             <button
