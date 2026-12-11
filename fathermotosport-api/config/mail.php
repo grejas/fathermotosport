@@ -124,4 +124,13 @@ return [
         'name' => env('MAIL_VENTAS_NAME', 'FatherMotoSport Ventas'),
     ],
 
+    /*
+    | Dominios reservados para pruebas (RFC 2606): los pedidos de prueba del checkout
+    | usan correos así y Resend los rechaza, así que las secuencias de ventas los saltan
+    | como internos. En los tests se deja vacío (phpunit.xml): las fábricas usan example.com.
+    */
+    'dominios_prueba' => array_values(array_filter(array_map('trim', explode(',', (string) env(
+        'MAIL_DOMINIOS_PRUEBA', 'example.com,example.org,example.net,.test,.invalid,.example'
+    ))))),
+
 ];
