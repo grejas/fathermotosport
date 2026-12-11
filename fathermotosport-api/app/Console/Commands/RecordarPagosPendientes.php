@@ -20,7 +20,7 @@ use Throwable;
  *
  *   - Pago coordinado (Mercado Pago México, transferencias, cripto): un recordatorio a
  *     las 2 h de creado el pedido y otro cuando faltan 12 h para que venza la reserva.
- *   - Ficha OXXO generada y sin pagar: un recordatorio con la ficha cuando faltan
+ *   - Ficha OXXO generada y sin pagar: la ficha a las 2 h y otra vez cuando faltan
  *     24 h para que venza.
  *
  * Usa cart_recovery_step como marca (1 = primer aviso, 2 = segundo): mientras el pedido
@@ -109,8 +109,10 @@ class RecordarPagosPendientes extends Command
             return [null, null];
         }
 
-        // Stripe pendiente más allá de los 30 min solo queda si tiene ficha OXXO vigente.
-        if ($paso !== 0 || $order->created_at->gt(now()->subMinutes(30))) {
+        // Stripe: solo las fichas OXXO vigentes. Dos avisos con la ficha: a las 2 h de
+        // generada y cuando faltan 24 h para que venza (si al primer aviso ya falta menos
+        // de 24 h, va directo el último).
+        if ($paso >= 2 || $order->created_at->gt(now()->subHours(self::PRIMER_AVISO_HORAS))) {
             return [null, null];
         }
 
@@ -122,12 +124,17 @@ class RecordarPagosPendientes extends Command
             return [null, null];
         }
 
-        if ($ficha && $ficha['vence']->lte(now()->addHours(self::OXXO_HORAS_ANTES))) {
-            // La ficha es el único aviso de OXXO: se marca como 2 para cerrar la serie.
-            return [2, $ficha];
+        if (! $ficha) {
+            return [null, null];
         }
 
-        return [null, null];
+        $ultimo = $ficha['vence']->lte(now()->addHours(self::OXXO_HORAS_ANTES));
+
+        if ($paso === 0) {
+            return [$ultimo ? 2 : 1, $ficha];
+        }
+
+        return $ultimo ? [2, $ficha] : [null, null];
     }
 
     private function motivoParaNoEscribir(Order $order): ?string
@@ -165,7 +172,7 @@ class RecordarPagosPendientes extends Command
 
             return true;
         } catch (Throwable $e) {
-            $order->forceFill(['cart_recovery_step' => $paso === 2 && $ficha ? 0 : $paso - 1])->saveQuietly();
+            $order->forceFill(['cart_recovery_step' => $paso - 1])->saveQuietly();
             Log::error('Recordatorio de pago: falló el envío.', ['pedido' => $order->order_number, 'paso' => $paso, 'error' => $e->getMessage()]);
             $this->warn("  {$order->order_number}: falló el envío del aviso {$paso}.");
 

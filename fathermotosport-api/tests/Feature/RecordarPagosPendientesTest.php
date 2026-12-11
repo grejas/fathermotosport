@@ -122,6 +122,34 @@ class RecordarPagosPendientesTest extends TestCase
         });
     }
 
+    public function test_oxxo_recibe_la_ficha_a_las_2h_y_otra_vez_24h_antes_de_vencer(): void
+    {
+        Mail::fake();
+        $this->fichaOxxo(60);
+        $order = $this->viejo($this->pedidoOxxo(), 60);
+
+        $this->artisan('pagos:recordar-pendientes')->assertSuccessful();
+        Mail::assertNothingSent();
+
+        $this->viejo($order, 130);
+        $this->artisan('pagos:recordar-pendientes')->assertSuccessful();
+        Mail::assertSent(RecordarPagoMail::class, 1);
+        Mail::assertSent(RecordarPagoMail::class, fn (RecordarPagoMail $m) => str_contains($m->render(), 'https://payments.stripe.com/oxxo/voucher/test_123'));
+        $this->assertSame(1, (int) $order->fresh()->cart_recovery_step);
+
+        // Sin cambios no repite.
+        $this->artisan('pagos:recordar-pendientes')->assertSuccessful();
+        Mail::assertSent(RecordarPagoMail::class, 1);
+
+        $this->fichaOxxo(20);
+        $this->artisan('pagos:recordar-pendientes')->assertSuccessful();
+        Mail::assertSent(RecordarPagoMail::class, 2);
+        $this->assertSame(2, (int) $order->fresh()->cart_recovery_step);
+
+        $this->artisan('pagos:recordar-pendientes')->assertSuccessful();
+        Mail::assertSent(RecordarPagoMail::class, 2);
+    }
+
     public function test_oxxo_sin_ficha_se_cancela_como_siempre(): void
     {
         $this->mock(StripeService::class, fn ($m) => $m->shouldReceive('confirmPayment')->andReturn(['status' => 'requires_payment_method']));

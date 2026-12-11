@@ -71,6 +71,12 @@ Schedule::command('pagos:recordar-pendientes')
     ->everyFifteenMinutes()
     ->withoutOverlapping();
 
+// Contacto rápido: a los 10 min de un pedido sin pagar, push al equipo con el WhatsApp
+// del cliente y el mensaje listo (ver pedidos:avisar-sin-pagar).
+Schedule::command('pedidos:avisar-sin-pagar')
+    ->everyFiveMinutes()
+    ->withoutOverlapping();
+
 // WhatsApp de recuperación (plantilla aprobada por Meta): entre 1 h y 24 h del abandono.
 Schedule::command('whatsapp:recuperar')
     ->everyFifteenMinutes()

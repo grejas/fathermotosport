@@ -115,6 +115,7 @@ class MercadoPagoTest extends TestCase
             && $r['items'][0]['currency_id'] === 'MXN'
             && abs($r['items'][0]['unit_price'] - $esperado) < 0.02
             && $r['external_reference'] === $order->id
+            && $r['payment_methods']['installments'] === 12
             && str_contains($r['back_urls']['success'], '/checkout/success?order='.$order->id));
 
         $this->assertDatabaseHas('payments', ['order_id' => $order->id, 'provider' => 'mercadopago', 'currency' => 'MXN', 'status' => 'pending']);
