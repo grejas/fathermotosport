@@ -19,10 +19,13 @@ class CouponController extends Controller
         $data = $request->validate([
             'code' => ['required', 'string', 'max:50'],
             'amount' => ['required', 'numeric', 'min:0'],
+            'items' => ['sometimes', 'array', 'max:50'],
+            'items.*.price' => ['required_with:items', 'numeric', 'min:0'],
+            'items.*.quantity' => ['required_with:items', 'integer', 'min:1', 'max:999'],
         ]);
 
         // Ruta pública: si viene el token, el cliente puede usar sus cupones personales.
-        $result = $this->coupons->validateCoupon($data['code'], (float) $data['amount'], auth('sanctum')->user());
+        $result = $this->coupons->validateCoupon($data['code'], (float) $data['amount'], auth('sanctum')->user(), items: $data['items'] ?? null);
 
         return response()->json([
             'valid' => $result['valid'],

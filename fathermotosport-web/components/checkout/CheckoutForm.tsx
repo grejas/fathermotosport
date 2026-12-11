@@ -406,7 +406,11 @@ export function CheckoutForm() {
   const applyCoupon = async (codigo: string = coupon) => {
     if (!codigo.trim()) return;
     // Del store y no del render: tras refrescar precios el subtotal ya es otro.
-    const res = await validateCoupon(codigo.trim(), useCartStore.getState().subtotal());
+    const res = await validateCoupon(
+      codigo.trim(),
+      useCartStore.getState().subtotal(),
+      useCartStore.getState().items.map((i) => ({ price: i.price, quantity: i.quantity }))
+    );
     if (res.valid) {
       setDiscount(res.discount);
       toast.success(tCart("coupon_applied", { amount: res.discount }));

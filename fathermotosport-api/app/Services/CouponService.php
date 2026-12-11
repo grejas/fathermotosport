@@ -86,7 +86,7 @@ class CouponService
      *
      * @return array{valid: bool, message: string, coupon: ?Coupon, discount: float}
      */
-    public function validateCoupon(string $code, float $amount, ?User $user = null, bool $bloquear = false): array
+    public function validateCoupon(string $code, float $amount, ?User $user = null, bool $bloquear = false, ?array $items = null): array
     {
         // $bloquear: dentro de la transacción del pedido, la fila queda bloqueada hasta
         // el final, para que dos pedidos simultáneos no usen el mismo cupón de un uso.
@@ -118,7 +118,35 @@ class CouponService
             );
         }
 
-        return $this->result(true, __('cupones.valid'), $coupon, $this->discountFor($coupon, $amount));
+        // Cupón solo para productos de más de cierto precio unitario (p. ej. DESCUENTO20: > USD 100):
+        // el descuento se calcula solo sobre esas líneas. Sin el detalle de líneas no se puede saber.
+        $base = $amount;
+        if ($coupon->min_item_price !== null) {
+            $base = self::subtotalElegible($items ?? [], (float) $coupon->min_item_price);
+            if ($base <= 0) {
+                return $this->result(false, __('cupones.min_item_price', ['amount' => $coupon->min_item_price]), $coupon);
+            }
+        }
+
+        return $this->result(true, __('cupones.valid'), $coupon, $this->discountFor($coupon, $base));
+    }
+
+    /**
+     * Suma de las líneas cuyo precio unitario es MAYOR al mínimo.
+     *
+     * @param  array<int, array{price: float|int|string, quantity: int|string}>  $items
+     */
+    public static function subtotalElegible(array $items, float $minimo): float
+    {
+        $suma = 0.0;
+        foreach ($items as $i) {
+            $precio = (float) ($i['price'] ?? 0);
+            if ($precio > $minimo) {
+                $suma += $precio * max(1, (int) ($i['quantity'] ?? 1));
+            }
+        }
+
+        return round($suma, 2);
     }
 
     /**
@@ -142,9 +170,9 @@ class CouponService
      * condicional (solo si quedan usos): si otro pedido lo gastó entre la validación y
      * este punto, se lanza el error y la transacción entera se deshace.
      */
-    public function applyCoupon(string $code, string $orderId, float $amount, ?User $user = null): OrderCoupon
+    public function applyCoupon(string $code, string $orderId, float $amount, ?User $user = null, ?array $items = null): OrderCoupon
     {
-        $validation = $this->validateCoupon($code, $amount, $user, bloquear: true);
+        $validation = $this->validateCoupon($code, $amount, $user, bloquear: true, items: $items);
 
         if (! $validation['valid']) {
             throw ValidationException::withMessages(['coupon_code' => [$validation['message']]]);

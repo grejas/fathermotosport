@@ -43,7 +43,11 @@ export default function CartPage() {
 
   const apply = async (codigo: string = coupon) => {
     if (!codigo.trim()) return;
-    const res = await validateCoupon(codigo.trim(), subtotal);
+    const res = await validateCoupon(
+      codigo.trim(),
+      subtotal,
+      items.map((i) => ({ price: i.price, quantity: i.quantity }))
+    );
     if (res.valid) {
       setDiscount(res.discount);
       toast.success(t("coupon_applied", { amount: res.discount }));

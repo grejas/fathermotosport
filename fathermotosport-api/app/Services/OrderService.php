@@ -127,7 +127,7 @@ class OrderService
             $discount = 0;
             $validCoupon = null;
             if (! empty($data['coupon_code'])) {
-                $validation = $this->coupons->validateCoupon($data['coupon_code'], $subtotal, $user, bloquear: true);
+                $validation = $this->coupons->validateCoupon($data['coupon_code'], $subtotal, $user, bloquear: true, items: array_map(fn ($l) => ['price' => $l['unit_price'], 'quantity' => $l['quantity']], $lines));
                 if (! $validation['valid']) {
                     throw ValidationException::withMessages([
                         'coupon_code' => [$validation['message']],
@@ -238,7 +238,7 @@ class OrderService
 
             // 7. Registrar y consumir el cupón.
             if ($validCoupon) {
-                $this->coupons->applyCoupon($data['coupon_code'], $order->id, $subtotal, $user);
+                $this->coupons->applyCoupon($data['coupon_code'], $order->id, $subtotal, $user, array_map(fn ($l) => ['price' => $l['unit_price'], 'quantity' => $l['quantity']], $lines));
             }
 
             // 8. A la cuenta le faltaban teléfono o país (antigua o de Google): se toman

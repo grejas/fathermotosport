@@ -15,6 +15,7 @@ class Coupon extends Model
         'type',
         'value',
         'minimum_amount',
+        'min_item_price',
         'max_uses',
         'used_count',
         'start_date',
@@ -26,6 +27,7 @@ class Coupon extends Model
     protected $casts = [
         'value' => 'decimal:2',
         'minimum_amount' => 'decimal:2',
+        'min_item_price' => 'decimal:2',
         'max_uses' => 'integer',
         'used_count' => 'integer',
         'start_date' => 'datetime',
