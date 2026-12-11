@@ -52,6 +52,11 @@ class CouponResource extends Resource
                 ->numeric()
                 ->prefix('$')
                 ->default(0),
+            Forms\Components\TextInput::make('min_item_price')
+                ->label('Solo productos de más de')
+                ->numeric()
+                ->prefix('$')
+                ->helperText('Vacío = aplica a todo el carrito. Con valor: el descuento solo cuenta productos con precio unitario mayor a este monto.'),
             Forms\Components\TextInput::make('max_uses')
                 ->label('Usos máximos')
                 ->numeric()
