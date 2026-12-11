@@ -7,6 +7,8 @@
  * Cualquier otra imagen (locales, GIF, SVG, otros dominios) sale tal cual.
  */
 const ORIGEN = "https://api.fathermotosport.com/storage/";
+/** Mismo archivo, servido desde el dominio de la tienda (rewrite en next.config.mjs). */
+const MISMO_DOMINIO = "/media/";
 const ANCHOS = [320, 640, 960, 1280, 1920];
 const CONVERTIBLE = /\.(jpe?g|png|webp)$/i;
 
@@ -28,8 +30,9 @@ export default function imageLoader({ src, width }: { src: string; width: number
   if (!src.startsWith(ORIGEN)) return src;
 
   const ruta = src.slice(ORIGEN.length).split(/[?#]/)[0];
-  if (ruta.startsWith("v/") || !CONVERTIBLE.test(ruta)) return src;
+  if (ruta.startsWith("v/")) return `${MISMO_DOMINIO}${ruta}`;
+  if (!CONVERTIBLE.test(ruta)) return src;
 
   const ancho = ANCHOS.find((a) => a >= width) ?? ANCHOS[ANCHOS.length - 1];
-  return `${ORIGEN}v/${ancho}/${codificar(ruta)}.webp`;
+  return `${MISMO_DOMINIO}v/${ancho}/${codificar(ruta)}.webp`;
 }
