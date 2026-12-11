@@ -2,8 +2,8 @@
 
 return [
     'subject' => 'Your :product is still waiting, now :pct% off',
-    'subject_fixed' => 'Your :product with USD :amount off, today only',
-    'offer_fixed' => 'Get it in time for Christmas with USD :amount off using coupon :code. It expires today, :date at :hour (:zone).',
+    'subject_fixed' => 'Your :product with USD :amount off, for a few hours only',
+    'offer_fixed' => 'Get it in time for Christmas with USD :amount off using coupon :code. It expires on :date at :hour (:zone).',
     'zone_mx' => 'Mexico City time',
     'zone_es' => 'Spain time',
     'zone_us' => 'US Central time',
