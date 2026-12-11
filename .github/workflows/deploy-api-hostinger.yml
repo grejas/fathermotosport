@@ -52,8 +52,11 @@ jobs:
           WA_PHONE_ID: ${{ secrets.WA_PHONE_ID }}
           WA_WABA_ID: ${{ secrets.WA_WABA_ID }}
           MANYCHAT_API_KEY: ${{ secrets.MANYCHAT_API_KEY }}
+          MP_TOKEN: ${{ secrets.MERCADOPAGO_ACCESS_TOKEN }}
+          MP_PUBLIC: ${{ secrets.MERCADOPAGO_PUBLIC_KEY }}
+          MP_WEBHOOK: ${{ secrets.MERCADOPAGO_WEBHOOK_SECRET }}
           SCRIPT: ${{ inputs.script }}
-        if: ${{ startsWith(inputs.script, 'wa-') }}
+        if: ${{ startsWith(inputs.script, 'wa-') || startsWith(inputs.script, 'mp-') }}
         run: |
           # Solo para scripts wa-*: deja un archivo temporal (600) que el script vuelca al .env y borra.
           # Cada credencial va solo si su secret existe; el script vuelca al .env las que lleguen.
@@ -62,6 +65,12 @@ jobs:
               printf 'WHATSAPP_TOKEN=%s\nWHATSAPP_PHONE_ID=%s\nWHATSAPP_WABA_ID=%s\n' "$WA_TOKEN" "$WA_PHONE_ID" "$WA_WABA_ID"
             fi
             [ -n "$MANYCHAT_API_KEY" ] && printf 'MANYCHAT_API_KEY=%s\n' "$MANYCHAT_API_KEY"
+            # Mercado Pago solo para scripts mp-*.
+            if [ "${SCRIPT#mp-}" != "$SCRIPT" ]; then
+              [ -n "$MP_TOKEN" ] && printf 'MERCADOPAGO_ACCESS_TOKEN=%s\n' "$MP_TOKEN"
+              [ -n "$MP_PUBLIC" ] && printf 'MERCADOPAGO_PUBLIC_KEY=%s\n' "$MP_PUBLIC"
+              [ -n "$MP_WEBHOOK" ] && printf 'MERCADOPAGO_WEBHOOK_SECRET=%s\n' "$MP_WEBHOOK"
+            fi
             true
           } > /tmp/wa_env
           [ -s /tmp/wa_env ] || { echo "Sin secrets de WhatsApp/ManyChat: se usa lo que ya tenga el .env"; rm -f /tmp/wa_env; exit 0; }

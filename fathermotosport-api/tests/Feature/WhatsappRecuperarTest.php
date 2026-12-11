@@ -81,9 +81,9 @@ class WhatsappRecuperarTest extends TestCase
     public function test_fuera_de_ventana_pagados_y_quien_compro_despues_no_reciben(): void
     {
         $this->meta();
-        $this->abandonado([], 30);              // muy reciente
+        $this->abandonado([], 15);              // muy reciente
         $this->abandonado([], 60 * 30);         // muy viejo
-        $this->abandonado(['payment_method' => 'mercadopago_mx']);
+        $this->abandonado(['payment_method' => 'binance_pay']); // pago coordinado a mano
         $compro = $this->abandonado([], 120, '5511111111');
         Order::create(['address_id' => $compro->address_id, 'guest_email' => $compro->guest_email, 'status' => 'processing',
             'subtotal' => 129, 'discount' => 0, 'shipping' => 0, 'tax' => 0, 'total' => 129, 'payment_status' => 'paid',
@@ -168,5 +168,19 @@ class WhatsappRecuperarTest extends TestCase
         Http::assertNotSent(fn ($r) => str_ends_with($r->url(), '/messages'));
         $this->assertNotNull($order->fresh()->whatsapp_recovery_sent_at);
         $this->assertNull($order->fresh()->whatsapp_recovery_error);
+    }
+
+    public function test_mercado_pago_pendiente_y_desde_30_minutos_si_reciben(): void
+    {
+        $this->meta();
+        $mp = $this->abandonado(['payment_method' => 'mercadopago_mx', 'status' => 'pending'], 40, '5522222222');
+        $stripe = $this->abandonado([], 35, '5533333333');
+        $oxxo = $this->abandonado(['status' => 'pending'], 40, '5544444444'); // ficha OXXO vigente: va por correo
+
+        $this->artisan('whatsapp:recuperar')->assertSuccessful();
+
+        $this->assertNotNull($mp->fresh()->whatsapp_recovery_sent_at);
+        $this->assertNotNull($stripe->fresh()->whatsapp_recovery_sent_at);
+        $this->assertNull($oxxo->fresh()->whatsapp_recovery_sent_at);
     }
 }
