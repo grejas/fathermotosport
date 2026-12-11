@@ -11,7 +11,7 @@ PHP=/opt/alt/php82/usr/bin/php
 $PHP artisan tinker --execute='
 [, $compradores] = App\Services\CampanaManual::compradores();
 $ped = App\Models\Order::query()->where("payment_status","!=","paid")->where("created_at",">=",now()->subDays(45))
-  ->whereHas("items.variant.product", fn($q)=>$q->where("name","like","%Pista GP%"))->with("items.variant.product","user")->orderByDesc("created_at")->get();
+  ->whereHas("items.variant.product", fn($q)=>$q->where("name","like","Casco%Pista GP%"))->with("items.variant.product","user")->orderByDesc("created_at")->get();
 $vistos=[]; $sel=[];
 foreach ($ped as $o) { $e=mb_strtolower(trim((string)$o->emailDelCliente())); if(!$e||isset($vistos[$e])) continue; $vistos[$e]=1;
   if (in_array($e,$compradores,true)) { echo "G| ".$o->order_number." omitido: ya compró o tiene pedido en curso".PHP_EOL; continue; }
