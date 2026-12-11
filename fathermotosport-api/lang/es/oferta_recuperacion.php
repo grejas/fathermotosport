@@ -2,8 +2,8 @@
 
 return [
     'subject' => 'Tu :product te sigue esperando, con :pct % de descuento',
-    'subject_fixed' => 'Tu :product con USD :amount de descuento, solo por hoy',
-    'offer_fixed' => 'Para que te lo lleves esta Navidad, tienes USD :amount de descuento con el cupón :code. Vence hoy, :date a las :hour (:zone).',
+    'subject_fixed' => 'Tu :product con USD :amount de descuento, por pocas horas',
+    'offer_fixed' => 'Para que te lo lleves esta Navidad, tienes USD :amount de descuento con el cupón :code. Vence el :date a las :hour (:zone).',
     'zone_mx' => 'hora del centro de México',
     'zone_es' => 'hora de España',
     'zone_us' => 'hora del centro de EE. UU.',
