@@ -10,16 +10,19 @@ use RuntimeException;
 
 /**
  * Recuperación de pedidos sin pagar por WhatsApp Cloud API: un mensaje con plantilla
- * aprobada por Meta, entre 1 h y 24 h después de creado el pedido, con un botón que
+ * aprobada por Meta, entre 30 min y 24 h después de creado el pedido, con un botón que
  * reconstruye el carrito (/r/{código}). Mismas exclusiones que los correos de
  * recuperación: ya compró, tiene un pedido más nuevo, se dio de baja, es del equipo,
  * está en revisión, es venta cruzada o pago coordinado. Nunca imprime números.
  */
 class RecuperacionWhatsapp
 {
-    public const DESDE_MINUTOS = 60;
+    public const DESDE_MINUTOS = 30;
 
     public const HASTA_HORAS = 24;
+
+    /** Métodos manuales cuyo pedido pendiente sí se recupera por WhatsApp. */
+    public const METODOS_PENDIENTES = ['mercadopago_mx'];
 
     /** Prefijo telefónico por país (como se guarda en la dirección). */
     public const PREFIJOS = [
@@ -166,11 +169,15 @@ class RecuperacionWhatsapp
         return Order::query()
             ->with(['address', 'user', 'items'])
             ->where('payment_status', '!=', 'paid')
-            ->where('status', 'cancelled')
+            // Cancelados por abandono, o pendientes de Mercado Pago (link manual que nunca se paga
+            // y no se cancela solo): son la mayoría de los pedidos perdidos de México.
+            ->where(fn ($q) => $q->where('status', 'cancelled')
+                ->orWhere(fn ($q) => $q->where('status', 'pending')->whereIn('payment_method', self::METODOS_PENDIENTES)))
             ->whereNull('whatsapp_recovery_sent_at')
             ->whereNull('attention_reason')
             ->whereNull('upsell_of_order_id')
-            ->where(fn ($q) => $q->whereNull('payment_method')->orWhereNotIn('payment_method', Order::METODOS_CON_COORDINACION_MANUAL))
+            ->where(fn ($q) => $q->whereNull('payment_method')
+                ->orWhereNotIn('payment_method', array_diff(Order::METODOS_CON_COORDINACION_MANUAL, self::METODOS_PENDIENTES)))
             ->whereBetween('created_at', [now()->subHours(self::HASTA_HORAS), now()->subMinutes(self::DESDE_MINUTOS)])
             ->orderBy('created_at')
             ->get();
