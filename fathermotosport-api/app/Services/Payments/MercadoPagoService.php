@@ -20,6 +20,9 @@ class MercadoPagoService
 
     public const MONEDA = 'MXN';
 
+    /** Cuotas máximas que se ofrecen con tarjeta en el checkout de Mercado Pago. */
+    public const CUOTAS_MAXIMAS = 12;
+
     /** ¿Hay Access Token cargado en el .env? Sin él, el botón no se ofrece. */
     public static function configurado(): bool
     {
@@ -69,6 +72,9 @@ class MercadoPagoService
                     'pending' => $exito,
                 ],
                 'auto_return' => 'approved',
+                // Hasta 12 cuotas con tarjeta: Mercado Pago muestra las opciones (y los meses
+                // sin intereses, si la cuenta tiene la promoción activa) en su checkout.
+                'payment_methods' => ['installments' => self::CUOTAS_MAXIMAS],
                 'statement_descriptor' => 'FATHERMOTOSPORT',
                 'notification_url' => url('/api/v1/webhooks/mercadopago'),
             ])->throw()->json();
