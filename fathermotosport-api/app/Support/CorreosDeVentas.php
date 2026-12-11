@@ -87,10 +87,30 @@ final class CorreosDeVentas
         }
     }
 
-    /** Correos internos (pruebas del equipo): nunca reciben la secuencia. */
+    /**
+     * Correos internos o de prueba: nunca reciben la secuencia. Incluye los del equipo y
+     * los dominios reservados para pruebas de config('mail.dominios_prueba'), que Resend
+     * rechaza y solo aparecen en pedidos de prueba del checkout.
+     */
     public static function esInterno(?string $email): bool
     {
-        return (bool) preg_match('/@fathermotosport\.com$/i', trim((string) $email));
+        $email = trim((string) $email);
+
+        if (preg_match('/@fathermotosport\.com$/i', $email)) {
+            return true;
+        }
+
+        $dominio = strtolower((string) substr(strrchr($email, '@') ?: '', 1));
+        foreach ((array) config('mail.dominios_prueba', []) as $prueba) {
+            $prueba = strtolower((string) $prueba);
+            if ($dominio !== '' && $prueba !== '' && (str_starts_with($prueba, '.')
+                ? str_ends_with($dominio, $prueba)
+                : ($dominio === $prueba || str_ends_with($dominio, '.'.$prueba)))) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /** Nombre de pila para el saludo, o null si no hay uno usable. */
