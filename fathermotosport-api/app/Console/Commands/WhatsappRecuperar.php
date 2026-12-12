@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Services\Payments\PagoEnCurso;
 use App\Services\WhatsApp\RecuperacionWhatsapp;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -21,7 +22,7 @@ class WhatsappRecuperar extends Command
 
     protected $description = 'Envía por WhatsApp el recordatorio de los pedidos que quedaron sin pagar (1 h a 24 h).';
 
-    public function handle(RecuperacionWhatsapp $wa): int
+    public function handle(RecuperacionWhatsapp $wa, PagoEnCurso $pagoEnCurso): int
     {
         if (! $wa->configurado()) {
             $this->warn('WhatsApp Cloud API sin configurar (WHATSAPP_TOKEN / PHONE_ID / WABA_ID): no se envía nada.');
@@ -66,6 +67,20 @@ class WhatsappRecuperar extends Command
                 $this->line("  {$order->order_number}: no se escribe ({$motivo}).");
 
                 continue;
+            }
+            if ($order->status === 'pending' && ! in_array($order->payment_method, RecuperacionWhatsapp::METODOS_PENDIENTES, true)) {
+                try {
+                    if ($pagoEnCurso($order)) {
+                        $this->line("  {$order->order_number}: pago en curso en la pasarela, no se escribe.");
+
+                        continue;
+                    }
+                } catch (Throwable $e) {
+                    Log::warning('WhatsApp recuperación: no se pudo consultar la pasarela.', ['pedido' => $order->order_number, 'error' => $e::class]);
+                    $this->line("  {$order->order_number}: no se pudo consultar la pasarela, no se escribe.");
+
+                    continue;
+                }
             }
             $idioma = $order->idioma();
             if (! $simular && ! in_array($idioma, $aprobados, true)) {

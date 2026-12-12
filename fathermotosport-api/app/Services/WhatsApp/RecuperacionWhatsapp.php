@@ -10,14 +10,14 @@ use RuntimeException;
 
 /**
  * Recuperación de pedidos sin pagar por WhatsApp Cloud API: un mensaje con plantilla
- * aprobada por Meta, entre 30 min y 24 h después de creado el pedido, con un botón que
+ * aprobada por Meta, entre 15 min y 24 h después de creado el pedido, con un botón que
  * reconstruye el carrito (/r/{código}). Mismas exclusiones que los correos de
  * recuperación: ya compró, tiene un pedido más nuevo, se dio de baja, es del equipo,
  * está en revisión, es venta cruzada o pago coordinado. Nunca imprime números.
  */
 class RecuperacionWhatsapp
 {
-    public const DESDE_MINUTOS = 30;
+    public const DESDE_MINUTOS = 15;
 
     public const HASTA_HORAS = 24;
 
@@ -169,10 +169,10 @@ class RecuperacionWhatsapp
         return Order::query()
             ->with(['address', 'user', 'items'])
             ->where('payment_status', '!=', 'paid')
-            // Cancelados por abandono, o pendientes de Mercado Pago (link manual que nunca se paga
-            // y no se cancela solo): son la mayoría de los pedidos perdidos de México.
-            ->where(fn ($q) => $q->where('status', 'cancelled')
-                ->orWhere(fn ($q) => $q->where('status', 'pending')->whereIn('payment_method', self::METODOS_PENDIENTES)))
+            // Cancelados por abandono o todavía pendientes (desde los 15 min, antes de que
+            // orders:cancel-abandoned los cancele a los 30). Si el pago sigue en curso en la
+            // pasarela (3-D Secure, ficha OXXO, PayPal aprobado), whatsapp:recuperar no escribe.
+            ->whereIn('status', ['cancelled', 'pending'])
             ->whereNull('whatsapp_recovery_sent_at')
             ->whereNull('attention_reason')
             ->whereNull('upsell_of_order_id')
