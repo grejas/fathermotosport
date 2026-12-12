@@ -729,7 +729,7 @@ export function CheckoutForm() {
     );
 
   return (
-    <form ref={formRef} onSubmit={submit} className="grid gap-8 lg:grid-cols-[1fr_320px]">
+    <form ref={formRef} onSubmit={submit} className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="space-y-6">
         {/* Sin sesión: se ofrece entrar o registrarse antes de pagar, así el pedido
             queda asociado a la cuenta. Con sesión iniciada no aparece nada. */}
