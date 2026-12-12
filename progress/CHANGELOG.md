@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-11 — Diagnóstico de ventas, checkout móvil y recuperación (PR #205, #208, #209, #211)
+- **Checkout móvil roto desde el 8-dic (PR #211):** la tira de reseñas del checkout (`CheckoutReviews`, commit 9e1a7cf del 8-dic) ensanchaba la grilla sin columnas y el formulario medía ~796 px en un celular de 390. Se fija `grid-cols-1` / `minmax(0,1fr)`. Verificado en producción: 390 px en checkout y ficha. Coincide con la caída de ventas (Meta: 203 inicios de checkout y 1 compra en 7 días).
+- PR #205: correos de dominios de prueba (example.com, .test…) se tratan como internos (`MAIL_DOMINIOS_PRUEBA`).
+- PR #208: ficha OXXO por correo a las 2 h y 24 h antes de vencer; push al equipo a los 10 min de un pedido sin pagar con link de WhatsApp y mensaje listo (`pedidos:avisar-sin-pagar`); Checkout Pro de Mercado Pago con hasta 12 cuotas.
+- PR #209: `whatsapp:recuperar` desde 30 min (antes 60) e incluye pendientes de `mercadopago_mx`. El workflow entrega `MERCADOPAGO_*` a scripts `mp-*` (`scripts/mp-credenciales.sh` los pasa al .env y verifica sin cobrar).
+- **Bloqueo:** Meta rechaza el envío del WhatsApp automático ("Application does not have permission"): el número está en coexistencia con ManyChat. Se activa con el secret `MANYCHAT_API_KEY` (+ saldo en la billetera de WhatsApp de ManyChat) y `scripts/wa-manychat-setup.sh`. Plantillas `fms_pedido_pendiente` es/en/pt APPROVED.
+- Mercado Pago: sin credenciales de API (token vacío). Meses sin intereses posibles con el link de pago (Tu negocio → Costos → Checkout); pendiente que Gerson los active y elija plazos (recomendado 3 y 6, desde ~MXN 3,000).
+- Píxel: valores de AddToCart revisados por campaña, coherentes con los precios (no hay inflación).
+- FMS-0170 marcado como contactado a mano (no recibe el WhatsApp automático).
+
 ## 2026-12-10 — Promo 12.12 (PR #196)
 - Precios con fin el 13-dic 00:00 hora de Bolivia (`sale_ends_at` 04:00 UTC): cascos de 430 a 399; hoodies (cat. 9) -15%; guantes (cat. 2) -10%; repuestos AGV Pista GP R (15 productos de la cat. 10 y el pinlock) -10%. 107 productos en oferta; al vencer vuelven solos al precio de lista. Script `promo-1212-precios.sh`.
 - Web: bloque 12.12 en la home con cuenta regresiva (`Promo1212`, reemplaza al 11.11), catálogo `?on_sale=1` con franja, etiqueta «12.12» en las tarjetas y banner «Oferta 12.12» en la ficha.
