@@ -61,7 +61,11 @@ class Order extends Model
     use HasUuid;
 
     /** Campos de origen (UTM e ids de clic) que se guardan con el pedido. */
-    public const CAMPOS_ORIGEN = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'landing', 'ttclid', 'fbclid', 'gclid'];
+    public const CAMPOS_ORIGEN = [
+        'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'landing', 'ttclid', 'fbclid', 'gclid',
+        // Desde dic-2026 (lib/attribution.ts): canal, fuente, sitio de donde vino, tipo de clic y primer origen.
+        'channel', 'source', 'referrer', 'click', 'first_channel', 'first_source', 'first_campaign',
+    ];
 
     /**
      * Origen limpio: solo los campos conocidos, texto de hasta 200 caracteres. Null si no
