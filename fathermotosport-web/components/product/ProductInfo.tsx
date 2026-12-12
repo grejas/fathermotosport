@@ -251,7 +251,7 @@ export function ProductInfo({
         </div>
       </div>
 
-      <div className="flex items-baseline gap-3">
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <span className="text-3xl font-extrabold text-brand-white">
           {formatPrice(unitPrice)}
         </span>
