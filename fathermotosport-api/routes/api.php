@@ -12,6 +12,7 @@ use App\Http\Controllers\Api\CartController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\CouponController;
 use App\Http\Controllers\Api\FlashPromoController;
+use App\Http\Controllers\Api\InvitacionResenaController;
 use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\PaymentController;
 use App\Http\Controllers\Api\PerfilPendienteController;
@@ -26,8 +27,8 @@ use App\Http\Controllers\Api\StoreSettingsController;
 use App\Http\Controllers\Api\TaxController;
 use App\Http\Controllers\Api\UpsellController;
 use App\Http\Controllers\Api\UserController;
-use App\Http\Controllers\Api\InvitacionResenaController;
 use App\Http\Controllers\Api\VentasController;
+use App\Http\Controllers\Api\VisitController;
 use App\Http\Controllers\Api\VisorColorController;
 use App\Http\Controllers\Api\WithdrawalController;
 use Illuminate\Support\Facades\Route;
@@ -177,6 +178,9 @@ Route::prefix('v1')->group(function () {
     Route::post('/products/{slug}/stock-alert', [StockAlertController::class, 'store'])->middleware('throttle:6,1');
 
     // Popup de la web: email (+ WhatsApp) a cambio de un cupón de 10–25 %.
+    // De dónde llega cada visita (una por sesión; la reenvía /api/visit de la web).
+    Route::post('/visits', [VisitController::class, 'store'])->middleware('throttle:visits');
+
     Route::post('/popup/spin', [PopupLeadController::class, 'spin'])->middleware('throttle:20,1');
     Route::post('/popup/lead', [PopupLeadController::class, 'store'])->middleware('throttle:6,1');
     // Correos de ventas@ (recuperación de carrito y pedido de reseña): se abren sin

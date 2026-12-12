@@ -7,7 +7,10 @@ use App\Observers\OrderPushObserver;
 use App\Services\Push\WebPush;
 use Filament\Support\Facades\FilamentView;
 use Filament\View\PanelsRenderHook;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -27,6 +30,13 @@ class AppServiceProvider extends ServiceProvider
     {
         // Aviso al celular del equipo: pedido nuevo / pedido pagado.
         Order::observe(OrderPushObserver::class);
+
+        // Visitas: llegan todas desde los servidores de Vercel (/api/visit), así que el límite
+        // va por la IP del visitante que reenvía la web, más un tope general por minuto.
+        RateLimiter::for('visits', fn (Request $r) => [
+            Limit::perMinute(30)->by('visita:'.($r->header('X-Visitor-Ip') ?: $r->ip())),
+            Limit::perMinute(3000)->by('visitas-total'),
+        ]);
 
         // Panel instalable como app (ícono en la pantalla de inicio) + notificaciones push.
         // Se registra acá para no tocar AdminPanelProvider.
