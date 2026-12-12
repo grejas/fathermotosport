@@ -42,10 +42,19 @@ class RecuperarPagosPendientes extends Command
     public const VENTANA_ABANDONO_MINUTOS = 30;
 
     /**
-     * Estados de un PaymentIntent en los que el cobro sigue su curso (3-D Secure,
-     * procesando) o ya entró y el webhook todavía no llegó: no es momento de avisar.
+     * Estados de un PaymentIntent en los que el cobro sigue su curso (procesando) o ya
+     * entró y el webhook todavía no llegó: no es momento de avisar. requires_action se
+     * decide aparte (ver stripeEnCurso): puede ser 3-D Secure o una ficha OXXO.
      */
-    private const STRIPE_EN_CURSO = ['processing', 'requires_action', 'requires_capture', 'succeeded'];
+    private const STRIPE_EN_CURSO = ['processing', 'requires_capture', 'succeeded'];
+
+    /**
+     * Minutos que se le dan a la verificación del banco (3-D Secure). Normalmente se
+     * resuelve en uno o dos; si a los 15 sigue sin terminar, el cliente la abandonó y
+     * el cobro ya no puede entrar sin él, así que se le avisa (antes de que a los 30 se
+     * cancele el pedido y la ventana de este aviso se cierre).
+     */
+    public const MINUTOS_VERIFICACION_BANCO = 15;
 
     /** Orden de PayPal aprobada por el cliente o ya cobrada. */
     private const PAYPAL_EN_CURSO = ['APPROVED', 'COMPLETED'];
@@ -143,11 +152,7 @@ class RecuperarPagosPendientes extends Command
         foreach ($order->payments->where('status', 'pending') as $payment) {
             /** @var Payment $payment */
             $enCurso = match ($payment->provider) {
-                'stripe' => in_array(
-                    $this->stripe->confirmPayment($payment->transaction_id)['status'] ?? null,
-                    self::STRIPE_EN_CURSO,
-                    true
-                ),
+                'stripe' => $this->stripeEnCurso($this->stripe->confirmPayment($payment->transaction_id), $payment),
                 'paypal' => in_array(
                     $this->paypal->getOrder($payment->transaction_id)['status'] ?? null,
                     self::PAYPAL_EN_CURSO,
@@ -162,6 +167,26 @@ class RecuperarPagosPendientes extends Command
         }
 
         return false;
+    }
+
+    /** @param  array<string,mixed>  $intent */
+    private function stripeEnCurso(array $intent, Payment $payment): bool
+    {
+        $estado = $intent['status'] ?? null;
+
+        if ($estado !== 'requires_action') {
+            return in_array($estado, self::STRIPE_EN_CURSO, true);
+        }
+
+        // Ficha OXXO: el cliente paga en tienda dentro de 3 días. No es un abandono y
+        // tiene sus propios recordatorios (pagos:recordar-pendientes).
+        if (($intent['next_action']['type'] ?? null) === 'oxxo_display_details') {
+            return true;
+        }
+
+        // 3-D Secure: en curso mientras el cliente tenga tiempo razonable de terminarla.
+        return $payment->created_at === null
+            || $payment->created_at->gt(now()->subMinutes(self::MINUTOS_VERIFICACION_BANCO));
     }
 
     /**
