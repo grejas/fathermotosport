@@ -6,12 +6,14 @@ use App\Models\Address;
 use App\Models\Category;
 use App\Models\Order;
 use App\Models\OrderItem;
+use App\Models\Payment;
 use App\Models\Product;
 use App\Models\ProductVariant;
 use App\Services\WhatsApp\RecuperacionWhatsapp;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
+use Mockery;
 use Tests\TestCase;
 
 /** WhatsApp de recuperación: número, ventana, exclusiones, envío único y enlace del botón. */
@@ -81,7 +83,7 @@ class WhatsappRecuperarTest extends TestCase
     public function test_fuera_de_ventana_pagados_y_quien_compro_despues_no_reciben(): void
     {
         $this->meta();
-        $this->abandonado([], 15);              // muy reciente
+        $this->abandonado([], 10);              // muy reciente
         $this->abandonado([], 60 * 30);         // muy viejo
         $this->abandonado(['payment_method' => 'binance_pay']); // pago coordinado a mano
         $compro = $this->abandonado([], 120, '5511111111');
@@ -170,17 +172,26 @@ class WhatsappRecuperarTest extends TestCase
         $this->assertNull($order->fresh()->whatsapp_recovery_error);
     }
 
-    public function test_mercado_pago_pendiente_y_desde_30_minutos_si_reciben(): void
+    public function test_desde_15_minutos_pendientes_salvo_pago_en_curso(): void
     {
         $this->meta();
-        $mp = $this->abandonado(['payment_method' => 'mercadopago_mx', 'status' => 'pending'], 40, '5522222222');
-        $stripe = $this->abandonado([], 35, '5533333333');
-        $oxxo = $this->abandonado(['status' => 'pending'], 40, '5544444444'); // ficha OXXO vigente: va por correo
+        $stripe = Mockery::mock(\App\Services\Payments\StripeService::class);
+        $stripe->shouldReceive('confirmPayment')->with('pi_oxxo')->andReturn(['status' => 'requires_action']);
+        $stripe->shouldReceive('confirmPayment')->with('pi_tarjeta')->andReturn(['status' => 'requires_payment_method']);
+        $this->app->instance(\App\Services\Payments\StripeService::class, $stripe);
+
+        $mp = $this->abandonado(['payment_method' => 'mercadopago_mx', 'status' => 'pending'], 20, '5522222222');
+        $tarjeta = $this->abandonado(['status' => 'pending'], 16, '5533333333');
+        $oxxo = $this->abandonado(['status' => 'pending'], 20, '5544444444');
+        $reciente = $this->abandonado(['status' => 'pending'], 10, '5566666666');
+        Payment::create(['order_id' => $tarjeta->id, 'provider' => 'stripe', 'transaction_id' => 'pi_tarjeta', 'amount' => 129, 'currency' => 'USD', 'status' => 'pending']);
+        Payment::create(['order_id' => $oxxo->id, 'provider' => 'stripe', 'transaction_id' => 'pi_oxxo', 'amount' => 129, 'currency' => 'USD', 'status' => 'pending']);
 
         $this->artisan('whatsapp:recuperar')->assertSuccessful();
 
         $this->assertNotNull($mp->fresh()->whatsapp_recovery_sent_at);
-        $this->assertNotNull($stripe->fresh()->whatsapp_recovery_sent_at);
+        $this->assertNotNull($tarjeta->fresh()->whatsapp_recovery_sent_at);
         $this->assertNull($oxxo->fresh()->whatsapp_recovery_sent_at);
+        $this->assertNull($reciente->fresh()->whatsapp_recovery_sent_at);
     }
 }
