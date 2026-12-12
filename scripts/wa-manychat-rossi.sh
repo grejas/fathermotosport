@@ -4,8 +4,13 @@
 # producto_url y wa_link si faltan. No crea disparadores (la API no lo permite). No imprime la clave ni contactos.
 set -u
 cd /home/u206357267/domains/fathermotosport.com/api || exit 1
+# La clave llega del secret MANYCHAT_API_KEY en ~/.wa_env (solo scripts wa-*); se usa en memoria y se borra.
+MC_KEY=""
+[ -f ~/.wa_env ] && MC_KEY=$(grep "^MANYCHAT_API_KEY=" ~/.wa_env | cut -d= -f2-)
+rm -f ~/.wa_env
+export MC_KEY
 /opt/alt/php82/usr/bin/php artisan tinker --execute='
-$k = (string) config("whatsapp.manychat.api_key");
+$k = (string) (getenv("MC_KEY") ?: config("whatsapp.manychat.api_key"));
 if ($k === "") { echo "M| sin clave de ManyChat".PHP_EOL; return; }
 $h = fn () => Illuminate\Support\Facades\Http::withToken($k)->baseUrl("https://api.manychat.com")->acceptJson()->timeout(20);
 $get = function ($u) use ($h) { $r = $h()->get($u); return [$r->status(), $r->json()]; };
