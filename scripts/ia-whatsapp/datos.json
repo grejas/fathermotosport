@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-07",
+ "fecha": "2026-12-14",
  "pagos": {
   "sepa": true,
   "us_bank": true,
@@ -291,7 +291,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-american",
-   "nombre": "Casco compatible con AGV Pista GP R American",
+   "nombre": "Casco AGV Pista GP R American compatible",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -305,7 +305,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-black",
-   "nombre": "Casco compatible con AGV Pista GP R Black",
+   "nombre": "Casco AGV Pista GP R Black compatible",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -319,7 +319,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-carbon-iridium",
-   "nombre": "Casco compatible con AGV Pista GP R Carbon Iridium",
+   "nombre": "Casco AGV Pista GP R Carbon Iridium compatible",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -333,7 +333,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-ducati-panigale-v4s",
-   "nombre": "Casco compatible con AGV Pista GP R Ducati Panigale V4S",
+   "nombre": "Casco AGV Pista GP R Ducati Panigale V4S compatible",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -346,7 +346,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-futuro-carbonio-forjado",
-   "nombre": "Casco compatible con AGV Pista GP R Futuro / Carbonio Forjado",
+   "nombre": "Casco AGV Pista GP R Futuro / Carbonio Forjado compatible",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -360,7 +360,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-gloss-black",
-   "nombre": "Casco compatible con AGV Pista GP R Gloss Black",
+   "nombre": "Casco AGV Pista GP R Gloss Black compatible",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -374,7 +374,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-gold",
-   "nombre": "Casco compatible con AGV Pista GP R Gold",
+   "nombre": "Casco AGV Pista GP R Gold compatible",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -388,7 +388,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-gran-premio-carbonitaly",
-   "nombre": "Casco compatible con AGV Pista GP R Gran Premio Carbon / Italy",
+   "nombre": "Casco AGV Pista GP R Gran Premio Carbon / Italy compatible",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -402,7 +402,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-joan-mir-leopard",
-   "nombre": "Casco compatible con AGV Pista GP R Joan Mir Leopard",
+   "nombre": "Casco AGV Pista GP R Joan Mir Leopard compatible",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -416,7 +416,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-joan-mir-monster-2021",
-   "nombre": "Casco compatible con AGV Pista GP R Joan Mir Monster 2021",
+   "nombre": "Casco AGV Pista GP R Joan Mir Monster 2021 compatible",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -430,7 +430,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-joan-mir-world-champion",
-   "nombre": "Casco compatible con AGV Pista GP R Joan Mir World Champion",
+   "nombre": "Casco AGV Pista GP R Joan Mir World Champion compatible",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -443,7 +443,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-missano-2-2021",
-   "nombre": "Casco compatible con AGV Pista GP R Misano 2 2021",
+   "nombre": "Casco AGV Pista GP R Misano 2 2021 compatible",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -457,7 +457,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-missano-2021-pink",
-   "nombre": "Casco compatible con AGV Pista GP R Misano 2021 Pink",
+   "nombre": "Casco AGV Pista GP R Misano 2021 Pink compatible",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -471,7 +471,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-missano-hans-2014",
-   "nombre": "Casco compatible con AGV Pista GP R Misano Hands 2014",
+   "nombre": "Casco AGV Pista GP R Misano Hands 2014 compatible",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -485,7 +485,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-muguello-2017",
-   "nombre": "Casco compatible con AGV Pista GP R Mugello 2017",
+   "nombre": "Casco AGV Pista GP R Mugello 2017 compatible",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -498,7 +498,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-project-46-30-carbon",
-   "nombre": "Casco compatible con AGV Pista GP R Project 46 3.0 Carbon",
+   "nombre": "Casco AGV Pista GP R Project 46 3.0 Carbon compatible",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -512,7 +512,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-red-bull",
-   "nombre": "Casco compatible con AGV Pista GP R Red Bull",
+   "nombre": "Casco AGV Pista GP R Red Bull compatible",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -526,7 +526,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-rossi-missano-2019-watermelon",
-   "nombre": "Casco compatible con AGV Pista GP R Rossi Misano 2019 Watermelon",
+   "nombre": "Casco AGV Pista GP R Rossi Misano 2019 Watermelon compatible",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -540,7 +540,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-rossi-morbidelli",
-   "nombre": "Casco compatible con AGV Pista GP R Rossi Morbidelli",
+   "nombre": "Casco AGV Pista GP R Rossi Morbidelli compatible",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -554,7 +554,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-rossi-mugello-2019",
-   "nombre": "Casco compatible con AGV Pista GP R Rossi Mugello 2019",
+   "nombre": "Casco AGV Pista GP R Rossi Mugello 2019 compatible",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -563,7 +563,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-rossi-winter-test-2017-tavullia",
-   "nombre": "Casco compatible con AGV Pista GP R Rossi Winter Test 2017 Tavullia",
+   "nombre": "Casco AGV Pista GP R Rossi Winter Test 2017 Tavullia compatible",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -577,7 +577,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-rossi-winter-test-2019",
-   "nombre": "Casco compatible con AGV Pista GP R Rossi Winter Test 2019",
+   "nombre": "Casco AGV Pista GP R Rossi Winter Test 2019 compatible",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -591,7 +591,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-soleluna-2017",
-   "nombre": "Casco compatible con AGV Pista GP R Soleluna 2017",
+   "nombre": "Casco AGV Pista GP R Soleluna 2017 compatible",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -605,7 +605,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-soleluna-2018",
-   "nombre": "Casco compatible con AGV Pista GP R Soleluna 2018",
+   "nombre": "Casco AGV Pista GP R Soleluna 2018 compatible",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -619,7 +619,7 @@
   },
   {
    "slug": "casco-pista-gp-r-soleluna-2022",
-   "nombre": "Casco compatible con AGV Pista GP R Soleluna 2022",
+   "nombre": "Casco AGV Pista GP R Soleluna 2022 compatible",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -632,8 +632,17 @@
    "stock": true
   },
   {
+   "slug": "casco-agv-pista-gp-r-soleluna-2022",
+   "nombre": "Casco AGV Pista GP R Soleluna 2022 compatible",
+   "categoria": "Cascos",
+   "precio": 430.0,
+   "final": 430.0,
+   "tallas": [],
+   "stock": false
+  },
+  {
    "slug": "casco-agv-pista-gp-r-winter-test-2018-mexican",
-   "nombre": "Casco compatible con AGV Pista GP R Winter Test 2018 Mexican",
+   "nombre": "Casco AGV Pista GP R Winter Test 2018 Mexican compatible",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -647,7 +656,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-world-title-2002",
-   "nombre": "Casco compatible con AGV Pista GP R World Title 2002",
+   "nombre": "Casco AGV Pista GP R World Title 2002 compatible",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -656,7 +665,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-world-title-2003",
-   "nombre": "Casco compatible con AGV Pista GP R World Title 2003",
+   "nombre": "Casco AGV Pista GP R World Title 2003 compatible",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -670,7 +679,7 @@
   },
   {
    "slug": "casco-agv-pista-gp-r-yamaha-r1m",
-   "nombre": "Casco compatible con AGV Pista GP R Yamaha R1M",
+   "nombre": "Casco AGV Pista GP R Yamaha R1M compatible",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -684,7 +693,7 @@
   },
   {
    "slug": "casco-shoei-x-fifteen-marquez-7",
-   "nombre": "Casco compatible con Shoei X-Fifteen Marquez 7",
+   "nombre": "Casco Shoei X-Fifteen Marquez 7 compatible",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -698,7 +707,7 @@
   },
   {
    "slug": "casco-shoei-x-fifteen-marquez-8",
-   "nombre": "Casco compatible con Shoei X-Fifteen Marquez 8",
+   "nombre": "Casco Shoei X-Fifteen Marquez 8 compatible",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -712,7 +721,7 @@
   },
   {
    "slug": "casco-shoei-x-fifteen-alex-marquez-73",
-   "nombre": "Casco compatible con Shoei X-Fifteen Álex Márquez 73",
+   "nombre": "Casco Shoei X-Fifteen Álex Márquez 73 compatible",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -721,7 +730,7 @@
   },
   {
    "slug": "casco-shoei-x-fourtheen-bmw",
-   "nombre": "Casco compatible con Shoei X-Fourteen BMW",
+   "nombre": "Casco Shoei X-Fourteen BMW compatible",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -734,7 +743,7 @@
   },
   {
    "slug": "casco-shoei-x-fourteen-marquez-6-tc-1",
-   "nombre": "Casco compatible con Shoei X-Fourteen Marquez 6 TC-1",
+   "nombre": "Casco Shoei X-Fourteen Marquez 6 TC-1 compatible",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -746,21 +755,8 @@
    "stock": true
   },
   {
-   "slug": "casco-shoei-x-spirit-iii",
-   "nombre": "Casco compatible con Shoei X-Spirit III",
-   "categoria": "Cascos",
-   "precio": 430.0,
-   "final": 430.0,
-   "tallas": [
-    "L",
-    "XL",
-    "XXL"
-   ],
-   "stock": true
-  },
-  {
    "slug": "casco-shoei-x-spirit-iii-am73-tc-2",
-   "nombre": "Casco compatible con Shoei X-Spirit III AM73 TC-2",
+   "nombre": "Casco Shoei X-Spirit III AM73 TC-2 compatible",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
@@ -774,12 +770,25 @@
   },
   {
    "slug": "casco-shoei-x-spirit-lii-ktm-1290-super-duke-r",
-   "nombre": "Casco compatible con Shoei X-Spirit III KTM 1290 Super Duke R",
+   "nombre": "Casco Shoei X-Spirit III KTM 1290 Super Duke R compatible",
    "categoria": "Cascos",
    "precio": 430.0,
    "final": 430.0,
    "tallas": [
     "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "stock": true
+  },
+  {
+   "slug": "casco-shoei-x-spirit-iii",
+   "nombre": "Casco Shoei X-Spirit III compatible",
+   "categoria": "Cascos",
+   "precio": 430.0,
+   "final": 430.0,
+   "tallas": [
     "L",
     "XL",
     "XXL"
@@ -967,6 +976,20 @@
    "stock": true
   },
   {
+   "slug": "guantes-alpinestars-sp-x-7-air-blanconegro",
+   "nombre": "Guantes Alpinestars SP X 7 Air Blanco/Negro",
+   "categoria": "Guantes",
+   "precio": 119.0,
+   "final": 119.0,
+   "tallas": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "stock": true
+  },
+  {
    "slug": "guantes-alpinestars-s1-pista",
    "nombre": "Guantes Alpinestars S1 Pista",
    "categoria": "Guantes",
@@ -985,20 +1008,6 @@
    "categoria": "Guantes",
    "precio": 149.0,
    "final": 149.0,
-   "tallas": [
-    "M",
-    "L",
-    "XL",
-    "XXL"
-   ],
-   "stock": true
-  },
-  {
-   "slug": "guantes-alpinestars-sp-x-7-air-blanconegro",
-   "nombre": "Guantes Alpinestars SP X 7 Air Blanco/Negro",
-   "categoria": "Guantes",
-   "precio": 159.0,
-   "final": 159.0,
    "tallas": [
     "M",
     "L",
@@ -1388,7 +1397,8 @@
    "tallas": [
     "M",
     "L",
-    "XL"
+    "XL",
+    "XXL"
    ],
    "stock": true
   },
@@ -1443,7 +1453,8 @@
    "tallas": [
     "M",
     "L",
-    "XL"
+    "XL",
+    "XXL"
    ],
    "stock": true
   },
@@ -1526,8 +1537,232 @@
    "slug": "sudadera-prototype-x-oversized-neon-green",
    "nombre": "Sudadera Prototype X Oversized Neon Green",
    "categoria": "Sudaderas",
-   "precio": 129.0,
-   "final": 129.0,
+   "precio": 119.99,
+   "final": 119.99,
+   "tallas": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "stock": true
+  },
+  {
+   "slug": "sudadera-tarnished-leviathan-void-black",
+   "nombre": "Sudadera Tarnished Leviathan Void Black",
+   "categoria": "Sudaderas",
+   "precio": 119.99,
+   "final": 119.99,
+   "tallas": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "stock": true
+  },
+  {
+   "slug": "sudadera-v2-reflective-hoodie-negroblanco",
+   "nombre": "Sudadera V2 Reflective Hoodie Negro/Blanco",
+   "categoria": "Sudaderas",
+   "precio": 119.99,
+   "final": 119.99,
+   "tallas": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "stock": true
+  },
+  {
+   "slug": "sudadera-v3-reflective-hoodie-rojonegroblanco",
+   "nombre": "Sudadera V3 Reflective Hoodie Rojo/Negro/Blanco",
+   "categoria": "Sudaderas",
+   "precio": 119.99,
+   "final": 119.99,
+   "tallas": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "stock": true
+  },
+  {
+   "slug": "sudadera-con-capucha-divinity-arcangel-04",
+   "nombre": "Sudadera con Capucha Divinity Arcángel 04",
+   "categoria": "Sudaderas",
+   "precio": 119.99,
+   "final": 119.99,
+   "tallas": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "stock": true
+  },
+  {
+   "slug": "sudadera-con-capucha-divinity-arcangel-05",
+   "nombre": "Sudadera con Capucha Divinity Arcángel 05",
+   "categoria": "Sudaderas",
+   "precio": 119.99,
+   "final": 119.99,
+   "tallas": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "stock": true
+  },
+  {
+   "slug": "sudadera-con-capucha-divinity-arcangel-06",
+   "nombre": "Sudadera con Capucha Divinity Arcángel 06",
+   "categoria": "Sudaderas",
+   "precio": 119.99,
+   "final": 119.99,
+   "tallas": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "stock": true
+  },
+  {
+   "slug": "sudadera-con-capucha-divinity-arcangel-07",
+   "nombre": "Sudadera con Capucha Divinity Arcángel 07",
+   "categoria": "Sudaderas",
+   "precio": 119.99,
+   "final": 119.99,
+   "tallas": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "stock": true
+  },
+  {
+   "slug": "sudadera-con-capucha-divinity-arcangel-09",
+   "nombre": "Sudadera con Capucha Divinity Arcángel 09",
+   "categoria": "Sudaderas",
+   "precio": 119.99,
+   "final": 119.99,
+   "tallas": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "stock": true
+  },
+  {
+   "slug": "sudadera-con-capucha-divinity-arcangel-10",
+   "nombre": "Sudadera con Capucha Divinity Arcángel 10",
+   "categoria": "Sudaderas",
+   "precio": 119.99,
+   "final": 119.99,
+   "tallas": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "stock": true
+  },
+  {
+   "slug": "sudadera-con-capucha-heubow-divinity-arcangel-11",
+   "nombre": "Sudadera con Capucha Heubow Divinity Arcángel 11",
+   "categoria": "Sudaderas",
+   "precio": 119.99,
+   "final": 119.99,
+   "tallas": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "stock": true
+  },
+  {
+   "slug": "sudadera-con-capucha-heubow-divinity-arcangel-12",
+   "nombre": "Sudadera con Capucha Heubow Divinity Arcángel 12",
+   "categoria": "Sudaderas",
+   "precio": 119.99,
+   "final": 119.99,
+   "tallas": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "stock": true
+  },
+  {
+   "slug": "sudadera-con-capucha-heubow-divinity-arcangel-14",
+   "nombre": "Sudadera con Capucha Heubow Divinity Arcángel 14",
+   "categoria": "Sudaderas",
+   "precio": 119.99,
+   "final": 119.99,
+   "tallas": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "stock": true
+  },
+  {
+   "slug": "sudadera-con-capucha-heubow-divinity-arcangel-16",
+   "nombre": "Sudadera con Capucha Heubow Divinity Arcángel 16",
+   "categoria": "Sudaderas",
+   "precio": 119.99,
+   "final": 119.99,
+   "tallas": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "stock": true
+  },
+  {
+   "slug": "sudadera-con-capucha-heubow-divinity-arcangel-17",
+   "nombre": "Sudadera con Capucha Heubow Divinity Arcángel 17",
+   "categoria": "Sudaderas",
+   "precio": 119.99,
+   "final": 119.99,
+   "tallas": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "stock": true
+  },
+  {
+   "slug": "sudadera-con-capucha-heubow-divinity-arcangel-18",
+   "nombre": "Sudadera con Capucha Heubow Divinity Arcángel 18",
+   "categoria": "Sudaderas",
+   "precio": 119.99,
+   "final": 119.99,
+   "tallas": [
+    "M",
+    "L",
+    "XL",
+    "XXL"
+   ],
+   "stock": true
+  },
+  {
+   "slug": "sudadera-con-capucha-heubow-divinity-arcangel-19",
+   "nombre": "Sudadera con Capucha Heubow Divinity Arcángel 19",
+   "categoria": "Sudaderas",
+   "precio": 119.99,
+   "final": 119.99,
    "tallas": [
     "M",
     "L",
@@ -1593,48 +1828,6 @@
    "stock": true
   },
   {
-   "slug": "sudadera-tarnished-leviathan-void-black",
-   "nombre": "Sudadera Tarnished Leviathan Void Black",
-   "categoria": "Sudaderas",
-   "precio": 129.0,
-   "final": 129.0,
-   "tallas": [
-    "M",
-    "L",
-    "XL",
-    "XXL"
-   ],
-   "stock": true
-  },
-  {
-   "slug": "sudadera-v2-reflective-hoodie-negroblanco",
-   "nombre": "Sudadera V2 Reflective Hoodie Negro/Blanco",
-   "categoria": "Sudaderas",
-   "precio": 129.0,
-   "final": 129.0,
-   "tallas": [
-    "M",
-    "L",
-    "XL",
-    "XXL"
-   ],
-   "stock": true
-  },
-  {
-   "slug": "sudadera-v3-reflective-hoodie-rojonegroblanco",
-   "nombre": "Sudadera V3 Reflective Hoodie Rojo/Negro/Blanco",
-   "categoria": "Sudaderas",
-   "precio": 129.0,
-   "final": 129.0,
-   "tallas": [
-    "M",
-    "L",
-    "XL",
-    "XXL"
-   ],
-   "stock": true
-  },
-  {
    "slug": "sudadera-v5-reflective-hoodie-purple",
    "nombre": "Sudadera V5 Reflective Hoodie Purple",
    "categoria": "Sudaderas",
@@ -1663,120 +1856,8 @@
    "stock": true
   },
   {
-   "slug": "sudadera-con-capucha-divinity-arcangel-04",
-   "nombre": "Sudadera con Capucha Divinity Arcángel 04",
-   "categoria": "Sudaderas",
-   "precio": 129.0,
-   "final": 129.0,
-   "tallas": [
-    "M",
-    "L",
-    "XL",
-    "XXL"
-   ],
-   "stock": true
-  },
-  {
-   "slug": "sudadera-con-capucha-divinity-arcangel-05",
-   "nombre": "Sudadera con Capucha Divinity Arcángel 05",
-   "categoria": "Sudaderas",
-   "precio": 129.0,
-   "final": 129.0,
-   "tallas": [
-    "M",
-    "L",
-    "XL",
-    "XXL"
-   ],
-   "stock": true
-  },
-  {
-   "slug": "sudadera-con-capucha-divinity-arcangel-06",
-   "nombre": "Sudadera con Capucha Divinity Arcángel 06",
-   "categoria": "Sudaderas",
-   "precio": 129.0,
-   "final": 129.0,
-   "tallas": [
-    "M",
-    "L",
-    "XL",
-    "XXL"
-   ],
-   "stock": true
-  },
-  {
-   "slug": "sudadera-con-capucha-divinity-arcangel-07",
-   "nombre": "Sudadera con Capucha Divinity Arcángel 07",
-   "categoria": "Sudaderas",
-   "precio": 129.0,
-   "final": 129.0,
-   "tallas": [
-    "M",
-    "L",
-    "XL",
-    "XXL"
-   ],
-   "stock": true
-  },
-  {
    "slug": "sudadera-con-capucha-divinity-arcangel-08",
    "nombre": "Sudadera con Capucha Divinity Arcángel 08",
-   "categoria": "Sudaderas",
-   "precio": 129.0,
-   "final": 129.0,
-   "tallas": [
-    "M",
-    "L",
-    "XL",
-    "XXL"
-   ],
-   "stock": true
-  },
-  {
-   "slug": "sudadera-con-capucha-divinity-arcangel-09",
-   "nombre": "Sudadera con Capucha Divinity Arcángel 09",
-   "categoria": "Sudaderas",
-   "precio": 129.0,
-   "final": 129.0,
-   "tallas": [
-    "M",
-    "L",
-    "XL",
-    "XXL"
-   ],
-   "stock": true
-  },
-  {
-   "slug": "sudadera-con-capucha-divinity-arcangel-10",
-   "nombre": "Sudadera con Capucha Divinity Arcángel 10",
-   "categoria": "Sudaderas",
-   "precio": 129.0,
-   "final": 129.0,
-   "tallas": [
-    "M",
-    "L",
-    "XL",
-    "XXL"
-   ],
-   "stock": true
-  },
-  {
-   "slug": "sudadera-con-capucha-heubow-divinity-arcangel-11",
-   "nombre": "Sudadera con Capucha Heubow Divinity Arcángel 11",
-   "categoria": "Sudaderas",
-   "precio": 129.0,
-   "final": 129.0,
-   "tallas": [
-    "M",
-    "L",
-    "XL",
-    "XXL"
-   ],
-   "stock": true
-  },
-  {
-   "slug": "sudadera-con-capucha-heubow-divinity-arcangel-12",
-   "nombre": "Sudadera con Capucha Heubow Divinity Arcángel 12",
    "categoria": "Sudaderas",
    "precio": 129.0,
    "final": 129.0,
@@ -1803,78 +1884,8 @@
    "stock": true
   },
   {
-   "slug": "sudadera-con-capucha-heubow-divinity-arcangel-14",
-   "nombre": "Sudadera con Capucha Heubow Divinity Arcángel 14",
-   "categoria": "Sudaderas",
-   "precio": 129.0,
-   "final": 129.0,
-   "tallas": [
-    "M",
-    "L",
-    "XL",
-    "XXL"
-   ],
-   "stock": true
-  },
-  {
    "slug": "sudadera-con-capucha-heubow-divinity-arcangel-15",
    "nombre": "Sudadera con Capucha Heubow Divinity Arcángel 15",
-   "categoria": "Sudaderas",
-   "precio": 129.0,
-   "final": 129.0,
-   "tallas": [
-    "M",
-    "L",
-    "XL",
-    "XXL"
-   ],
-   "stock": true
-  },
-  {
-   "slug": "sudadera-con-capucha-heubow-divinity-arcangel-16",
-   "nombre": "Sudadera con Capucha Heubow Divinity Arcángel 16",
-   "categoria": "Sudaderas",
-   "precio": 129.0,
-   "final": 129.0,
-   "tallas": [
-    "M",
-    "L",
-    "XL",
-    "XXL"
-   ],
-   "stock": true
-  },
-  {
-   "slug": "sudadera-con-capucha-heubow-divinity-arcangel-17",
-   "nombre": "Sudadera con Capucha Heubow Divinity Arcángel 17",
-   "categoria": "Sudaderas",
-   "precio": 129.0,
-   "final": 129.0,
-   "tallas": [
-    "M",
-    "L",
-    "XL",
-    "XXL"
-   ],
-   "stock": true
-  },
-  {
-   "slug": "sudadera-con-capucha-heubow-divinity-arcangel-18",
-   "nombre": "Sudadera con Capucha Heubow Divinity Arcángel 18",
-   "categoria": "Sudaderas",
-   "precio": 129.0,
-   "final": 129.0,
-   "tallas": [
-    "M",
-    "L",
-    "XL",
-    "XXL"
-   ],
-   "stock": true
-  },
-  {
-   "slug": "sudadera-con-capucha-heubow-divinity-arcangel-19",
-   "nombre": "Sudadera con Capucha Heubow Divinity Arcángel 19",
    "categoria": "Sudaderas",
    "precio": 129.0,
    "final": 129.0,
@@ -2215,8 +2226,8 @@
    "slug": "alas-led-decorativo-iluminado",
    "nombre": "ALAS LED DECORATIVO ILUMINADO",
    "categoria": "Alas LED",
-   "precio": 59.99,
-   "final": 59.99,
+   "precio": 47.99,
+   "final": 47.99,
    "tallas": [
     "Alas de dragón largas - Azul",
     "Alas de dragón largas - Blanco",
@@ -2236,8 +2247,8 @@
    "slug": "alas-led-dragon-con-cadena",
    "nombre": "Alas LED de dragón con cadena",
    "categoria": "Alas LED",
-   "precio": 75.99,
-   "final": 75.99,
+   "precio": 63.99,
+   "final": 63.99,
    "tallas": [
     "Amarillo",
     "Azul",
@@ -2252,8 +2263,8 @@
    "slug": "alas-led-american",
    "nombre": "Alas LED American",
    "categoria": "Alas LED",
-   "precio": 99.99,
-   "final": 99.99,
+   "precio": 71.99,
+   "final": 71.99,
    "tallas": [],
    "stock": true
   }
