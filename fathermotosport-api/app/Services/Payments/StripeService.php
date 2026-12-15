@@ -177,8 +177,10 @@ class StripeService
         'scalapay' => ['metodo' => 'scalapay', 'config' => 'FMS solo Scalapay', 'nombre' => 'Scalapay',
             'paises' => ['ES', 'FR', 'IT', 'NL', 'PT'], 'moneda' => 'eur', 'min' => 5.0, 'max' => 4999.99],
         // Klarna en Europa: se cobra en euros (el de EE. UU. sigue siendo 'klarna', en USD).
+        // Apagado: la cuenta de Stripe de EE. UU. solo permite Klarna en USD y rechaza el cobro en EUR
+        // (dic-2026). Se enciende con STRIPE_KLARNA_EU_ENABLED cuando Stripe lo habilite.
         'klarna_eu' => ['metodo' => 'klarna', 'config' => 'FMS solo Klarna', 'nombre' => 'Klarna',
-            'paises' => ['AT', 'BE', 'DE', 'ES', 'FI', 'FR', 'IE', 'IT', 'NL', 'PT'], 'moneda' => 'eur', 'min' => 1.0, 'max' => 10000.0],
+            'paises' => ['AT', 'BE', 'DE', 'ES', 'FI', 'FR', 'IE', 'IT', 'NL', 'PT'], 'moneda' => 'eur', 'min' => 1.0, 'max' => 10000.0, 'flag' => 'klarna_eu'],
         // OXXO Pay (México): voucher que se paga en efectivo en tienda; solo MXN y hasta
         // 10.000 MXN por pedido. El pago es diferido: lo confirma el webhook.
         'oxxo' => ['metodo' => 'oxxo', 'config' => 'FMS solo OXXO', 'nombre' => 'OXXO',
