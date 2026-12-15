@@ -6,6 +6,7 @@ use App\Models\Order;
 use App\Models\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
@@ -24,6 +25,8 @@ class OrderConfirmedMail extends Mailable
     {
         return new Envelope(
             subject: "✅ Tu pedido {$this->order->order_number} fue confirmado — FatherMotoSport",
+            // Copia oculta a ventas@: cada pago confirmado deja constancia de que el correo salio.
+            bcc: [new Address(config('mail.ventas.address'), config('mail.ventas.name'))],
         );
     }
 
