@@ -104,9 +104,19 @@ class ManualPaymentService
     {
         $config ??= StoreConfig::current();
 
-        return collect(self::METODOS)->map(fn (array $m) => $config !== null && collect($m['campos'])
-            ->every(fn (string $campo) => filled($config->getAttribute($campo)))
+        return collect(self::METODOS)->map(fn (array $m, string $metodo) => $config !== null
+            && ! self::retirado($metodo)
+            && collect($m['campos'])->every(fn (string $campo) => filled($config->getAttribute($campo)))
         )->all();
+    }
+
+    /**
+     * Métodos que no se ofrecen aunque el panel tenga sus datos. Los pedidos que ya los
+     * usaban se siguen mostrando, recordando y confirmando igual.
+     */
+    public static function retirado(string $metodo): bool
+    {
+        return $metodo === 'mercadopago_mx' && ! config('services.mercadopago.link_mx_activo', false);
     }
 
     /**
