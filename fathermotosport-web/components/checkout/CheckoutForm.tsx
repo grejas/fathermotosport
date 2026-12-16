@@ -13,7 +13,7 @@ import { AfterpaySpotlight } from "./AfterpaySpotlight";
 import { CuotasOpciones } from "./CuotasOpciones";
 import { readUtm } from "@/lib/utm";
 import { PaypalButton } from "./PaypalButton";
-import { StripePaymentModal } from "./StripePaymentModal";
+import { StripePaymentModal, type Facturacion } from "./StripePaymentModal";
 import { OrderSummary } from "./OrderSummary";
 import { useCartStore, cartWeightKg } from "@/store/cartStore";
 import { useAuthStore } from "@/store/authStore";
@@ -728,6 +728,24 @@ export function CheckoutForm() {
         (pedido.access_token ? `&t=${pedido.access_token}` : "")
     );
 
+  /**
+   * Lo que el cliente ya escribió: con cuotas va directo a Stripe (no se vuelve a pedir);
+   * con tarjeta, como valores iniciales del formulario (país y código postal correctos).
+   */
+  const datosFacturacion: Facturacion = {
+    name: form.first_name.trim(),
+    email: (isAuth ? user?.email : form.email)?.trim() ?? "",
+    phone: form.phone,
+    address: {
+      line1: form.address_line.trim(),
+      line2: form.reference.trim(),
+      city: form.city.trim(),
+      state: form.state.trim(),
+      postal_code: form.postal_code.trim(),
+      country: form.country,
+    },
+  };
+
   return (
     <form ref={formRef} onSubmit={submit} className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="space-y-6">
@@ -1257,23 +1275,8 @@ export function CheckoutForm() {
         setupFutureUsage={setupCobro}
         configuracionTarjeta={configTarjeta}
         cobro={cobroCuotas}
-        facturacion={
-          cuotasElegidas
-            ? {
-                name: form.first_name.trim(),
-                email: (isAuth ? user?.email : form.email)?.trim() ?? "",
-                phone: form.phone,
-                address: {
-                  line1: form.address_line.trim(),
-                  line2: form.reference.trim(),
-                  city: form.city.trim(),
-                  state: form.state.trim(),
-                  postal_code: form.postal_code.trim(),
-                  country: form.country,
-                },
-              }
-            : null
-        }
+        facturacion={cuotasElegidas ? datosFacturacion : null}
+        prellenado={datosFacturacion}
         accessToken={pedidoEnCurso?.access_token ?? undefined}
         returnUrl={returnUrlStripe}
         alternativas={stripeModo === "card" ? alternativasTarjeta : []}

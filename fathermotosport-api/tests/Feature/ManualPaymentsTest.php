@@ -281,8 +281,22 @@ class ManualPaymentsTest extends TestCase
         $this->assertFalse(ManualPaymentService::direccionValida('binance_pay', 'javascript:alert(1)'));
     }
 
+    public function test_mercadopago_link_is_retired_by_default(): void
+    {
+        // Retirado del checkout el 15-dic-2026: aunque el link esté cargado no se ofrece.
+        StoreConfig::current()->update([
+            'mp_link_url' => 'https://link.mercadopago.com.mx/bolimex',
+            'mp_link_name' => 'Bolimex Group',
+        ]);
+        Http::fake(['api.frankfurter.app/*' => Http::response(['rates' => ['MXN' => 19.5]])]);
+
+        $this->getJson('/api/v1/store/settings')->assertJsonPath('data.payment_methods.mercadopago_mx', false);
+        $this->pedir('mercadopago_mx', pais: 'México')->assertStatus(422)->assertJsonValidationErrors('payment_method');
+    }
+
     public function test_mercadopago_link_charges_mxn_at_todays_rate(): void
     {
+        config(['services.mercadopago.link_mx_activo' => true]);
         $this->getJson('/api/v1/store/settings')->assertJsonPath('data.payment_methods.mercadopago_mx', false);
         $this->pedir('mercadopago_mx', pais: 'México')->assertStatus(422)->assertJsonValidationErrors('payment_method');
 
@@ -351,6 +365,7 @@ class ManualPaymentsTest extends TestCase
 
     public function test_methods_only_for_buyers_in_their_countries(): void
     {
+        config(['services.mercadopago.link_mx_activo' => true]);
         StoreConfig::current()->update([
             'mp_link_url' => 'https://link.mercadopago.com.mx/bolimex',
             'usbank_beneficiary' => 'FATHERSON IMP LLC',

@@ -1,5 +1,5 @@
 import { CONTACT_EMAIL, CONTACT_WHATSAPP } from "@/lib/data/contact";
-import { MANUAL_PAYMENT_METHODS } from "@/lib/data/paymentMethods";
+import { MANUAL_PAYMENT_METHODS, RETIRED_MANUAL_METHODS } from "@/lib/data/paymentMethods";
 import type { ManualPaymentMethod } from "@/lib/types";
 
 /** Tag de caché compartido con Laravel (StoreConfig::REVALIDATE_TAG). */
@@ -117,7 +117,9 @@ export function resolveStoreSettings(api: StoreSettingsApi | null): StoreSetting
     social: Object.fromEntries(
       SOCIAL_NETWORKS.map((network) => [network, safeSocialUrl(network, api.social?.[network])])
     ) as Record<SocialNetwork, string | null>,
-    manualPaymentMethods: MANUAL_PAYMENT_METHODS.filter((m) => api.payment_methods?.[m] === true),
+    manualPaymentMethods: MANUAL_PAYMENT_METHODS.filter(
+      (m) => api.payment_methods?.[m] === true && !RETIRED_MANUAL_METHODS.includes(m)
+    ),
     mercadopago: api.gateways?.mercadopago === true,
     helmetBundle: resolverPromoCascos(api.promos?.helmet_bundle),
   };

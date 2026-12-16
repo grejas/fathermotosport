@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { loadStripe, type Appearance, type Stripe } from "@stripe/stripe-js";
+import { loadStripe, type Appearance, type CssFontSource, type Stripe } from "@stripe/stripe-js";
 import {
   Elements,
   ExpressCheckoutElement,
@@ -37,9 +37,16 @@ const appearance: Appearance = {
     colorTextSecondary: "#888888",
     colorDanger: "#E8001D",
     borderRadius: "12px",
-    fontFamily: "inherit",
+    // El formulario vive en un iframe de Stripe: "inherit" no hereda la fuente de la web y
+    // caía en Times (QA 12-dic). Inter, la misma de la web, cargada dentro del iframe.
+    fontFamily: 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
   },
 };
+
+/** Fuentes que Stripe carga dentro de su iframe (el CSS de la web no llega ahí). */
+const fonts: CssFontSource[] = [
+  { cssSrc: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" },
+];
 
 interface Props {
   open: boolean;
@@ -78,6 +85,11 @@ interface Props {
    * Stripe y el formulario no vuelve a pedirlos: el cliente solo toca el botón.
    */
   facturacion?: Facturacion | null;
+  /**
+   * Datos del cliente ya escritos en el checkout, para la tarjeta: el formulario sale con
+   * su país y código postal en vez de adivinar el país por IP y mostrar "12345".
+   */
+  prellenado?: Facturacion | null;
   /** Monto y moneda del cobro en cuotas: con Scalapay se avisa el total en euros. */
   cobro?: { amount: number; currency: string } | null;
   /**
@@ -98,6 +110,29 @@ export interface Facturacion {
 /** Completa: las financieras de cuotas exigen nombre, email y dirección con código postal. */
 function facturacionCompleta(f?: Facturacion | null): f is Facturacion {
   return Boolean(f && f.name && f.email && f.address.line1 && f.address.city && f.address.postal_code && f.address.country);
+}
+
+/**
+ * Lo que el checkout ya sabe del cliente, como valores iniciales del formulario de tarjeta.
+ * Solo se mandan los campos con dato: uno vacío dejaría a Stripe sin su propio respaldo.
+ */
+function valoresIniciales(f: Facturacion) {
+  const limpio = (v?: string | null) => (v && v.trim() ? v.trim() : undefined);
+  const pais = limpio(f.address.country)?.toUpperCase();
+  return {
+    name: limpio(f.name),
+    email: limpio(f.email),
+    phone: limpio(f.phone),
+    address: {
+      line1: limpio(f.address.line1),
+      line2: limpio(f.address.line2),
+      city: limpio(f.address.city),
+      state: limpio(f.address.state),
+      postal_code: limpio(f.address.postal_code),
+      // Stripe espera el código ISO de 2 letras.
+      country: pais && /^[A-Z]{2}$/.test(pais) ? pais : undefined,
+    },
+  };
 }
 
 /** Tipo de método de Stripe de cada plan de cuotas (para el Payment Element). */
@@ -132,6 +167,7 @@ export function StripePaymentModal({
   setupFutureUsage,
   configuracionTarjeta = null,
   facturacion = null,
+  prellenado = null,
   cobro = null,
   alternativas = [],
   onAlternativa,
@@ -154,6 +190,7 @@ export function StripePaymentModal({
             paymentMethodConfiguration: configuracionTarjeta ?? undefined,
             ...(guardar ? { setupFutureUsage: guardar } : {}),
             appearance,
+            fonts,
           }}
         >
           <StripeForm
@@ -162,6 +199,7 @@ export function StripePaymentModal({
             onPaid={onPaid}
             guardaTarjeta={guardaTarjeta}
             clientSecret={clientSecret}
+            prellenado={prellenado}
           />
         </Elements>
       </Modal>
@@ -187,7 +225,7 @@ export function StripePaymentModal({
       ) : !clientSecret ? (
         <p className="text-sm text-brand-muted">{t("stripe_preparing")}</p>
       ) : (
-        <Elements stripe={stripePromise} options={{ clientSecret, appearance }}>
+        <Elements stripe={stripePromise} options={{ clientSecret, appearance, fonts }}>
           {/* Tarjeta o billetera con envío a México: se cobra en pesos al tipo de cambio de hoy. */}
           {!esCuotas(modo) && cobro && cobro.currency === "MXN" && (
             <p className="mb-3 rounded-xl border border-brand-gold/30 bg-brand-gold/5 p-3 text-xs leading-snug text-brand-white">
@@ -217,6 +255,7 @@ export function StripePaymentModal({
               returnUrl={returnUrl}
               onPaid={onPaid}
               guardaTarjeta={guardaTarjeta}
+              prellenado={prellenado}
               alternativas={onAlternativa ? alternativas : []}
               onAlternativa={onAlternativa}
             />
@@ -238,9 +277,10 @@ function StripeForm({
   cuotas = null,
   cobro = null,
   facturacion = null,
+  prellenado = null,
   alternativas = [],
   onAlternativa,
-}: Pick<Props, "accessToken" | "returnUrl" | "onPaid" | "onPending" | "guardaTarjeta" | "cobro" | "alternativas" | "onAlternativa"> & {
+}: Pick<Props, "accessToken" | "returnUrl" | "onPaid" | "onPending" | "guardaTarjeta" | "cobro" | "prellenado" | "alternativas" | "onAlternativa"> & {
   /** Facturación completa: el formulario no la pide y va en la confirmación. */
   facturacion?: Facturacion | null;
   /** Solo con el formulario precargado: el cobro, que puede llegar después. */
@@ -369,6 +409,8 @@ function StripeForm({
           ...(facturacion
             ? { fields: { billingDetails: { name: "never", email: "never", phone: "never", address: "never" } } }
             : {}),
+          // Tarjeta: país y código postal ya escritos en el checkout, no los que Stripe adivina.
+          ...(!facturacion && prellenado ? { defaultValues: { billingDetails: valoresIniciales(prellenado) } } : {}),
         }}
       />
 

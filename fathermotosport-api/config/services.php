@@ -70,6 +70,10 @@ return [
         'access_token' => env('MERCADOPAGO_ACCESS_TOKEN'),
         'webhook_secret' => env('MERCADOPAGO_WEBHOOK_SECRET'),
         // La cuenta es de México: siempre cobra en MXN (ver MercadoPagoService::MONEDA).
+        // Link de cobro de Mercado Pago México (pago manual "mercadopago_mx"): apagado desde
+        // el 15-dic-2026. Cobraba a nombre de un intermediario, con recargo y monto escrito a
+        // mano: parecía estafa. México paga con tarjeta (en pesos) u OXXO por Stripe.
+        'link_mx_activo' => (bool) env('MP_LINK_MX_ACTIVO', false),
     ],
 
     'google' => [

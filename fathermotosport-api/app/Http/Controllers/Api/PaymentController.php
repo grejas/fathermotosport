@@ -538,7 +538,7 @@ class PaymentController extends Controller
         // Las cuotas en EUR/MXN no: se cotizan de nuevo.
         $pesosTarjeta = ! $plan && $monedaLocal === StripeService::MONEDA_MEXICO;
         if (($montoLocal === null || $pesosTarjeta)
-            && ($reusado = $this->intentReutilizable($order, $modo, $pesosTarjeta ? StripeService::MONEDA_MEXICO : null))) {
+            && ($reusado = $this->intentReutilizable($order, $modo, $pesosTarjeta ? StripeService::MONEDA_MEXICO : null, (bool) ($datos['save_card'] ?? false)))) {
             return response()->json($reusado + ['reused' => true]);
         }
 
@@ -589,7 +589,7 @@ class PaymentController extends Controller
      *
      * @return array{client_secret: string, payment_intent_id: string}|null
      */
-    private function intentReutilizable(Order $order, ?string $modo = null, ?string $moneda = null): ?array
+    private function intentReutilizable(Order $order, ?string $modo = null, ?string $moneda = null, bool $guardarTarjeta = false): ?array
     {
         $pendiente = Payment::where('order_id', $order->id)
             ->where('provider', 'stripe')
@@ -641,7 +641,12 @@ class PaymentController extends Controller
         // La moneda del intent tiene que ser la pedida (USD, o MXN para la tarjeta de México).
         $mismoModo = $mismoModo && strtolower((string) ($intent['currency'] ?? 'usd')) === strtolower($moneda ?? 'usd');
 
-        if (! $pagable || ! $montoCoincide || ! $mismoModo || blank($intent['client_secret'] ?? null)) {
+        // Un intent viejo que guardaba la tarjeta haría que Stripe vuelva a mostrar el aviso de
+        // "pagos futuros" (se quitó el 2-dic): ese no se reutiliza, se crea uno sin guardar nada.
+        $guardaTarjeta = filled($intent['setup_future_usage'] ?? null)
+            || filled($intent['payment_method_options']['card']['setup_future_usage'] ?? null);
+
+        if (! $pagable || ! $montoCoincide || ! $mismoModo || ($guardaTarjeta && ! $guardarTarjeta) || blank($intent['client_secret'] ?? null)) {
             return null;
         }
 

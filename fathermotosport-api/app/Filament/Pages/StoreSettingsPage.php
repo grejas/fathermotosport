@@ -233,7 +233,9 @@ class StoreSettingsPage extends Page implements HasForms
                     ]),
 
                 Forms\Components\Section::make('Mercado Pago México (link de cobro)')
-                    ->description('El total se cotiza en pesos mexicanos al tipo de cambio del día. El cliente abre el link, escribe ese monto y paga con tarjeta, OXXO o saldo; confirmas el ingreso desde el pedido.')
+                    ->description(ManualPaymentService::retirado('mercadopago_mx')
+                        ? 'Retirado del checkout (15-dic-2026): no se ofrece aunque el link esté cargado. México paga con tarjeta u OXXO por Stripe. Se reactiva solo con MP_LINK_MX_ACTIVO=true en el servidor.'
+                        : 'El total se cotiza en pesos mexicanos al tipo de cambio del día. El cliente abre el link, escribe ese monto y paga con tarjeta, OXXO o saldo; confirmas el ingreso desde el pedido.')
                     ->columns(1)
                     ->schema([
                         Forms\Components\TextInput::make('mp_link_url')

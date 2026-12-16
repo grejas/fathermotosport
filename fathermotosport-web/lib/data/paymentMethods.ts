@@ -87,6 +87,15 @@ export function cuotasDeMetodo(method: string): CuotasModo | null {
 // SEPA (transferencia con IBAN): activa de nuevo (6-dic-2026), solo para envíos a países de Europa.
 export const MANUAL_PAYMENT_METHODS: readonly ManualPaymentMethod[] = ["sepa", "paypal_manual", "mercadopago_mx", "us_bank", "binance_pay", "usdt_trc20", "usdt_bep20", "btc", "btc_bep20"];
 
+/**
+ * Métodos manuales retirados del checkout aunque la API todavía los liste (los pedidos que ya
+ * los usaban se siguen mostrando con sus instrucciones). Mercado Pago México (15-dic-2026):
+ * el link cobraba a nombre de un intermediario, con recargo y monto escrito a mano, y parecía
+ * estafa. México paga con tarjeta en pesos u OXXO por Stripe. Misma regla en la API
+ * (ManualPaymentService::retirado).
+ */
+export const RETIRED_MANUAL_METHODS: readonly ManualPaymentMethod[] = ["mercadopago_mx"];
+
 export const CRYPTO_PAYMENT_METHODS: readonly ManualPaymentMethod[] = ["binance_pay", "usdt_trc20", "usdt_bep20", "btc", "btc_bep20"];
 
 /**
