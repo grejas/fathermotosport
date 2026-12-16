@@ -3,7 +3,7 @@
 # no se reutiliza y comando pedidos:recuperar-pago. Solo pisa si el servidor tiene la
 # versión de main anterior (md5); los archivos nuevos solo si no existen. No envía correos.
 set -u
-COMMIT="daa7fbbe32b5a35e313c33c942a13af7b2df4fdc"
+COMMIT="8ae8c763ee7334dc4ddfff3141c7d2fd59b09504"
 RAW="https://raw.githubusercontent.com/grejas/fathermotosport/$COMMIT/fathermotosport-api"
 APP="/home/u206357267/domains/fathermotosport.com/api"
 PHP="/opt/alt/php82/usr/bin/php"
@@ -12,7 +12,7 @@ declare -A BASE=(
   ["app/Services/Payments/ManualPaymentService.php"]="77190155b3847b4097bf46be01199434"
   ["app/Http/Controllers/Api/PaymentController.php"]="6ee56da1dd1f487f61d6ab714148f534"
   ["app/Filament/Pages/StoreSettingsPage.php"]="536a35c00396f79e6ebcac7ec28a47f9"
-  ["config/services.php"]="02d58a327358bcf7fc0367cc7a97fe60"
+  ["config/services.php"]="dd8c7115bf3b006c7c791f357f4831dc"
 )
 NUEVOS=(
   "app/Console/Commands/RecuperarPago.php"
