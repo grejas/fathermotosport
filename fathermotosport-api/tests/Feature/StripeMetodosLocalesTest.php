@@ -204,6 +204,7 @@ class StripeMetodosLocalesTest extends TestCase
 
     public function test_klarna_europa_cobra_en_euros_y_klarna_us_sigue_solo_en_eeuu(): void
     {
+        config(['services.stripe.habilitar_klarna_eu' => true]);
         foreach (['España', 'Alemania'] as $pais) {
             $this->intent($this->pedido($pais), 'klarna_eu')->assertOk()->assertJsonPath('currency', 'EUR');
         }
@@ -245,5 +246,12 @@ class StripeMetodosLocalesTest extends TestCase
 
         return $this->call('POST', '/api/v1/webhooks/stripe', [], [], [],
             ['CONTENT_TYPE' => 'application/json', 'HTTP_STRIPE_SIGNATURE' => $firma], $payload);
+    }
+
+    public function test_klarna_europa_esta_apagado_por_defecto(): void
+    {
+        // La cuenta de Stripe de EE. UU. rechaza Klarna en EUR: no debe ofrecerse ni aceptarse.
+        $this->assertNotContains('klarna_eu', \App\Services\Payments\StripeService::modosHabilitados());
+        $this->intent($this->pedido('España'), 'klarna_eu')->assertStatus(422);
     }
 }

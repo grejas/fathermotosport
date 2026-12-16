@@ -53,7 +53,7 @@ export const CUOTAS: Record<CuotasModo, { paises: readonly string[]; minUsd: num
 export const LOCALES_MODOS: readonly CuotasModo[] = ["oxxo", "bizum", "crypto"];
 
 /** Los que Stripe debe aprobar antes: solo se ofrecen si la API los lista como habilitados. */
-export const MODOS_CON_APROBACION: readonly CuotasModo[] = ["bizum", "crypto"];
+export const MODOS_CON_APROBACION: readonly CuotasModo[] = ["bizum", "crypto", "klarna_eu"];
 
 export const CUOTAS_MODOS = Object.keys(CUOTAS) as CuotasModo[];
 
