@@ -42,7 +42,7 @@ class ReviewResource extends JsonResource
 
             'product' => $this->whenLoaded('product', fn () => [
                 'id' => $this->product->id,
-                'name' => $this->product->name,
+                'name' => $this->product->traducido('name'),
                 'slug' => $this->product->slug,
             ]),
             // Solo las aprobadas (relación approvedImages); las pendientes no tienen URL pública.
