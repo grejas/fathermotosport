@@ -1,7 +1,7 @@
 #!/bin/bash
 # Agrega las fotos reales de las sudaderas 444 (V2 y V3) a sus productos.
 set -u
-COMMIT="__COMMIT__"
+COMMIT="5e598afbbbed5cddb3348be943515f110539bec4"
 RAW="https://raw.githubusercontent.com/grejas/fathermotosport/$COMMIT/fathermotosport-api"
 APP="/home/u206357267/domains/fathermotosport.com/api"
 PHP="/opt/alt/php82/usr/bin/php"
