@@ -1,7 +1,7 @@
 #!/bin/bash
 # Reemplaza las fotos de las sudaderas 444 (V2 y V3) por los nuevos recortes.
 set -u
-COMMIT="__COMMIT__"
+COMMIT="621322e67dd38d6119602fc134af671bc2827fbc"
 RAW="https://raw.githubusercontent.com/grejas/fathermotosport/$COMMIT/fathermotosport-api"
 APP="/home/u206357267/domains/fathermotosport.com/api"
 PHP="/opt/alt/php82/usr/bin/php"
