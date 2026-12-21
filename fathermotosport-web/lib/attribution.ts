@@ -135,6 +135,14 @@ const CLICS: [string, string, Canal][] = [
   ["li_fat_id", "linkedin", "redes_anuncios"],
 ];
 
+/**
+ * Pasarelas de pago y verificación: volver de ellas es seguir la misma compra, no una
+ * llegada nueva. Sin esto, quien vuelve de Afterpay o Stripe quedaba con "portal.afterpay.com"
+ * como origen de la venta y se perdía la red real (anuncio, Google…).
+ */
+const PASARELAS =
+  /(^|\.)(afterpay\.com|clearpay\.co\.uk|klarna\.com|affirm\.com|scalapay\.com|stripe\.com|stripe\.network|paypal\.com|mercadopago\.com(\.[a-z]{2})?|mercadolibre\.com(\.[a-z]{2})?|cash\.app|squareup\.com|link\.com|pay\.amazon\.com|amazon\.com|binance\.com|hooks\.stripe\.com|3dsecure\.[a-z.]+|secure[0-9]*\.[a-z.]+|acs[a-z0-9-]*\.[a-z.]+)$/;
+
 const MEDIOS_PAGADOS = /^(cpc|ppc|paid|paidsocial|paid_social|ads?|display|cpm|retargeting|remarketing)$/i;
 
 function dominio(url: string): string {
@@ -157,7 +165,7 @@ export function clasificar(href: string, referrer: string, hostPropio: string): 
   const landing = url.pathname.slice(0, 200);
   const at = new Date().toISOString();
   const ref = dominio(referrer);
-  const refExterno = ref && ref !== hostPropio.replace(/^www\./, "") ? ref : undefined;
+  const refExterno = ref && ref !== hostPropio.replace(/^www\./, "") && !PASARELAS.test(ref) ? ref : undefined;
 
   const utmSource = corto(q.get("utm_source"))?.toLowerCase();
   const medio = corto(q.get("utm_medium"))?.toLowerCase();
