@@ -135,7 +135,7 @@ export function ProductTabs({ product }: { product: Product }) {
             )}
 
             <div className="mx-auto max-w-xl border-t border-white/10 pt-8">
-              <h3 className="mb-4 text-center text-lg font-bold uppercase tracking-wide text-brand-red">
+              <h3 className="mb-4 text-center text-lg font-bold uppercase tracking-wide text-brand-red-text">
                 {t("leave_review")}
               </h3>
               <ReviewForm product={product} />

@@ -76,6 +76,16 @@ export function getCategoryColor(slug?: string): string {
   return (slug && map[slug]) || "#E8001D";
 }
 
+/**
+ * Color de categoría para TEXTO chico sobre fondo oscuro: el rojo y el violeta de
+ * getCategoryColor no llegan a 4,5:1 de contraste (WCAG AA), así que se aclaran un poco.
+ */
+export function getCategoryTextColor(slug?: string): string {
+  const base = getCategoryColor(slug);
+  const aclarado: Record<string, string> = { "#E8001D": "#FF3B4E", "#6C63FF": "#8A84FF" };
+  return aclarado[base] ?? base;
+}
+
 /** Etiquetas en español de los estados de pedido. */
 export const orderStatusLabels: Record<OrderStatus, string> = {
   pending: "Pendiente",

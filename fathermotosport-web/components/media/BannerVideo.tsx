@@ -46,6 +46,13 @@ interface Props {
    */
   vsl?: {
     adelantoSegundos?: number;
+    /**
+     * Clip corto y sin audio con los primeros segundos (escritorio / celular). Si está, el
+     * bucle del adelanto usa este archivo y el video entero (varios MB) recién se pide al
+     * tocar "con sonido". Sin él, el bucle corre sobre el video entero, como antes.
+     */
+    adelantoUrl?: string | null;
+    adelantoMovilUrl?: string | null;
     cta?: { texto: string; href: string; desdeSegundo?: number } | null;
   };
 }
@@ -106,6 +113,11 @@ export function BannerVideo({
   // ¿Puede arrancar solo? Se decide en el navegador (movimiento reducido, ahorro de datos).
   const [autoPermitido, setAutoPermitido] = useState<boolean | null>(null);
   const [src, setSrc] = useState<string | null>(null);
+  // Modo VSL: clip liviano para el bucle del adelanto (null = se usa el video entero).
+  const [srcAdelanto, setSrcAdelanto] = useState<string | null>(null);
+  // Duración del video ENTERO cuando el bucle corre sobre el clip del adelanto (el botón
+  // dice cuánto dura el video con sonido, no los 12 s del clip).
+  const [duracionTotal, setDuracionTotal] = useState(0);
   // El <video> existe en el DOM (y con eso el navegador puede empezar a pedirlo).
   const [montado, setMontado] = useState(false);
   const [fallo, setFallo] = useState(false);
@@ -147,8 +159,9 @@ export function BannerVideo({
     const archivo = movil && videoMobileUrl ? videoMobileUrl : videoUrl;
     // Sin poster, "#t=0.1" hace que el navegador pinte un fotograma (en 0 suele ser negro).
     setSrc(posterUrl || archivo.includes("#") ? archivo : `${archivo}#t=0.1`);
+    setSrcAdelanto((movil ? vsl?.adelantoMovilUrl ?? vsl?.adelantoUrl : vsl?.adelantoUrl) ?? null);
     setAutoPermitido(!reducido && !ahorro);
-  }, [videoUrl, videoMobileUrl, posterUrl]);
+  }, [videoUrl, videoMobileUrl, posterUrl, vsl?.adelantoUrl, vsl?.adelantoMovilUrl]);
 
   // 2. Cuándo montar el <video>: el hero, apenas se sabe que puede arrancar; una
   //    sección, cuando se acerca a la pantalla. Si no puede arrancar solo y hay
@@ -193,6 +206,26 @@ export function BannerVideo({
     cerca.observe(el);
     return () => cerca.disconnect();
   }, [autoPermitido, modo, montado, posterUrl, prioridad]);
+
+  // Con clip de adelanto: se leen solo los metadatos del video entero (unos cientos de KB,
+  // el moov va al inicio) para mostrar su duración, después de montar el clip.
+  useEffect(() => {
+    if (!montado || !srcAdelanto || !src) return;
+    const sonda = document.createElement("video");
+    sonda.preload = "metadata";
+    sonda.muted = true;
+    const listo = () => {
+      if (Number.isFinite(sonda.duration)) setDuracionTotal(sonda.duration);
+      sonda.removeAttribute("src");
+      sonda.load();
+    };
+    sonda.addEventListener("loadedmetadata", listo, { once: true });
+    sonda.src = src;
+    return () => {
+      sonda.removeEventListener("loadedmetadata", listo);
+      sonda.removeAttribute("src");
+    };
+  }, [montado, srcAdelanto, src]);
 
   const intentarReproducir = useCallback(() => {
     const v = videoRef.current;
@@ -269,6 +302,11 @@ export function BannerVideo({
       return;
     }
     v.loop = false;
+    // Venía del clip del adelanto: se cambia al video entero dentro del mismo toque (así el
+    // navegador deja que suene). React después pone el mismo src y no lo vuelve a cargar.
+    if (src && srcAdelanto && v.getAttribute("src") !== src) {
+      v.src = src;
+    }
     v.currentTime = 0;
     v.muted = false;
     v.play().catch(() => {
@@ -326,6 +364,8 @@ export function BannerVideo({
   // (movimiento reducido, ahorro de datos) y todavía no lo pidieron, o el video falló.
   const botonGrande = controles && autoPermitido !== null && (fallo || (!autoPermitido && !iniciado));
 
+  // En el adelanto con clip propio, la duración del clip (12 s) no es la del video.
+  const duracionVsl = srcAdelanto && enAdelanto ? duracionTotal : duracion;
   const ctaDesde = vsl?.cta?.desdeSegundo ?? (duracion ? duracion * 0.8 : Infinity);
   const mostrarCta = Boolean(vsl?.cta) && vslActivo && (terminado || tiempo >= ctaDesde);
 
@@ -364,7 +404,7 @@ export function BannerVideo({
       {montado && src && !fallo && (
         <video
           ref={videoRef}
-          src={src}
+          src={enAdelanto && srcAdelanto ? srcAdelanto : src}
           poster={posterUrl ? imageLoader({ src: posterUrl, width: anchoPoster }) : undefined}
           autoPlay={modo === "hero" && Boolean(autoPermitido)}
           muted={!vslActivo}
@@ -452,7 +492,7 @@ export function BannerVideo({
         <button
           type="button"
           onClick={activarConSonido}
-          aria-label={t("vsl_watch_sound", { duration: formatoTiempo(duracion) })}
+          aria-label={`${t("vsl_watch_sound_short")}${duracionVsl > 0 ? ` · ${t("vsl_click_here", { duration: formatoTiempo(duracionVsl) })}` : ""}`}
           className="absolute inset-0 flex items-center justify-center bg-black/50 transition hover:bg-black/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
         >
           <span className="relative isolate flex max-w-[85%] items-center gap-3 rounded-2xl bg-brand-red px-5 py-3 text-left text-white shadow-[0_12px_40px_rgba(232,0,29,0.55)] ring-1 ring-white/25">
@@ -461,8 +501,8 @@ export function BannerVideo({
             <Volume2 size={26} className="shrink-0" aria-hidden />
             <span className="leading-tight">
               <span className="block text-base font-extrabold uppercase tracking-wide sm:text-lg">{t("vsl_watch_sound_short")}</span>
-              {duracion > 0 && (
-                <span className="block text-xs font-medium text-white/85">{t("vsl_click_here", { duration: formatoTiempo(duracion) })}</span>
+              {duracionVsl > 0 && (
+                <span className="block text-xs font-medium text-white/85">{t("vsl_click_here", { duration: formatoTiempo(duracionVsl) })}</span>
               )}
             </span>
           </span>

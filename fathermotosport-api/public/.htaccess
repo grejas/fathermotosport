@@ -23,3 +23,12 @@
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
 </IfModule>
+
+# Videos (storage/…/*.mp4): caché de 1 día en el navegador. Antes salían sin Cache-Control
+# y cada visita volvía a pedir el video de portada (auditoría 24-dic-2026). Un día y no más
+# porque algunos videos se reemplazan con el mismo nombre (el ETag revalida después).
+<IfModule mod_headers.c>
+    <FilesMatch "\.(mp4|m4v|webm)$">
+        Header set Cache-Control "public, max-age=86400"
+    </FilesMatch>
+</IfModule>

@@ -220,6 +220,8 @@ export function HeroSection({ banner, navidad = false }: { banner: Banner | null
                   video.video_with_sound
                     ? {
                         adelantoSegundos: 12,
+                        adelantoUrl: video.video_preview_url ?? null,
+                        adelantoMovilUrl: video.video_mobile_preview_url ?? null,
                         cta: banner?.button_text ? { texto: botonBanner || banner.button_text, href: banner.link_url ?? "/catalog" } : null,
                       }
                     : undefined
