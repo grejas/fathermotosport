@@ -321,6 +321,7 @@
     "pm_crypto_desc": "Binance Pay, USDT ou Bitcoin da sua carteira ou exchange",
     "pm_network": "Escolha a rede",
     "pm_crypto_network_hint": "Use a mesma rede ao sacar da sua exchange. A TRC20 costuma ter a menor taxa.",
+    "pm_btc_bep20_warning": "Atenção: é Bitcoin na BNB Smart Chain (BTCB). Na sua exchange, saque pela rede BSC / BEP20. Se enviar pela rede Bitcoin, o pagamento se perde.",
     "pm_sepa_note": "Ao confirmar, você verá o valor exato em euros, o IBAN e a referência. Você tem 72 horas para transferir; preparamos seu pedido quando o pagamento for creditado.",
     "pm_crypto_note": "Ao confirmar, você verá o valor exato, o endereço e um QR code. USDT: 24 horas para pagar. BTC: o preço fica travado por 2 horas.",
     "manual_continue": "Comprar e ver dados de pagamento",

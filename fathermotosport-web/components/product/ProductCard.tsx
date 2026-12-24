@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/lib/i18n/navigation";
 import { Box, Plus } from "lucide-react";
 import type { Product } from "@/lib/types";
-import { cn, finalPrice, formatDiscount, formatPrice, getCategoryColor, getImageUrl, hasDiscount } from "@/lib/utils";
+import { cn, finalPrice, formatDiscount, formatPrice, getCategoryColor, getCategoryTextColor, getImageUrl, hasDiscount } from "@/lib/utils";
 import { useCartStore } from "@/store/cartStore";
 import { useFlashPromos } from "@/lib/hooks/useFlashPromo";
 import { flashPromoAppliesTo } from "@/lib/api/flashPromo";
@@ -52,7 +52,7 @@ export function ProductCard({ product }: { product: Product }) {
   };
 
   return (
-    <Link href={`/product/${product.slug}`} className="group" aria-label={`${t("view_product")}: ${product.name}`}>
+    <Link href={`/product/${product.slug}`} className="group">
       <article
         className="card-product h-full"
         style={{ ["--accent" as string]: accent }}
@@ -110,7 +110,7 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
 
         <div className="p-4">
-          <p translate="no" className="text-xs font-semibold uppercase tracking-wide" style={{ color: accent }}>
+          <p translate="no" className="text-xs font-semibold uppercase tracking-wide" style={{ color: getCategoryTextColor(product.category?.slug) }}>
             {product.brand?.name ?? "—"}
           </p>
           <h3 className="mt-1 line-clamp-2 min-h-[2.5rem] text-sm font-semibold text-brand-white sm:text-base">

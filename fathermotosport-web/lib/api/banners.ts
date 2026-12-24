@@ -26,6 +26,12 @@ export interface Banner {
   video_url: string | null;
   video_mobile_url: string | null;
   poster_url: string | null;
+  /**
+   * Adelanto liviano (los primeros segundos, sin audio) para el bucle del modo VSL. La API
+   * lo manda solo si existe el archivo «<video>-adelanto.mp4»; si no, el bucle usa el video entero.
+   */
+  video_preview_url?: string | null;
+  video_mobile_preview_url?: string | null;
   /** El video arranca siempre en silencio; con esto el visitante puede activar el sonido. */
   video_with_sound: boolean;
 }

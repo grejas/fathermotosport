@@ -24,7 +24,9 @@ const REDES: Record<Exclude<ManualPaymentMethod, "sepa" | "us_bank" | "mercadopa
   usdt_trc20: { moneda: "USDT", red: "TRC20", monedas: ["USDT"] },
   usdt_bep20: { moneda: "USDT", red: "BEP20", monedas: ["USDT"] },
   btc: { moneda: "BTC", red: "Bitcoin", monedas: ["BTC"] },
-  btc_bep20: { moneda: "BTC", red: "BEP20 (BSC)", monedas: ["BTC"] },
+  // No es Bitcoin nativo: es BTCB en BNB Smart Chain. Si alguien retira BTC por la red
+  // Bitcoin a esta dirección, el pago se pierde (auditoría 24-dic-2026).
+  btc_bep20: { moneda: "BTCB", red: "BSC (BEP20)", monedas: ["BTC"] },
 };
 
 interface Props {
@@ -202,6 +204,14 @@ export function PaymentMethods({ value, onChange, enabled, manual = [], comingSo
               <p className="mt-2 text-[11px] leading-relaxed text-brand-muted">
                 {value === "binance_pay" ? t("pm_binance_hint") : t("pm_crypto_network_hint")}
               </p>
+              {value === "btc_bep20" && (
+                <p
+                  role="alert"
+                  className="mt-2 rounded-lg border border-amber-400/40 bg-amber-400/10 px-3 py-2 text-xs font-semibold leading-relaxed text-amber-200"
+                >
+                  {t("pm_btc_bep20_warning")}
+                </p>
+              )}
             </div>
           )}
         </div>

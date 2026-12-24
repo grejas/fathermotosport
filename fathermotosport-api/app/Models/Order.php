@@ -49,7 +49,7 @@ class Order extends Model
         'usdt_trc20' => 'USDT · TRC20',
         'usdt_bep20' => 'USDT · BEP20',
         'btc' => 'Bitcoin (BTC)',
-        'btc_bep20' => 'Bitcoin · BEP20 (BSC)',
+        'btc_bep20' => 'BTCB · BNB Smart Chain (BEP20)',
         'binance_pay' => 'Binance Pay',
         'mercadopago_mx' => 'Mercado Pago México (link · MXN)',
         'paypal_manual' => 'PayPal (envío manual · USD)',

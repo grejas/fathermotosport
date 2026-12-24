@@ -22,7 +22,7 @@ function esOriginalComprobado(product: Parameters<typeof finalPrice>[0] & {
 }
 import type { Product, ProductVariant } from "@/lib/types";
 import Image from "next/image";
-import { cn, finalPrice, formatDiscount, formatPrice, getCategoryColor, getImageUrl, hasDiscount, isHelmet } from "@/lib/utils";
+import { cn, finalPrice, formatDiscount, formatPrice, getCategoryColor, getCategoryTextColor, getImageUrl, hasDiscount, isHelmet } from "@/lib/utils";
 import { useVisorColors } from "@/lib/hooks/useVisorColors";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
@@ -57,6 +57,7 @@ export function ProductInfo({
   requestedOption?: { value: string; n: number } | null;
 }) {
   const t = useTranslations("product");
+  const tCart = useTranslations("cart");
   const locale = useLocale();
   const tWhatsapp = useTranslations("whatsapp");
   const tReviews = useTranslations("reviews");
@@ -206,7 +207,7 @@ export function ProductInfo({
   return (
     <div id="product-buy" className="space-y-5 scroll-mt-24">
       <div>
-        <p translate="no" className="text-sm font-semibold uppercase tracking-wide" style={{ color: accent }}>
+        <p translate="no" className="text-sm font-semibold uppercase tracking-wide" style={{ color: getCategoryTextColor(product.category?.slug) }}>
           {product.brand?.name}
         </p>
         <h1 className="mt-1 text-3xl font-extrabold text-brand-white">{product.name}</h1>
@@ -404,7 +405,7 @@ export function ProductInfo({
             {selectedVisor ? (
               <span className="font-normal text-brand-muted">: {selectedVisor.name}</span>
             ) : (
-              <span className="ml-1 font-normal text-brand-red">· {t("visor_choose")}</span>
+              <span className="ml-1 font-normal text-brand-red-text">· {t("visor_choose")}</span>
             )}
           </p>
           <div className="flex flex-wrap gap-3" role="radiogroup" aria-label={t("visor_color")}>
@@ -425,7 +426,7 @@ export function ProductInfo({
                   style={v.image_url ? undefined : { backgroundColor: v.hex_color }}
                 >
                   {v.image_url && (
-                    <Image src={getImageUrl(v.image_url)} alt={v.name} fill className="object-cover" sizes="44px" />
+                    <Image src={getImageUrl(v.image_url)} alt="" fill className="object-cover" sizes="44px" />
                   )}
                 </span>
                 <span
@@ -449,15 +450,22 @@ export function ProductInfo({
       {!soldOut && (
         <div className="flex items-center gap-4">
           <div className="flex items-center rounded-lg border border-white/10">
-            <button onClick={() => setQty((q) => Math.max(1, q - 1))} className="p-2.5 text-brand-muted hover:text-brand-white">
-              <Minus size={16} />
+            <button
+              type="button"
+              onClick={() => setQty((q) => Math.max(1, q - 1))}
+              aria-label={tCart("decrease")}
+              className="p-2.5 text-brand-muted hover:text-brand-white"
+            >
+              <Minus size={16} aria-hidden />
             </button>
             <span className="min-w-[40px] text-center font-semibold text-brand-white">{qty}</span>
             <button
+              type="button"
               onClick={() => setQty((q) => Math.min(selectedVariant?.stock ?? 99, q + 1))}
+              aria-label={tCart("increase")}
               className="p-2.5 text-brand-muted hover:text-brand-white"
             >
-              <Plus size={16} />
+              <Plus size={16} aria-hidden />
             </button>
           </div>
           <span className="text-xs text-brand-muted">

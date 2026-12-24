@@ -11,6 +11,8 @@ const config: Config = {
       colors: {
         brand: {
           red: "#E8001D",
+          // Rojo para TEXTO chico sobre fondo oscuro: #E8001D da 3,9:1 y WCAG pide 4,5:1.
+          "red-text": "#FF3B4E",
           gold: "#C9A84C",
           carbon: "#0A0A0A",
           dark: "#111111",
