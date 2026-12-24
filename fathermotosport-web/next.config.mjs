@@ -21,22 +21,13 @@ const nextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
         ],
       },
-      {
-        source: "/media/v/:path*",
-        headers: [
-          { key: "Cache-Control", value: "public, max-age=604800, immutable" },
-          { key: "Vercel-CDN-Cache-Control", value: "public, max-age=2592000" },
-        ],
-      },
     ];
   },
   // Fotos en el mismo dominio de la tienda (/media/v/... → API /storage/v/...): el
   // navegador reutiliza la conexión que ya abrió para la página y no paga DNS + TLS
   // de otro dominio antes de la foto principal (LCP en móvil). La CDN de Vercel las
   // guarda 30 días; las variantes /v/{ancho}/ no cambian una vez generadas.
-  async rewrites() {
-    return [{ source: "/media/:path*", destination: "https://api.fathermotosport.com/storage/:path*" }];
-  },
+  // /media/* lo sirve app/media/[...path]/route.ts (reintenta 429 y no cachea errores).
   async redirects() {
     return [{ source: "/black-friday", destination: "/catalog", permanent: true }];
   },
