@@ -9,6 +9,8 @@
 const ORIGEN = "https://api.fathermotosport.com/storage/";
 /** Mismo archivo, servido desde el dominio de la tienda (rewrite en next.config.mjs). */
 const MISMO_DOMINIO = "/media/";
+/** Sube este número para que navegadores con una respuesta vieja/errónea guardada (p. ej. un 429) la vuelvan a pedir. */
+const VERSION = "?r=2";
 const ANCHOS = [320, 640, 960, 1280, 1920];
 const CONVERTIBLE = /\.(jpe?g|png|webp)$/i;
 
@@ -30,9 +32,9 @@ export default function imageLoader({ src, width }: { src: string; width: number
   if (!src.startsWith(ORIGEN)) return src;
 
   const ruta = src.slice(ORIGEN.length).split(/[?#]/)[0];
-  if (ruta.startsWith("v/")) return `${MISMO_DOMINIO}${ruta}`;
+  if (ruta.startsWith("v/")) return `${MISMO_DOMINIO}${ruta}${VERSION}`;
   if (!CONVERTIBLE.test(ruta)) return src;
 
   const ancho = ANCHOS.find((a) => a >= width) ?? ANCHOS[ANCHOS.length - 1];
-  return `${MISMO_DOMINIO}v/${ancho}/${codificar(ruta)}.webp`;
+  return `${MISMO_DOMINIO}v/${ancho}/${codificar(ruta)}.webp${VERSION}`;
 }
