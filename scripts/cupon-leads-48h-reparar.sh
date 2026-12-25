@@ -11,7 +11,7 @@ curl -fsSL "$RAW/app/Console/Commands/CuponLeads48h.php" -o app/Console/Commands
 curl -fsSL "$RAW/app/Mail/CorreoCuponLeads.php" -o app/Mail/CorreoCuponLeads.php.tmp && mv app/Mail/CorreoCuponLeads.php.tmp app/Mail/CorreoCuponLeads.php
 $PHP artisan config:clear >/dev/null 2>&1
 $PHP artisan tinker --execute='
-$desde = Carbon\Carbon::parse("2026-12-25 04:00:00","UTC");
+$desde = Carbon\Carbon::parse("2026-12-25 04:05:30","UTC");
 $cs = App\Models\Coupon::where("code","like","L48-%")->where("start_date",">=",$desde)->where("is_active",true)->get();
 $leads = App\Models\PopupLead::whereIn("coupon_id",$cs->pluck("id"))->orderBy("id")->get();
 echo "CUPONES=".$cs->count()." LEADS=".$leads->count()."\n";
