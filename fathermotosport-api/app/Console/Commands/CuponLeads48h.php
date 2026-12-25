@@ -156,6 +156,9 @@ class CuponLeads48h extends Command
         if (! $c) {
             return false;
         }
+        if (! $c->is_active) {
+            return false;
+        }
         if (str_starts_with((string) $c->code, 'L48-')) {
             return true;
         }
