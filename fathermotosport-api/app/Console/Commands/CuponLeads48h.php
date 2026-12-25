@@ -80,6 +80,7 @@ class CuponLeads48h extends Command
             return self::SUCCESS;
         }
 
+        $seguidos = 0;
         foreach ($cola as $lead) {
             if ($limite > 0 && $cuenta['enviados'] >= $limite) {
                 break;
@@ -97,6 +98,7 @@ class CuponLeads48h extends Command
                 }
 
                 // Un cupón propio por contacto (un solo uso, sin dueño), que vence en N horas.
+                $antes = [$lead->coupon_id, $lead->percent];
                 $cupon = $cupones->generatePopupCoupon($pct, 1, (float) config('popup.minimum_amount'));
                 $vence = now()->addHours($horas);
                 $cupon->update(['start_date' => now(), 'end_date' => $vence, 'expires_at' => $vence]);
@@ -104,12 +106,24 @@ class CuponLeads48h extends Command
                 $lead->forceFill(['coupon_id' => $cupon->id, 'percent' => $pct])->save();
                 $lead->load('coupon');
 
-                Mail::to($lead->email)->send(new CorreoCuponLeads($lead));
+                try {
+                    Mail::to($lead->email)->send(new CorreoCuponLeads($lead));
+                } catch (Throwable $e) {
+                    $lead->forceFill(['coupon_id' => $antes[0], 'percent' => $antes[1]])->save();
+                    $cupon->delete();
+                    throw $e;
+                }
+                $seguidos = 0;
                 $cupo->contar();
                 $cuenta['enviados']++;
                 usleep(300_000);
             } catch (Throwable $e) {
                 $cuenta['fallidos']++;
+                $cuenta['error'] = class_basename($e).': '.mb_substr($e->getMessage(), 0, 120);
+                if (++$seguidos >= 3) {
+                    $this->warn('3 fallos seguidos: se corta.');
+                    break;
+                }
                 Log::error('Cupón leads 48h: falló el envío.', ['lead' => $lead->getKey(), 'error' => $e::class]);
             }
         }
