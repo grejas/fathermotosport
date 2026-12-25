@@ -70,7 +70,38 @@ class CuponClienteMail extends Mailable
         ],
     ];
 
-    public function __construct(public Order $order, public Coupon $coupon)
+    /** Textos de la felicitación de Navidad (clientes:cupon-navidad): sirven a quien compró y a quien solo hizo un pedido. */
+    public const TEXTOS_NAVIDAD = [
+        'es' => [
+            'subject' => '¡Feliz Navidad, :name! 🎄 USD :amount de regalo por 48 horas',
+            'preheader' => 'Tu cupón :code vale hasta el :until. Envío gratis.',
+            'badge' => 'Feliz Navidad',
+            'title' => '¡Feliz Navidad! Te regalamos USD :amount.',
+            'body' => 'Todo el equipo de FatherMotoSport te desea una feliz Navidad. Gracias por estar con nosotros este año: para celebrarlo, tienes USD :amount de descuento en cascos, chaquetas, guantes y repuestos, solo por 48 horas.',
+            'conditions' => 'USD :amount de descuento en compras desde USD :min. Válido hasta el :until (hora de Bolivia). Envío gratis.',
+            'footer' => 'Te escribimos porque hiciste un pedido en fathermotosport.com.',
+        ],
+        'en' => [
+            'subject' => 'Merry Christmas, :name! 🎄 USD :amount gift for 48 hours',
+            'preheader' => 'Your code :code is valid until :until. Free shipping.',
+            'badge' => 'Merry Christmas',
+            'title' => 'Merry Christmas! Here is USD :amount for you.',
+            'body' => 'The whole FatherMotoSport team wishes you a merry Christmas. Thank you for being with us this year: to celebrate, you get USD :amount off helmets, jackets, gloves and parts, for 48 hours only.',
+            'conditions' => 'USD :amount off orders from USD :min. Valid until :until (Bolivia time). Free shipping.',
+            'footer' => 'You are receiving this because you placed an order at fathermotosport.com.',
+        ],
+        'pt' => [
+            'subject' => 'Feliz Natal, :name! 🎄 USD :amount de presente por 48 horas',
+            'preheader' => 'Seu cupom :code vale até :until. Frete grátis.',
+            'badge' => 'Feliz Natal',
+            'title' => 'Feliz Natal! Você ganhou USD :amount.',
+            'body' => 'Toda a equipe da FatherMotoSport deseja a você um feliz Natal. Obrigado por estar com a gente este ano: para comemorar, você tem USD :amount de desconto em capacetes, jaquetas, luvas e peças, só por 48 horas.',
+            'conditions' => 'USD :amount de desconto em compras a partir de USD :min. Válido até :until (horário da Bolívia). Frete grátis.',
+            'footer' => 'Você recebe este e-mail porque fez um pedido em fathermotosport.com.',
+        ],
+    ];
+
+    public function __construct(public Order $order, public Coupon $coupon, public string $variante = 'gracias')
     {
         $this->locale($this->idioma());
     }
@@ -85,19 +116,39 @@ class CuponClienteMail extends Mailable
     /** @param array<string, string|int|float> $datos */
     public function t(string $clave, array $datos = []): string
     {
-        $texto = self::TEXTOS[$this->idioma()][$clave] ?? self::TEXTOS['es'][$clave];
+        $texto = ($this->variante === 'navidad' ? (self::TEXTOS_NAVIDAD[$this->idioma()][$clave] ?? null) : null)
+            ?? self::TEXTOS[$this->idioma()][$clave] ?? self::TEXTOS['es'][$clave];
         $base = [
             'amount' => rtrim(rtrim(number_format((float) $this->coupon->value, 2), '0'), '.'),
             'min' => rtrim(rtrim(number_format((float) $this->coupon->minimum_amount, 2), '0'), '.'),
             'code' => $this->coupon->code,
-            'until' => self::TEXTOS[$this->idioma()]['until'],
+            'until' => $this->vence(),
             'name' => CorreosDeVentas::nombre($this->order) ?: 'FatherMotoSport',
         ];
+        if ($this->variante === 'navidad' && ! CorreosDeVentas::nombre($this->order)) {
+            $texto = str_replace(', :name', '', $texto);
+        }
         foreach (array_merge($base, $datos) as $k => $v) {
             $texto = str_replace(':'.$k, (string) $v, $texto);
         }
 
         return $texto;
+    }
+
+    /** Hasta cuándo vale el cupón, en hora de Bolivia (la felicitación toma la fecha del cupón). */
+    private function vence(): string
+    {
+        $fin = $this->coupon->expires_at ?? $this->coupon->end_date;
+        if ($this->variante !== 'navidad' || ! $fin) {
+            return self::TEXTOS[$this->idioma()]['until'];
+        }
+        $f = $fin->copy()->timezone('America/La_Paz');
+
+        return match ($this->idioma()) {
+            'en' => $f->locale('en')->translatedFormat('F j \\a\\t g:i a'),
+            'pt' => $f->locale('pt_BR')->translatedFormat('j \\d\\e F \\à\\s H\\hi'),
+            default => $f->locale('es')->translatedFormat('j \\d\\e F \\a \\l\\a\\s H:i'),
+        };
     }
 
     public function envelope(): Envelope
@@ -112,7 +163,7 @@ class CuponClienteMail extends Mailable
         return new Headers(text: [
             'List-Unsubscribe' => '<'.CorreosDeVentas::urlBaja($this->order).'>',
             'List-Unsubscribe-Post' => 'List-Unsubscribe=One-Click',
-            'Resend-Idempotency-Key' => "cupon-cliente:{$this->order->getKey()}:{$this->coupon->code}",
+            'Resend-Idempotency-Key' => "cupon-cliente:{$this->order->getKey()}:{$this->coupon->code}:{$this->variante}",
         ]);
     }
 
