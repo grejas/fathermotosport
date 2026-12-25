@@ -2,7 +2,7 @@
 # Repara la tanda 3 (25-dic ~04:06 UTC): 107 cupones creados, 27 correos enviados (los primeros por id) y 80 fallidos.
 # Desactiva los cupones de los 80 sin correo para que se reintenten. No envía nada.
 set -u
-COMMIT="__COMMIT__"
+COMMIT="08525a22df40caf6ab7112bf852797ec545dab06"
 RAW="https://raw.githubusercontent.com/grejas/fathermotosport/$COMMIT/fathermotosport-api"
 APP="/home/u206357267/domains/fathermotosport.com/api"
 PHP="/opt/alt/php82/usr/bin/php"
