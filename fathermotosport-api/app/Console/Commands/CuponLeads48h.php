@@ -66,7 +66,7 @@ class CuponLeads48h extends Command
                 $cuenta['compro']++;
             } elseif ($popup->bloqueado($email)) {
                 $cuenta['bloqueado']++;
-            } elseif (str_starts_with((string) $lead->coupon?->code, 'L48-')) {
+            } elseif ($this->yaRecibio($lead)) {
                 $cuenta['ya_recibio']++;
             } else {
                 $cola[] = $lead;
@@ -133,5 +133,21 @@ class CuponLeads48h extends Command
     private function clave(PopupLead $lead, string $marca): string
     {
         return 'cupon-leads:'.$marca.':'.$lead->getKey();
+    }
+
+    /** Cupón de esta oferta: código L48- o, los primeros envíos, cupón de 48 h creado en la campaña (desde el 24-dic). */
+    private function yaRecibio(PopupLead $lead): bool
+    {
+        $c = $lead->coupon;
+        if (! $c) {
+            return false;
+        }
+        if (str_starts_with((string) $c->code, 'L48-')) {
+            return true;
+        }
+
+        return $c->start_date && $c->expires_at
+            && $c->start_date->gte(\Carbon\Carbon::parse('2026-12-24 00:00:00', 'UTC'))
+            && $c->start_date->diffInHours($c->expires_at) <= 49;
     }
 }
