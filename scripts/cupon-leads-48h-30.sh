@@ -1,7 +1,7 @@
 #!/bin/bash
 # Cupón 10% / 48 h a los contactos del popup (desde ventas@). Modo: tanda de 30
 set -u
-COMMIT="88db22790581e6b4b8385d255bf93b864b8413cc"
+COMMIT="53533612b1e89ddcdbc6245ebeeac67d8d486721"
 RAW="https://raw.githubusercontent.com/grejas/fathermotosport/$COMMIT/fathermotosport-api"
 APP="/home/u206357267/domains/fathermotosport.com/api"
 PHP="/opt/alt/php82/usr/bin/php"
