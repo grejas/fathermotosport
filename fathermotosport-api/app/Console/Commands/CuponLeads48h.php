@@ -55,7 +55,7 @@ class CuponLeads48h extends Command
         $marca = "leads48h:{$pct}";
 
         $compradores = array_flip($this->compradores());
-        $leads = PopupLead::query()->where('consent', true)->whereNull('unsubscribed_at')->orderBy('id')->get();
+        $leads = PopupLead::query()->where('consent', true)->whereNull('unsubscribed_at')->orderBy('id')->with('coupon')->get();
 
         $cuenta = ['leads' => $leads->count(), 'compro' => 0, 'bloqueado' => 0, 'ya_recibio' => 0, 'elegibles' => 0, 'enviados' => 0, 'fallidos' => 0];
         $cola = [];
@@ -66,7 +66,7 @@ class CuponLeads48h extends Command
                 $cuenta['compro']++;
             } elseif ($popup->bloqueado($email)) {
                 $cuenta['bloqueado']++;
-            } elseif (Cache::has($this->clave($lead, $marca))) {
+            } elseif (str_starts_with((string) $lead->coupon?->code, 'L48-')) {
                 $cuenta['ya_recibio']++;
             } else {
                 $cola[] = $lead;
@@ -100,12 +100,12 @@ class CuponLeads48h extends Command
                 $cupon = $cupones->generatePopupCoupon($pct, 1, (float) config('popup.minimum_amount'));
                 $vence = now()->addHours($horas);
                 $cupon->update(['start_date' => now(), 'end_date' => $vence, 'expires_at' => $vence]);
+                $cupon->update(['code' => 'L48-'.substr($cupon->code, -6)]);
                 $lead->forceFill(['coupon_id' => $cupon->id, 'percent' => $pct])->save();
                 $lead->load('coupon');
 
                 Mail::to($lead->email)->send(new CorreoCuponLeads($lead));
                 $cupo->contar();
-                Cache::put($this->clave($lead, $marca), true, now()->addDays(30));
                 $cuenta['enviados']++;
                 usleep(300_000);
             } catch (Throwable $e) {

@@ -10,5 +10,5 @@ f() { mkdir -p "$(dirname "$1")"; curl -fsSL "$RAW/$1" -o "$1.tmp" && mv "$1.tmp
 f app/Mail/CorreoCuponLeads.php
 f app/Console/Commands/CuponLeads48h.php
 f lang/es/marketing.php; f lang/pt/marketing.php; f lang/en/marketing.php
-$PHP artisan optimize:clear >/dev/null 2>&1
+$PHP artisan config:clear >/dev/null 2>&1
 $PHP artisan leads:cupon-48h --limite=30 2>&1 | sed 's/^/N| /' | tail -15
