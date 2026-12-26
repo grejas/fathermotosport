@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import { useTranslations } from "next-intl";
 import DOMPurify from "dompurify";
 
 /**
@@ -9,16 +10,17 @@ import DOMPurify from "dompurify";
  * tipográficos (prose) adaptados al tema oscuro Dark Race.
  */
 export function ProductDescription({ html }: { html: string | null | undefined }) {
+  const t = useTranslations("product");
   const clean = useMemo(() => {
     if (!html || !html.trim()) return "";
-    // DOMPurify usa el DOM del navegador; ProductTabs es un componente cliente
-    // que solo se renderiza tras cargar los datos, por lo que window existe.
+    // DOMPurify usa el DOM del navegador. En el servidor la descripción del producto ya
+    // llega sanitizada (lib/sanitizeProductHtml, en la página de la ficha).
     if (typeof window === "undefined") return html;
     return DOMPurify.sanitize(html, { USE_PROFILES: { html: true } });
   }, [html]);
 
   if (!clean) {
-    return <p className="text-brand-muted">Sin descripción disponible.</p>;
+    return <p className="text-brand-muted">{t("no_description")}</p>;
   }
 
   return (

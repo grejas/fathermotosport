@@ -10,9 +10,11 @@ interface PostGridProps {
   posts: Post[];
   loading?: boolean;
   emptyMessage?: string;
+  /** false: sin animación de entrada, para lo que ya viene pintado en el HTML del servidor. */
+  animar?: boolean;
 }
 
-export function PostGrid({ posts, loading, emptyMessage }: PostGridProps) {
+export function PostGrid({ posts, loading, emptyMessage, animar = true }: PostGridProps) {
   if (loading) {
     return (
       <div className="grid grid-cols-2 gap-5 lg:grid-cols-3">
@@ -41,7 +43,7 @@ export function PostGrid({ posts, loading, emptyMessage }: PostGridProps) {
   return (
     <motion.div
       variants={stagger}
-      initial="hidden"
+      initial={animar ? "hidden" : "visible"}
       whileInView="visible"
       viewport={{ once: true, margin: "-50px" }}
       className="grid grid-cols-2 gap-5 lg:grid-cols-3"

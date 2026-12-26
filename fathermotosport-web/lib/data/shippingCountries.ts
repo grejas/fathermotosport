@@ -74,6 +74,16 @@ export const WEB_SHIPPING_COUNTRIES: readonly ShippingCountry[] = SHIPPING_COUNT
   (c) => !WEB_EXCLUDED_COUNTRIES.includes(c.code)
 );
 
+const SOUTH_AMERICA: readonly string[] = ["AR", "BO", "BR", "CL", "CO", "EC", "PE", "PY", "UY", "VE"];
+
+/**
+ * Destinos que se declaran a Google con envío gratis: todos los de la web menos Sudamérica
+ * (decisión de Gerson, dic-2026). No cambia lo que cobra el checkout, que sale del panel.
+ */
+export const FREE_SHIPPING_COUNTRIES: readonly ShippingCountry[] = WEB_SHIPPING_COUNTRIES.filter(
+  (c) => !SOUTH_AMERICA.includes(c.code)
+);
+
 const BY_CODE = new Map(SHIPPING_COUNTRIES.map((c) => [c.code, c]));
 
 export function shipsToCountry(isoCode: string): boolean {

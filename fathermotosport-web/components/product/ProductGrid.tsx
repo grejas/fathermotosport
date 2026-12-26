@@ -11,9 +11,11 @@ interface ProductGridProps {
   products: Product[];
   loading?: boolean;
   emptyMessage?: string;
+  /** false: sin animación de entrada, para lo que ya viene pintado en el HTML del servidor. */
+  animar?: boolean;
 }
 
-export function ProductGrid({ products, loading, emptyMessage }: ProductGridProps) {
+export function ProductGrid({ products, loading, emptyMessage, animar = true }: ProductGridProps) {
   const t = useTranslations("catalog");
 
   if (loading) {
@@ -44,7 +46,7 @@ export function ProductGrid({ products, loading, emptyMessage }: ProductGridProp
   return (
     <motion.div
       variants={stagger}
-      initial="hidden"
+      initial={animar ? "hidden" : false}
       animate="visible"
       className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4"
     >

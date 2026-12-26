@@ -197,3 +197,14 @@
 @media (prefers-reduced-motion: reduce) {
   [data-hero-tag], [data-hero-title], [data-hero-sub], [data-hero-cta] { animation: none; }
 }
+
+/* Barra de carga entre páginas (NavigationProgress): aparece solo si la carga pasa de 120 ms. */
+@keyframes barra-navegacion {
+  from { transform: scaleX(0); }
+  40% { transform: scaleX(0.6); }
+  to { transform: scaleX(0.95); }
+}
+.barra-navegacion { animation: barra-navegacion 6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
+@media (prefers-reduced-motion: reduce) {
+  .barra-navegacion { animation: none; }
+}

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useRouter } from "@/lib/i18n/navigation";
+import { Link, useRouter } from "@/lib/i18n/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { LayoutGrid, List, Filter, ChevronLeft } from "lucide-react";
 import { getProducts } from "@/lib/api/products";
@@ -15,6 +15,7 @@ import { CatalogFilters, type CatalogFilterState } from "@/components/product/Ca
 import { Drawer } from "@/components/ui/Drawer";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
+import { CATALOGO_POR_PAGINA, claveCatalogo, hrefCatalogo, paginaDeUrl, type CatalogoInicial } from "@/lib/catalogoInicial";
 import type { ProductFilters } from "@/lib/types";
 
 const emptyFilters: CatalogFilterState = {
@@ -28,14 +29,14 @@ const emptyFilters: CatalogFilterState = {
 // Recuerda si el usuario colapsó el sidebar de filtros en desktop, entre visitas.
 const SIDEBAR_COLLAPSED_KEY = "fms_catalog_sidebar_collapsed";
 
-export function CatalogClient() {
+/** `inicial`: el listado que ya leyó el servidor (null si no se pudo o es una búsqueda). */
+export function CatalogClient({ inicial }: { inicial: CatalogoInicial | null }) {
   const t = useTranslations("catalog");
   const router = useRouter();
   const params = useSearchParams();
   const [view, setView] = useState<"grid" | "list">("grid");
   const [sort, setSort] = useState<ProductFilters["sort"]>("recommended");
   const [filters, setFilters] = useState<CatalogFilterState>(emptyFilters);
-  const [page, setPage] = useState(1);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [sidebarHydrated, setSidebarHydrated] = useState(false);
@@ -58,6 +59,17 @@ export function CatalogClient() {
   const search = params.get("search") ?? undefined;
   const onSale = params.get("on_sale") === "1";
 
+  // La página arranca en la de la URL (?page=3). Al cambiar de categoría, búsqueda u ofertas
+  // se vuelve a la que diga la URL nueva, no a la que quedó de la categoría anterior.
+  const paginaUrl = paginaDeUrl(params.get("page"));
+  const [page, setPage] = useState(paginaUrl);
+  const claveUrl = [category, search, onSale, paginaUrl].join("|");
+  const [claveVista, setClaveVista] = useState(claveUrl);
+  if (claveUrl !== claveVista) {
+    setClaveVista(claveUrl);
+    setPage(paginaUrl);
+  }
+
   const queryFilters: ProductFilters = useMemo(
     () => ({
       category,
@@ -68,10 +80,16 @@ export function CatalogClient() {
       max_price: filters.maxPrice ? Number(filters.maxPrice) : undefined,
       sort,
       page,
-      per_page: 12,
+      per_page: CATALOGO_POR_PAGINA,
     }),
     [category, search, onSale, filters, sort, page]
   );
+
+  // El listado del servidor sirve solo para la vista que leyó: sin filtros ni otro orden. Se
+  // marca como viejo (updatedAt 0): igual se vuelve a pedir al montar, con stock y precio al día.
+  const sinFiltros = !search && sort === "recommended" && !filters.brands.length && !filters.minPrice && !filters.maxPrice;
+  const datosIniciales =
+    sinFiltros && inicial?.clave === claveCatalogo({ category, onSale, page }) ? inicial.datos : undefined;
 
   const { data, isLoading } = useQuery({
     queryKey: ["catalog", queryFilters],
@@ -79,6 +97,7 @@ export function CatalogClient() {
     staleTime: 30000,
     refetchOnMount: true,
     refetchOnWindowFocus: true,
+    ...(datosIniciales ? { initialData: datosIniciales, initialDataUpdatedAt: 0 } : {}),
   });
 
   const { data: brands } = useQuery({ queryKey: ["brands"], queryFn: getBrands });
@@ -186,24 +205,33 @@ export function CatalogClient() {
 
         {onSale && <Promo1212Strip />}
         {category === "10" && <PistaPartsLink className="mb-6" />}
-        <ProductGrid products={products} loading={isLoading} />
+        <ProductGrid products={products} loading={isLoading} animar={!datosIniciales} />
 
         {meta && meta.last_page > 1 && (
-          <div className="mt-10 flex justify-center gap-2">
+          <nav aria-label={t("pagination")} data-sin-progreso className="mt-10 flex flex-wrap justify-center gap-2">
+            {/* Enlaces reales para que Google llegue a todos los productos; el clic normal
+                cambia de página sin recargar y conserva los filtros elegidos. */}
             {Array.from({ length: meta.last_page }).map((_, i) => (
-              <button
+              <Link
                 key={i}
-                onClick={() => setPage(i + 1)}
-                className={`h-9 w-9 rounded-lg text-sm font-semibold transition ${
+                href={hrefCatalogo({ category, onSale, page: i + 1 }, search)}
+                prefetch={false}
+                aria-current={meta.current_page === i + 1 ? "page" : undefined}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                  e.preventDefault();
+                  setPage(i + 1);
+                }}
+                className={`flex h-9 w-9 items-center justify-center rounded-lg text-sm font-semibold transition ${
                   meta.current_page === i + 1
                     ? "bg-brand-red text-white"
                     : "border border-white/10 text-brand-muted hover:text-brand-white"
                 }`}
               >
                 {i + 1}
-              </button>
+              </Link>
             ))}
-          </div>
+          </nav>
         )}
       </div>
 

@@ -4,18 +4,23 @@ import { Spinner } from "@/components/ui/Spinner";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { categoryLabel, getMenuCategories } from "@/lib/api/categories";
-import { alternatesFor, ogLocale, ogImageDefault } from "@/lib/seo";
+import { claveCatalogo, hrefCatalogo, paginaDeUrl } from "@/lib/catalogoInicial";
+import { alternatesFor, getCatalogoServidor, ogLocale, ogImageDefault } from "@/lib/seo";
+
+type SearchParams = Record<"category" | "search" | "on_sale" | "page", string | string[] | undefined>;
+
+const uno = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
 /**
  * Título propio por categoría (?category=1 → "Cascos | FatherMotoSport") en vez del
- * genérico. El canonical conserva solo la categoría; orden, página y filtros no cuentan.
+ * genérico. El canonical conserva la categoría y la página; orden, ofertas y filtros no cuentan.
  */
 export async function generateMetadata({
   params,
   searchParams,
 }: {
   params: { locale: string };
-  searchParams: { category?: string };
+  searchParams: SearchParams;
 }): Promise<Metadata> {
   const [t, tNav, tSeo, categories] = await Promise.all([
     getTranslations({ locale: params.locale, namespace: "catalog" }),
@@ -23,20 +28,39 @@ export async function generateMetadata({
     getTranslations({ locale: params.locale, namespace: "seo" }),
     getMenuCategories(),
   ]);
-  const id = Number(searchParams.category);
+  const id = Number(uno(searchParams.category));
   const cat = Number.isFinite(id) ? categories.find((c) => Number(c.id) === id) : undefined;
   const nombre = cat ? categoryLabel(tNav, cat) : t("title");
-  const path = cat ? `/catalog?category=${cat.id}` : "/catalog";
+  // Un listado filtrado (búsqueda u ofertas) apunta siempre a la primera página del suyo.
+  const filtrado = !!uno(searchParams.search) || !!uno(searchParams.on_sale);
+  const page = filtrado ? 1 : paginaDeUrl(uno(searchParams.page));
+  const titulo = page > 1 ? `${nombre} · ${t("page_n", { n: page })}` : nombre;
+  const path = hrefCatalogo({ category: cat ? String(cat.id) : undefined, onSale: false, page });
   const description = cat ? tSeo("catalog_category_description", { name: nombre }) : tSeo("catalog_description");
   return {
-    title: nombre,
+    title: titulo,
     description,
     alternates: alternatesFor(path, params.locale),
-    openGraph: { title: nombre, description, locale: ogLocale(params.locale), images: [ogImageDefault(params.locale)] },
+    openGraph: { title: titulo, description, locale: ogLocale(params.locale), images: [ogImageDefault(params.locale)] },
   };
 }
 
-export default function CatalogPage() {
+export default async function CatalogPage({
+  params,
+  searchParams,
+}: {
+  params: { locale: string };
+  searchParams: SearchParams;
+}) {
+  // La primera vista del listado se lee en el servidor: los productos y sus enlaces van en
+  // el HTML. Las búsquedas y los filtros los sigue pidiendo el navegador.
+  const vista = {
+    category: uno(searchParams.category) || undefined,
+    onSale: uno(searchParams.on_sale) === "1",
+    page: paginaDeUrl(uno(searchParams.page)),
+  };
+  const datos = uno(searchParams.search) ? null : await getCatalogoServidor(vista, params.locale);
+
   return (
     <Suspense
       fallback={
@@ -45,7 +69,7 @@ export default function CatalogPage() {
         </div>
       }
     >
-      <CatalogClient />
+      <CatalogClient inicial={datos ? { clave: claveCatalogo(vista), datos } : null} />
     </Suspense>
   );
 }

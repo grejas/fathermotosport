@@ -1,4 +1,4 @@
-import { EUROPE_COUNTRIES, WEB_SHIPPING_COUNTRIES } from "@/lib/data/shippingCountries";
+import { EUROPE_COUNTRIES, FREE_SHIPPING_COUNTRIES } from "@/lib/data/shippingCountries";
 import { absoluteImage, localeUrl, plainText, PRODUCTS_TAG, SITE_NAME, SITE_URL } from "@/lib/seo";
 import type { PaginatedResponse, Product } from "@/lib/types";
 import { finalPrice, hasDiscount } from "@/lib/utils";
@@ -25,19 +25,21 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "https://api.fathermotosport.
 const IDIOMAS = new Set(["es", "pt", "en"]);
 const CATEGORIA_POR_DEFECTO = "10";
 /**
- * Envío gratis a los países de la tienda, con 1–3 días de preparación.
- * Plazo total en días hábiles: EE. UU. 7–14, Europa 7–12, el resto 15–30.
+ * Envío gratis a los países de la tienda menos Sudamérica, con 3–5 días hábiles de
+ * preparación. Plazo total en días hábiles: EE. UU., México y Canadá 7–14, Europa 7–12
+ * (los de la web) y Centroamérica y el Caribe 27–49 (los del panel).
  */
+const NORTEAMERICA = new Set(["US", "MX", "CA"]);
 const EUROPA = new Set(EUROPE_COUNTRIES.map((c) => c.code));
 function transito(pais: string): [number, number] {
-  if (pais === "US") return [6, 11];
-  if (EUROPA.has(pais)) return [6, 9];
-  return [14, 27];
+  if (NORTEAMERICA.has(pais)) return [4, 9];
+  if (EUROPA.has(pais)) return [4, 7];
+  return [24, 44];
 }
 const ENVIO_XML = [
-  "<g:min_handling_time>1</g:min_handling_time>",
-  "<g:max_handling_time>3</g:max_handling_time>",
-  ...WEB_SHIPPING_COUNTRIES.map((c) => {
+  "<g:min_handling_time>3</g:min_handling_time>",
+  "<g:max_handling_time>5</g:max_handling_time>",
+  ...FREE_SHIPPING_COUNTRIES.map((c) => {
     const [min, max] = transito(c.code);
     return `<g:shipping><g:country>${c.code}</g:country><g:price>0.00 USD</g:price><g:min_transit_time>${min}</g:min_transit_time><g:max_transit_time>${max}</g:max_transit_time></g:shipping>`;
   }),
