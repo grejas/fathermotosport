@@ -65,7 +65,8 @@ export function ProductCard({ product }: { product: Product }) {
               src={getImageUrl(product.primary_image)}
               alt={product.name}
               fill
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              // Ancho real de la tarjeta (2, 3 o 4 por fila): con más, el celular bajaba fotos de 960 px para 180.
+              sizes="(max-width: 1023px) 45vw, (max-width: 1279px) 30vw, 25vw"
               className="object-cover transition-transform duration-500 group-hover:scale-105"
             />
           ) : (

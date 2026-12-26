@@ -39,6 +39,8 @@ const nextConfig = {
     // estático. Sin cuota y sin pagar por visita.
     loader: "custom",
     loaderFile: "./lib/imageLoader.ts",
+    // 320 es un ancho que la API genera (ver ANCHOS en el loader); sin él, el navegador saltaba al de 640.
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 320, 384],
     // `formats` y `remotePatterns` no aplican con loader propio: se conservan por si
     // algún día se vuelve al optimizador de Next.
     formats: ["image/webp", "image/avif"],
