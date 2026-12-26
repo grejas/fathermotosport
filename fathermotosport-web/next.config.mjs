@@ -1,3 +1,4 @@
+process.env.NEXT_PUBLIC_API_URL = "https://api.fathermotosport.com/api/v1"; // SOLO PRUEBA: no fusionar
 import createNextIntlPlugin from "next-intl/plugin";
 
 const withNextIntl = createNextIntlPlugin("./i18n.ts");
