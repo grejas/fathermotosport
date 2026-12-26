@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { PistaPartsLink } from "@/components/marketing/PistaPartsLink";
 import { esFamiliaPista, tipoDePieza } from "@/lib/pista";
+import { sanitizeProductHtml } from "@/lib/sanitizeProductHtml";
 import { getShippingReturnsContent } from "@/lib/shippingReturns";
 import { ProductClient } from "./ProductClient";
 import { formatPrice, finalPrice } from "@/lib/utils";
@@ -9,6 +11,7 @@ import {
   absoluteImage,
   alternatesFor,
   getProductServidor,
+  leerProductoServidor,
   jsonLdHtml,
   ogLocale,
   tituloSeo,
@@ -62,11 +65,13 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function ProductPage({ params }: Params) {
   // Se resuelve en el servidor para que el acordeón no dependa de un fetch del navegador.
   // El producto sale de la caché de datos (misma lectura que generateMetadata).
-  const [{ summary }, product, tFaq] = await Promise.all([
+  const [{ summary }, { producto: product, noExiste }, tFaq] = await Promise.all([
     getShippingReturnsContent(params.locale),
-    getProductServidor(params.slug, params.locale),
+    leerProductoServidor(params.slug, params.locale),
     getTranslations({ locale: params.locale, namespace: "quick_faq" }),
   ]);
+  // El producto no existe o se despublicó: 404 de verdad, no una página vacía con código 200.
+  if (noExiste) notFound();
   // Mismas preguntas que el acordeón de la ficha (la de talla depende del producto: se omite).
   const faq = (["delivery", "customs", "payment", "original", "returns", "trust"] as const).map((k) => ({
     q: tFaq(`q_${k}`),
@@ -82,7 +87,7 @@ export default async function ProductPage({ params }: Params) {
           <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(faqJsonLd(faq))} />
         </>
       )}
-      <ProductClient slug={params.slug} shippingReturns={summary} inicial={product} />
+      <ProductClient slug={params.slug} shippingReturns={summary} inicial={product && { ...product, description: sanitizeProductHtml(product.description) }} />
       {product && (esFamiliaPista(product.name) || esFamiliaPista(product.slug)) && (
         <div className="mx-auto max-w-7xl px-4 pb-12 sm:px-6">
           <PistaPartsLink

@@ -80,6 +80,15 @@ export function ProductTabs({ product }: { product: Product }) {
     botonesRef.current[tabs[destino].id]?.focus();
   };
 
+  const panel = (id: Tab) => ({
+    role: "tabpanel",
+    id: `${idBase}-panel-${id}`,
+    "aria-labelledby": `${idBase}-tab-${id}`,
+    tabIndex: 0,
+    hidden: tab !== id,
+    className: "py-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red/60",
+  });
+
   return (
     <div id={REVIEWS_ANCHOR} ref={contenedorRef} className="mt-12 scroll-mt-24">
       <div role="tablist" aria-label={product.name} className="flex gap-1 border-b border-white/10">
@@ -93,7 +102,7 @@ export function ProductTabs({ product }: { product: Product }) {
             role="tab"
             id={`${idBase}-tab-${tb.id}`}
             aria-selected={tab === tb.id}
-            aria-controls={tab === tb.id ? `${idBase}-panel` : undefined}
+            aria-controls={`${idBase}-panel-${tb.id}`}
             tabIndex={tab === tb.id ? 0 : -1}
             onClick={() => setTab(tb.id)}
             onKeyDown={alPulsarTecla}
@@ -109,60 +118,55 @@ export function ProductTabs({ product }: { product: Product }) {
         ))}
       </div>
 
-      {/* Un solo panel con el contenido de la pestaña activa (mismo orden que las pestañas). */}
-      <div
-        role="tabpanel"
-        id={`${idBase}-panel`}
-        aria-labelledby={`${idBase}-tab-${tab}`}
-        tabIndex={0}
-        className="py-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-red/60"
-      >
-        {tab === "reviews" && (
-          <div className="space-y-8">
-            {reviews.length > 0 ? (
-              <>
-                <RatingSummary summary={summary} />
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-                  {reviews.map((r) => (
-                    <ReviewCard key={r.id} review={r} />
-                  ))}
-                </div>
-              </>
-            ) : (
-              <div className="rounded-2xl border border-white/[0.06] bg-brand-card p-8 text-center">
-                <p className="text-brand-muted">{t("empty_state")}</p>
+      {/* Un panel por pestaña, siempre en el HTML (los inactivos con hidden): así Google lee la
+          descripción y las especificaciones sin que nadie tenga que abrir la pestaña. */}
+      <div {...panel("reviews")}>
+        <div className="space-y-8">
+          {reviews.length > 0 ? (
+            <>
+              <RatingSummary summary={summary} />
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {reviews.map((r) => (
+                  <ReviewCard key={r.id} review={r} />
+                ))}
               </div>
-            )}
-
-            <div className="mx-auto max-w-xl border-t border-white/10 pt-8">
-              <h3 className="mb-4 text-center text-lg font-bold uppercase tracking-wide text-brand-red-text">
-                {t("leave_review")}
-              </h3>
-              <ReviewForm product={product} />
+            </>
+          ) : (
+            <div className="rounded-2xl border border-white/[0.06] bg-brand-card p-8 text-center">
+              <p className="text-brand-muted">{t("empty_state")}</p>
             </div>
-          </div>
-        )}
+          )}
 
-        {tab === "description" && <ProductDescription html={product.description} />}
-
-        {tab === "specs" && (
-          <div className="overflow-hidden rounded-xl border border-white/10">
-            {Object.keys(specs).length === 0 ? (
-              <p className="p-4 text-brand-muted">Sin especificaciones registradas.</p>
-            ) : (
-              <table className="w-full text-sm">
-                <tbody>
-                  {Object.entries(specs).map(([key, value], i) => (
-                    <tr key={key} className={i % 2 ? "bg-white/[0.02]" : ""}>
-                      <td className="w-1/3 px-4 py-3 font-medium capitalize text-brand-white">{key}</td>
-                      <td className="px-4 py-3 text-brand-muted">{String(value)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
+          <div className="mx-auto max-w-xl border-t border-white/10 pt-8">
+            <h3 className="mb-4 text-center text-lg font-bold uppercase tracking-wide text-brand-red-text">
+              {t("leave_review")}
+            </h3>
+            <ReviewForm product={product} />
           </div>
-        )}
+        </div>
+      </div>
+
+      <div {...panel("description")}>
+        <ProductDescription html={product.description} />
+      </div>
+
+      <div {...panel("specs")}>
+        <div className="overflow-hidden rounded-xl border border-white/10">
+          {Object.keys(specs).length === 0 ? (
+            <p className="p-4 text-brand-muted">{tp("no_specs")}</p>
+          ) : (
+            <table className="w-full text-sm">
+              <tbody>
+                {Object.entries(specs).map(([key, value], i) => (
+                  <tr key={key} className={i % 2 ? "bg-white/[0.02]" : ""}>
+                    <td className="w-1/3 px-4 py-3 font-medium capitalize text-brand-white">{key}</td>
+                    <td className="px-4 py-3 text-brand-muted">{String(value)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
       </div>
     </div>
   );

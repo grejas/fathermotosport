@@ -7,6 +7,7 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import "@/styles/globals.css";
 import "flag-icons/css/flag-icons.min.css";
 import { Providers } from "@/components/layout/Providers";
+import { NavigationProgress } from "@/components/layout/NavigationProgress";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CartDrawer } from "@/components/cart/CartDrawer";
@@ -79,6 +80,10 @@ export default async function RootLayout({
         <NextIntlClientProvider messages={messages}>
           <Providers>
             <StoreSettingsProvider value={storeSettings}>
+              {/* Suspense: lee useSearchParams para saber cuándo llegó la página nueva. */}
+              <Suspense fallback={null}>
+                <NavigationProgress />
+              </Suspense>
               <Navbar categories={categories} />
               <main className="min-h-screen">{children}</main>
               <Footer categories={categories} settings={storeSettings} />

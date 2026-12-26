@@ -44,13 +44,23 @@
     "original_invoice": "Guaranteed genuine product",
     "back_to_catalog": "Back to catalog",
     "tab_description": "Description",
+    "no_specs": "No specifications listed.",
+    "no_description": "No description available.",
     "tab_specs": "Specifications",
     "size_help": "Not sure about your size? Message us",
     "related_title": "You may also like",
     "not_found": "Product not found.",
     "secure_payment": "Secure payment"
   },
+  "page_404": {
+    "title": "Page not found",
+    "text": "This link doesn't exist or the product is no longer listed.",
+    "catalog": "View the catalog",
+    "home": "Back to home"
+  },
   "catalog": {
+    "page_n": "Page {n}",
+    "pagination": "Pages",
     "title": "Catalog",
     "products": "products",
     "newest": "Newest",
@@ -78,8 +88,8 @@
     "recommended": "Recommended"
   },
   "home": {
-    "hero_title": "Gear up like a",
-    "hero_highlight": "track champion",
+    "hero_title": "Motorcycle helmets and parts",
+    "hero_highlight": "compatible with AGV",
     "hero_desc": "Premium helmets, gloves and protection from top brands. Each model's certification is listed on its product page.",
     "view_catalog": "View catalog",
     "view_3d": "View in 3D",
@@ -99,8 +109,6 @@
     "payment_desc": "We accept credit and debit cards (Visa, Mastercard, American Express), Apple Pay, Google Pay, Amazon Pay, US bank transfer and crypto (USDT, USDC, Bitcoin and Binance Pay).",
     "view_payment_methods": "View payment methods",
     "xmas_tag": "Christmas Edition 2026",
-    "xmas_title": "This Christmas, give",
-    "xmas_highlight": "champion-grade gear.",
     "xmas_desc": "Helmets, gloves and gear from the brands that race in MotoGP, curated for gifting. Free shipping across the Americas and Europe. Each model’s certification is listed on its page.",
     "xmas_cta": "Discover the collection",
     "xmas_ribbon": "Christmas"

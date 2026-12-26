@@ -169,15 +169,9 @@ export function HeroSection({ banner, navidad = false }: { banner: Banner | null
           )}
 
           <h1 data-hero-title className="mt-5 text-5xl font-extrabold leading-[1.05] text-brand-white sm:text-6xl">
-            {navidad ? (
-              <>
-                {t("xmas_title")} <span className="oro-metal">{t("xmas_highlight")}</span>
-              </>
-            ) : (
-              <>
-                {t("hero_title")} <span className="text-brand-red">{t("hero_highlight")}</span>
-              </>
-            )}
+            {/* El título dice qué se vende y es el mismo todo el año (es lo que lee Google);
+                la temporada solo cambia el color, la etiqueta y el texto de abajo. */}
+            {t("hero_title")} <span className={navidad ? "oro-metal" : "text-brand-red"}>{t("hero_highlight")}</span>
           </h1>
 
           <p data-hero-sub className="mt-5 max-w-lg text-lg text-brand-muted">

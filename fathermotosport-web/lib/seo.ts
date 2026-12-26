@@ -1,7 +1,9 @@
-import { WEB_SHIPPING_COUNTRIES } from "@/lib/data/shippingCountries";
+import { FREE_SHIPPING_COUNTRIES, WEB_SHIPPING_COUNTRIES } from "@/lib/data/shippingCountries";
 import type { Metadata } from "next";
+import { CATALOGO_POR_PAGINA, type VistaCatalogo } from "@/lib/catalogoInicial";
 import type { PaginatedResponse, Post, Product } from "@/lib/types";
 import { finalPrice } from "@/lib/utils";
+import { translateText } from "@/lib/utils/translate";
 
 /** Dominio público (con www: es al que redirige fathermotosport.com). */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.fathermotosport.com").replace(/\/$/, "");
@@ -111,15 +113,88 @@ export function plainText(html: string | null | undefined, max = 160): string {
  * de datos de Next distingue los fetch por URL.
  */
 export async function getProductServidor(slug: string, locale = "es"): Promise<Product | null> {
+  return (await leerProductoServidor(slug, locale)).producto;
+}
+
+/**
+ * Igual, pero distingue "no existe" (la API contestó 404: la página responde 404) de "no se
+ * pudo leer" (API caída: la ficha la intenta cargar el navegador, nunca un 404 falso).
+ */
+export async function leerProductoServidor(
+  slug: string,
+  locale = "es"
+): Promise<{ producto: Product | null; noExiste: boolean }> {
   try {
     const idioma = locale === "es" ? "" : `?locale=${encodeURIComponent(locale)}`;
     const res = await fetch(`${API_URL}/products/${encodeURIComponent(slug)}${idioma}`, {
       headers: { Accept: "application/json" },
       next: { revalidate: 600, tags: [PRODUCTS_TAG] },
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      // Solo el 404 en JSON es de Laravel. Uno en HTML es del servidor (mantenimiento, ruta
+      // mal configurada) y no dice nada del producto: no se responde 404 por eso.
+      const esDeLaApi = (res.headers.get("content-type") ?? "").includes("json");
+      return { producto: null, noExiste: res.status === 404 && esDeLaApi };
+    }
     const json = (await res.json()) as { data?: Product };
-    return json.data ?? null;
+    return { producto: json.data ?? null, noExiste: false };
+  } catch {
+    return { producto: null, noExiste: false };
+  }
+}
+
+/**
+ * Una página del catálogo (mismo orden y tamaño que pide el navegador) para el HTML inicial.
+ * Con límite de tiempo: si la API tarda o falla, null y el listado lo carga el navegador.
+ */
+export async function getCatalogoServidor(
+  { category, onSale, page }: VistaCatalogo,
+  locale: string
+): Promise<PaginatedResponse<Product> | null> {
+  if (category && !/^\d+$/.test(category)) return null;
+  const q = new URLSearchParams({ sort: "recommended", page: String(page), per_page: String(CATALOGO_POR_PAGINA) });
+  if (category) q.set("category", category);
+  if (onSale) q.set("on_sale", "true");
+  if (locale !== "es") q.set("locale", locale);
+  try {
+    const res = await fetch(`${API_URL}/products?${q}`, {
+      headers: { Accept: "application/json" },
+      next: { revalidate: 600, tags: [PRODUCTS_TAG] },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return null;
+    const json = (await res.json()) as PaginatedResponse<Product>;
+    return Array.isArray(json.data) && json.meta ? json : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Primera página del blog en el idioma de la URL (sin el contenido, que la lista no usa). */
+export async function getBlogServidor(locale: string): Promise<PaginatedResponse<Post> | null> {
+  try {
+    const idioma = locale === "es" ? "" : `&locale=${encodeURIComponent(locale)}`;
+    const res = await fetch(`${API_URL}/posts?page=1${idioma}`, {
+      headers: { Accept: "application/json" },
+      next: { revalidate: 600 },
+    });
+    if (!res.ok) return null;
+    const json = (await res.json()) as PaginatedResponse<Post>;
+    if (!Array.isArray(json.data) || !json.meta) return null;
+    const data = await Promise.all(
+      json.data.map(async (post) => {
+        const ligero = { ...post, content: "" };
+        // Escrito a mano en ese idioma: tal cual. Si no, la misma traducción que el artículo.
+        if (locale === "es" || post.translated) return ligero;
+        const [title, excerpt] = await Promise.all([
+          translateText(post.title, locale),
+          post.excerpt ? translateText(post.excerpt, locale) : Promise.resolve(post.excerpt),
+        ]);
+        // Si la traducción falló vuelve el original: la tarjeta la reintenta en el navegador.
+        return { ...ligero, title, excerpt, translated: title !== post.title };
+      })
+    );
+    return { ...json, data };
   } catch {
     return null;
   }
@@ -184,12 +259,12 @@ export function productJsonLd(product: Product, locale: string) {
       availability: enStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
       itemCondition: "https://schema.org/NewCondition",
       seller: { "@type": "Organization", name: SITE_NAME },
-      // Envío gratis a los destinos que vende la web (Google Shopping / resultados de
-      // producto). Sin plazos: dependen del país y se muestran en la ficha.
+      // Envío gratis a los destinos que vende la web, menos Sudamérica (Google Shopping /
+      // resultados de producto). Sin plazos: dependen del país y se muestran en la ficha.
       shippingDetails: {
         "@type": "OfferShippingDetails",
         shippingRate: { "@type": "MonetaryAmount", value: "0", currency: "USD" },
-        shippingDestination: WEB_SHIPPING_COUNTRIES.map((c) => ({
+        shippingDestination: FREE_SHIPPING_COUNTRIES.map((c) => ({
           "@type": "DefinedRegion",
           addressCountry: c.code,
         })),
@@ -286,7 +361,7 @@ export function organizationJsonLd() {
     logo: `${SITE_URL}/icon.png`,
     image: `${SITE_URL}/icon.png`,
     description:
-      "Tienda de cascos y equipamiento para motociclistas (AGV, Alpinestars, Shoei, Ruroc y más) con envío gratis a América y Europa y tienda física en Cochabamba, Bolivia.",
+      "Tienda de cascos y equipamiento para motociclistas (AGV, Alpinestars, Shoei, Ruroc y más) con envío gratis a Norteamérica, Centroamérica y Europa y tienda física en Cochabamba, Bolivia.",
     email: "contacto@fathermotosport.com",
     telephone: "+591 68736384",
     address: {

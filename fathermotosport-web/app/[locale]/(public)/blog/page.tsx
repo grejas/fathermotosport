@@ -1,9 +1,7 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { BlogClient } from "./BlogClient";
-import { Spinner } from "@/components/ui/Spinner";
-import { alternatesFor, ogImageDefault, ogLocale } from "@/lib/seo";
+import { alternatesFor, getBlogServidor, ogImageDefault, ogLocale } from "@/lib/seo";
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: "seo" });
@@ -15,16 +13,7 @@ export async function generateMetadata({ params: { locale } }: { params: { local
   };
 }
 
-export default function BlogPage() {
-  return (
-    <Suspense
-      fallback={
-        <div className="flex min-h-screen items-center justify-center">
-          <Spinner size={32} />
-        </div>
-      }
-    >
-      <BlogClient />
-    </Suspense>
-  );
+export default async function BlogPage({ params: { locale } }: { params: { locale: string } }) {
+  // Los artículos y sus enlaces van en el HTML, ya en el idioma de la página.
+  return <BlogClient inicial={await getBlogServidor(locale)} />;
 }

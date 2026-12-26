@@ -44,13 +44,23 @@
     "original_invoice": "Produto original garantido",
     "back_to_catalog": "Voltar ao catálogo",
     "tab_description": "Descrição",
+    "no_specs": "Sem especificações cadastradas.",
+    "no_description": "Sem descrição disponível.",
     "tab_specs": "Especificações",
     "size_help": "Dúvidas sobre o tamanho? Fale conosco",
     "related_title": "Você também pode gostar",
     "not_found": "Produto não encontrado.",
     "secure_payment": "Pagamento seguro"
   },
+  "page_404": {
+    "title": "Página não encontrada",
+    "text": "Este link não existe ou o produto não está mais publicado.",
+    "catalog": "Ver o catálogo",
+    "home": "Voltar ao início"
+  },
   "catalog": {
+    "page_n": "Página {n}",
+    "pagination": "Páginas",
     "title": "Catálogo",
     "products": "produtos",
     "newest": "Mais recentes",
@@ -78,8 +88,8 @@
     "recommended": "Recomendados"
   },
   "home": {
-    "hero_title": "Equipe-se como um",
-    "hero_highlight": "campeão de pista",
+    "hero_title": "Capacetes de moto e peças",
+    "hero_highlight": "compatíveis com AGV",
     "hero_desc": "Capacetes, luvas e proteção premium das melhores marcas. A certificação de cada modelo aparece na sua ficha.",
     "view_catalog": "Ver catálogo",
     "view_3d": "Ver em 3D",
@@ -99,8 +109,6 @@
     "payment_desc": "Aceitamos cartões de crédito e débito (Visa, Mastercard, American Express), Apple Pay, Google Pay, Amazon Pay, transferência bancária nos EUA e cripto (USDT, USDC, Bitcoin e Binance Pay).",
     "view_payment_methods": "Ver métodos de pagamento",
     "xmas_tag": "Edição de Natal 2026",
-    "xmas_title": "Neste Natal, presenteie",
-    "xmas_highlight": "equipamento de campeão.",
     "xmas_desc": "Capacetes, luvas e equipamento das marcas que correm na MotoGP, selecionados para presentear. Frete grátis para toda a América e Europa. A certificação de cada modelo está na sua página.",
     "xmas_cta": "Descobrir a coleção",
     "xmas_ribbon": "Natal"

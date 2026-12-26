@@ -2,14 +2,17 @@
 
 import { useState } from "react";
 import { Bebas_Neue } from "next/font/google";
+import { useTranslations } from "next-intl";
 import { PostGrid } from "@/components/blog/PostGrid";
 import { usePosts } from "@/lib/hooks/usePosts";
+import type { PaginatedResponse, Post } from "@/lib/types";
 
 const bebasNeue = Bebas_Neue({ weight: "400", subsets: ["latin"] });
 
-export function BlogClient() {
+export function BlogClient({ inicial }: { inicial: PaginatedResponse<Post> | null }) {
+  const t = useTranslations("seo");
   const [page, setPage] = useState(1);
-  const { data, isLoading } = usePosts(page);
+  const { data, isLoading } = usePosts(page, inicial);
 
   const posts = data?.data ?? [];
   const meta = data?.meta;
@@ -20,10 +23,10 @@ export function BlogClient() {
         <h1 className={`${bebasNeue.className} text-4xl uppercase tracking-wide text-brand-white sm:text-5xl`}>
           Blog
         </h1>
-        <p className="mt-1 text-sm text-brand-muted">Noticias, guías y novedades de FatherMotoSport.</p>
+        <p className="mt-1 text-sm text-brand-muted">{t("blog_description")}</p>
       </div>
 
-      <PostGrid posts={posts} loading={isLoading} />
+      <PostGrid posts={posts} loading={isLoading} animar={!inicial} />
 
       {meta && meta.last_page > 1 && (
         <div className="mt-10 flex justify-center gap-2">
