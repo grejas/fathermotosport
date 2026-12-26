@@ -130,7 +130,12 @@ export async function leerProductoServidor(
       headers: { Accept: "application/json" },
       next: { revalidate: 600, tags: [PRODUCTS_TAG] },
     });
-    if (!res.ok) return { producto: null, noExiste: res.status === 404 };
+    if (!res.ok) {
+      // Solo el 404 en JSON es de Laravel. Uno en HTML es del servidor (mantenimiento, ruta
+      // mal configurada) y no dice nada del producto: no se responde 404 por eso.
+      const esDeLaApi = (res.headers.get("content-type") ?? "").includes("json");
+      return { producto: null, noExiste: res.status === 404 && esDeLaApi };
+    }
     const json = (await res.json()) as { data?: Product };
     return { producto: json.data ?? null, noExiste: false };
   } catch {
