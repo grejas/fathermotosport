@@ -184,7 +184,7 @@ class CuponLeads31Dic extends Command
                 $cupo->contar();
                 $cuenta['enviados']++;
                 $seguidos = 0;
-                usleep(600_000);
+                usleep(1_100_000); // ~55 por minuto: bajo el tope por minuto
             } catch (Throwable $e) {
                 $cuenta['fallidos']++;
                 $cuenta['error'] = class_basename($e).': '.mb_substr(preg_replace('/\S+@\S+/', '<correo>', $e->getMessage()), 0, 140);
