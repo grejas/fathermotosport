@@ -1,0 +1,52 @@
+<?php
+
+namespace App\Mail;
+
+use App\Models\PopupLead;
+use App\Support\BajaDelPopup;
+use Illuminate\Mail\Mailables\Address;
+use Illuminate\Mail\Mailables\Envelope;
+use Illuminate\Mail\Mailables\Headers;
+
+/**
+ * Cupón de oferta por tiempo limitado (48 h) para los contactos del popup, enviado desde
+ * ventas@ (las respuestas llegan ahí). Reusa la plantilla del cupón del popup.
+ */
+class CorreoCuponLeads extends CorreoCuponPopup
+{
+    public const TIPO = 'leads48h';
+
+    public function __construct(PopupLead $lead)
+    {
+        parent::__construct($lead, self::TIPO);
+    }
+
+    public function envelope(): Envelope
+    {
+        $ventas = new Address(config('mail.ventas.address'), config('mail.ventas.name'));
+
+        return new Envelope(from: $ventas, replyTo: [$ventas], subject: parent::envelope()->subject);
+    }
+
+    public function urlTienda(): string
+    {
+        $idioma = $this->lead->idioma();
+        $prefijo = $idioma === 'es' ? '' : '/'.$idioma;
+
+        return rtrim((string) config('app.frontend_url'), '/').$prefijo.'/catalog?'.http_build_query([
+            'cupon' => $this->lead->coupon?->code,
+            'utm_source' => 'email',
+            'utm_medium' => 'popup',
+            'utm_campaign' => 'cupon_leads_48h',
+        ]);
+    }
+
+    public function headers(): Headers
+    {
+        return new Headers(text: [
+            'List-Unsubscribe' => '<'.BajaDelPopup::url($this->lead).'>',
+            'List-Unsubscribe-Post' => 'List-Unsubscribe=One-Click',
+            'Resend-Idempotency-Key' => 'popup-leads48h:'.$this->lead->getKey().':'.$this->lead->coupon_id,
+        ]);
+    }
+}
