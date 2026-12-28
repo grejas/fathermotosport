@@ -16,7 +16,7 @@ $clean = function($s,$field,$pid) use (&$log){
     $s = preg_replace_callback("/<(p|li)([^>]*)>(.*?)<\/(?:p|li)>/isu", function($m) use ($pid,$field){
       $in = preg_replace(["/\besta r[eé]plica\b/iu","/\bthis replica\b/iu"],["este casco","this helmet"],$m[3]);
       if (strpos($field,"pt.")===0) $in = preg_replace("/\bessa r[eé]plica\b|\besta r[eé]plica\b/iu","este capacete",$m[3]);
-      $in = preg_replace(["/r[eé]plica exacta del casco de AGV/iu","/an exact replica of the AGV helmet/iu","/uma r[eé]plica exata do capacete AGV/iu","/\s*(?:y el texto|and the text|e o texto)[^.<]{0,12}RACING REPLICA[^.<]*/iu"],["casco de AGV","the AGV helmet","o capacete AGV",""],$in);
+      $in = preg_replace(["/r[eé]plica exacta del casco de AGV/iu","/an exact replica of the AGV helmet/iu","/uma r[eé]plica exata do capacete AGV/iu","/(?:\s|&nbsp;)*(?:y|and|e)(?:\s|&nbsp;)+(?:el|the|o)(?:\s|&nbsp;)+(?:texto|text)[^.<]{0,16}RACING(?:\s|&nbsp;)+REPLICA[^.<]*/iu"],["casco de AGV","the AGV helmet","o capacete AGV",""],$in);
       $parts = preg_split("/(?<=[.!?])\s+/u", $in);
       $keep=[]; foreach($parts as $x){ if (preg_match("/r[eé]plic|replica/iu",strip_tags($x))) { echo "DEL|".$pid."|".$field."|".mb_substr(trim(strip_tags($x)),0,330).PHP_EOL; } else $keep[]=$x; }
       if (!$keep) return "";
