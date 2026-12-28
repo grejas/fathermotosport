@@ -14,8 +14,10 @@ $clean = function($s,$field,$pid) use (&$log){
   // descripciones: quitar frases de réplica
   if (preg_match("/<\/?(p|li|ul|strong)\b/i",$s) || mb_strlen($s)>120) {
     $s = preg_replace_callback("/<(p|li)([^>]*)>(.*?)<\/(?:p|li)>/isu", function($m) use ($pid,$field){
-      $parts = preg_split("/(?<=[.!?])\s+/u", $m[3]);
-      $keep=[]; foreach($parts as $x){ if (preg_match("/r[eé]plic|replica/iu",strip_tags($x))) { echo "DEL|".$pid."|".$field."|".mb_substr(trim(strip_tags($x)),0,110).PHP_EOL; } else $keep[]=$x; }
+      $in = preg_replace(["/\besta r[eé]plica\b/iu","/\bthis replica\b/iu"],["este casco","this helmet"],$m[3]);
+      if (strpos($field,"pt.")===0) $in = preg_replace("/\bessa r[eé]plica\b|\besta r[eé]plica\b/iu","este capacete",$m[3]);
+      $parts = preg_split("/(?<=[.!?])\s+/u", $in);
+      $keep=[]; foreach($parts as $x){ if (preg_match("/r[eé]plic|replica/iu",strip_tags($x))) { echo "DEL|".$pid."|".$field."|".mb_substr(trim(strip_tags($x)),0,330).PHP_EOL; } else $keep[]=$x; }
       if (!$keep) return "";
       return "<".$m[1].$m[2].">".implode(" ",$keep)."</".$m[1].">";
     }, $s);
