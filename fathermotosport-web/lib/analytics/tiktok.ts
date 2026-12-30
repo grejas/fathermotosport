@@ -9,6 +9,8 @@
  * https://business-api.tiktok.com/portal/docs?id=1739585702922241
  */
 
+import { cuandoEsteListo } from "./cola";
+
 /** ID del píxel (público: viaja en el HTML de todas formas). Vacío = píxel apagado. */
 export const TIKTOK_PIXEL_ID = (process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID ?? "").trim();
 
@@ -54,11 +56,11 @@ function ttq(): Ttq | null {
 
 /** Vista de página. La primera la registra el script base; esta es para la navegación interna. */
 export function tiktokPage(): void {
-  try {
-    ttq()?.page();
-  } catch {
-    // Nunca romper la navegación por la analítica.
-  }
+  if (!tiktokPixelEnabled) return;
+  cuandoEsteListo(
+    () => ttq() !== null,
+    () => ttq()?.page()
+  );
 }
 
 /**
@@ -66,11 +68,11 @@ export function tiktokPage(): void {
  * evento también desde el servidor (Events API): TikTok cuenta uno solo si coinciden.
  */
 export function tiktokTrack(event: TikTokEvent, params: TikTokEventParams = {}, eventId?: string): void {
-  try {
-    ttq()?.track(event, params as Record<string, unknown>, eventId ? { event_id: eventId } : undefined);
-  } catch {
-    // Nunca romper la compra por la analítica.
-  }
+  if (!tiktokPixelEnabled) return;
+  cuandoEsteListo(
+    () => ttq() !== null,
+    () => ttq()?.track(event, params as Record<string, unknown>, eventId ? { event_id: eventId } : undefined)
+  );
 }
 
 async function sha256(texto: string): Promise<string | null> {

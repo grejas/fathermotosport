@@ -72,16 +72,16 @@ export function CookieBanner() {
     >
       {/* En pantallas grandes va abajo a la izquierda: no tapa el resumen ni el botón de
           pago del checkout, que están a la derecha. */}
-      <div className="mx-auto max-w-3xl rounded-2xl border border-white/10 bg-brand-card/95 p-5 shadow-2xl shadow-black/60 backdrop-blur-md sm:p-6">
+      <div className="mx-auto max-w-3xl rounded-2xl border border-white/10 bg-brand-card/95 p-4 shadow-2xl shadow-black/60 backdrop-blur-md sm:p-6">
         <div className="flex items-start gap-3">
-          <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-red/10 text-brand-red">
+          <span className="mt-0.5 hidden h-9 w-9 shrink-0 sm:flex items-center justify-center rounded-full bg-brand-red/10 text-brand-red">
             <Cookie size={18} aria-hidden />
           </span>
           <div className="min-w-0 flex-1">
-            <h2 id="cookie-banner-title" className="text-base font-bold text-brand-white">
+            <h2 id="cookie-banner-title" className="text-sm font-bold text-brand-white sm:text-base">
               {t("title")}
             </h2>
-            <p className="mt-1 text-sm leading-relaxed text-brand-muted">
+            <p className="mt-1 text-xs leading-relaxed text-brand-muted sm:text-sm">
               {t("text")}{" "}
               <Link href="/privacy" className="text-brand-white underline underline-offset-2 hover:text-brand-red">
                 {t("more")}
@@ -118,11 +118,11 @@ export function CookieBanner() {
           </div>
         )}
 
-        <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-3">
+        <div className={cn("mt-3 grid gap-2 sm:mt-5 sm:grid-cols-3", settings ? "grid-cols-1" : "grid-cols-3")}>
           <button
             type="button"
             onClick={() => decide({ analytics: false, marketing: false })}
-            className="h-11 rounded-xl border border-white/20 bg-white/5 px-4 text-sm font-semibold text-brand-white transition hover:border-white/40 hover:bg-white/10"
+            className="h-10 rounded-xl border border-white/20 bg-white/5 px-2 text-xs font-semibold sm:h-11 sm:px-4 sm:text-sm text-brand-white transition hover:border-white/40 hover:bg-white/10"
           >
             {t("reject")}
           </button>
@@ -130,7 +130,7 @@ export function CookieBanner() {
             <button
               type="button"
               onClick={() => decide({ analytics, marketing })}
-              className="h-11 rounded-xl border border-white/20 bg-white/5 px-4 text-sm font-semibold text-brand-white transition hover:border-white/40 hover:bg-white/10"
+              className="h-10 rounded-xl border border-white/20 bg-white/5 px-2 text-xs font-semibold sm:h-11 sm:px-4 sm:text-sm text-brand-white transition hover:border-white/40 hover:bg-white/10"
             >
               {t("save")}
             </button>
@@ -138,7 +138,7 @@ export function CookieBanner() {
             <button
               type="button"
               onClick={reopen}
-              className="h-11 rounded-xl border border-white/20 bg-white/5 px-4 text-sm font-semibold text-brand-white transition hover:border-white/40 hover:bg-white/10"
+              className="h-10 rounded-xl border border-white/20 bg-white/5 px-2 text-xs font-semibold sm:h-11 sm:px-4 sm:text-sm text-brand-white transition hover:border-white/40 hover:bg-white/10"
             >
               {t("settings")}
             </button>
@@ -146,7 +146,7 @@ export function CookieBanner() {
           <button
             type="button"
             onClick={() => decide({ analytics: true, marketing: true })}
-            className="h-11 rounded-xl bg-brand-red px-4 text-sm font-semibold text-white transition hover:brightness-110"
+            className="h-10 rounded-xl bg-brand-red px-2 text-xs font-semibold sm:h-11 sm:px-4 sm:text-sm text-white transition hover:brightness-110"
           >
             {t("accept")}
           </button>
