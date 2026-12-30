@@ -43,9 +43,9 @@ export function ogLocale(locale: string): string {
 }
 
 const OG_ALT: Record<string, string> = {
-  es: "FatherMotoSport: repuestos compatibles con AGV Pista GP R",
-  pt: "FatherMotoSport: peças compatíveis com AGV Pista GP R",
-  en: "FatherMotoSport: parts compatible with AGV Pista GP R",
+  es: "FatherMotoSport: repuestos para AGV Pista GP R",
+  pt: "FatherMotoSport: peças para AGV Pista GP R",
+  en: "FatherMotoSport: parts for AGV Pista GP R",
 };
 
 /** Imagen para compartir por defecto (1200×630, una por idioma) en páginas sin foto propia. */
@@ -63,7 +63,7 @@ const TITULO_TOLERANCIA = 66;
  * - Si el nombre cabe con " | FatherMotoSport", se deja a la plantilla del layout.
  * - Si no, va sin la marca (title.absolute).
  * - Si el nombre solo ya es largo, se quitan modelos del final de la lista "A / B / C"
- *   (se conserva el primero, p. ej. "compatible con AGV Pista GP R"); si no hay lista, va
+ *   (se conserva el primero, p. ej. "para AGV Pista GP R"); si no hay lista, va
  *   completo, sin la marca.
  */
 export function tituloSeo(nombre: string): string | { absolute: string } {
