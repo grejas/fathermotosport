@@ -1,7 +1,7 @@
 #!/bin/bash
 # Crea "Bear Divinity Pullover Hoodie" (M-XL) con foto y video. APPLY=0 por defecto (dry-run).
 set -u
-COMMIT="b614388b04ab61ff1220aac6a950ecccfa196584"
+COMMIT="851e8aa8dad3b2376f766e59aab02a74ba25d202"
 RAW="https://raw.githubusercontent.com/grejas/fathermotosport/$COMMIT/fathermotosport-api"
 APP="/home/u206357267/domains/fathermotosport.com/api"; PHP="/opt/alt/php82/usr/bin/php"
 cd "$APP" || { echo "No existe $APP"; exit 1; }
