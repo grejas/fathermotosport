@@ -355,7 +355,9 @@ function StripeForm({
 
     if (stripeError) {
       setError(stripeError.message ?? t("stripe_error"));
-      setRechazada(!cuotas && stripeError.type === "card_error");
+      // Cualquier fallo que no sea un dato mal escrito (rechazo, 3D Secure no completado,
+      // error del banco) ofrece pagar el mismo pedido con otro método del país, como OXXO.
+      setRechazada(!cuotas && stripeError.type !== "validation_error");
       setLoading(false);
       return;
     }
