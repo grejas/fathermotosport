@@ -28,7 +28,7 @@ const PREFIJOS = [
   ["/pt", "/pt"],
 ];
 const redireccionesViejas = URLS_VIEJAS.flatMap(([origen, destino]) =>
-  PREFIJOS.map(([prefijo, idioma]) => ({ source: `${prefijo}${origen}`, destination: `${idioma}${destino}`, permanent: true }))
+  PREFIJOS.map(([prefijo, idioma]) => ({ source: `${prefijo}${origen}`, destination: `${idioma}${destino}`, statusCode: 301 }))
 );
 
 /** @type {import('next').NextConfig} */
@@ -64,8 +64,8 @@ const nextConfig = {
       // El español va sin prefijo (localePrefix "as-needed"): /es/... no es una ruta propia,
       // el middleware solo la mandaba con un 307 temporal a la misma ruta sin /es. Con un 301
       // los buscadores pasan la señal a la URL buena. Va al final: las reglas de arriba ganan.
-      { source: "/es", destination: "/", permanent: true },
-      { source: "/es/:path*", destination: "/:path*", permanent: true },
+      { source: "/es", destination: "/", statusCode: 301 },
+      { source: "/es/:path*", destination: "/:path*", statusCode: 301 },
     ];
   },
   images: {
