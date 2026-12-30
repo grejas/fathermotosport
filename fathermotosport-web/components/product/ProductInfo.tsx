@@ -426,10 +426,12 @@ export function ProductInfo({
                   style={v.image_url ? undefined : { backgroundColor: v.hex_color }}
                 >
                   {v.image_url && (
-                    <Image src={getImageUrl(v.image_url)} alt="" fill className="object-cover" sizes="44px" />
+                    <Image src={getImageUrl(v.image_url)} alt={`${t("visor_color")}: ${v.name}`} fill className="object-cover" sizes="44px" />
                   )}
                 </span>
                 <span
+                  // El nombre ya lo lleva el alt de la foto; sin foto, lo lee este texto.
+                  aria-hidden={v.image_url ? true : undefined}
                   className={cn(
                     "line-clamp-2 text-center text-[11px] leading-tight",
                     visorId === v.id ? "font-semibold text-brand-white" : "text-brand-muted"

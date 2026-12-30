@@ -450,6 +450,60 @@ export function faqJsonLd(items: { q: string; a: string }[]) {
   };
 }
 
+/**
+ * Página fija (catálogo, blog, quiénes somos, legales) como WebPage o una de sus variantes,
+ * ligada a la tienda por su @id. `extra` suma campos propios (p. ej. mainEntity).
+ */
+export function webPageJsonLd(opts: {
+  type: "WebPage" | "CollectionPage" | "AboutPage";
+  name: string;
+  description?: string;
+  path: string;
+  locale: string;
+  extra?: Record<string, unknown>;
+}) {
+  const url = localeUrl(opts.path, opts.locale);
+  return {
+    "@context": "https://schema.org",
+    "@type": opts.type,
+    "@id": `${url}#webpage`,
+    url,
+    name: opts.name,
+    ...(opts.description ? { description: opts.description } : {}),
+    inLanguage: opts.locale,
+    isPartOf: { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: SITE_URL, name: SITE_NAME },
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    ...(opts.extra ?? {}),
+  };
+}
+
+/** Lista ordenada de enlaces (productos de un listado, artículos del blog). */
+export function itemListJsonLd(items: { name: string; url: string }[]) {
+  return {
+    "@type": "ItemList",
+    numberOfItems: items.length,
+    itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, url: it.url })),
+  };
+}
+
+/** Un artículo del blog como BlogPosting. */
+export function blogPostingJsonLd(post: Post, locale: string, image?: string) {
+  const url = localeUrl(`/blog/${post.slug}`, locale);
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    mainEntityOfPage: url,
+    headline: post.title.slice(0, 110),
+    ...(post.excerpt ? { description: plainText(post.excerpt, 300) } : {}),
+    ...(image ? { image } : {}),
+    ...(post.published_at ? { datePublished: post.published_at } : {}),
+    inLanguage: locale,
+    author: post.author?.name ? { "@type": "Person", name: post.author.name } : { "@id": `${SITE_URL}/#organization` },
+    publisher: { "@id": `${SITE_URL}/#organization` },
+  };
+}
+
 /** <script type="application/ld+json"> seguro (escapa "<" para que no cierre la etiqueta). */
 export function jsonLdHtml(data: unknown): { __html: string } {
   return { __html: JSON.stringify(data).replace(/</g, "\\u003c") };

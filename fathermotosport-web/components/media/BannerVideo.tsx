@@ -18,6 +18,11 @@ interface Props {
   /** Nombre accesible del video (el título del banner). */
   etiqueta: string;
   /**
+   * Texto alternativo del poster. Vacío (decorativo) por defecto; en la ficha va el nombre
+   * del producto, porque el poster es la foto principal que Google indexa.
+   */
+  posterAlt?: string;
+  /**
    * hero: el video se monta apenas carga la página (después del poster) y arranca solo.
    * seccion: no se pide nada hasta que el video se acerca a la pantalla.
    */
@@ -95,6 +100,7 @@ export function BannerVideo({
   posterUrl,
   conSonido = false,
   etiqueta,
+  posterAlt = "",
   modo,
   prioridad = false,
   controles = true,
@@ -387,8 +393,8 @@ export function BannerVideo({
       {posterUrl && (
         <Image
           src={posterUrl}
-          alt=""
-          aria-hidden
+          alt={posterAlt}
+          aria-hidden={posterAlt ? undefined : true}
           fill
           sizes={sizes}
           priority={prioridad}
