@@ -43,9 +43,9 @@ export function ogLocale(locale: string): string {
 }
 
 const OG_ALT: Record<string, string> = {
-  es: "FatherMotoSport: el casco de tu piloto, réplicas de Rossi, Márquez y Mir",
-  pt: "FatherMotoSport: o capacete do seu piloto, réplicas de Rossi, Márquez e Mir",
-  en: "FatherMotoSport: your rider’s helmet, Rossi, Márquez and Mir replicas",
+  es: "FatherMotoSport: cascos y repuestos para la pista, envío gratis a todo el mundo",
+  pt: "FatherMotoSport: capacetes e peças para a pista, frete grátis para todo o mundo",
+  en: "FatherMotoSport: helmets and parts built for the track, free worldwide shipping",
 };
 
 /** Versión de la imagen: subirla al cambiar los JPG para que WhatsApp/Facebook no muestren la vieja en caché. */
