@@ -66,7 +66,7 @@ const TITULO_TOLERANCIA = 66;
  * - Si el nombre cabe con " | FatherMotoSport", se deja a la plantilla del layout.
  * - Si no, va sin la marca (title.absolute).
  * - Si el nombre solo ya es largo, se quitan modelos del final de la lista "A / B / C"
- *   (se conserva el primero, p. ej. "compatible con AGV Pista GP R"); si no hay lista, va
+ *   (se conserva el primero, p. ej. "para AGV Pista GP R"); si no hay lista, va
  *   completo, sin la marca.
  */
 export function tituloSeo(nombre: string): string | { absolute: string } {

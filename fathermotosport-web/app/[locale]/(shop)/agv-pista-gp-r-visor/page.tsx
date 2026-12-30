@@ -6,7 +6,7 @@ import { getStoreSettings, whatsappUrl } from "@/lib/api/storeSettings";
 import { PISTA_PARTS_PATH, PISTA_SPOILER_PATH, PISTA_VISOR_PATH, tipoDePieza } from "@/lib/pista";
 import { alternatesFor, localeUrl, ogImageDefault, ogLocale } from "@/lib/seo";
 
-/** Visor, Pinlock y mecanismo de visera compatibles con AGV Pista GP R (búsqueda "visor / visera pista gp r"). Cuelga de la página general de repuestos Pista GP R. */
+/** Visor, Pinlock y mecanismo de visera para AGV Pista GP R (búsqueda "visor / visera pista gp r"). Cuelga de la página general de repuestos Pista GP R. */
 
 const PATH = PISTA_VISOR_PATH;
 

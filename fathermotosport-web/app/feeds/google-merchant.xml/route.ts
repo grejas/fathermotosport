@@ -12,8 +12,7 @@ import { finalPrice, hasDiscount } from "@/lib/utils";
  *
  * Por defecto solo repuestos (decisión 7-dic-2026): son el producto con el que queremos
  * entrar a EE. UU., Reino Unido y Europa, y no arriesgan la cuenta de Merchant por
- * reclamos de marca como los cascos réplica. La marca sale del panel ("Compatible" en las
- * piezas compatibles con AGV/Shoei). El envío y los países se configuran en Merchant Center.
+ * reclamos de marca. La marca sale del panel. El envío y los países se configuran en Merchant Center.
  *
  * 9-dic-2026: Google aprobó la cuenta. Para México y España se usa este mismo feed en USD con
  * ?lang=es (Merchant Center convierte la moneda; el país exige el idioma). No se cambia la
@@ -79,27 +78,16 @@ function x(texto: string | number | null | undefined): string {
 }
 
 /**
- * Título para Google: en las piezas y cascos compatibles, la marca del modelo va primero y
- * "compatible" al final (decisión de Gerson 9-dic-2026), en los tres idiomas:
- *   "Casco compatible con AGV Pista GP RR"  → "Casco AGV Pista GP RR compatible"
- *   "Tornillos compatibles con AGV …"        → "Tornillos AGV … compatibles"
- *   "Capacete compatível com AGV …"          → "Capacete AGV … compatível"
- * Los que ya terminan en "compatible" no cambian; si la marca es "Compatible" y el nombre no lo
- * dice, se agrega al final. Solo el feed: el nombre en la tienda sigue igual.
+ * Título para Google: el nombre tal cual, sin la palabra "compatible" (decisión de Gerson 29-dic-2026:
+ * las piezas y cascos AGV/Shoei son originales). Si algún nombre antiguo aún la trae, se quita.
  */
-function tituloParaGoogle(nombre: string, locale: string, esCompatible: boolean): string {
-  const limpio = nombre.trim().replace(/\s+/g, " ");
-  if (/\b(compatibles?|compatível|compatíveis)$/i.test(limpio)) return limpio;
-  const m = limpio.match(/^(.*?)\s+(compatibles?|compatível|compatíveis)\s+(con|with|com)\s+(.+)$/i);
-  if (m) {
-    const [, antes, palabra, , modelo] = m;
-    return `${antes} ${modelo} ${palabra.toLowerCase()}`.replace(/\s+/g, " ").trim();
-  }
-  // Marca "Compatible" pero el nombre (en ese idioma) no lo dice: se agrega al final.
-  if (esCompatible && !/\bcompat(ible|ibles|ível|íveis)\b/i.test(limpio)) {
-    return `${limpio} ${locale === "pt" ? "compatível" : "compatible"}`;
-  }
-  return limpio;
+function tituloParaGoogle(nombre: string): string {
+  return nombre
+    .trim()
+    .replace(/\s+/g, " ")
+    .replace(/\s+(compatibles?|compatível|compatíveis)\s+(con|with|com)\s+/i, " ")
+    .replace(/\s+(compatibles?|compatível|compatíveis)$/i, "")
+    .trim();
 }
 
 function imagenes(p: Product): string[] {
@@ -123,7 +111,7 @@ function item(p: Product, locale: string): string | null {
 
   const campos = [
     `<g:id>${x(p.sku || p.id)}</g:id>`,
-    `<g:title>${x(tituloParaGoogle(p.name, locale, /^compatible$/i.test(p.brand?.name ?? "")).slice(0, 150))}</g:title>`,
+    `<g:title>${x(tituloParaGoogle(p.name).slice(0, 150))}</g:title>`,
     `<g:description>${x(descripcion)}</g:description>`,
     `<g:link>${x(localeUrl(`/product/${p.slug}`, locale))}</g:link>`,
     `<g:image_link>${x(fotos[0])}</g:image_link>`,
@@ -133,7 +121,7 @@ function item(p: Product, locale: string): string | null {
     ...(hasDiscount(p) && precioFinal < precioLista ? [`<g:sale_price>${precioFinal.toFixed(2)} USD</g:sale_price>`] : []),
     `<g:condition>new</g:condition>`,
     ...ENVIO_XML,
-    ...(p.brand?.name ? [`<g:brand>${x(p.brand.name)}</g:brand>`] : []),
+    ...(p.brand?.name ? [`<g:brand>${x(/^compatible$/i.test(p.brand.name) ? "AGV" : p.brand.name)}</g:brand>`] : []),
     ...(p.barcode
       ? [`<g:gtin>${x(p.barcode)}</g:gtin>`]
       : [`<g:mpn>${x(p.sku || p.id)}</g:mpn>`, `<g:identifier_exists>no</g:identifier_exists>`]),
