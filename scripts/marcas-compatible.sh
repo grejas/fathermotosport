@@ -9,11 +9,11 @@ foreach (DB::table($bt)->get() as $b) { $n=DB::table("products")->where("brand_i
 $comp = DB::table($bt)->whereRaw("lower(name)=?",["compatible"])->first();
 if (!$comp) { echo "SIN_MARCA_COMPATIBLE".PHP_EOL; return; }
 $find = function($nm) use ($bt){ return DB::table($bt)->whereRaw("lower(name)=?",[strtolower($nm)])->first(); };
-$agv=$find("AGV"); $shoei=$find("Shoei");
+$agv=$find("AGV"); $shoei=$find("Shoei"); $alp=$find("Alpinestars");
 echo "AGV=".($agv?substr($agv->id,0,6):"NO")." SHOEI=".($shoei?substr($shoei->id,0,6):"NO").PHP_EOL;
 $c=0;
 foreach (DB::table("products")->where("brand_id",$comp->id)->get() as $p) {
-  $nm = stripos($p->name,"shoei")!==false ? "Shoei" : "AGV"; $t = $nm==="Shoei"?$shoei:$agv;
+  $nm = stripos($p->name,"alpinestars")!==false ? "Alpinestars" : (stripos($p->name,"shoei")!==false ? "Shoei" : "AGV"); $t = $nm==="Shoei"?$shoei:($nm==="Alpinestars"?$alp:$agv);
   echo "M|".mb_substr($p->name,0,40)."|".$nm."|".($t?"ok":"FALTA").PHP_EOL;
   if ($t) { $c++; if ($apply) DB::table("products")->where("id",$p->id)->update(["brand_id"=>$t->id]); }
 }
