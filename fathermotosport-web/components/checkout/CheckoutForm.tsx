@@ -152,8 +152,6 @@ export function CheckoutForm() {
   const [loading, setLoading] = useState(false);
   const [shipping, setShipping] = useState<ShippingQuote | null>(null);
   // Aceptación de Términos y Privacidad (obligatoria, nunca premarcada).
-  const [termsAccepted, setTermsAccepted] = useState(false);
-  const [termsError, setTermsError] = useState(false);
   const [shippingLoading, setShippingLoading] = useState(false);
   const [optionId, setOptionId] = useState<number | null>(null);
   // Pedido creado y todavía sin pagar (solo tarjeta). Sobrevive al cierre del modal para
@@ -289,6 +287,16 @@ export function CheckoutForm() {
     return lista;
   }, [pasarelasPais, manualDisponibles, t]);
   const formRef = useRef<HTMLFormElement>(null);
+  // Botón fijo de pago en celular: se esconde cuando el botón real del resumen está a la vista.
+  const botonPagoRef = useRef<HTMLDivElement>(null);
+  const [botonPagoVisible, setBotonPagoVisible] = useState(false);
+  useEffect(() => {
+    const el = botonPagoRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const obs = new IntersectionObserver(([e]) => setBotonPagoVisible(e.isIntersecting), { threshold: 0.1 });
+    obs.observe(el);
+    return () => obs.disconnect();
+  });
   const [reintentarCon, setReintentarCon] = useState<PaymentMethod | null>(null);
   useEffect(() => {
     if (!reintentarCon || method !== reintentarCon || stripeAbierto) return;
@@ -521,13 +529,6 @@ export function CheckoutForm() {
       return;
     }
 
-    if (!termsAccepted) {
-      setTermsError(true);
-      toast.error(t("terms_required"));
-      document.getElementById("checkout-terms")?.focus();
-      return;
-    }
-
     const validation = validateCheckout({
       first_name: form.first_name,
       last_name: form.last_name,
@@ -717,7 +718,8 @@ export function CheckoutForm() {
           : undefined,
       expected_subtotal: subtotalMostrado(),
       locale,
-      terms_accepted: termsAccepted,
+      // Tocar «Comprar y pagar» es la aceptación: el aviso está justo encima del botón.
+      terms_accepted: true,
       terms_version: TERMS_VERSION,
     });
 
@@ -745,6 +747,19 @@ export function CheckoutForm() {
       country: form.country,
     },
   };
+
+  const textoBotonPago =
+    cuotasElegidas === "afterpay"
+      ? t("afterpay_continue")
+      : cuotasElegidas
+        ? t("cuotas_continue", { name: t(`cuotas_${cuotasElegidas}_name`) })
+        : isStripe
+          ? t("stripe_continue")
+          : isManual
+            ? t("manual_continue")
+            : t("confirm_order");
+  const totalPantalla = Math.max(0, subtotalCarrito - discount) + (shippingCost ?? 0) + salesTax;
+  const mostrarBotonFijo = methodEnabled && !isPaypal && !stripeAbierto && !botonPagoVisible;
 
   return (
     <form ref={formRef} onSubmit={submit} className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
@@ -1048,44 +1063,9 @@ export function CheckoutForm() {
           />
         )}
 
-        {/* Cuotas en su propio apartado: Afterpay destacado (EE. UU.) y debajo las demás
-            financieras que sirven para el país (Affirm y Klarna en EE. UU.; Scalapay en
-            España, Francia, Italia, Países Bajos y Portugal). */}
-        {hayCuotas && (
-          <section>
-            <h3 className="mb-3 text-lg font-bold text-brand-white">{t("afterpay_section")}</h3>
-            <div className="space-y-3">
-              {afterpayOk && (
-                <AfterpaySpotlight
-                  total={totalAfterpay}
-                  selected={method === "stripe_afterpay"}
-                  onSelect={() => setMethod("stripe_afterpay")}
-                />
-              )}
-              <CuotasOpciones
-                modos={cuotasDisponibles}
-                selected={cuotasElegidas}
-                onSelect={(m) => setMethod(METODO_DE_CUOTAS[m])}
-              />
-            </div>
-          </section>
-        )}
-
-        {localesDisponibles.length > 0 && (
-          <section>
-            <h3 className="mb-3 text-lg font-bold text-brand-white">{t("local_section")}</h3>
-            <CuotasOpciones
-              local
-              modos={localesDisponibles}
-              selected={cuotasElegidas}
-              onSelect={(m) => setMethod(METODO_DE_CUOTAS[m])}
-            />
-          </section>
-        )}
-
         <section>
           <h3 className="mb-3 text-lg font-bold text-brand-white">
-            {hayCuotas || localesDisponibles.length > 0 ? t("payment_method_other") : t("payment_method")}
+            {t("payment_method")}
           </h3>
           <PaymentMethods
             value={method}
@@ -1114,6 +1094,45 @@ export function CheckoutForm() {
             <p className="mt-3 text-xs text-brand-muted">{t("express_subtitle")}</p>
           )}
         </section>
+
+        {/* Cuotas debajo de la tarjeta y plegadas: en celular empujaban la tarjeta (el método
+            más usado) a más de dos pantallas. Se abren solas si el cliente ya eligió una.
+            Afterpay destacado (EE. UU.) y las demás financieras del país (Affirm y Klarna en
+            EE. UU.; Scalapay en España, Francia, Italia, Países Bajos y Portugal). */}
+        {hayCuotas && (
+          <details className="group rounded-2xl border border-white/10 bg-brand-card/40" open={Boolean(cuotasElegidas && !localesDisponibles.includes(cuotasElegidas))}>
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 text-base font-bold text-brand-white [&::-webkit-details-marker]:hidden">
+              <span>{t("afterpay_section")}</span>
+              <span aria-hidden className="text-brand-muted transition group-open:rotate-180">▾</span>
+            </summary>
+            <div className="space-y-3 px-4 pb-4">
+              {afterpayOk && (
+                <AfterpaySpotlight
+                  total={totalAfterpay}
+                  selected={method === "stripe_afterpay"}
+                  onSelect={() => setMethod("stripe_afterpay")}
+                />
+              )}
+              <CuotasOpciones
+                modos={cuotasDisponibles}
+                selected={cuotasElegidas}
+                onSelect={(m) => setMethod(METODO_DE_CUOTAS[m])}
+              />
+            </div>
+          </details>
+        )}
+
+        {localesDisponibles.length > 0 && (
+          <section>
+            <h3 className="mb-3 text-lg font-bold text-brand-white">{t("local_section")}</h3>
+            <CuotasOpciones
+              local
+              modos={localesDisponibles}
+              selected={cuotasElegidas}
+              onSelect={(m) => setMethod(METODO_DE_CUOTAS[m])}
+            />
+          </section>
+        )}
 
         {/* Con PayPal, el único dato que se pide es adónde avisarle: nombre y dirección
             los aporta PayPal al pagar. Con sesión iniciada viene el de la cuenta, y se
@@ -1195,48 +1214,31 @@ export function CheckoutForm() {
                 </>
               ) : (
                 <>
-                <label
-                  htmlFor="checkout-terms"
-                  className={cn(
-                    "mt-4 flex cursor-pointer items-start gap-2.5 rounded-lg border p-3 text-xs leading-relaxed text-brand-muted",
-                    termsError ? "border-brand-red/60 bg-brand-red/5" : "border-white/10"
-                  )}
-                >
-                  <input
-                    id="checkout-terms"
-                    type="checkbox"
-                    checked={termsAccepted}
-                    onChange={(e) => {
-                      setTermsAccepted(e.target.checked);
-                      if (e.target.checked) setTermsError(false);
-                    }}
-                    className="mt-0.5 h-4 w-4 shrink-0 accent-brand-red"
-                    aria-invalid={termsError}
-                  />
-                  <span>
-                    {t.rich("terms_accept", {
-                      terms: (chunks) => (
-                        <Link href="/terms" target="_blank" className="text-brand-white underline underline-offset-2 hover:text-brand-red">
-                          {chunks}
-                        </Link>
-                      ),
-                      privacy: (chunks) => (
-                        <Link href="/privacy" target="_blank" className="text-brand-white underline underline-offset-2 hover:text-brand-red">
-                          {chunks}
-                        </Link>
-                      ),
-                      returns: (chunks) => (
-                        <Link href="/returns-policy" target="_blank" className="text-brand-white underline underline-offset-2 hover:text-brand-red">
-                          {chunks}
-                        </Link>
-                      ),
-                    })}
-                  </span>
-                </label>
-                <Button type="submit" variant="primary" className="mt-3 w-full" loading={loading}>
-                  {/* Con tarjeta el botón lleva al formulario de pago, no cierra la compra. */}
-                  {cuotasElegidas === "afterpay" ? t("afterpay_continue") : cuotasElegidas ? t("cuotas_continue", { name: t(`cuotas_${cuotasElegidas}_name`) }) : isStripe ? t("stripe_continue") : isManual ? t("manual_continue") : t("confirm_order")}
-                </Button>
+                <p className="mt-4 text-[11px] leading-relaxed text-brand-muted">
+                    {t.rich("terms_notice", {
+                    terms: (chunks) => (
+                      <Link href="/terms" target="_blank" className="text-brand-white underline underline-offset-2 hover:text-brand-red">
+                        {chunks}
+                      </Link>
+                    ),
+                    privacy: (chunks) => (
+                      <Link href="/privacy" target="_blank" className="text-brand-white underline underline-offset-2 hover:text-brand-red">
+                        {chunks}
+                      </Link>
+                    ),
+                    returns: (chunks) => (
+                      <Link href="/returns-policy" target="_blank" className="text-brand-white underline underline-offset-2 hover:text-brand-red">
+                        {chunks}
+                      </Link>
+                    ),
+                  })}
+                </p>
+                <div ref={botonPagoRef}>
+                  <Button type="submit" variant="primary" className="mt-3 w-full" loading={loading}>
+                    {/* Con tarjeta el botón lleva al formulario de pago, no cierra la compra. */}
+                    {textoBotonPago}
+                  </Button>
+                </div>
                 </>
               )}
               <CheckoutTrust />
@@ -1261,6 +1263,22 @@ export function CheckoutForm() {
           )}
         </OrderSummary>
       </div>
+
+      {/* Celular: el botón de pago queda a casi 4 pantallas del inicio; esta barra lo deja
+          siempre a mano con el total. Envía el mismo formulario que el botón del resumen. */}
+      {mostrarBotonFijo && (
+        <div className="fixed inset-x-0 bottom-0 z-[60] border-t border-white/10 bg-brand-black/95 px-4 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] pt-3 backdrop-blur-md lg:hidden">
+          <div className="mx-auto flex max-w-lg items-center gap-3">
+            <div className="min-w-0">
+              <p className="text-[11px] uppercase tracking-wide text-brand-muted">{tCart("total")}</p>
+              <p className="text-lg font-bold leading-tight text-brand-white">{formatPrice(totalPantalla)}</p>
+            </div>
+            <Button type="submit" variant="primary" className="flex-1" loading={loading}>
+              {textoBotonPago}
+            </Button>
+          </div>
+        </div>
+      )}
 
       {/* Cobro con tarjeta. Cerrarlo deja el pedido pendiente y el carrito intacto: se
           puede reintentar, y el intent se reutiliza en vez de cobrar de nuevo. */}

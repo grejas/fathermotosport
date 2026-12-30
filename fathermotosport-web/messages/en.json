@@ -347,6 +347,7 @@
     "afterpay_note": "We'll take you to Afterpay to approve your 4 payments, and you'll come back here when you're done.",
     "wallet_unavailable": "This device has no Apple Pay, Google Pay or Amazon Pay set up. Close this and choose «Debit or credit card».",
     "import_duties": "International shipping to {country}: the price does not include import taxes or duties. If customs charges them on delivery, they are paid by the recipient.",
+    "terms_notice": "By tapping the payment button you accept the <terms>Terms and Conditions</terms> and the <privacy>Privacy Policy</privacy>. You can withdraw from the purchase under the <returns>Returns Policy</returns>.",
     "terms_accept": "I have read and accept the <terms>Terms and Conditions</terms> and the <privacy>Privacy Policy</privacy>. I know I can withdraw from the purchase under the <returns>Returns Policy</returns>.",
     "terms_required": "To continue, accept the Terms and Conditions and the Privacy Policy.",
     "contact": "Contact",
