@@ -13,7 +13,7 @@ import type { PaginatedResponse, Product } from "@/lib/types";
  * enlaces entre páginas hermanas y los datos estructurados (CollectionPage + ItemList,
  * BreadcrumbList, FAQPage).
  *
- * Regla de marca: las piezas se presentan como "compatibles", nunca como originales AGV.
+ * Regla de marca: las piezas AGV/Shoei son originales (confirmado por Gerson 29-dic-2026); no usar "compatible" ni "réplica".
  */
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "https://api.fathermotosport.com/api/v1";

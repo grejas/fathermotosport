@@ -6,7 +6,7 @@ import { getStoreSettings, whatsappUrl } from "@/lib/api/storeSettings";
 import { PISTA_PARTS_PATH, PISTA_SPOILER_PATH, PISTA_VISOR_PATH, tipoDePieza } from "@/lib/pista";
 import { alternatesFor, localeUrl, ogImageDefault, ogLocale } from "@/lib/seo";
 
-/** Alerones compatibles con AGV Pista GP R (búsqueda "alerón / spoiler pista gp r"). Cuelga de la página general de repuestos Pista GP R. */
+/** Alerones para AGV Pista GP R (búsqueda "alerón / spoiler pista gp r"). Cuelga de la página general de repuestos Pista GP R. */
 
 const PATH = PISTA_SPOILER_PATH;
 
