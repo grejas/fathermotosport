@@ -38,6 +38,13 @@ class AppServiceProvider extends ServiceProvider
             Limit::perMinute(3000)->by('visitas-total'),
         ]);
 
+        // Checkout: límites por IP del navegador (la web llama a la API directo, no por
+        // Vercel). Holgados para un comprador normal; cortan bots que crean pedidos o
+        // prueban códigos de cupón en masa.
+        RateLimiter::for('pedidos', fn (Request $r) => Limit::perMinute(10)->by('pedidos:'.$r->ip()));
+        RateLimiter::for('cupones', fn (Request $r) => Limit::perMinute(20)->by('cupones:'.$r->ip()));
+        RateLimiter::for('carrito', fn (Request $r) => Limit::perMinute(60)->by('carrito:'.$r->ip()));
+
         // Panel instalable como app (ícono en la pantalla de inicio) + notificaciones push.
         // Se registra acá para no tocar AdminPanelProvider.
         FilamentView::registerRenderHook(PanelsRenderHook::HEAD_END, fn (): string => Blade::render(<<<'HTML'

@@ -20,6 +20,7 @@ use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
+use Laravel\Sanctum\PersonalAccessToken;
 
 class UserController extends Controller
 {
@@ -171,7 +172,10 @@ class UserController extends Controller
     {
         $data = $request->validate([
             'current_password' => ['required', 'string'],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
+            // Misma regla que el registro (VerifyAndRegisterRequest).
+            'password' => ['required', 'string', 'min:8', 'confirmed', 'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z\d]).+$/'],
+        ], [
+            'password.regex' => 'La contraseña debe tener mínimo 8 caracteres, una mayúscula, una minúscula, un número y un símbolo (cualquier carácter especial).',
         ]);
 
         $user = $request->user();
@@ -186,6 +190,8 @@ class UserController extends Controller
             'password' => Hash::make($data['password']),
             'last_password_change' => now(),
         ])->save();
+
+        $this->cerrarOtrasSesiones($request);
 
         return response()->json(['message' => 'Contraseña actualizada correctamente.']);
     }
@@ -215,10 +221,26 @@ class UserController extends Controller
             'last_password_change' => now(),
         ])->save();
 
+        $this->cerrarOtrasSesiones($request);
+
         return response()->json([
             'message' => 'Correo actualizado. Recibirás un email de confirmación en tu nueva dirección.',
             'user' => new UserResource($user->load('role')),
         ]);
+    }
+
+    /**
+     * Revoca los tokens de Sanctum del usuario salvo el de esta petición: tras cambiar
+     * la contraseña o el correo, las sesiones abiertas en otros dispositivos se cierran.
+     */
+    private function cerrarOtrasSesiones(Request $request): void
+    {
+        $user = $request->user();
+        $actual = $user->currentAccessToken();
+
+        $user->tokens()
+            ->when($actual instanceof PersonalAccessToken, fn ($q) => $q->whereKeyNot($actual->getKey()))
+            ->delete();
     }
 
     /**
