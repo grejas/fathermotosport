@@ -487,7 +487,7 @@ export function ProductInfo({
               icon={<Heart size={18} className={isFav ? "fill-brand-red text-brand-red" : ""} />}
               onClick={() => toggleFav(product)}
             >
-              {isFav ? "Guardado" : "Favoritos"}
+              {isFav ? t("saved") : t("favorite")}
             </Button>
           )}
         </div>

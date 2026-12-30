@@ -1,11 +1,13 @@
 "use client";
 
 import { ShoppingBag } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { AnimatePresence, m as motion } from "framer-motion";
 import { useCartStore } from "@/store/cartStore";
 import { useMounted } from "@/lib/hooks/useMounted";
 
 export function CartIcon() {
+  const t = useTranslations("common");
   const mounted = useMounted();
   const count = useCartStore((s) => s.itemCount());
   const openCart = useCartStore((s) => s.openCart);
@@ -14,7 +16,7 @@ export function CartIcon() {
     <button
       onClick={openCart}
       className="relative shrink-0 rounded-lg p-2 text-brand-white transition hover:bg-white/10"
-      aria-label="Abrir carrito"
+      aria-label={t("open_cart")}
     >
       <ShoppingBag size={22} />
       <AnimatePresence>

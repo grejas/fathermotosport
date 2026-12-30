@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, m as motion } from "framer-motion";
 import { X } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 interface ModalProps {
   open: boolean;
@@ -23,6 +24,7 @@ interface ModalProps {
  * Desde el body eso no puede pasar con ningún modal del sitio.
  */
 export function Modal({ open, onClose, title, children, className = "" }: ModalProps) {
+  const t = useTranslations("common");
   // En el servidor no existe document.body: el portal solo se crea ya en el navegador.
   const [montado, setMontado] = useState(false);
 
@@ -67,7 +69,7 @@ export function Modal({ open, onClose, title, children, className = "" }: ModalP
                 type="button"
                 onClick={onClose}
                 className="pointer-events-auto ml-auto rounded-full bg-black/60 p-1.5 text-brand-white shadow-lg backdrop-blur-sm transition hover:bg-black/80"
-                aria-label="Cerrar"
+                aria-label={t("close")}
               >
                 <X size={20} />
               </button>
