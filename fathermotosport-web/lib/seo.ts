@@ -43,13 +43,13 @@ export function ogLocale(locale: string): string {
 }
 
 const OG_ALT: Record<string, string> = {
-  es: "FatherMotoSport: cascos y repuestos para la pista, envío gratis a 40 países",
-  pt: "FatherMotoSport: capacetes e peças para a pista, frete grátis para 40 países",
-  en: "FatherMotoSport: helmets and parts built for the track, free shipping to 40 countries",
+  es: "FatherMotoSport: cascos y repuestos para la pista, envío gratis a 30 países",
+  pt: "FatherMotoSport: capacetes e peças para a pista, frete grátis para 30 países",
+  en: "FatherMotoSport: helmets and parts built for the track, free shipping to 30 countries",
 };
 
 /** Versión de la imagen: subirla al cambiar los JPG para que WhatsApp/Facebook no muestren la vieja en caché. */
-const OG_VERSION = "3";
+const OG_VERSION = "4";
 
 /** Imagen para compartir por defecto (1200×630, una por idioma) en páginas sin foto propia. */
 export function ogImageDefault(locale: string) {
@@ -399,7 +399,7 @@ export function organizationJsonLd() {
     logo: `${SITE_URL}/icon.png`,
     image: `${SITE_URL}/icon.png`,
     description:
-      "Tienda de cascos y equipamiento para motociclistas (AGV, Alpinestars, Shoei, Ruroc y más) con envío gratis a Norteamérica, Centroamérica y Europa y tienda física en Cochabamba, Bolivia.",
+      "Tienda de cascos y equipamiento para motociclistas (AGV, Alpinestars, Shoei, Ruroc y más) con envío gratis a 30 países de Norteamérica, Centroamérica, el Caribe y Europa (a Sudamérica, con costo) y tienda física en Cochabamba, Bolivia.",
     email: "contacto@fathermotosport.com",
     telephone: "+591 68736384",
     address: {

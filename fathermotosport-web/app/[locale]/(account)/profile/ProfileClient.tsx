@@ -374,7 +374,7 @@ function SecurityModal({
       {tab === "password" ? (
         <div className="space-y-3">
           <Input label="Contraseña actual" type="password" value={pwd.current_password} onChange={(e) => setPwd({ ...pwd, current_password: e.target.value })} />
-          <Input label="Nueva contraseña" type="password" value={pwd.password} onChange={(e) => setPwd({ ...pwd, password: e.target.value })} hint="Mínimo 8 caracteres" />
+          <Input label="Nueva contraseña" type="password" value={pwd.password} onChange={(e) => setPwd({ ...pwd, password: e.target.value })} hint="Mínimo 8 caracteres, con mayúscula, minúscula, número y símbolo." />
           <Input label="Confirmar nueva contraseña" type="password" value={pwd.password_confirmation} onChange={(e) => setPwd({ ...pwd, password_confirmation: e.target.value })} />
           <Button variant="primary" className="w-full" loading={loading} onClick={submitPassword}>
             Actualizar contraseña
