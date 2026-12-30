@@ -85,7 +85,10 @@
     "adventure": "Adventure",
     "ece": "ECE 22.06",
     "dot": "DOT",
-    "recommended": "Recommended"
+    "recommended": "Recommended",
+    "results_for": "Results for “{search}”",
+    "grid_view": "Grid view",
+    "list_view": "List view"
   },
   "home": {
     "hero_title": "Motorcycle helmets and parts",

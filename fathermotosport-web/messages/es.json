@@ -85,7 +85,10 @@
     "adventure": "Adventure",
     "ece": "ECE 22.06",
     "dot": "DOT",
-    "recommended": "Recomendados"
+    "recommended": "Recomendados",
+    "results_for": "Resultados para «{search}»",
+    "grid_view": "Vista cuadrícula",
+    "list_view": "Vista lista"
   },
   "home": {
     "hero_title": "Cascos de moto y repuestos",

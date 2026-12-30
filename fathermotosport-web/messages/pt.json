@@ -85,7 +85,10 @@
     "adventure": "Adventure",
     "ece": "ECE 22.06",
     "dot": "DOT",
-    "recommended": "Recomendados"
+    "recommended": "Recomendados",
+    "results_for": "Resultados para “{search}”",
+    "grid_view": "Visualização em grade",
+    "list_view": "Visualização em lista"
   },
   "home": {
     "hero_title": "Capacetes de moto e peças",

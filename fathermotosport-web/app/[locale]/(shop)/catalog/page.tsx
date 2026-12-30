@@ -59,7 +59,13 @@ export default async function CatalogPage({
     onSale: uno(searchParams.on_sale) === "1",
     page: paginaDeUrl(uno(searchParams.page)),
   };
-  const datos = uno(searchParams.search) ? null : await getCatalogoServidor(vista, params.locale);
+  const [datos, categories, tNav] = await Promise.all([
+    uno(searchParams.search) ? null : getCatalogoServidor(vista, params.locale),
+    getMenuCategories(),
+    getTranslations({ locale: params.locale, namespace: "nav" }),
+  ]);
+  // Nombre (traducido) de cada categoría por id, para el H1 del listado.
+  const nombresCategorias = Object.fromEntries(categories.map((c) => [String(c.id), categoryLabel(tNav, c)]));
 
   return (
     <Suspense
@@ -69,7 +75,10 @@ export default async function CatalogPage({
         </div>
       }
     >
-      <CatalogClient inicial={datos ? { clave: claveCatalogo(vista), datos } : null} />
+      <CatalogClient
+        inicial={datos ? { clave: claveCatalogo(vista), datos } : null}
+        nombresCategorias={nombresCategorias}
+      />
     </Suspense>
   );
 }
