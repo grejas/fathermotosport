@@ -2,6 +2,35 @@ import createNextIntlPlugin from "next-intl/plugin";
 
 const withNextIntl = createNextIntlPlugin("./i18n.ts");
 
+/**
+ * URLs viejas (tienda anterior, anuncios, enlaces externos) que hoy dan 404 → su destino
+ * más parecido en el catálogo actual. Si no hay un producto equivalente, la categoría.
+ * Cada ruta vieja se redirige también con /es, /en y /pt delante, directo al destino del
+ * mismo idioma (sin pasar por la regla general /es/:path*).
+ */
+const CASCOS = "/catalog?category=1";
+const URLS_VIEJAS = [
+  // Casco de despedida de Rossi: no hay uno equivalente seguro en el catálogo.
+  ["/product/agv-pista-gp-r-rossi-retirada", CASCOS],
+  // Artículo del sitio viejo sobre el Pista GP R: no existe en el blog actual.
+  ["/casco-agv-pista-gp-r-el-favorito-de-los-corredores-de-motogp", CASCOS],
+  // No hay un Pista GP R Military en el catálogo.
+  ["/product/pista-gp-r-military", CASCOS],
+  // El mismo casco réplica Yamaha R1/R1M.
+  ["/product/agv-pista-gp-r-yamaha-r1", "/product/casco-agv-pista-gp-r-yamaha-r1m"],
+  // Producto viejo sin equivalente claro (no se sabe de qué categoría era): al catálogo.
+  ["/product/evo-4-2", "/catalog"],
+];
+const PREFIJOS = [
+  ["", ""],
+  ["/es", ""],
+  ["/en", "/en"],
+  ["/pt", "/pt"],
+];
+const redireccionesViejas = URLS_VIEJAS.flatMap(([origen, destino]) =>
+  PREFIJOS.map(([prefijo, idioma]) => ({ source: `${prefijo}${origen}`, destination: `${idioma}${destino}`, permanent: true }))
+);
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -29,7 +58,15 @@ const nextConfig = {
   // guarda 30 días; las variantes /v/{ancho}/ no cambian una vez generadas.
   // /media/* lo sirve app/media/[...path]/route.ts (reintenta 429 y no cachea errores).
   async redirects() {
-    return [{ source: "/black-friday", destination: "/catalog", permanent: true }];
+    return [
+      { source: "/black-friday", destination: "/catalog", permanent: true },
+      ...redireccionesViejas,
+      // El español va sin prefijo (localePrefix "as-needed"): /es/... no es una ruta propia,
+      // el middleware solo la mandaba con un 307 temporal a la misma ruta sin /es. Con un 301
+      // los buscadores pasan la señal a la URL buena. Va al final: las reglas de arriba ganan.
+      { source: "/es", destination: "/", permanent: true },
+      { source: "/es/:path*", destination: "/:path*", permanent: true },
+    ];
   },
   images: {
     // El optimizador de Vercel devolvía 402 (OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED)
