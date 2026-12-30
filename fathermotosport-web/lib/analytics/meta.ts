@@ -8,6 +8,8 @@
  * Eventos estándar: https://developers.facebook.com/docs/meta-pixel/reference
  */
 
+import { cuandoEsteListo } from "./cola";
+
 /**
  * Admite uno o varios píxeles separados por coma (por ejemplo, el de la cuenta publicitaria
  * en USD y el anterior). `fbq('track', ...)` envía cada evento a todos los píxeles iniciados.
@@ -57,12 +59,17 @@ function fbq(): Fbq | null {
   return ((window as unknown as { fbq?: Fbq }).fbq ?? null);
 }
 
+/** Llama a `fbq` ahora o, si el píxel aún no cargó, cuando cargue (ver ./cola). */
+function conFbq(args: unknown[]): void {
+  if (!metaPixelEnabled) return;
+  cuandoEsteListo(
+    () => fbq() !== null,
+    () => fbq()?.(...args)
+  );
+}
+
 export function metaPageView(): void {
-  try {
-    fbq()?.("track", "PageView");
-  } catch {
-    // Nunca romper la navegación por la analítica.
-  }
+  conFbq(["track", "PageView"]);
 }
 
 /**
@@ -70,18 +77,10 @@ export function metaPageView(): void {
  * agregue: Meta cuenta uno solo si llega el mismo id por los dos lados.
  */
 export function metaTrack(event: MetaStandardEvent, params: MetaEventParams = {}, eventId?: string): void {
-  try {
-    fbq()?.("track", event, params, eventId ? { eventID: eventId } : undefined);
-  } catch {
-    // Nunca romper la compra por la analítica.
-  }
+  conFbq(["track", event, params, ...(eventId ? [{ eventID: eventId }] : [])]);
 }
 
 /** Evento propio (no estándar), por ejemplo un pedido creado que aún no está pagado. */
 export function metaTrackCustom(event: string, params: MetaEventParams = {}, eventId?: string): void {
-  try {
-    fbq()?.("trackCustom", event, params, eventId ? { eventID: eventId } : undefined);
-  } catch {
-    // Ignorar.
-  }
+  conFbq(["trackCustom", event, params, ...(eventId ? [{ eventID: eventId }] : [])]);
 }
