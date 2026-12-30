@@ -7,7 +7,7 @@ $PHP artisan tinker --execute='
 $apply = getenv("APPLY")==="1";
 $C="compatible|compatibles|compat[ií]vel|compat[ií]veis";
 $clean = function($s,$field,$pid,$isName) use ($C){
-  $o=$s;
+  $o=$s; if (preg_match("/Alpinestars/i",$s)) return $s;
   if ($isName) {
     $s = preg_replace("/\s+($C)\s+(con|with|com)\s+/iu"," ",$s);
     $s = preg_replace("/\b($C)\s+(con|with|com)\s+/iu","",$s);
