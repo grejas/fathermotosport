@@ -53,6 +53,11 @@ class CrearBearDivinity extends Command
             return self::SUCCESS;
         }
         if (! $apply) {
+            $prev = is_array($plantilla->translations) ? $this->reemplazarEnArbol($plantilla, $plantilla->translations) : [];
+            foreach (['en', 'pt'] as $l) {
+                $this->line("PREV $l: ".($prev[$l]['name'] ?? '—').' | '.($prev[$l]['color'] ?? '—').' | '.Str::limit(strip_tags((string) ($prev[$l]['description'] ?? '')), 500));
+            }
+            $this->line('PREV es: '.Str::limit(strip_tags($this->reemplazar($plantilla, (string) $plantilla->description)), 500));
             $this->info("Se crearía $slug con tallas ".implode('/', self::TALLAS).' stock '.$this->option('stock').'.');
 
             return self::SUCCESS;
@@ -115,18 +120,31 @@ class CrearBearDivinity extends Command
         return array_values(array_unique(array_filter([$completo, $corto])));
     }
 
-    private function reemplazar(Product $plantilla, string $texto): string
-    {
-        $buscar = array_merge($this->nombreBase($plantilla), array_filter([$plantilla->color]));
-        $poner = array_merge(array_fill(0, count($this->nombreBase($plantilla)), self::NOMBRE), array_filter([self::COLOR]));
+    private const COLORES = [
+        'es' => ['Negro, rojo y azul', ['negro y blanco', 'blanco y negro', 'blanco y negro']],
+        'en' => ['black, red and blue', ['black and white', 'white and black']],
+        'pt' => ['preto, vermelho e azul', ['preto e branco', 'branco e preto']],
+    ];
 
-        return str_ireplace($buscar, $poner, $texto);
+    private function reemplazar(Product $plantilla, string $texto, string $loc = 'es'): string
+    {
+        [$color, $viejos] = self::COLORES[$loc] ?? self::COLORES['es'];
+        $nombres = $this->nombreBase($plantilla);
+        // "X Hoodie" -> el nombre ya termina en Hoodie: se evita "Hoodie Hoodie".
+        foreach ($nombres as $n) {
+            $texto = str_ireplace($n.' Hoodie', self::NOMBRE, $texto);
+        }
+        $texto = str_ireplace($nombres, self::NOMBRE, $texto);
+        $texto = str_ireplace(array_filter([$plantilla->color]), 'Negro, rojo y azul', $texto);
+
+        return str_ireplace($viejos, $color, $texto);
     }
 
-    private function reemplazarEnArbol(Product $plantilla, array $arbol): array
+    private function reemplazarEnArbol(Product $plantilla, array $arbol, string $loc = 'es'): array
     {
         foreach ($arbol as $k => $v) {
-            $arbol[$k] = is_array($v) ? $this->reemplazarEnArbol($plantilla, $v) : (is_string($v) ? $this->reemplazar($plantilla, $v) : $v);
+            $l = in_array($k, ['en', 'pt', 'es'], true) ? $k : $loc;
+            $arbol[$k] = is_array($v) ? $this->reemplazarEnArbol($plantilla, $v, $l) : (is_string($v) ? $this->reemplazar($plantilla, $v, $loc) : $v);
         }
 
         return $arbol;
