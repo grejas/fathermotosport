@@ -2,7 +2,7 @@
 # Recuperación de pagos: 3-D Secure sin terminar a los 15 min = abandono (recibe aviso);
 # una ficha OXXO nunca lo es. Un archivo; verifica md5 contra main antes de reemplazar.
 set -u
-COMMIT="db88390f0edf71c4dacfa559f2d488b8db48e788"
+COMMIT="293fe140d6ceb77c95d9be99d1f5a0f49726f96c"
 F="app/Console/Commands/RecuperarPagosPendientes.php"
 APP="/home/u206357267/domains/fathermotosport.com/api"
 PHP="/opt/alt/php82/usr/bin/php"
