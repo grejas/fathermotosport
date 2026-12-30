@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Storage;
  */
 class AgregarVideoProducto extends Command
 {
-    protected $signature = 'products:agregar-video {slug} {video} {poster} {--apply}';
+    protected $signature = 'products:agregar-video {slug} {video} {poster} {--apply} {--replace}';
 
     protected $description = 'Agrega un video como primer medio de un producto.';
 
@@ -29,6 +29,14 @@ class AgregarVideoProducto extends Command
         $url = 'products/videos/'.$this->argument('video');
         $poster = 'products/videos/'.$this->argument('poster');
         if ($p->images()->where('url', $url)->exists()) {
+            if ($this->option('replace') && $this->option('apply')) {
+                $disco = Storage::disk('public');
+                $disco->put($url, file_get_contents(database_path('seed-assets/videos/'.$this->argument('video'))));
+                $disco->put($poster, file_get_contents(database_path('seed-assets/videos/'.$this->argument('poster'))));
+                $this->info('Archivos del video reemplazados.');
+
+                return self::SUCCESS;
+            }
             $this->info('Ya tiene ese video; nada que hacer.');
 
             return self::SUCCESS;
