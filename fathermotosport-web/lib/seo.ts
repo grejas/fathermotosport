@@ -43,13 +43,13 @@ export function ogLocale(locale: string): string {
 }
 
 const OG_ALT: Record<string, string> = {
-  es: "FatherMotoSport: cascos y repuestos para la pista, envío gratis a todo el mundo",
-  pt: "FatherMotoSport: capacetes e peças para a pista, frete grátis para todo o mundo",
-  en: "FatherMotoSport: helmets and parts built for the track, free worldwide shipping",
+  es: "FatherMotoSport: cascos y repuestos para la pista, envío gratis a 40 países",
+  pt: "FatherMotoSport: capacetes e peças para a pista, frete grátis para 40 países",
+  en: "FatherMotoSport: helmets and parts built for the track, free shipping to 40 countries",
 };
 
 /** Versión de la imagen: subirla al cambiar los JPG para que WhatsApp/Facebook no muestren la vieja en caché. */
-const OG_VERSION = "2";
+const OG_VERSION = "3";
 
 /** Imagen para compartir por defecto (1200×630, una por idioma) en páginas sin foto propia. */
 export function ogImageDefault(locale: string) {
