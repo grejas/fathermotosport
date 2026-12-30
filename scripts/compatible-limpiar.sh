@@ -6,7 +6,7 @@ APPLY=${APPLY:-0}; export APPLY
 $PHP artisan tinker --execute='
 $apply = getenv("APPLY")==="1";
 $C="compatible|compatibles|compat[ií]vel|compat[ií]veis";
-$clean = function($s,$field,$pid,$isName){
+$clean = function($s,$field,$pid,$isName) use ($C){
   $o=$s;
   if ($isName) {
     $s = preg_replace("/\s+($C)\s+(con|with|com)\s+/iu"," ",$s);
