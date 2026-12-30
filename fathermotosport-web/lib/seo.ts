@@ -43,15 +43,18 @@ export function ogLocale(locale: string): string {
 }
 
 const OG_ALT: Record<string, string> = {
-  es: "FatherMotoSport: repuestos para AGV Pista GP R",
-  pt: "FatherMotoSport: peças para AGV Pista GP R",
-  en: "FatherMotoSport: parts for AGV Pista GP R",
+  es: "FatherMotoSport: cascos y repuestos para la pista, envío gratis a todo el mundo",
+  pt: "FatherMotoSport: capacetes e peças para a pista, frete grátis para todo o mundo",
+  en: "FatherMotoSport: helmets and parts built for the track, free worldwide shipping",
 };
+
+/** Versión de la imagen: subirla al cambiar los JPG para que WhatsApp/Facebook no muestren la vieja en caché. */
+const OG_VERSION = "2";
 
 /** Imagen para compartir por defecto (1200×630, una por idioma) en páginas sin foto propia. */
 export function ogImageDefault(locale: string) {
   const l = OG_ALT[locale] ? locale : DEFAULT_LOCALE;
-  return { url: `/og/og-${l}.jpg`, width: 1200, height: 630, alt: OG_ALT[l] };
+  return { url: `/og/og-${l}.jpg?v=${OG_VERSION}`, width: 1200, height: 630, alt: OG_ALT[l] };
 }
 
 const SUFIJO_MARCA = " | FatherMotoSport";
