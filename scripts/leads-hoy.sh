@@ -3,7 +3,7 @@
 cd /home/u206357267/domains/fathermotosport.com/api || exit 1
 echo "LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUlJQklqQU5CZ2txaGtpRzl3MEJBUUVGQUFPQ0FROEFNSUlCQ2dLQ0FRRUFzcHVHaGo4L09IeVFFQ1JhSGJycApqc05BdHNhUHJhL0QxeTlUODJEdERuYmxxTS9NNDA4Z2FkQ3d1YnVIRXNGSW1zM0puc2JYL0xleEZLQ3FmSTMyCjlsbE9pUnV2TU1YdEZFZ0RPZi9OcHNwc0tVVUw4MkoyVnFvbmlVM3RQeVpQa245eTAzUlJlanhHbVRPWWg1b0kKeEpFMmZ3WitKSU9RelN4dUJDVk9Qank1T00zanVLTXBTcGRJS1V6TklBN29tSTFFVHgyK0h1VWRpTUNxR1BYTwpSR3pCdThZS1J2MWhoV2FCVDl4ZStmd2pUMmxSVVo0b21RVklHcEdVT0tQa3lhWHkwYVU5RU9RN2hyckNVakp0Ck13ZW02eWllVnlpZ2pRbithMmxHZzlkdzdudEtwRk9HdVl0dC9JV01EbVduNzgxUmwzNjZoZWlGcmhKVFA1bnYKSFFJREFRQUIKLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0tCg==" | base64 -d > /tmp/fms_pub.pem
 /opt/alt/php82/usr/bin/php artisan tinker --execute='
-$pub=file_get_contents("/tmp/fms_pub.pem"); $tz="America/La_Paz"; $a=now($tz)->subDay()->startOfDay(); $b=now($tz)->subDay()->endOfDay();
+$pub=file_get_contents("/tmp/fms_pub.pem"); $tz="America/La_Paz"; $a=now($tz)->startOfDay(); $b=now($tz);
 $enc=function($d) use($pub){ $j=json_encode($d,JSON_UNESCAPED_UNICODE); openssl_public_encrypt(substr($j,0,180),$x,$pub,OPENSSL_PKCS1_OAEP_PADDING); echo "C| ".base64_encode($x).PHP_EOL; };
 foreach(App\Models\Order::whereIn("order_number",["FMS-0179","FMS-0180"])->get() as $o) echo "M| estado ".$o->order_number." pago=".$o->payment_status.PHP_EOL;
 $ord=App\Models\Order::with(["items.variant.product","address"])->whereBetween("created_at",[$a,$b])->whereNull("upsell_of_order_id")->orderBy("created_at")->get();
