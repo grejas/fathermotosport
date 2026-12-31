@@ -1,0 +1,51 @@
+{
+ "traducir": [
+  {
+   "id": "1faf475d-fea3-4ca8-8a7f-6f3cd8a07dbb",
+   "md5": "90569ae3eeefaa49bdbd93e42dbb05fa",
+   "translations": {
+    "en": {
+     "name": "Alpinestars Supertech R LE Flyte Martinator Vented Boots Purple Red Black",
+     "color": "Purple Red Black",
+     "short_description": "Limited Flyte edition of the Supertech R Vented: Alpinestars' original racing boot. Last pair left in size 43.",
+     "description": "<p>The <strong>Alpinestars Supertech R LE Flyte Vented</strong> is the limited edition of Alpinestars' racing boot, the same line worn by MotoGP and WorldSBK champions, in a purple, red and black design that stands out on the track and on the street.</p><ul><li>Perforated microfiber construction for maximum ventilation in hot weather.</li><li>TPU shin plate with improved impact absorption and a replaceable shin slider.</li><li>Reinforced red sliders on the heel and toe for greater abrasion resistance.</li><li>Micro-adjustable ratchet closure and a biomechanical 3D mesh inner bootie for a precise, comfortable fit.</li><li>CE EN 13634:2017 certified.</li></ul><p><strong>100% original Alpinestars product. Limited edition: only one pair left, in size 43.</strong></p><p>Questions about size or shipping? Message us on WhatsApp before you buy and we'll confirm it with you.</p>",
+     "specs": {
+      "Model:": "Supertech R LE Flyte Vented (limited edition)",
+      "Colors:": "Purple, red and black",
+      "Material:": "Perforated microfiber",
+      "Protection:": "TPU shin plate with replaceable slider, reinforced red sliders on heel and toe",
+      "Closure:": "Micro-adjustable ratchet",
+      "Inner:": "Biomechanical 3D mesh inner bootie",
+      "Certification:": "CE EN 13634:2017",
+      "Size available:": "43 (one pair)",
+      "Authenticity:": "Original Alpinestars product"
+     }
+    },
+    "pt": {
+     "name": "Botas Alpinestars Supertech R LE Flyte Martinator Ventiladas Roxo Vermelho Preto",
+     "color": "Roxo Vermelho Preto",
+     "short_description": "Edição limitada Flyte das Supertech R Ventiladas: a bota de competição da Alpinestars, original. Último par no tamanho 43.",
+     "description": "<p>As <strong>Alpinestars Supertech R LE Flyte Ventiladas</strong> são a edição limitada da bota de competição da Alpinestars, a mesma linha usada por campeões da MotoGP e do WorldSBK, em um design roxo, vermelho e preto que não passa despercebido na pista nem na rua.</p><ul><li>Construção em microfibra perfurada para máxima ventilação no calor.</li><li>Placa de canela em TPU com maior absorção de impacto e slider de canela substituível.</li><li>Sliders vermelhos reforçados no calcanhar e na ponta para maior resistência à abrasão.</li><li>Fecho de catraca microajustável e bota interna biomecânica em malha 3D, para um ajuste preciso e confortável.</li><li>Certificação CE EN 13634:2017.</li></ul><p><strong>Produto 100% original Alpinestars. Edição limitada: resta apenas um par, no tamanho 43.</strong></p><p>Dúvidas sobre o tamanho ou o envio? Fale com a gente no WhatsApp antes de comprar e confirmamos com você.</p>",
+     "specs": {
+      "Modelo:": "Supertech R LE Flyte Ventiladas (edição limitada)",
+      "Cores:": "Roxo, vermelho e preto",
+      "Material:": "Microfibra perfurada",
+      "Proteção:": "Placa de canela em TPU com slider substituível, sliders vermelhos reforçados no calcanhar e na ponta",
+      "Fecho:": "Catraca microajustável",
+      "Interior:": "Bota interna biomecânica em malha 3D",
+      "Certificação:": "CE EN 13634:2017",
+      "Tamanho disponível:": "43 (um par)",
+      "Autenticidade:": "Produto original Alpinestars"
+     }
+    }
+   }
+  }
+ ],
+ "desactivar": [
+  {
+   "id": "8844144d-a390-4917-94fa-a9179c223a73",
+   "slug": "casco-agv-pista-gp-r-soleluna-2022",
+   "queda": "casco-pista-gp-r-soleluna-2022"
+  }
+ ]
+}

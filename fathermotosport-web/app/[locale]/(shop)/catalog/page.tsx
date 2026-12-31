@@ -5,7 +5,16 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { categoryLabel, getMenuCategories } from "@/lib/api/categories";
 import { claveCatalogo, hrefCatalogo, paginaDeUrl } from "@/lib/catalogoInicial";
-import { alternatesFor, getCatalogoServidor, ogLocale, ogImageDefault } from "@/lib/seo";
+import {
+  alternatesFor,
+  getCatalogoServidor,
+  itemListJsonLd,
+  jsonLdHtml,
+  localeUrl,
+  ogLocale,
+  ogImageDefault,
+  webPageJsonLd,
+} from "@/lib/seo";
 
 type SearchParams = Record<"category" | "search" | "on_sale" | "page", string | string[] | undefined>;
 
@@ -67,7 +76,27 @@ export default async function CatalogPage({
   // Nombre (traducido) de cada categoría por id, para el H1 del listado.
   const nombresCategorias = Object.fromEntries(categories.map((c) => [String(c.id), categoryLabel(tNav, c)]));
 
+  // Schema del listado (CollectionPage + ItemList) con los productos que ya van en el HTML.
+  const t = await getTranslations({ locale: params.locale, namespace: "catalog" });
+  const tSeo = await getTranslations({ locale: params.locale, namespace: "seo" });
+  const schema = datos
+    ? webPageJsonLd({
+        type: "CollectionPage",
+        name: t("title"),
+        description: tSeo("catalog_description"),
+        path: hrefCatalogo({ category: vista.category, onSale: false, page: vista.page }),
+        locale: params.locale,
+        extra: {
+          mainEntity: itemListJsonLd(
+            datos.data.map((p) => ({ name: p.name, url: localeUrl(`/product/${p.slug}`, params.locale) }))
+          ),
+        },
+      })
+    : null;
+
   return (
+    <>
+    {schema && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(schema)} />}
     <Suspense
       fallback={
         <div className="flex min-h-screen items-center justify-center">
@@ -80,5 +109,6 @@ export default async function CatalogPage({
         nombresCategorias={nombresCategorias}
       />
     </Suspense>
+    </>
   );
 }

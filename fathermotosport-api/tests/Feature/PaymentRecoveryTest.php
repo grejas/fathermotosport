@@ -32,6 +32,9 @@ class PaymentRecoveryTest extends TestCase
     /** Estado del PaymentIntent que devuelve Stripe al consultarlo. */
     private string $estadoStripe = 'requires_payment_method';
 
+    /** next_action del PaymentIntent (p. ej. la ficha OXXO), si lo hay. */
+    private ?array $nextAction = null;
+
     /** Estado de la orden de PayPal al consultarla. */
     private string $estadoPaypal = 'CREATED';
 
@@ -72,7 +75,7 @@ class PaymentRecoveryTest extends TestCase
             }
 
             if (str_contains($url, '/v1/payment_intents/')) {
-                return Http::response(['id' => 'pi_1', 'status' => $this->estadoStripe, 'amount' => 10000]);
+                return Http::response(['id' => 'pi_1', 'status' => $this->estadoStripe, 'amount' => 10000, 'next_action' => $this->nextAction]);
             }
 
             if (str_contains($url, '/v2/checkout/orders/')) {
@@ -338,7 +341,7 @@ class PaymentRecoveryTest extends TestCase
 
     // ───────── Consulta a la pasarela ─────────
 
-    public function test_a_payment_intent_requiring_action_or_processing_is_not_notified(): void
+    public function test_a_payment_intent_processing_or_in_a_fresh_bank_check_is_not_notified(): void
     {
         foreach (['requires_action', 'processing'] as $estado) {
             $order = $this->pedido();
@@ -351,6 +354,35 @@ class PaymentRecoveryTest extends TestCase
             $this->assertSinAviso($order);
             $order->update(['status' => 'cancelled']);
         }
+    }
+
+    public function test_a_bank_check_abandoned_for_15_minutes_is_notified(): void
+    {
+        $order = $this->pedido();
+        $this->pago($order);
+        $this->estadoStripe = 'requires_action';
+        $this->nextAction = ['type' => 'use_stripe_sdk'];
+
+        $this->travel(14)->minutes();
+        $this->recuperar();
+        $this->assertSinAviso($order);
+
+        $this->travel(1)->minutes();
+        $this->recuperar();
+        $this->assertAvisoEnviado($order);
+    }
+
+    public function test_an_oxxo_voucher_is_never_treated_as_an_abandonment(): void
+    {
+        $order = $this->pedido();
+        $this->pago($order);
+        $this->estadoStripe = 'requires_action';
+        $this->nextAction = ['type' => 'oxxo_display_details', 'oxxo_display_details' => ['expires_after' => now()->addDays(3)->timestamp]];
+
+        $this->travel(25)->minutes();
+        $this->recuperar();
+
+        $this->assertSinAviso($order);
     }
 
     public function test_an_approved_paypal_order_is_not_notified(): void

@@ -60,6 +60,7 @@ export function MedioPrincipal({
         posterUrl={medio.poster_url ? getImageUrl(medio.poster_url) : respaldoUrl ?? null}
         conSonido={Boolean(medio.with_sound)}
         etiqueta={nombre}
+        posterAlt={nombre}
         modo="seccion"
         prioridad={prioridad}
         sizes={sizes}

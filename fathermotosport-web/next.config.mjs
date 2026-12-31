@@ -58,8 +58,13 @@ const nextConfig = {
   // guarda 30 días; las variantes /v/{ancho}/ no cambian una vez generadas.
   // /media/* lo sirve app/media/[...path]/route.ts (reintenta 429 y no cachea errores).
   async redirects() {
+    // Soleluna 2022 cargado dos veces (9-dic-2026): queda la ficha original, con fotos y reseñas.
+    const soleluna = { de: "casco-agv-pista-gp-r-soleluna-2022", a: "casco-pista-gp-r-soleluna-2022" };
     return [
       { source: "/black-friday", destination: "/catalog", permanent: true },
+      { source: `/product/${soleluna.de}`, destination: `/product/${soleluna.a}`, permanent: true },
+      { source: `/:locale(en|pt)/product/${soleluna.de}`, destination: `/:locale/product/${soleluna.a}`, permanent: true },
+      { source: `/es/product/${soleluna.de}`, destination: `/product/${soleluna.a}`, permanent: true },
       ...redireccionesViejas,
       // El español va sin prefijo (localePrefix "as-needed"): /es/... no es una ruta propia,
       // el middleware solo la mandaba con un 307 temporal a la misma ruta sin /es. Con un 301
