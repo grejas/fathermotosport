@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { alternatesFor } from "@/lib/seo";
+import { alternatesFor, jsonLdHtml, webPageJsonLd } from "@/lib/seo";
 import { LegalPage, type LegalSection } from "@/components/legal/LegalPage";
 import { LEGAL } from "@/components/legal/entity";
 
@@ -109,6 +109,19 @@ const sections: LegalSection[] = [
   },
 ];
 
-export default function TermsPage() {
-  return <LegalPage title="Términos y Condiciones" sections={sections} updated={LEGAL.updated} />;
+export default async function TermsPage({ params: { locale } }: { params: { locale: string } }) {
+  const t = await getTranslations({ locale, namespace: "seo" });
+  const schema = webPageJsonLd({
+    type: "WebPage",
+    name: t("terms_title"),
+    description: t("terms_description"),
+    path: "/terms",
+    locale,
+  });
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(schema)} />
+      <LegalPage title="Términos y Condiciones" sections={sections} updated={LEGAL.updated} />
+    </>
+  );
 }
