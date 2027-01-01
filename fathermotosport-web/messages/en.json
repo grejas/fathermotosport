@@ -738,7 +738,7 @@
   },
   "returns_policy": {
     "title": "Shipping and Returns Policy",
-    "intro": "Free shipping to North & Central America and Europe. You can withdraw from your purchase without giving a reason within the period your country's law grants you. If it arrives damaged or wrong, we replace it or refund you at no cost.",
+    "intro": "Free shipping to North & Central America and Europe. You can withdraw from your purchase without giving a reason within the period your country's law grants you. If it arrives damaged or wrong, we replace it or refund you at no cost; for orders shipped to the US, return shipping is paid by the buyer.",
     "damaged_title": "Right of withdrawal",
     "damaged_items": [
       "You can withdraw without giving a reason within your country's period, counted from delivery: 14 calendar days in the European Union, Norway and the United Kingdom; 10 in Argentina and Chile; 8 in Costa Rica and El Salvador; 7 in Brazil and Peru; 5 business days in Colombia, Mexico, Uruguay and Nicaragua; 3 in Ecuador. In other countries we honour the period set by your law.",
