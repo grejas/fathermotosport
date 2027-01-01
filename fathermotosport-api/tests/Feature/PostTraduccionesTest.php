@@ -107,4 +107,23 @@ class PostTraduccionesTest extends TestCase
         $this->assertSame('Helmet size guide', $post->fresh()->translations['en']['title']);
         $this->getJson('/api/v1/posts/guia-de-tallas?locale=en')->assertJsonPath('data.title', 'Helmet size guide');
     }
+
+    public function test_titulo_y_descripcion_para_google_por_idioma(): void
+    {
+        $this->crearPost(['translations' => [
+            'es' => ['seo_title' => 'Título SEO', 'seo_description' => 'Descripción SEO'],
+            'en' => ['seo_title' => 'SEO title'],
+        ]]);
+
+        $this->getJson('/api/v1/posts/como-cambiar-el-aleron')
+            ->assertJsonPath('data.title', 'Cómo cambiar el alerón')
+            ->assertJsonPath('data.seo_title', 'Título SEO')
+            ->assertJsonPath('data.seo_description', 'Descripción SEO');
+
+        $this->getJson('/api/v1/posts/como-cambiar-el-aleron?locale=en')
+            ->assertJsonPath('data.seo_title', 'SEO title')
+            ->assertJsonPath('data.seo_description', null)
+            // Sin título ni contenido en inglés, sigue contando como no traducido.
+            ->assertJsonPath('data.translated', false);
+    }
 }

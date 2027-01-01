@@ -5,7 +5,7 @@ import { ContactEmail } from "@/components/shared/ContactEmail";
 import { TrackedWhatsappLink } from "@/components/analytics/TrackedWhatsappLink";
 import { getShippingReturnsContent } from "@/lib/shippingReturns";
 import { whatsappUrl } from "@/lib/api/storeSettings";
-import { alternatesFor } from "@/lib/seo";
+import { alternatesFor, jsonLdHtml, webPageJsonLd } from "@/lib/seo";
 
 export async function generateMetadata({
   params: { locale },
@@ -28,8 +28,17 @@ export default async function ReturnsPolicyPage({
 
   const whatsappHref = whatsappUrl(contact.whatsappDigits, tWhatsapp("general_message"));
 
+  const schema = webPageJsonLd({
+    type: "WebPage",
+    name: page.title,
+    description: page.description,
+    path: "/returns-policy",
+    locale,
+  });
+
   return (
     <div className="mx-auto max-w-3xl px-4 pb-16 pt-20 sm:px-6 sm:pt-24">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(schema)} />
       <h1 className="text-3xl font-extrabold text-brand-white sm:text-4xl">{page.title}</h1>
 
       {/* Cuerpo editable desde el panel; bodyHtml ya viene sanitizado en el servidor. */}

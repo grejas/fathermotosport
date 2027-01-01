@@ -208,6 +208,9 @@ export interface Post {
   author?: PostAuthor;
   /** true: título, resumen y contenido ya vienen escritos en el idioma pedido (no pasar por Google). */
   translated?: boolean;
+  /** Título y descripción para Google en el idioma pedido, escritos a mano (null: usar title/excerpt). */
+  seo_title?: string | null;
+  seo_description?: string | null;
   published_at: string | null;
   created_at?: string;
 }

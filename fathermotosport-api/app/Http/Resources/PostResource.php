@@ -16,6 +16,9 @@ class PostResource extends JsonResource
             'slug' => $this->slug,
             'excerpt' => $this->resource->traducido('excerpt'),
             'content' => $this->resource->traducido('content'),
+            // Título y descripción para Google en este idioma, si se escribieron a mano (o null).
+            'seo_title' => $this->resource->seo('seo_title'),
+            'seo_description' => $this->resource->seo('seo_description'),
             // true: el texto ya viene escrito en el idioma pedido; la web no lo pasa por Google.
             'translated' => $this->resource->tieneTraduccion(),
             'cover_image' => Post::publicUrl($this->cover_image),
