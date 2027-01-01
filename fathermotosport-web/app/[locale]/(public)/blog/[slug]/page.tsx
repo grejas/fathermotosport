@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getPostBySlug } from "@/lib/api/posts";
 import { getImageUrl } from "@/lib/utils";
 import { BlogPostClient } from "./BlogPostClient";
-import { alternatesFor, ogLocale, ogImageDefault, tituloSeo } from "@/lib/seo";
+import { alternatesFor, blogPostingJsonLd, jsonLdHtml, ogLocale, ogImageDefault, tituloSeo } from "@/lib/seo";
 import { translateText } from "@/lib/utils/translate";
 import type { Post } from "@/lib/types";
 
@@ -57,5 +57,11 @@ export default async function BlogPostPage({ params }: { params: { slug: string;
   const post = await getPostTraducido(params.slug, params.locale);
   if (!post) notFound();
 
-  return <BlogPostClient post={post} />;
+  const schema = blogPostingJsonLd(post, params.locale, post.cover_image ? getImageUrl(post.cover_image) : undefined);
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(schema)} />
+      <BlogPostClient post={post} />
+    </>
+  );
 }

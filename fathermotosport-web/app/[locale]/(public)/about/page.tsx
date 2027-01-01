@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Building2, Lock, MessageCircle, PackageSearch, RotateCcw, Truck } from "lucide-react";
 import { Link } from "@/lib/i18n/navigation";
 import { AboutWhatsapp } from "@/components/legal/AboutWhatsapp";
-import { alternatesFor } from "@/lib/seo";
+import { alternatesFor, jsonLdHtml, SITE_URL, webPageJsonLd } from "@/lib/seo";
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: "about" });
@@ -29,8 +29,18 @@ export default async function AboutPage({ params: { locale } }: { params: { loca
     { icon: MessageCircle, title: t("p_human_title"), body: t("p_human_body") },
   ];
 
+  const schema = webPageJsonLd({
+    type: "AboutPage",
+    name: t("meta_title"),
+    description: t("meta_description"),
+    path: "/about",
+    locale,
+    extra: { mainEntity: { "@id": `${SITE_URL}/#organization` } },
+  });
+
   return (
     <div className="pb-20">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(schema)} />
       <section className="relative overflow-hidden border-b border-white/10">
         <div
           aria-hidden

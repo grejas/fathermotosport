@@ -28,7 +28,7 @@ import { TextoConMarcas } from "@/components/ui/TextoConMarcas";
  * en celulares y tablets, entre la descripción y los botones. Siempre con sus controles.
  */
 /**
- * `navidad`: temporada navideña (1-dic al 6-ene, lo decide el servidor). Edición premium
+ * `navidad`: temporada navideña (1 al 25-dic, lo decide el servidor). Edición premium
  * negro y oro con detalles en rojo satinado (esferas colgantes, cinta, resplandor): filo dorado arriba, resplandor cálido, nieve fina con polvo dorado, titular
  * y botón dorados que llevan a la colección de regalos, el video "envuelto" con una cinta
  * dorada en la esquina y un ornamento dorado al pie.
