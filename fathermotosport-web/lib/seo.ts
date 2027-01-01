@@ -49,7 +49,7 @@ const OG_ALT: Record<string, string> = {
 };
 
 /** Versión de la imagen: subirla al cambiar los JPG para que WhatsApp/Facebook no muestren la vieja en caché. */
-const OG_VERSION = "3";
+const OG_VERSION = "4";
 
 /** Imagen para compartir por defecto (1200×630, una por idioma) en páginas sin foto propia. */
 export function ogImageDefault(locale: string) {
