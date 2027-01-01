@@ -38,7 +38,7 @@ return [
     'xmas' => '🎄 Order by :date and it arrives before Christmas (estimated).',
     'faq' => [
         'q1' => 'How long does it take?',
-        'a1' => 'Shipping is free to the Americas and Europe. The estimated date for your country is shown in the cart, and we email you the tracking number as soon as your order ships.',
+        'a1' => 'Shipping is free to North & Central America and Europe. To South America it costs USD 89.99. The estimated date for your country is shown in the cart, and we email you the tracking number as soon as your order ships.',
         'q2' => 'Will I pay customs?',
         'a2' => 'Every order ships as a personal parcel. The price does not include import taxes: if your country\'s customs charges them on delivery, they\'re paid by the recipient. Message us and we\'ll explain how it works in your country.',
         'q3' => 'Which size should I choose?',

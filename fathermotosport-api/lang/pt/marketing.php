@@ -68,7 +68,7 @@ return [
         'coupon_off' => ':percent de desconto',
         'expires' => 'Válido até :date (horário da Bolívia)',
         'hint' => 'O botão salva o cupom no seu carrinho. Você também pode copiar o código e colar no pagamento.',
-        'benefit_shipping' => 'Frete padrão grátis',
+        'benefit_shipping' => 'Frete padrão grátis, exceto América do Sul',
         'benefit_size' => 'Ajuda com tamanho pelo WhatsApp',
         'benefit_secure' => 'Pagamento seguro com cartão ou PayPal',
     ],

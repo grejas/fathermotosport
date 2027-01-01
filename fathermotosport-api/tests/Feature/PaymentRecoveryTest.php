@@ -593,7 +593,7 @@ class PaymentRecoveryTest extends TestCase
 
         $html = html_entity_decode((new OrderConfirmedMail($order))->render(), ENT_QUOTES);
 
-        $this->assertStringContainsString('Envío gratis a toda América y Europa', $html);
+        $this->assertStringContainsString('Envío gratis, excepto Sudamérica', $html);
         $this->assertStringContainsString('Ver tienda', $html);
     }
 

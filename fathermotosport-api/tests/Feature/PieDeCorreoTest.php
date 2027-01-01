@@ -19,7 +19,7 @@ use Tests\TestCase;
 
 /**
  * El pie de TODOS los correos de la tienda: solo "FatherMotoSport" (sin ciudad ni
- * país) y el envío gratis a toda América y Europa. Ninguno puede quedar con el texto
+ * país) y el envío gratis excepto a Sudamérica. Ninguno puede quedar con el texto
  * viejo.
  */
 class PieDeCorreoTest extends TestCase
@@ -73,7 +73,7 @@ class PieDeCorreoTest extends TestCase
         foreach ($this->correosDelLayoutBase() as $nombre => $correo) {
             $html = $this->html($correo);
 
-            $this->assertStringContainsString('Envío gratis a toda América y Europa', $html, $nombre);
+            $this->assertStringContainsString('Envío gratis, excepto Sudamérica', $html, $nombre);
             $this->assertMatchesRegularExpression('#<div class="footer-text">\s*FatherMotoSport<br>#', $html, $nombre);
 
             foreach (self::VIEJOS as $viejo) {
@@ -82,13 +82,13 @@ class PieDeCorreoTest extends TestCase
         }
     }
 
-    public function test_the_welcome_mail_promises_free_shipping_to_the_americas_and_europe(): void
+    public function test_the_welcome_mail_promises_free_shipping_except_south_america(): void
     {
         $html = $this->html(new WelcomeMail($this->usuario(), new Coupon(['code' => 'BIENVENIDO10'])));
         // La frase lleva "gratis" en negrita: se compara sin etiquetas.
         $texto = preg_replace('/\s+/', ' ', strip_tags($html));
 
-        $this->assertStringContainsString('Recordá que el envío siempre es gratis a toda América y Europa.', $texto);
+        $this->assertStringContainsString('El envío es gratis a Norteamérica, Centroamérica y Europa.', $texto);
         $this->assertStringNotContainsString('Bolivia y Brasil', $texto);
     }
 
@@ -100,7 +100,7 @@ class PieDeCorreoTest extends TestCase
             'pt' => 'Tem dúvidas? Escreva para',
             'en' => 'Questions? Write to us at',
         ];
-        $envio = ['Envío gratis a toda América y Europa', 'Frete grátis para toda a América e Europa', 'Free shipping to all of the Americas and Europe'];
+        $envio = ['Envío gratis, excepto Sudamérica', 'Frete grátis, exceto América do Sul', 'Free shipping, except South America'];
 
         foreach ($contacto as $locale => $frase) {
             $html = $this->html(new PaymentRecoveryMail($this->pedido($locale)));
