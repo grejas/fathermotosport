@@ -68,7 +68,7 @@ return [
         'coupon_off' => ':percent off',
         'expires' => 'Valid until :date (Bolivia time)',
         'hint' => 'The button saves the coupon in your cart. You can also copy the code and paste it at checkout.',
-        'benefit_shipping' => 'Free standard shipping',
+        'benefit_shipping' => 'Free standard shipping, except South America',
         'benefit_size' => 'Sizing help on WhatsApp',
         'benefit_secure' => 'Secure checkout with card or PayPal',
     ],

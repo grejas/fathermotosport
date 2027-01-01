@@ -38,7 +38,7 @@ return [
     'xmas' => '🎄 Pide hasta el :date y te llega antes de Navidad (plazo estimado).',
     'faq' => [
         'q1' => '¿Cuánto tarda en llegar?',
-        'a1' => 'El envío es gratis a toda América y Europa. La fecha estimada para tu país aparece en el carrito y te mandamos el número de rastreo apenas sale tu pedido.',
+        'a1' => 'El envío es gratis a Norteamérica, Centroamérica y Europa. A Sudamérica cuesta USD 89,99. La fecha estimada para tu país aparece en el carrito y te mandamos el número de rastreo apenas sale tu pedido.',
         'q2' => '¿Voy a pagar aduana?',
         'a2' => 'Enviamos cada pedido como encomienda personal. El precio no incluye impuestos de importación: si la aduana de tu país los cobra al recibirlo, los paga quien lo recibe. Escríbenos y te contamos cómo funciona en tu país.',
         'q3' => '¿Qué talla elijo?',

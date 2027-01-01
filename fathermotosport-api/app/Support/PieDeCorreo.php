@@ -64,9 +64,9 @@ class PieDeCorreo
     }
 
     private const TEXTOS = [
-        'es' => ['envio' => 'Envío gratis a toda América y Europa', 'tienda' => 'Ver tienda'],
-        'pt' => ['envio' => 'Frete grátis para toda a América e Europa', 'tienda' => 'Ver loja'],
-        'en' => ['envio' => 'Free shipping to all of the Americas and Europe', 'tienda' => 'Visit store'],
+        'es' => ['envio' => 'Envío gratis, excepto Sudamérica', 'tienda' => 'Ver tienda'],
+        'pt' => ['envio' => 'Frete grátis, exceto América do Sul', 'tienda' => 'Ver loja'],
+        'en' => ['envio' => 'Free shipping, except South America', 'tienda' => 'Visit store'],
     ];
 
     /** Idioma del pie: el pedido, si es uno de la tienda; si no, español. */

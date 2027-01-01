@@ -38,7 +38,7 @@ return [
     'xmas' => '🎄 Peça até :date e chega antes do Natal (prazo estimado).',
     'faq' => [
         'q1' => 'Quanto tempo demora?',
-        'a1' => 'O frete é grátis para toda a América e Europa. A data estimada para o seu país aparece no carrinho e enviamos o código de rastreio assim que o pedido sai.',
+        'a1' => 'O frete é grátis para América do Norte, América Central e Europa. Para a América do Sul custa USD 89,99. A data estimada para o seu país aparece no carrinho e enviamos o código de rastreio assim que o pedido sai.',
         'q2' => 'Vou pagar alfândega?',
         'a2' => 'Enviamos cada pedido como encomenda pessoal. O preço não inclui impostos de importação: se a alfândega do seu país cobrar na entrega, quem paga é quem recebe. Fale conosco e explicamos como funciona no seu país.',
         'q3' => 'Qual tamanho escolho?',

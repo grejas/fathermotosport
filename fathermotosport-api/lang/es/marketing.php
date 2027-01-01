@@ -71,7 +71,7 @@ return [
         'coupon_off' => ':percent de descuento',
         'expires' => 'Válido hasta el :date (hora de Bolivia)',
         'hint' => 'El botón guarda el cupón en tu carrito. También puedes copiar el código y pegarlo en el pago.',
-        'benefit_shipping' => 'Envío estándar gratis',
+        'benefit_shipping' => 'Envío estándar gratis, excepto Sudamérica',
         'benefit_size' => 'Asesoría de talla por WhatsApp',
         'benefit_secure' => 'Pago seguro con tarjeta o PayPal',
     ],
