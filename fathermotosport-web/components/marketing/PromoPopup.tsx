@@ -126,7 +126,7 @@ export function PromoPopup() {
   const [rotation, setRotation] = useState(0);
   const [spinning, setSpinning] = useState(false);
   const [landed, setLanded] = useState(false);
-  // Del 1-dic al 6-ene (hora de Bolivia) la ruleta se viste de Navidad; entra y sale sola.
+  // Del 1 al 25-dic (hora de Bolivia) la ruleta se viste de Navidad; entra y sale sola.
   const [navidad] = useState(() => esTemporadaNavidad());
   /** Texto de temporada si existe (clave_xmas); si no, el de siempre. */
   const tx = (clave: string) => (navidad && t.has(`${clave}_xmas`) ? t(`${clave}_xmas`) : t(clave));
