@@ -43,9 +43,9 @@ export function ogLocale(locale: string): string {
 }
 
 const OG_ALT: Record<string, string> = {
-  es: "FatherMotoSport: cascos y repuestos para la pista, envío gratis a 40 países",
-  pt: "FatherMotoSport: capacetes e peças para a pista, frete grátis para 40 países",
-  en: "FatherMotoSport: helmets and parts built for the track, free shipping to 40 countries",
+  es: "FatherMotoSport: cascos y repuestos para la pista, envío gratis a 30 países",
+  pt: "FatherMotoSport: capacetes e peças para a pista, frete grátis para 30 países",
+  en: "FatherMotoSport: helmets and parts built for the track, free shipping to 30 countries",
 };
 
 /** Versión de la imagen: subirla al cambiar los JPG para que WhatsApp/Facebook no muestren la vieja en caché. */
