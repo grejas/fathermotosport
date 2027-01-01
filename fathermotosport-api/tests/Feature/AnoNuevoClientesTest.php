@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Mail\AnoNuevoClienteMail;
 use App\Models\Address;
+use App\Models\Coupon;
 use App\Models\Order;
 use App\Models\Payment;
 use Database\Seeders\DatabaseSeeder;
@@ -72,5 +73,23 @@ class AnoNuevoClientesTest extends TestCase
         $this->artisan('clientes:ano-nuevo --prueba=ventas@fathermotosport.com')->assertSuccessful();
         Mail::assertSent(AnoNuevoClienteMail::class, fn ($m) => $m->hasTo('ventas@fathermotosport.com'));
         Mail::assertSent(AnoNuevoClienteMail::class, 1);
+    }
+
+    public function test_con_cupon_lo_muestra_y_sin_cupon_vigente_no_envia(): void
+    {
+        Mail::fake();
+        $this->pedido('ana@cliente.com');
+
+        $this->artisan('clientes:ano-nuevo --cupon=NOEXISTE')->assertFailed();
+        Mail::assertNothingSent();
+
+        Coupon::forceCreate(['code' => 'ANONUEVO5', 'type' => 'percentage', 'value' => 5, 'minimum_amount' => 0,
+            'used_count' => 0, 'is_active' => true, 'start_date' => now()->subMinute(),
+            'end_date' => now()->addDays(2), 'expires_at' => now()->addDays(2)]);
+
+        $this->artisan('clientes:ano-nuevo --cupon=anonuevo5')->assertSuccessful();
+        Mail::assertSent(AnoNuevoClienteMail::class, fn ($m) => $m->hasTo('ana@cliente.com')
+            && str_contains($m->render(), 'ANONUEVO5')
+            && str_contains($m->render(), '5 % de descuento'));
     }
 }

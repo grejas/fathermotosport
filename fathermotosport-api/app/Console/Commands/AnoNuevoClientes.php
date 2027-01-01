@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Mail\AnoNuevoClienteMail;
+use App\Models\Coupon;
 use App\Models\Order;
 use App\Services\EnvioPromocional;
 use App\Support\CorreosDeVentas;
@@ -26,13 +27,23 @@ use Throwable;
  */
 class AnoNuevoClientes extends Command
 {
-    protected $signature = 'clientes:ano-nuevo {--meses=3 : Pagaron en los últimos N meses} {--simular} {--ver} {--prueba= : Manda solo una muestra a este correo}';
+    protected $signature = 'clientes:ano-nuevo {--meses=3 : Pagaron en los últimos N meses} {--simular} {--ver} {--prueba= : Manda solo una muestra a este correo} {--cupon= : Cupón general vigente que va en el correo}';
 
     protected $description = 'Envía desde ventas@ el saludo de Año Nuevo a los clientes que pagaron en los últimos meses.';
 
     public function handle(EnvioPromocional $cupo): int
     {
         $desde = now()->subMonths(max(1, (int) $this->option('meses')));
+
+        $cupon = null;
+        if ($codigo = trim((string) $this->option('cupon'))) {
+            $cupon = Coupon::valid()->whereNull('user_id')->where('code', strtoupper($codigo))->first();
+            if (! $cupon) {
+                $this->error("El cupón {$codigo} no existe, no es general o no está vigente. No se envió nada.");
+
+                return self::FAILURE;
+            }
+        }
 
         $pedidos = Order::with(['user', 'address', 'payments'])
             ->where('payment_status', 'paid')
@@ -52,7 +63,7 @@ class AnoNuevoClientes extends Command
 
                 return self::FAILURE;
             }
-            Mail::to($prueba)->send(new AnoNuevoClienteMail($order));
+            Mail::to($prueba)->send(new AnoNuevoClienteMail($order, $cupon));
             $this->info("Muestra enviada al correo del equipo (con el pedido {$order->order_number}).");
 
             return self::SUCCESS;
@@ -72,7 +83,7 @@ class AnoNuevoClientes extends Command
                 continue;
             }
             if ($this->option('ver')) {
-                $mail = new AnoNuevoClienteMail($order);
+                $mail = new AnoNuevoClienteMail($order, $cupon);
                 $this->line('Asunto: '.$mail->envelope()->subject);
                 $this->line($mail->render());
 
@@ -89,7 +100,7 @@ class AnoNuevoClientes extends Command
                 break;
             }
             try {
-                Mail::to($email)->send(new AnoNuevoClienteMail($order));
+                Mail::to($email)->send(new AnoNuevoClienteMail($order, $cupon));
                 $cupo->contar();
                 Cache::put($this->clave($email), true, now()->addDays(60));
                 $enviados++;

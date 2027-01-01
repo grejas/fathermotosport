@@ -1,4 +1,4 @@
-{{-- Saludo de Año Nuevo a clientes que pagaron en los últimos meses (AnoNuevoClienteMail). Misma estética que los correos de ventas@, sin cupón. --}}
+{{-- Saludo de Año Nuevo a clientes que pagaron en los últimos meses (AnoNuevoClienteMail). Misma estética que los correos de ventas@; el cupón solo aparece si se pasa --cupon. --}}
 <!DOCTYPE html>
 <html lang="{{ $l }}">
 <head>
@@ -47,6 +47,22 @@
             <p style="margin:14px 0 0 0; font-size:16px; line-height:25px; color:#E5E5E5;">{{ $tx['body2'] }}</p>
           </td>
         </tr>
+        @if($codigo)
+        <tr>
+          <td class="px" style="padding:24px 32px 0 32px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td align="center" bgcolor="#141414" style="background:#141414; border:1px dashed #C9A84C; border-radius:14px; padding:20px 16px;">
+                  <p style="margin:0 0 6px 0; font-size:17px; line-height:24px; font-weight:800; color:#FFFFFF;">{{ $tx['coupon_title'] }}</p>
+                  <p style="margin:0 0 10px 0; font-size:13px; line-height:19px; color:#A3A3A3;">{{ $tx['coupon_label'] }}</p>
+                  <p style="margin:0; font-size:26px; line-height:32px; font-weight:800; letter-spacing:3px; color:#C9A84C;">{{ $codigo }}</p>
+                  <p style="margin:10px 0 0 0; font-size:13px; line-height:19px; color:#A3A3A3;">{{ $tx['coupon_valid'] }}</p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        @endif
         <tr>
           <td class="px" style="padding:28px 32px 0 32px;">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
