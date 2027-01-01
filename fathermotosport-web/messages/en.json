@@ -748,12 +748,12 @@
     "free_returns": "Right of withdrawal under your country's law",
     "summary_shipping": "Free shipping to North & Central America and Europe.",
     "summary_damaged": "You can withdraw from your purchase without giving a reason within the period set by the law of your country, counted from delivery (for example, 14 days in the European Union and the United Kingdom). We refund everything you paid, including the original shipping.",
-    "summary_not_accepted": "If it arrives damaged or wrong, tell us within {hours} hours and we send the correct item at no cost or refund your money, your choice. Defects that appear later are covered by the legal guarantee.",
+    "summary_not_accepted": "If it arrives damaged or wrong, tell us within {hours} hours and we send the correct item or refund your money, your choice. Return shipping is paid by the buyer, unless your country's law places that cost on the seller. Defects that appear later are covered by the legal guarantee.",
     "full_policy_link": "See full returns policy"
   },
   "returns_policy": {
     "title": "Shipping and Returns Policy",
-    "intro": "Free shipping to North & Central America and Europe. You can withdraw from your purchase without giving a reason within the period your country's law grants you. If it arrives damaged or wrong, we replace it or refund you at no cost; for orders shipped to the US, return shipping is paid by the buyer.",
+    "intro": "Free shipping to North & Central America and Europe. You can withdraw from your purchase without giving a reason within the period your country's law grants you. If it arrives damaged or wrong, we replace it or refund you. In every country, return shipping is paid by the buyer, unless the law of their country places that cost on the seller.",
     "damaged_title": "Right of withdrawal",
     "damaged_items": [
       "You can withdraw without giving a reason within your country's period, counted from delivery: 14 calendar days in the European Union, Norway and the United Kingdom; 10 in Argentina and Chile; 8 in Costa Rica and El Salvador; 7 in Brazil and Peru; 5 business days in Colombia, Mexico, Uruguay and Nicaragua; 3 in Ecuador. In other countries we honour the period set by your law.",
@@ -763,7 +763,7 @@
     ],
     "not_accepted_title": "Damaged, faulty or wrong products",
     "not_accepted_items": [
-      "If it arrives damaged or wrong, tell us within {hours} hours with photographs and we send the correct item at no cost or refund your money, your choice.",
+      "If it arrives damaged or wrong, tell us within {hours} hours with photographs and we send the correct item or refund your money, your choice. Return shipping is paid by the buyer, unless your country's law places that cost on the seller.",
       "After that period you remain covered by the legal guarantee of your country and by the manufacturer's warranty.",
       "Prices do not include your country's import taxes or duties: if customs charges them, they are paid by the recipient."
     ],
@@ -1033,7 +1033,7 @@
     "cta_original": "Ask about this model",
     "wa_original": "Hi! Before buying the *{name}* I’d like to know exactly what I get: brand, origin and certification.",
     "q_returns": "What if I change my mind?",
-    "a_returns": "You can withdraw from your purchase without giving a reason within the period set by your country's law, counted from delivery, and we refund everything you paid, including the original shipping. If it arrives damaged or wrong, we send the right one at no cost or refund your money.",
+    "a_returns": "You can withdraw from your purchase without giving a reason within the period set by your country's law, counted from delivery, and we refund everything you paid, including the original shipping. If it arrives damaged or wrong, we send the right one or refund your money. Return shipping is paid by the buyer, unless your country's law places that cost on the seller.",
     "returns_link": "See return policy",
     "q_trust": "Is this store trustworthy?",
     "a_trust": "FatherMotoSport is the online store of FATHERSON IMP LLC, a company registered in Wyoming (USA), with over 6 years importing motorcycle gear and more than 15,000 orders delivered. Payments are processed by Stripe, the same platform used by Amazon and Shopify, and you get your shipment's tracking by email. We also have a physical store in Cochabamba (Bolivia), where customers can see and try on our helmets. Prefer to talk to someone before buying? Message us on WhatsApp.",
