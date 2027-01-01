@@ -12,7 +12,8 @@
     "accessories": "Accessories",
     "hoodies": "Hoodies",
     "visors": "Visors",
-    "all_categories": "All categories"
+    "all_categories": "All categories",
+    "led_wings": "LED Wings"
   },
   "product": {
     "add_to_cart": "Add to cart",
@@ -50,7 +51,9 @@
     "size_help": "Not sure about your size? Message us",
     "related_title": "You may also like",
     "not_found": "Product not found.",
-    "secure_payment": "Secure payment"
+    "secure_payment": "Secure payment",
+    "saved": "Saved",
+    "favorite": "Favorites"
   },
   "page_404": {
     "title": "Page not found",
@@ -85,7 +88,10 @@
     "adventure": "Adventure",
     "ece": "ECE 22.06",
     "dot": "DOT",
-    "recommended": "Recommended"
+    "recommended": "Recommended",
+    "results_for": "Results for “{search}”",
+    "grid_view": "Grid view",
+    "list_view": "List view"
   },
   "home": {
     "hero_title": "Motorcycle helmets and parts",
@@ -191,7 +197,8 @@
     "terms": "Terms and Conditions",
     "privacy": "Privacy Policy",
     "operated_by": "FatherMotoSport is operated by FATHERSON IMP LLC · 30 N Gould St Ste R, Sheridan, WY 82801, USA · contacto@fathermotosport.com",
-    "about": "About us"
+    "about": "About us",
+    "payment_methods": "Payment methods"
   },
   "whatsapp": {
     "product_message": "Hello! I'm interested in the product: *{name}*. Could you give me more information about price, availability and shipping? Thank you!",
@@ -202,7 +209,15 @@
     "explore_products": "Explore products",
     "pesos_aprox": "≈ {amount}",
     "pesos_title": "Approximate price in Mexican pesos at today’s exchange rate. Card and OXXO payments are charged in pesos at this same rate.",
-    "or": "or"
+    "or": "or",
+    "search": "Search",
+    "search_products": "Search products…",
+    "search_short": "Search…",
+    "menu": "Menu",
+    "open_cart": "Open cart",
+    "close": "Close",
+    "change_language": "Switch language to {lang}",
+    "my_account": "My account"
   },
   "cart": {
     "title": "Cart",
@@ -1190,7 +1205,7 @@
     "usp_2_body": "It bolts to the back of the shell: no need to take the helmet apart.",
     "usp_3_title": "Free shipping",
     "usp_3_body": "To the US in 7–14 business days and to Europe in 7–12, with tracking.",
-    "group_designs": "Rider designs and special editions",
+    "group_replicas": "Rider designs and special editions",
     "group_plain": "Plain, clear and replacement",
     "faq_1_q": "Which spoiler fits my helmet?",
     "faq_1_a": "They all fit the AGV Pista GP R; those with GP RR and Corsa R in the name also fit those models. Check the model on the label inside the helmet, under the neck padding.",
@@ -1239,5 +1254,21 @@
     "spoiler_body": "Rider designs, plain and clear",
     "visor": "Visor and mechanism",
     "visor_body": "Visor, Pinlock, pivots and lock"
+  },
+  "size_guide": {
+    "title": "Size guide",
+    "close": "Close",
+    "instructions_head": "Measure the circumference of your head with a tape measure at forehead height",
+    "instructions_hand": "Measure the circumference of your dominant hand across the knuckles, without the thumb",
+    "instructions_foot": "Measure your foot from the heel to the longest toe, standing and wearing socks",
+    "instructions_chest": "Measure your chest at its widest point, with your arms relaxed",
+    "col_size": "Size",
+    "col_circumference": "Circumference",
+    "col_number": "Number",
+    "col_eu": "EU",
+    "col_us": "US",
+    "col_foot_length": "Foot length",
+    "col_chest": "Chest",
+    "reference_note": "Reference measurements. They can vary by brand; if in doubt, message us on WhatsApp."
   }
 }

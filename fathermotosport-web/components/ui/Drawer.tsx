@@ -3,6 +3,7 @@
 import { useEffect, type ReactNode } from "react";
 import { AnimatePresence, m as motion } from "framer-motion";
 import { X } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 interface DrawerProps {
   open: boolean;
@@ -13,6 +14,7 @@ interface DrawerProps {
 }
 
 export function Drawer({ open, onClose, title, children, footer }: DrawerProps) {
+  const t = useTranslations("common");
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     if (open) document.addEventListener("keydown", onKey);
@@ -41,7 +43,7 @@ export function Drawer({ open, onClose, title, children, footer }: DrawerProps) 
               <button
                 onClick={onClose}
                 className="rounded-lg p-1 text-brand-muted transition hover:bg-white/10 hover:text-brand-white"
-                aria-label="Cerrar"
+                aria-label={t("close")}
               >
                 <X size={22} />
               </button>

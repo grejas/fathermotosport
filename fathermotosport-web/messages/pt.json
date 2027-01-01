@@ -12,7 +12,8 @@
     "accessories": "Acessórios",
     "hoodies": "Moletons",
     "visors": "Viseiras",
-    "all_categories": "Todas as categorias"
+    "all_categories": "Todas as categorias",
+    "led_wings": "Asas LED"
   },
   "product": {
     "add_to_cart": "Adicionar ao carrinho",
@@ -50,7 +51,9 @@
     "size_help": "Dúvidas sobre o tamanho? Fale conosco",
     "related_title": "Você também pode gostar",
     "not_found": "Produto não encontrado.",
-    "secure_payment": "Pagamento seguro"
+    "secure_payment": "Pagamento seguro",
+    "saved": "Salvo",
+    "favorite": "Favoritos"
   },
   "page_404": {
     "title": "Página não encontrada",
@@ -85,7 +88,10 @@
     "adventure": "Adventure",
     "ece": "ECE 22.06",
     "dot": "DOT",
-    "recommended": "Recomendados"
+    "recommended": "Recomendados",
+    "results_for": "Resultados para “{search}”",
+    "grid_view": "Visualização em grade",
+    "list_view": "Visualização em lista"
   },
   "home": {
     "hero_title": "Capacetes de moto e peças",
@@ -191,7 +197,8 @@
     "terms": "Termos e Condições",
     "privacy": "Política de Privacidade",
     "operated_by": "A FatherMotoSport é operada pela FATHERSON IMP LLC · 30 N Gould St Ste R, Sheridan, WY 82801, USA · contacto@fathermotosport.com",
-    "about": "Quem somos"
+    "about": "Quem somos",
+    "payment_methods": "Formas de pagamento"
   },
   "whatsapp": {
     "product_message": "Olá! Estou interessado no produto: *{name}*. Podem me dar mais informações sobre preço, disponibilidade e envio? Obrigado!",
@@ -202,7 +209,15 @@
     "explore_products": "Explorar produtos",
     "pesos_aprox": "≈ {amount}",
     "pesos_title": "Preço aproximado em pesos mexicanos ao câmbio de hoje. Cartão e OXXO são cobrados em pesos a este mesmo câmbio.",
-    "or": "ou"
+    "or": "ou",
+    "search": "Buscar",
+    "search_products": "Buscar produtos…",
+    "search_short": "Buscar…",
+    "menu": "Menu",
+    "open_cart": "Abrir carrinho",
+    "close": "Fechar",
+    "change_language": "Mudar idioma para {lang}",
+    "my_account": "Minha conta"
   },
   "cart": {
     "title": "Carrinho",
@@ -1239,5 +1254,21 @@
     "spoiler_body": "Pinturas de pilotos, lisos e transparentes",
     "visor": "Viseira e mecanismo",
     "visor_body": "Viseira, Pinlock, pivôs e trava"
+  },
+  "size_guide": {
+    "title": "Guia de tamanhos",
+    "close": "Fechar",
+    "instructions_head": "Meça a circunferência da cabeça com uma fita métrica na altura da testa",
+    "instructions_hand": "Meça a circunferência da mão dominante na altura dos nós dos dedos, sem incluir o polegar",
+    "instructions_foot": "Meça o comprimento do pé do calcanhar até o dedo mais longo, em pé e de meias",
+    "instructions_chest": "Meça o contorno do peito na parte mais larga, com os braços relaxados",
+    "col_size": "Tamanho",
+    "col_circumference": "Circunferência",
+    "col_number": "Número",
+    "col_eu": "EU",
+    "col_us": "US",
+    "col_foot_length": "Comprimento do pé",
+    "col_chest": "Peito",
+    "reference_note": "Medidas de referência. Podem variar conforme a marca; na dúvida, fale com a gente pelo WhatsApp."
   }
 }

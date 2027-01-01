@@ -16,6 +16,7 @@ import { CategoriesAccordion, CategoriesDropdown } from "./CategoriesMenu";
 /** categories: las activas de la API (vacío si falló); los enlaces directos salen de acá por slug. */
 export function Navbar({ categories }: { categories: MenuCategory[] }) {
   const t = useTranslations("nav");
+  const tc = useTranslations("common");
   const pathname = usePathname();
   const router = useRouter();
   const isHome = pathname === "/";
@@ -133,7 +134,7 @@ export function Navbar({ categories }: { categories: MenuCategory[] }) {
                   autoFocus
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Buscar productos…"
+                  placeholder={tc("search_products")}
                   className="w-full bg-transparent py-2 text-sm text-brand-white outline-none"
                 />
               )}
@@ -141,7 +142,7 @@ export function Navbar({ categories }: { categories: MenuCategory[] }) {
                 type="button"
                 onClick={() => setSearchOpen((v) => !v)}
                 className="rounded-lg p-2 text-brand-white transition hover:bg-white/10"
-                aria-label="Buscar"
+                aria-label={tc("search")}
               >
                 <Search size={20} />
               </button>
@@ -151,7 +152,7 @@ export function Navbar({ categories }: { categories: MenuCategory[] }) {
           <Link
             href="/favorites"
             className="relative shrink-0 rounded-lg p-2 text-brand-white transition hover:bg-white/10"
-            aria-label="Favoritos"
+            aria-label={t("favorites")}
           >
             <Heart size={22} />
             {favCount > 0 && (
@@ -170,13 +171,13 @@ export function Navbar({ categories }: { categories: MenuCategory[] }) {
             className="ml-1 hidden shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-brand-white transition hover:bg-white/10 sm:flex"
           >
             <User size={18} />
-            {isAuth ? "Mi cuenta" : t("login")}
+            {isAuth ? tc("my_account") : t("login")}
           </Link>
 
           <button
             onClick={() => setMobileOpen((v) => !v)}
             className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-brand-white transition hover:bg-white/10 lg:hidden"
-            aria-label="Menú"
+            aria-label={tc("menu")}
           >
             {mobileOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -190,7 +191,7 @@ export function Navbar({ categories }: { categories: MenuCategory[] }) {
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Buscar…"
+              placeholder={tc("search_short")}
               className="w-full bg-transparent py-2 text-sm text-brand-white outline-none"
             />
           </form>
@@ -216,7 +217,7 @@ export function Navbar({ categories }: { categories: MenuCategory[] }) {
                 onClick={() => setMobileOpen(false)}
                 className="block rounded-lg px-3 py-2 text-sm font-semibold text-brand-red hover:bg-white/10"
               >
-                {isAuth ? "Mi cuenta" : t("login")}
+                {isAuth ? tc("my_account") : t("login")}
               </Link>
             </li>
           </ul>

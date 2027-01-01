@@ -12,7 +12,8 @@
     "accessories": "Accesorios",
     "hoodies": "Sudaderas",
     "visors": "Viseras",
-    "all_categories": "Todas las categorías"
+    "all_categories": "Todas las categorías",
+    "led_wings": "Alas LED"
   },
   "product": {
     "add_to_cart": "Agregar al carrito",
@@ -50,7 +51,9 @@
     "size_help": "¿Dudas de talla? Escríbenos",
     "related_title": "También te puede interesar",
     "not_found": "Producto no encontrado.",
-    "secure_payment": "Pago seguro"
+    "secure_payment": "Pago seguro",
+    "saved": "Guardado",
+    "favorite": "Favoritos"
   },
   "page_404": {
     "title": "Página no encontrada",
@@ -85,7 +88,10 @@
     "adventure": "Adventure",
     "ece": "ECE 22.06",
     "dot": "DOT",
-    "recommended": "Recomendados"
+    "recommended": "Recomendados",
+    "results_for": "Resultados para «{search}»",
+    "grid_view": "Vista cuadrícula",
+    "list_view": "Vista lista"
   },
   "home": {
     "hero_title": "Cascos de moto y repuestos",
@@ -191,7 +197,8 @@
     "terms": "Términos y Condiciones",
     "privacy": "Política de Privacidad",
     "operated_by": "FatherMotoSport es operado por FATHERSON IMP LLC · 30 N Gould St Ste R, Sheridan, WY 82801, USA · contacto@fathermotosport.com",
-    "about": "Quiénes somos"
+    "about": "Quiénes somos",
+    "payment_methods": "Medios de pago"
   },
   "whatsapp": {
     "product_message": "Hola! Estoy interesado en el producto: *{name}*. ¿Podrían darme más información sobre precio, disponibilidad y envío? Gracias!",
@@ -202,7 +209,15 @@
     "explore_products": "Explorar productos",
     "pesos_aprox": "≈ {amount}",
     "pesos_title": "Precio aproximado en pesos al tipo de cambio de hoy. Con tarjeta u OXXO se cobra en pesos a este mismo tipo de cambio.",
-    "or": "o"
+    "or": "o",
+    "search": "Buscar",
+    "search_products": "Buscar productos…",
+    "search_short": "Buscar…",
+    "menu": "Menú",
+    "open_cart": "Abrir carrito",
+    "close": "Cerrar",
+    "change_language": "Cambiar idioma a {lang}",
+    "my_account": "Mi cuenta"
   },
   "cart": {
     "title": "Carrito",
@@ -1239,5 +1254,21 @@
     "spoiler_body": "Diseños de pilotos, lisos y transparentes",
     "visor": "Visor y mecanismo",
     "visor_body": "Visor, Pinlock, pivotes y bloqueo"
+  },
+  "size_guide": {
+    "title": "Guía de tallas",
+    "close": "Cerrar",
+    "instructions_head": "Medí la circunferencia de tu cabeza con una cinta métrica a la altura de la frente",
+    "instructions_hand": "Medí la circunferencia de tu mano dominante a la altura de los nudillos, sin incluir el pulgar",
+    "instructions_foot": "Medí el largo de tu pie desde el talón hasta el dedo más largo, de pie y con medias",
+    "instructions_chest": "Medí el contorno de tu pecho en la parte más ancha, con los brazos relajados",
+    "col_size": "Talla",
+    "col_circumference": "Circunferencia",
+    "col_number": "Número",
+    "col_eu": "EU",
+    "col_us": "US",
+    "col_foot_length": "Largo del pie",
+    "col_chest": "Pecho",
+    "reference_note": "Medidas de referencia. Pueden variar según la marca; ante la duda, consultanos por WhatsApp."
   }
 }
