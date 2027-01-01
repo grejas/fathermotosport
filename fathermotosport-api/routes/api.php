@@ -110,21 +110,27 @@ Route::prefix('v1')->group(function () {
     Route::get('/cart', [CartController::class, 'show']);
     // Precio final de hoy de las variantes del carrito de la web (no usa sesión).
     Route::post('/cart/prices', [CartController::class, 'prices'])->middleware('throttle:60,1');
-    Route::post('/cart/items', [CartController::class, 'addItem']);
-    Route::put('/cart/items/{id}', [CartController::class, 'updateItem']);
-    Route::delete('/cart/items/{id}', [CartController::class, 'removeItem']);
-    Route::delete('/cart', [CartController::class, 'clear']);
+    // Escrituras del carrito: 60 por minuto y por IP (limitador «carrito»).
+    Route::middleware('throttle:carrito')->group(function () {
+        Route::post('/cart/items', [CartController::class, 'addItem']);
+        Route::put('/cart/items/{id}', [CartController::class, 'updateItem']);
+        Route::delete('/cart/items/{id}', [CartController::class, 'removeItem']);
+        Route::delete('/cart', [CartController::class, 'clear']);
+    });
 
-    // Pedidos (guest checkout)
-    Route::post('/orders', [OrderController::class, 'store']);
-    // PayPal Express: pedido creado desde el carrito, sin formulario previo.
-    Route::post('/orders/paypal-express', [OrderController::class, 'storeExpress']);
+    // Pedidos (guest checkout): 10 por minuto y por IP (limitador «pedidos»).
+    Route::middleware('throttle:pedidos')->group(function () {
+        Route::post('/orders', [OrderController::class, 'store']);
+        // PayPal Express: pedido creado desde el carrito, sin formulario previo.
+        Route::post('/orders/paypal-express', [OrderController::class, 'storeExpress']);
+    });
     Route::get('/orders/{id}', [OrderController::class, 'show']);
 
     // Venta cruzada post-compra. Van antes de nada que capture /orders/{id}/*, y se
     // autorizan con el access_token del pedido, como los pagos.
     Route::get('/orders/{id}/upsell', [UpsellController::class, 'index']);
-    Route::post('/orders/{id}/upsell', [UpsellController::class, 'store']);
+    // Crea un pedido nuevo (la venta cruzada): mismo límite que los pedidos.
+    Route::post('/orders/{id}/upsell', [UpsellController::class, 'store'])->middleware('throttle:pedidos');
     Route::post('/orders/{id}/upsell/dismiss', [UpsellController::class, 'dismiss']);
 
     // PayPal ACTIVO. Va antes del catch-all de abajo porque Laravel resuelve las rutas
@@ -169,7 +175,8 @@ Route::prefix('v1')->group(function () {
     })->where('any', '.*');
 
     // Cupones
-    Route::post('/coupons/validate', [CouponController::class, 'validate']);
+    // 20 validaciones por minuto y por IP (limitador «cupones»): frena a quien adivina códigos.
+    Route::post('/coupons/validate', [CouponController::class, 'validate'])->middleware('throttle:cupones');
 
     // «Desistir de una compra» (derecho de desistimiento, art. 11a Directiva 2011/83 / CDC art. 49).
     Route::post('/withdrawals', [WithdrawalController::class, 'store'])->middleware('throttle:5,1');
@@ -244,7 +251,7 @@ Route::prefix('v1')->group(function () {
         });
 
         // Carrito autenticado
-        Route::post('/cart/merge', [CartController::class, 'merge']);
+        Route::post('/cart/merge', [CartController::class, 'merge'])->middleware('throttle:carrito');
 
         // Reseñas (con fotos: 5 envíos por minuto y por usuario)
         Route::post('/products/{product:slug}/reviews', [ReviewController::class, 'store'])

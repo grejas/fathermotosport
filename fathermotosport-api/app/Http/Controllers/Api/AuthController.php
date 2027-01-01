@@ -19,6 +19,7 @@ use App\Models\Role;
 use App\Models\User;
 use App\Services\CouponService;
 use App\Services\EmailService;
+use App\Support\CodigoDeVerificacion;
 use App\Support\Paises;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -53,6 +54,7 @@ class AuthController extends Controller
             ->update(['used_at' => now()]);
 
         $code = (string) random_int(100000, 999999);
+        CodigoDeVerificacion::reiniciar($request->email);
 
         EmailVerificationCode::create([
             'email' => $request->email,
@@ -73,18 +75,8 @@ class AuthController extends Controller
      */
     public function verifyAndRegister(VerifyAndRegisterRequest $request): JsonResponse
     {
-        $verification = EmailVerificationCode::where('email', $request->email)
-            ->where('code', $request->code)
-            ->whereNull('used_at')
-            ->where('expires_at', '>=', now())
-            ->latest('id')
-            ->first();
-
-        if (! $verification) {
-            throw ValidationException::withMessages([
-                'code' => ['El código es inválido o ha expirado.'],
-            ]);
-        }
+        // Tras 5 intentos fallidos para este correo el código queda invalidado.
+        $verification = CodigoDeVerificacion::comprobar($request->email, (string) $request->code);
 
         $verification->update(['used_at' => now()]);
 
@@ -376,10 +368,12 @@ class AuthController extends Controller
      */
     public function forgotPassword(ForgotPasswordRequest $request): JsonResponse
     {
-        $status = Password::sendResetLink($request->only('email'));
+        // Misma respuesta exista o no la cuenta (y aunque esté en espera entre envíos):
+        // así no se puede averiguar qué correos están registrados.
+        Password::sendResetLink($request->only('email'));
 
         return response()->json([
-            'message' => __($status),
+            'message' => __('registro.reset_link_sent'),
         ]);
     }
 
@@ -406,12 +400,11 @@ class AuthController extends Controller
             }
         );
 
-        $message = match ($status) {
-            Password::PASSWORD_RESET => 'Tu contraseña fue restablecida correctamente.',
-            Password::INVALID_USER => 'No encontramos una cuenta con ese email.',
-            Password::RESET_THROTTLED => 'Ya solicitaste un restablecimiento hace poco. Esperá unos minutos e intentá de nuevo.',
-            default => 'El enlace de recuperación es inválido o ha expirado.',
-        };
+        // Correo inexistente y enlace vencido responden igual: no revela qué correos
+        // tienen cuenta.
+        $message = $status === Password::PASSWORD_RESET
+            ? 'Tu contraseña fue restablecida correctamente.'
+            : 'El enlace de recuperación es inválido o ha expirado.';
 
         if ($status !== Password::PASSWORD_RESET) {
             throw ValidationException::withMessages([

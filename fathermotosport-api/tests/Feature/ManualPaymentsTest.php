@@ -65,9 +65,15 @@ class ManualPaymentsTest extends TestCase
         return ProductVariant::factory()->for($product)->create(['size' => 'M', 'stock' => $stock]);
     }
 
+    private int $ipPedido = 0;
+
     private function pedir(string $metodo, ?ProductVariant $variant = null, string $pais = 'España')
     {
         $variant ??= $this->variante();
+
+        // Muchos pedidos en un test: cada uno desde otra IP para no chocar con el límite
+        // de 10 pedidos por minuto y por IP (throttle:pedidos).
+        $this->withServerVariables(['REMOTE_ADDR' => '10.1.0.'.(++$this->ipPedido % 250 + 1)]);
 
         return $this->postJson('/api/v1/orders', [
             'guest_email' => 'cliente@example.com',

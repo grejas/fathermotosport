@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { categoryHref, getMenuCategories } from "@/lib/api/categories";
 import { getAllPostsServidor, getAllProductsServidor, LOCALES, localeUrl } from "@/lib/seo";
 
 /** Se regenera como mucho cada hora. */
@@ -24,10 +25,16 @@ function entrada(path: string, extra: Partial<MetadataRoute.Sitemap[number]> = {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [productos, posts] = await Promise.all([getAllProductsServidor(), getAllPostsServidor()]);
+  const [productos, posts, categorias] = await Promise.all([
+    getAllProductsServidor(),
+    getAllPostsServidor(),
+    getMenuCategories(),
+  ]);
 
   return [
     ...ESTATICAS.flatMap((e) => entrada(e.path, { priority: e.priority, changeFrequency: e.changeFrequency })),
+    // Las categorías del menú (activas), con la misma URL que usan el navbar y el canonical.
+    ...categorias.flatMap((c) => entrada(categoryHref(c), { priority: 0.8, changeFrequency: "daily" })),
     ...productos
       .filter((p) => p.is_active !== false)
       .flatMap((p) => entrada(`/product/${p.slug}`, { priority: 0.7, changeFrequency: "weekly" })),

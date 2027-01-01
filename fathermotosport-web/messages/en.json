@@ -12,7 +12,8 @@
     "accessories": "Accessories",
     "hoodies": "Hoodies",
     "visors": "Visors",
-    "all_categories": "All categories"
+    "all_categories": "All categories",
+    "led_wings": "LED Wings"
   },
   "product": {
     "add_to_cart": "Add to cart",
@@ -26,7 +27,7 @@
     "available": "available",
     "size_guide": "View size guide",
     "view_visors": "View visors",
-    "free_shipping": "Free shipping",
+    "free_shipping": "Free shipping (except South America)",
     "warranty": "Legal warranty",
     "support": "Support",
     "view_product": "View product",
@@ -50,7 +51,9 @@
     "size_help": "Not sure about your size? Message us",
     "related_title": "You may also like",
     "not_found": "Product not found.",
-    "secure_payment": "Secure payment"
+    "secure_payment": "Secure payment",
+    "saved": "Saved",
+    "favorite": "Favorites"
   },
   "page_404": {
     "title": "Page not found",
@@ -85,7 +88,10 @@
     "adventure": "Adventure",
     "ece": "ECE 22.06",
     "dot": "DOT",
-    "recommended": "Recommended"
+    "recommended": "Recommended",
+    "results_for": "Results for “{search}”",
+    "grid_view": "Grid view",
+    "list_view": "List view"
   },
   "home": {
     "hero_title": "Motorcycle helmets and parts",
@@ -97,7 +103,7 @@
     "products": "Products",
     "brands": "Brands",
     "days": "Business days",
-    "collection_tag": "2026 Collection · Available now",
+    "collection_tag": "2027 Collection · Available now",
     "explore_by_category": "Explore by category",
     "featured": "Featured",
     "featured_subtitle": "Most wanted this season",
@@ -109,7 +115,7 @@
     "payment_desc": "We accept credit and debit cards (Visa, Mastercard, American Express), Apple Pay, Google Pay, Amazon Pay, US bank transfer and crypto (USDT, USDC, Bitcoin and Binance Pay).",
     "view_payment_methods": "View payment methods",
     "xmas_tag": "Christmas Edition 2026",
-    "xmas_desc": "Helmets, gloves and gear from the brands that race in MotoGP, curated for gifting. Free shipping across the Americas and Europe. Each model’s certification is listed on its page.",
+    "xmas_desc": "Helmets, gloves and gear from the brands that race in MotoGP, curated for gifting. Free shipping to North & Central America and Europe. Each model’s certification is listed on its page.",
     "xmas_cta": "Discover the collection",
     "xmas_ribbon": "Christmas"
   },
@@ -169,8 +175,9 @@
   },
   "benefits": {
     "free_shipping": "Free shipping",
+    "free_shipping_pill": "Free shipping, except South America",
     "international_shipping": "Shipping across the Americas and Europe",
-    "free_shipping_desc": "On all your orders",
+    "free_shipping_desc": "Except to South America",
     "warranty": "Warranty",
     "warranty_desc": "Legal and manufacturer warranty",
     "secure_payment": "Secure payment",
@@ -181,7 +188,7 @@
     "xmas_gifts": "Christmas gifts"
   },
   "footer": {
-    "description": "Premium gear for motorcyclists. Helmets, gloves, boots and more, with free shipping.",
+    "description": "Premium gear for motorcyclists. Helmets, gloves, boots and more, with free shipping to North & Central America and Europe.",
     "categories": "Categories",
     "payments": "Payments",
     "contact": "Contact",
@@ -190,7 +197,8 @@
     "terms": "Terms and Conditions",
     "privacy": "Privacy Policy",
     "operated_by": "FatherMotoSport is operated by FATHERSON IMP LLC · 30 N Gould St Ste R, Sheridan, WY 82801, USA · contacto@fathermotosport.com",
-    "about": "About us"
+    "about": "About us",
+    "payment_methods": "Payment methods"
   },
   "whatsapp": {
     "product_message": "Hello! I'm interested in the product: *{name}*. Could you give me more information about price, availability and shipping? Thank you!",
@@ -201,7 +209,15 @@
     "explore_products": "Explore products",
     "pesos_aprox": "≈ {amount}",
     "pesos_title": "Approximate price in Mexican pesos at today’s exchange rate. Card and OXXO payments are charged in pesos at this same rate.",
-    "or": "or"
+    "or": "or",
+    "search": "Search",
+    "search_products": "Search products…",
+    "search_short": "Search…",
+    "menu": "Menu",
+    "open_cart": "Open cart",
+    "close": "Close",
+    "change_language": "Switch language to {lang}",
+    "my_account": "My account"
   },
   "cart": {
     "title": "Cart",
@@ -730,14 +746,14 @@
   "shipping_returns": {
     "free_shipping": "Free shipping",
     "free_returns": "Right of withdrawal under your country's law",
-    "summary_shipping": "Free shipping across the Americas and Europe.",
+    "summary_shipping": "Free shipping to North & Central America and Europe.",
     "summary_damaged": "You can withdraw from your purchase without giving a reason within the period set by the law of your country, counted from delivery (for example, 14 days in the European Union and the United Kingdom). We refund everything you paid, including the original shipping.",
-    "summary_not_accepted": "If it arrives damaged or wrong, tell us within {hours} hours and we send the correct item at no cost or refund your money, your choice. Defects that appear later are covered by the legal guarantee.",
+    "summary_not_accepted": "If it arrives damaged or wrong, tell us within {hours} hours and we send the correct item or refund your money, your choice. Return shipping is paid by the buyer, unless your country's law places that cost on the seller. Defects that appear later are covered by the legal guarantee.",
     "full_policy_link": "See full returns policy"
   },
   "returns_policy": {
     "title": "Shipping and Returns Policy",
-    "intro": "Free shipping across the Americas and Europe. You can withdraw from your purchase without giving a reason within the period your country's law grants you. If it arrives damaged or wrong, we replace it or refund you at no cost.",
+    "intro": "Free shipping to North & Central America and Europe. You can withdraw from your purchase without giving a reason within the period your country's law grants you. If it arrives damaged or wrong, we replace it or refund you. In every country, return shipping is paid by the buyer, unless the law of their country places that cost on the seller.",
     "damaged_title": "Right of withdrawal",
     "damaged_items": [
       "You can withdraw without giving a reason within your country's period, counted from delivery: 14 calendar days in the European Union, Norway and the United Kingdom; 10 in Argentina and Chile; 8 in Costa Rica and El Salvador; 7 in Brazil and Peru; 5 business days in Colombia, Mexico, Uruguay and Nicaragua; 3 in Ecuador. In other countries we honour the period set by your law.",
@@ -747,7 +763,7 @@
     ],
     "not_accepted_title": "Damaged, faulty or wrong products",
     "not_accepted_items": [
-      "If it arrives damaged or wrong, tell us within {hours} hours with photographs and we send the correct item at no cost or refund your money, your choice.",
+      "If it arrives damaged or wrong, tell us within {hours} hours with photographs and we send the correct item or refund your money, your choice. Return shipping is paid by the buyer, unless your country's law places that cost on the seller.",
       "After that period you remain covered by the legal guarantee of your country and by the manufacturer's warranty.",
       "Prices do not include your country's import taxes or duties: if customs charges them, they are paid by the recipient."
     ],
@@ -1003,7 +1019,7 @@
     "q_delivery": "When will it arrive?",
     "a_delivery": "The estimated date for your country is shown above (you can change the country in the selector). These are business days, including preparation and transit. When your order ships, we email you the tracking number.",
     "q_customs": "Will I pay customs?",
-    "a_customs": "Every order ships as a personal parcel, with free shipping to the Americas and Europe. The price does not include import taxes or duties: if your country's customs charges them on delivery, they're paid by the recipient. Message us and we'll explain how it works in your country before you buy.",
+    "a_customs": "Every order ships as a personal parcel, with free shipping to North & Central America and Europe. The price does not include import taxes or duties: if your country's customs charges them on delivery, they're paid by the recipient. Message us and we'll explain how it works in your country before you buy.",
     "cta_customs": "Ask about your country",
     "wa_customs": "Hi! I'm interested in the *{name}*. How do customs work for shipping it to my country?",
     "q_payment": "How can I pay?",
@@ -1017,7 +1033,7 @@
     "cta_original": "Ask about this model",
     "wa_original": "Hi! Before buying the *{name}* I’d like to know exactly what I get: brand, origin and certification.",
     "q_returns": "What if I change my mind?",
-    "a_returns": "You can withdraw from your purchase without giving a reason within the period set by your country's law, counted from delivery, and we refund everything you paid, including the original shipping. If it arrives damaged or wrong, we send the right one at no cost or refund your money.",
+    "a_returns": "You can withdraw from your purchase without giving a reason within the period set by your country's law, counted from delivery, and we refund everything you paid, including the original shipping. If it arrives damaged or wrong, we send the right one or refund your money. Return shipping is paid by the buyer, unless your country's law places that cost on the seller.",
     "returns_link": "See return policy",
     "q_trust": "Is this store trustworthy?",
     "a_trust": "FatherMotoSport is the online store of FATHERSON IMP LLC, a company registered in Wyoming (USA), with over 6 years importing motorcycle gear and more than 15,000 orders delivered. Payments are processed by Stripe, the same platform used by Amazon and Shopify, and you get your shipment's tracking by email. We also have a physical store in Cochabamba (Bolivia), where customers can see and try on our helmets. Prefer to talk to someone before buying? Message us on WhatsApp.",
@@ -1050,13 +1066,13 @@
     "meta_description": "FatherMotoSport: over 6 years importing helmets and track gear, more than 15,000 orders delivered. Operated by FATHERSON IMP LLC (USA).",
     "eyebrow": "About us",
     "title": "Riders importing for riders.",
-    "story": "We're a family of riders who have spent over 6 years importing helmets and track gear. We started with custom orders and have now delivered more than 15,000 of them. In 2026 we opened FatherMotoSport, operated by our US company (FATHERSON IMP LLC), to ship for free across the Americas and Europe. Every order ships with a tracking number, payments are encrypted by Stripe, and on the other side of WhatsApp there's a person, not a bot.",
+    "story": "We're a family of riders who have spent over 6 years importing helmets and track gear. We started with custom orders and have now delivered more than 15,000 of them. In 2026 we opened FatherMotoSport, operated by our US company (FATHERSON IMP LLC), to ship for free to North & Central America and Europe. Every order ships with a tracking number, payments are encrypted by Stripe, and on the other side of WhatsApp there's a person, not a bot.",
     "stat_years_value": "6+",
     "stat_years_label": "years importing gear",
     "stat_orders_value": "15,000+",
     "stat_orders_label": "orders delivered",
     "stat_shipping_value": "Free",
-    "stat_shipping_label": "shipping to the Americas & Europe",
+    "stat_shipping_label": "shipping to North & Central America and Europe",
     "how_title": "How buying with us works",
     "how_intro": "What we guarantee on every order, from payment until it's in your hands.",
     "p_secure_title": "Encrypted payment with Stripe",
@@ -1102,7 +1118,7 @@
     "eyebrow": "Christmas Collection",
     "title_1": "Gifts for those who live",
     "title_2": "at full speed.",
-    "subtitle": "Helmets, gloves and gear from the brands that race in MotoGP, with free shipping across the Americas and Europe. The gift that actually gets used.",
+    "subtitle": "Helmets, gloves and gear from the brands that race in MotoGP, with free shipping to North & Central America and Europe. The gift that actually gets used.",
     "ship_to": "Ship to",
     "order_by": "Order by {date}",
     "arrives_before": "and it reaches {country} before December 24 (estimated).",
@@ -1124,8 +1140,8 @@
   },
   "seo": {
     "home_title": "FatherMotoSport | Premium Helmets & AGV, Shoei Parts",
-    "home_description": "Premium motorcycle helmets, original Ruroc, plus helmets and parts for AGV and Shoei. Free shipping to the Americas and Europe.",
-    "catalog_description": "Shop motorcycle helmets, gloves, boots, jackets and parts: Ruroc, Alpinestars and parts for AGV and Shoei, with free shipping.",
+    "home_description": "Premium motorcycle helmets, original Ruroc, plus helmets and parts for AGV and Shoei. Free shipping to North & Central America and Europe.",
+    "catalog_description": "Shop motorcycle helmets, gloves, boots, jackets and parts: Ruroc, Alpinestars and parts for AGV and Shoei, with free shipping to the US, UK and Europe.",
     "catalog_category_description": "{name} shipped across the Americas and Europe: Ruroc, Alpinestars and parts for AGV and Shoei at FatherMotoSport.",
     "blog_title": "Blog",
     "blog_description": "Motorcycle helmet and gear guides, comparisons and news: sizing, safety certifications and riding tips from FatherMotoSport.",
@@ -1178,7 +1194,7 @@
   },
   "parts_spoiler": {
     "meta_title": "AGV Pista GP R Spoiler: Soleluna, Joan Mir, Winter Test & more",
-    "meta_description": "Spoilers for AGV Pista GP R, GP RR and Corsa R: Soleluna, Joan Mir, Winter Test, Ducati and Yamaha designs, plus plain and clear. Free shipping.",
+    "meta_description": "Spoilers for AGV Pista GP R, GP RR and Corsa R: Soleluna, Joan Mir, Winter Test, Ducati and Yamaha designs, plus plain and clear. Free shipping to the US and Europe.",
     "breadcrumb": "AGV Pista GP R spoilers",
     "eyebrow": "Spoilers for your original helmet",
     "h1": "Spoilers for AGV Pista GP R",
@@ -1189,7 +1205,7 @@
     "usp_2_body": "It bolts to the back of the shell: no need to take the helmet apart.",
     "usp_3_title": "Free shipping",
     "usp_3_body": "To the US in 7–14 business days and to Europe in 7–12, with tracking.",
-    "group_designs": "Rider designs and special editions",
+    "group_replicas": "Rider designs and special editions",
     "group_plain": "Plain, clear and replacement",
     "faq_1_q": "Which spoiler fits my helmet?",
     "faq_1_a": "They all fit the AGV Pista GP R; those with GP RR and Corsa R in the name also fit those models. Check the model on the label inside the helmet, under the neck padding.",
@@ -1198,7 +1214,7 @@
     "faq_3_q": "Do they come painted?",
     "faq_3_a": "Yes: designs arrive with the design applied and clear-coated, ready to fit.",
     "faq_4_q": "How long does shipping take?",
-    "faq_4_a": "Shipping is free: 7–14 business days to the US and 7–12 to Europe. We send you the tracking number when it ships.",
+    "faq_4_a": "Shipping is free, except to South America: 7–14 business days to the US and 7–12 to Europe. We send you the tracking number when it ships.",
     "disclaimer": "Spoilers for AGV Pista GP R, Pista GP RR and Corsa R.",
     "empty": "No spoilers available right now.",
     "cta_whatsapp": "Looking for a design you don't see? Message us"
@@ -1225,7 +1241,7 @@
     "faq_3_q": "My visor won't close properly. What should I replace?",
     "faq_3_a": "It's almost always the locking mechanism or the locking button. If the visor wobbles when it moves, replace the pivots. If in doubt, send us a photo on WhatsApp.",
     "faq_4_q": "How long does shipping take?",
-    "faq_4_a": "Shipping is free: 7–14 business days to the US and 7–12 to Europe. We send you the tracking number when it ships.",
+    "faq_4_a": "Shipping is free, except to South America: 7–14 business days to the US and 7–12 to Europe. We send you the tracking number when it ships.",
     "disclaimer": "Visor and parts for AGV Pista GP R, Pista GP RR and Corsa R.",
     "empty": "No visor parts available right now.",
     "cta_whatsapp": "Not sure which part you need? Send us a photo"
@@ -1238,5 +1254,21 @@
     "spoiler_body": "Rider designs, plain and clear",
     "visor": "Visor and mechanism",
     "visor_body": "Visor, Pinlock, pivots and lock"
+  },
+  "size_guide": {
+    "title": "Size guide",
+    "close": "Close",
+    "instructions_head": "Measure the circumference of your head with a tape measure at forehead height",
+    "instructions_hand": "Measure the circumference of your dominant hand across the knuckles, without the thumb",
+    "instructions_foot": "Measure your foot from the heel to the longest toe, standing and wearing socks",
+    "instructions_chest": "Measure your chest at its widest point, with your arms relaxed",
+    "col_size": "Size",
+    "col_circumference": "Circumference",
+    "col_number": "Number",
+    "col_eu": "EU",
+    "col_us": "US",
+    "col_foot_length": "Foot length",
+    "col_chest": "Chest",
+    "reference_note": "Reference measurements. They can vary by brand; if in doubt, message us on WhatsApp."
   }
 }

@@ -35,6 +35,12 @@ class UpsellRuleResource extends Resource
 
     protected static ?int $navigationSort = 3;
 
+    // Misma regla que los demás recursos del panel (Cupones, Campañas…): admin o empleado.
+    public static function canAccess(): bool
+    {
+        return (bool) auth()->user()?->isStaff();
+    }
+
     public static function form(Form $form): Form
     {
         return $form->schema([

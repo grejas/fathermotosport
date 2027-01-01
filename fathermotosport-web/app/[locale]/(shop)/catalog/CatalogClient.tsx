@@ -29,8 +29,17 @@ const emptyFilters: CatalogFilterState = {
 // Recuerda si el usuario colapsó el sidebar de filtros en desktop, entre visitas.
 const SIDEBAR_COLLAPSED_KEY = "fms_catalog_sidebar_collapsed";
 
-/** `inicial`: el listado que ya leyó el servidor (null si no se pudo o es una búsqueda). */
-export function CatalogClient({ inicial }: { inicial: CatalogoInicial | null }) {
+/**
+ * `inicial`: el listado que ya leyó el servidor (null si no se pudo o es una búsqueda).
+ * `nombresCategorias`: id → nombre traducido, para que el H1 diga la categoría activa.
+ */
+export function CatalogClient({
+  inicial,
+  nombresCategorias = {},
+}: {
+  inicial: CatalogoInicial | null;
+  nombresCategorias?: Record<string, string>;
+}) {
   const t = useTranslations("catalog");
   const router = useRouter();
   const params = useSearchParams();
@@ -156,7 +165,9 @@ export function CatalogClient({ inicial }: { inicial: CatalogoInicial | null }) 
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl font-bold text-brand-white">
-              {search ? `Resultados para "${search}"` : t("title")}
+              {search
+                ? t("results_for", { search })
+                : (category && nombresCategorias[category]) || t("title")}
             </h1>
             <p className="text-sm text-brand-muted">
               {meta?.total ?? 0} {t("products")}
@@ -188,14 +199,14 @@ export function CatalogClient({ inicial }: { inicial: CatalogoInicial | null }) 
               <button
                 onClick={() => setView("grid")}
                 className={`p-2 ${view === "grid" ? "text-brand-red" : "text-brand-muted"}`}
-                aria-label="Vista cuadrícula"
+                aria-label={t("grid_view")}
               >
                 <LayoutGrid size={18} />
               </button>
               <button
                 onClick={() => setView("list")}
                 className={`p-2 ${view === "list" ? "text-brand-red" : "text-brand-muted"}`}
-                aria-label="Vista lista"
+                aria-label={t("list_view")}
               >
                 <List size={18} />
               </button>

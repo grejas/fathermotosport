@@ -14,6 +14,8 @@ return [
     'email_no_mx' => 'Ese dominio no recibe correos. Revisa que el correo esté bien escrito.',
     'email_disposable' => 'No aceptamos correos temporales o desechables. Usa tu correo habitual.',
     'code_invalid' => 'El código es inválido o ha expirado.',
+    'code_too_many' => 'Demasiados intentos con este código. Pide un código nuevo.',
+    'reset_link_sent' => 'Si hay una cuenta con ese correo, te enviamos un enlace para restablecer la contraseña.',
     'code_sent' => 'Te enviamos un código de verificación a tu correo.',
     'email_already_verified' => 'Tu correo ya está verificado.',
     'email_verified' => 'Correo verificado.',

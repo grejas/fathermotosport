@@ -3,9 +3,12 @@
 import { useEffect } from "react";
 import { AnimatePresence, m as motion } from "framer-motion";
 import { X } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 interface SizeGuide {
+  /** Clave en messages/*.json → size_guide.instructions_<clave>. */
   instructions: string;
+  /** Claves en messages/*.json → size_guide.col_<clave>. */
   columns: string[];
   rows: string[][];
   /** true mientras los valores sean de referencia genérica y no de las marcas reales. */
@@ -17,8 +20,8 @@ const GUIDES: Record<string, SizeGuide> = {
   // TODO(admin): verificar contra las tablas oficiales de cada marca de cascos que se vende
   // (Shark, LS2, Arai, Nolan, AGV); algunas marcas desplazan 1 cm los rangos.
   cascos: {
-    instructions: "Medí la circunferencia de tu cabeza con una cinta métrica a la altura de la frente",
-    columns: ["Talla", "Circunferencia"],
+    instructions: "head",
+    columns: ["size", "circumference"],
     rows: [
       ["XS", "53-54 cm"],
       ["S", "55-56 cm"],
@@ -31,9 +34,8 @@ const GUIDES: Record<string, SizeGuide> = {
   },
   // TODO(admin): PLACEHOLDER — reemplazar con la tabla real de las marcas de guantes que se venden.
   guantes: {
-    instructions:
-      "Medí la circunferencia de tu mano dominante a la altura de los nudillos, sin incluir el pulgar",
-    columns: ["Talla", "Número", "Circunferencia"],
+    instructions: "hand",
+    columns: ["size", "number", "circumference"],
     rows: [
       ["XS", "7", "17-19 cm"],
       ["S", "8", "19-21 cm"],
@@ -46,8 +48,8 @@ const GUIDES: Record<string, SizeGuide> = {
   },
   // TODO(admin): PLACEHOLDER — reemplazar con la tabla real de las marcas de botas que se venden.
   botas: {
-    instructions: "Medí el largo de tu pie desde el talón hasta el dedo más largo, de pie y con medias",
-    columns: ["EU", "US", "Largo del pie"],
+    instructions: "foot",
+    columns: ["eu", "us", "foot_length"],
     rows: [
       ["39", "6.5", "24.5-25 cm"],
       ["40", "7", "25-25.5 cm"],
@@ -62,8 +64,8 @@ const GUIDES: Record<string, SizeGuide> = {
   },
   // TODO(admin): PLACEHOLDER — reemplazar con la tabla real de las marcas de chamarras que se venden.
   chamarras: {
-    instructions: "Medí el contorno de tu pecho en la parte más ancha, con los brazos relajados",
-    columns: ["Talla", "Pecho"],
+    instructions: "chest",
+    columns: ["size", "chest"],
     rows: [
       ["S", "88-96 cm"],
       ["M", "96-104 cm"],
@@ -86,6 +88,7 @@ interface SizeGuideModalProps {
 }
 
 export function SizeGuideModal({ open, onClose, categorySlug }: SizeGuideModalProps) {
+  const t = useTranslations("size_guide");
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     if (open) document.addEventListener("keydown", onKey);
@@ -116,11 +119,11 @@ export function SizeGuideModal({ open, onClose, categorySlug }: SizeGuideModalPr
             transition={{ duration: 0.2 }}
           >
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="text-lg font-bold text-brand-white">Guía de tallas</h3>
+              <h3 className="text-lg font-bold text-brand-white">{t("title")}</h3>
               <button
                 onClick={onClose}
                 className="ml-auto rounded-lg p-1 text-brand-muted transition hover:bg-white/10 hover:text-brand-white"
-                aria-label="Cerrar"
+                aria-label={t("close")}
               >
                 <X size={20} />
               </button>
@@ -159,14 +162,14 @@ export function SizeGuideModal({ open, onClose, categorySlug }: SizeGuideModalPr
               </div>
             )}
 
-            <p className="mb-4 text-center text-sm text-brand-muted">{guide.instructions}</p>
+            <p className="mb-4 text-center text-sm text-brand-muted">{t(`instructions_${guide.instructions}`)}</p>
 
             <table className="w-full overflow-hidden rounded-lg border border-white/10 text-sm">
               <thead>
                 <tr className="bg-white/5">
                   {guide.columns.map((col) => (
                     <th key={col} className="px-3 py-2 text-left font-semibold text-brand-white">
-                      {col}
+                      {t(`col_${col}`)}
                     </th>
                   ))}
                 </tr>
@@ -193,8 +196,7 @@ export function SizeGuideModal({ open, onClose, categorySlug }: SizeGuideModalPr
 
             {guide.placeholder && (
               <p className="mt-3 text-center text-xs text-brand-muted">
-                Medidas de referencia. Pueden variar según la marca; ante la duda, consultanos por
-                WhatsApp.
+                {t("reference_note")}
               </p>
             )}
           </motion.div>

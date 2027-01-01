@@ -103,15 +103,18 @@ export function PaymentLogos({
   className,
   mercadopago = false,
   paypal = false,
+  label = "Medios de pago",
 }: {
   className?: string;
   mercadopago?: boolean;
+  /** Nombre accesible de la lista, ya traducido (el footer pasa el de su idioma). */
+  label?: string;
   /** PayPal activo como pago manual (panel). */
   paypal?: boolean;
 }) {
   const ocultos = sinActivar(mercadopago, paypal);
   return (
-    <ul className={cn("flex flex-wrap gap-2", className)} translate="no" aria-label="Medios de pago">
+    <ul className={cn("flex flex-wrap gap-2", className)} translate="no" aria-label={label}>
       {[...BILLETERAS, ...RESTO].filter((m) => !ocultos.includes(m.id)).map((m) => (
         <Chip key={m.id} marca={m} />
       ))}

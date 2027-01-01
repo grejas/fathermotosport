@@ -125,8 +125,14 @@ class UpsellMejorasTest extends TestCase
         ], $extra));
     }
 
+    private int $ipPedido = 0;
+
     private function pedido(ProductVariant $variant, string $pago = 'paid', string $pais = 'Bolivia'): Order
     {
+        // Muchos pedidos en un test: cada uno desde otra IP para no chocar con el límite
+        // de 10 pedidos por minuto y por IP (throttle:pedidos).
+        $this->withServerVariables(['REMOTE_ADDR' => '10.2.0.'.(++$this->ipPedido % 250 + 1)]);
+
         $order = $this->postJson('/api/v1/orders', [
             'guest_email' => 'invitado@example.com',
             'items' => [['variant_id' => $variant->id, 'quantity' => 1]],

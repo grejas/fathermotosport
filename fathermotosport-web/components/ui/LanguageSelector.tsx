@@ -1,6 +1,6 @@
 "use client";
 
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/lib/i18n/navigation";
 import { cn } from "@/lib/utils";
 
@@ -12,6 +12,7 @@ const LANGS = [
 
 export function LanguageSelector({ className }: { className?: string }) {
   const locale = useLocale();
+  const t = useTranslations("common");
   const pathname = usePathname();
   const router = useRouter();
 
@@ -36,7 +37,7 @@ export function LanguageSelector({ className }: { className?: string }) {
               ? "bg-brand-red text-white"
               : "text-brand-muted hover:bg-white/10 hover:text-brand-white"
           )}
-          aria-label={`Cambiar idioma a ${label}`}
+          aria-label={t("change_language", { lang: label })}
           aria-pressed={locale === code}
         >
           {label}

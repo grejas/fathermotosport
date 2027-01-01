@@ -1015,7 +1015,9 @@ export function CheckoutForm() {
                 );
               })}
               <p className="text-xs leading-relaxed text-brand-muted">{t("shipping_from_china")}</p>
-              <div className="space-y-2 rounded-lg border border-brand-gold/20 bg-brand-gold/5 px-3 py-2 text-xs leading-relaxed text-brand-gold">
+              {/* Aviso de aduana en tono neutro: es información, no una alerta. En amarillo, justo
+                  antes de pagar, se leía como un costo sorpresa. */}
+              <div className="space-y-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs leading-relaxed text-brand-muted">
                 <p>{t("import_duties", { country: countryLabel })}</p>
                 {storeSettings.whatsappDigits && (
                   <a

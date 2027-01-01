@@ -1,6 +1,6 @@
 # FatherMotoSport
 
-> Tienda de cascos y equipamiento para motociclistas (cascos, guantes, botas, chaquetas, sudaderas, accesorios y repuestos) de marcas como AGV, Alpinestars, Shoei y Ruroc. Envío gratis a América y Europa, pago seguro con Stripe y tienda física en Cochabamba, Bolivia. Operada por FATHERSON IMP LLC (Wyoming, EE. UU.).
+> Tienda de cascos y equipamiento para motociclistas (cascos, guantes, botas, chaquetas, sudaderas, accesorios y repuestos) de marcas como AGV, Alpinestars, Shoei y Ruroc. Envío gratis a 30 países de América y Europa (a Sudamérica, con costo), pago seguro con Stripe y tienda física en Cochabamba, Bolivia. Operada por FATHERSON IMP LLC (Wyoming, EE. UU.).
 
 ## Datos de la empresa
 
@@ -14,7 +14,7 @@
 
 ## Cómo funciona la compra
 
-- Envío: gratis a los países de América y Europa que se eligen en el checkout. La fecha estimada de entrega se muestra en cada ficha según el país; el rastreo se envía por correo cuando el pedido sale.
+- Envío: a 36 países de América y Europa que se eligen en el checkout; gratis a 30 de ellos (Norteamérica, Centroamérica, el Caribe y Europa) y con costo a Sudamérica. La fecha estimada de entrega se muestra en cada ficha según el país; el rastreo se envía por correo cuando el pedido sale.
 - Aduana: los impuestos de importación del país de destino, si los hay, los paga quien recibe el paquete.
 - Pago: tarjetas Visa, Mastercard y American Express, Apple Pay y Google Pay procesados por Stripe; según el país también Afterpay (EE. UU.), transferencia SEPA (Europa) y criptomonedas. El cobro aparece como FATHERMOTOSPORT.
 - Devoluciones: derecho de desistimiento dentro del plazo legal de cada país; si el producto llega dañado o incorrecto, se reemplaza sin costo o se devuelve el dinero.
