@@ -748,12 +748,12 @@
     "free_returns": "Arrependimento conforme a lei do seu país",
     "summary_shipping": "Frete grátis para América do Norte, América Central e Europa.",
     "summary_damaged": "Você pode desistir da compra sem dar motivo dentro do prazo fixado pela lei do seu país, contado a partir da entrega (por exemplo, 7 dias no Brasil, 10 na Argentina e no Chile e 14 na União Europeia). Devolvemos tudo o que foi pago, incluído o frete original.",
-    "summary_not_accepted": "Se chegar danificado ou errado, avise-nos em até {hours} horas e enviamos o artigo correto sem custo ou devolvemos o seu dinheiro, você escolhe. Defeitos que aparecerem depois estão cobertos pela garantia legal.",
+    "summary_not_accepted": "Se chegar danificado ou errado, avise-nos em até {hours} horas e enviamos o artigo correto ou devolvemos o seu dinheiro, você escolhe. O frete da devolução é pago pelo comprador, salvo quando a lei do seu país atribui esse custo ao vendedor. Defeitos que aparecerem depois estão cobertos pela garantia legal.",
     "full_policy_link": "Ver política completa de devoluções"
   },
   "returns_policy": {
     "title": "Política de Frete e Devoluções",
-    "intro": "Frete grátis para América do Norte, América Central e Europa. Você pode desistir da compra sem dar motivo dentro do prazo que a lei do seu país lhe garante. Se chegar danificada ou errada, substituímos ou devolvemos o dinheiro sem custo; nos envios para os EUA, o frete da devolução é pago pelo comprador.",
+    "intro": "Frete grátis para América do Norte, América Central e Europa. Você pode desistir da compra sem dar motivo dentro do prazo que a lei do seu país lhe garante. Se chegar danificada ou errada, substituímos ou devolvemos o dinheiro. Em todos os países, o frete da devolução é pago pelo comprador, salvo quando a lei do país dele atribui esse custo ao vendedor.",
     "damaged_title": "Direito de arrependimento",
     "damaged_items": [
       "Você pode desistir sem dar o motivo dentro do prazo do seu país, contado a partir da entrega: 14 dias corridos na União Europeia, Noruega e Reino Unido; 10 na Argentina e no Chile; 8 na Costa Rica e em El Salvador; 7 no Brasil e no Peru; 5 dias úteis na Colômbia, México, Uruguai e Nicarágua; 3 no Equador. Nos demais países respeitamos o prazo fixado pela sua lei.",
@@ -763,7 +763,7 @@
     ],
     "not_accepted_title": "Produtos danificados, com defeito ou errados",
     "not_accepted_items": [
-      "Se chegar danificado ou errado, avise-nos em até {hours} horas com fotografias e enviamos o artigo correto sem custo ou devolvemos o seu dinheiro, você escolhe.",
+      "Se chegar danificado ou errado, avise-nos em até {hours} horas com fotografias e enviamos o artigo correto ou devolvemos o seu dinheiro, você escolhe. O frete da devolução é pago pelo comprador, salvo quando a lei do seu país atribui esse custo ao vendedor.",
       "Depois desse prazo você continua coberto pela garantia legal do seu país e pela garantia do fabricante.",
       "Os preços não incluem impostos nem tributos de importação do seu país: se a alfândega os cobrar, ficam por conta de quem recebe o pedido."
     ],
@@ -1033,7 +1033,7 @@
     "cta_original": "Perguntar sobre este modelo",
     "wa_original": "Olá! Antes de comprar o *{name}* quero saber exatamente o que recebo: marca, origem e certificação.",
     "q_returns": "E se eu me arrepender?",
-    "a_returns": "Você pode desistir da compra sem dar motivo dentro do prazo da lei do seu país, contado a partir da entrega, e devolvemos tudo o que pagou, incluindo o frete original. Se chegar danificado ou errado, enviamos o correto sem custo ou devolvemos o dinheiro.",
+    "a_returns": "Você pode desistir da compra sem dar motivo dentro do prazo da lei do seu país, contado a partir da entrega, e devolvemos tudo o que pagou, incluindo o frete original. Se chegar danificado ou errado, enviamos o correto ou devolvemos o dinheiro. O frete da devolução é pago pelo comprador, salvo quando a lei do seu país atribui esse custo ao vendedor.",
     "returns_link": "Ver política de devoluções",
     "q_trust": "A loja é confiável?",
     "a_trust": "A FatherMotoSport é a loja online da FATHERSON IMP LLC, empresa registrada em Wyoming (EUA), com mais de 6 anos importando equipamentos para motociclistas e mais de 15.000 pedidos entregues. O pagamento é processado pela Stripe, a mesma plataforma usada pela Amazon e pela Shopify, e você recebe o rastreio do envio por e-mail. Também temos loja física em Cochabamba (Bolívia), onde nossos clientes podem ver e provar os capacetes. Prefere falar com alguém antes de comprar? Fale conosco pelo WhatsApp.",
