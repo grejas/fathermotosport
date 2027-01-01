@@ -12,6 +12,8 @@ return [
     'email_no_mx' => 'That domain does not receive email. Check that the address is spelled correctly.',
     'email_disposable' => 'We do not accept temporary or disposable email addresses. Use your usual email.',
     'code_invalid' => 'The code is invalid or has expired.',
+    'code_too_many' => 'Too many attempts with this code. Request a new code.',
+    'reset_link_sent' => 'If an account exists for that email, we sent you a link to reset your password.',
     'code_sent' => 'We sent a verification code to your email.',
     'email_already_verified' => 'Your email is already verified.',
     'email_verified' => 'Email verified.',

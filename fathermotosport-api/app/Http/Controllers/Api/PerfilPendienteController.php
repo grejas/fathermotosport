@@ -9,10 +9,10 @@ use App\Http\Resources\UserResource;
 use App\Models\EmailVerificationCode;
 use App\Rules\CorreoEntregable;
 use App\Services\EmailService;
+use App\Support\CodigoDeVerificacion;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\ValidationException;
 
 /**
  * Lo que le falta a una cuenta existente (antigua o de Google): teléfono, país, fecha de
@@ -73,6 +73,7 @@ class PerfilPendienteController extends Controller
         EmailVerificationCode::where('email', $user->email)->whereNull('used_at')->update(['used_at' => now()]);
 
         $codigo = (string) random_int(100000, 999999);
+        CodigoDeVerificacion::reiniciar($user->email);
         EmailVerificationCode::create([
             'email' => $user->email,
             'code' => $codigo,
@@ -93,16 +94,8 @@ class PerfilPendienteController extends Controller
             return response()->json(['message' => __('registro.email_already_verified'), 'user' => new UserResource($user->load('role'))]);
         }
 
-        $verificacion = EmailVerificationCode::where('email', $user->email)
-            ->where('code', $data['code'])
-            ->whereNull('used_at')
-            ->where('expires_at', '>=', now())
-            ->latest('id')
-            ->first();
-
-        if (! $verificacion) {
-            throw ValidationException::withMessages(['code' => [__('registro.code_invalid')]]);
-        }
+        // Tras 5 intentos fallidos para este correo el código queda invalidado.
+        $verificacion = CodigoDeVerificacion::comprobar($user->email, (string) $data['code']);
 
         $verificacion->update(['used_at' => now()]);
         $user->marcarCorreoVerificado('code');
