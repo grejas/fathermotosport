@@ -23,7 +23,7 @@ export function MarqueeBar({ navidad = false }: { navidad?: boolean }) {
 
   const items: MarqueeItem[] = [
     ...(navidad ? [{ label: t("xmas_gifts"), pill: true, icon: "✦", rojo: true }] : []),
-    { label: t("free_shipping"), pill: true },
+    { label: t("free_shipping_pill"), pill: true },
     { label: t("international_shipping"), pill: true},
     // Solo lo que se anuncia como aceptado. PayPal no se anuncia (se cobra solo como pago manual en el checkout).
     { label: "Apple Pay", brand: true },
