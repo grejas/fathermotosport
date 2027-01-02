@@ -86,6 +86,20 @@ class PostResource extends Resource
                     ),
                 ]),
 
+            // Cómo sale el artículo en Google, por idioma. Vacío: se usan el título y el extracto.
+            // Va en translations para no tocar la tabla; se guarda junto a las traducciones.
+            Forms\Components\Section::make('Cómo se ve en Google')
+                ->description('Título (hasta 60 caracteres) y descripción (hasta 155) que muestra Google. Si los dejas vacíos, se usan el título y el extracto del artículo.')
+                ->collapsed()
+                ->schema([
+                    Forms\Components\Tabs::make('Idiomas SEO')->tabs(
+                        collect(['es' => 'Español', 'en' => 'Inglés', 'pt' => 'Portugués'])->map(fn (string $nombre, string $idioma) => Forms\Components\Tabs\Tab::make($nombre)->schema([
+                            Forms\Components\TextInput::make("translations.{$idioma}.seo_title")->label('Título en Google')->maxLength(70),
+                            Forms\Components\Textarea::make("translations.{$idioma}.seo_description")->label('Descripción en Google')->maxLength(170)->rows(2),
+                        ]))->values()->all()
+                    ),
+                ]),
+
             Forms\Components\Section::make('Publicación')
                 ->columns(2)
                 ->schema([

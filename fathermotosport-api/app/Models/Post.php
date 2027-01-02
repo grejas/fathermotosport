@@ -103,6 +103,19 @@ class Post extends Model
         return ($valor === null || $valor === '') ? $original : $valor;
     }
 
+    /**
+     * Título y descripción para Google (`translations[idioma][seo_title|seo_description]`),
+     * escritos a mano por idioma, el español incluido. Sin valor: null, y la web usa el título
+     * y el resumen del artículo.
+     */
+    public function seo(string $campo, ?string $idioma = null): ?string
+    {
+        $idioma ??= app()->getLocale();
+        $valor = $this->translations[$idioma][$campo] ?? null;
+
+        return is_string($valor) && trim($valor) !== '' ? $valor : null;
+    }
+
     /** Si el artículo tiene título y contenido escritos en ese idioma (o es español). */
     public function tieneTraduccion(?string $idioma = null): bool
     {

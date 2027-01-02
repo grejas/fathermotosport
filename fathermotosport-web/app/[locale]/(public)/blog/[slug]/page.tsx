@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getPostBySlug } from "@/lib/api/posts";
 import { getImageUrl } from "@/lib/utils";
 import { BlogPostClient } from "./BlogPostClient";
-import { alternatesFor, blogPostingJsonLd, jsonLdHtml, ogLocale, ogImageDefault, tituloSeo } from "@/lib/seo";
+import { alternatesFor, blogPostingJsonLd, jsonLdHtml, ogLocale, ogImageDefault, plainText, tituloSeo } from "@/lib/seo";
 import { translateText } from "@/lib/utils/translate";
 import type { Post } from "@/lib/types";
 
@@ -37,14 +37,16 @@ export async function generateMetadata({ params }: { params: { slug: string; loc
   const post = await getPostTraducido(params.slug, params.locale);
   if (!post) return {};
 
-  const description = post.excerpt ?? undefined;
+  // Título y descripción para Google escritos a mano; si no hay, los del artículo.
+  const description = post.seo_description ?? (post.excerpt ? plainText(post.excerpt, 158) : undefined);
+  const titulo = post.seo_title ?? post.title;
 
   return {
-    title: tituloSeo(post.title),
+    title: tituloSeo(titulo),
     description,
     alternates: alternatesFor(`/blog/${post.slug}`, params.locale),
     openGraph: {
-      title: post.title,
+      title: titulo,
       description,
       type: "article",
       locale: ogLocale(params.locale),
